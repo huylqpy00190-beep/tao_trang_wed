@@ -155,7 +155,7 @@ class BookingMapBlock extends ConsumerWidget {
       final content = switch (mode) {
         'booking' => _BookingForm(node: node),
         'map' => _GoogleMapCard(node: node),
-        'contact' => _ProfileContactCard(node: node),
+        'contact' => const _ProfileContactCard(),
         'hours' => const _OpeningHoursCard(),
         'contact_form' => _ContactForm(node: node),
         _ => const SizedBox.shrink(),
@@ -533,11 +533,8 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
             label: Text(
               _appointment == null
                   ? 'Chọn ngày và giờ'
-                  : MaterialLocalizations.of(
-                          context,
-                        ).formatFullDate(_appointment!) +
-                        ' · ' +
-                        TimeOfDay.fromDateTime(_appointment!).format(context),
+                  : '${MaterialLocalizations.of(context).formatFullDate(_appointment!)} · '
+                        '${TimeOfDay.fromDateTime(_appointment!).format(context)}',
             ),
           ),
           if (_error != null)

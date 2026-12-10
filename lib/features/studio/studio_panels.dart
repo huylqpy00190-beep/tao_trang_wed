@@ -17,6 +17,7 @@ enum StudioPanel { blocks, columns, components, layers, settings }
 class StudioLeftPanel extends ConsumerWidget {
   const StudioLeftPanel({
     required this.pageId,
+    required this.studioMode,
     required this.panel,
     required this.onPanelChanged,
     required this.onDragStart,
@@ -25,6 +26,7 @@ class StudioLeftPanel extends ConsumerWidget {
   });
 
   final String pageId;
+  final String studioMode;
   final StudioPanel panel;
   final ValueChanged<StudioPanel> onPanelChanged;
   final ValueChanged<String> onDragStart;
@@ -66,6 +68,7 @@ class StudioLeftPanel extends ConsumerWidget {
       Expanded(
         child: _PanelBody(
           pageId: pageId,
+          studioMode: studioMode,
           panel: panel,
           onDragStart: onDragStart,
           onAddBlock: onAddBlock,
@@ -78,12 +81,14 @@ class StudioLeftPanel extends ConsumerWidget {
 class _PanelBody extends ConsumerWidget {
   const _PanelBody({
     required this.pageId,
+    required this.studioMode,
     required this.panel,
     required this.onDragStart,
     required this.onAddBlock,
   });
 
   final String pageId;
+  final String studioMode;
   final StudioPanel panel;
   final ValueChanged<String> onDragStart;
   final ValueChanged<String> onAddBlock;
@@ -96,10 +101,15 @@ class _PanelBody extends ConsumerWidget {
         onDragStart: onDragStart,
         onAddBlock: onAddBlock,
       ),
-      StudioPanel.components => ModularComponentLibrary(
-        pageId: pageId,
-        onAddComponent: onAddBlock,
-      ),
+      StudioPanel.components => studioMode == 'modular'
+          ? ModularComponentLibrary(
+              pageId: pageId,
+              onAddComponent: onAddBlock,
+            )
+          : _BlockLibrary(
+              onDragStart: onDragStart,
+              onAddBlock: onAddBlock,
+            ),
       StudioPanel.columns => const _ColumnsPanel(),
       StudioPanel.layers => _LayersPanel(pageId: pageId),
       StudioPanel.settings => const _SettingsPanel(),
