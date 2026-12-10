@@ -10,14 +10,30 @@ import '../../core/models/block_style.dart';
 
 import 'banner_blocks.dart';
 import 'block_types.dart';
+import 'highlight_blocks.dart';
+import 'image_blocks.dart';
+import 'pricing_blocks.dart';
 import 'navigation_blocks.dart';
 import 'shop_blocks.dart';
+import 'video_transition_blocks.dart';
+import 'trust_blocks.dart';
+import 'booking_map_blocks.dart';
+import 'news_footer_blocks.dart';
+
+export 'block_types.dart';
 
 abstract final class BlockRegistry {
   static final Map<String, BlockDefinition> definitions = {
     ...NavigationBlockDefinitions.all,
     ...BannerBlockDefinitions.all,
     ...ShopBlockDefinitions.all,
+    ...HighlightBlockDefinitions.all,
+    ...PricingBlockDefinitions.all,
+    ...ImageBlockDefinitions.all,
+    ...VideoTransitionBlockDefinitions.all,
+    ...TrustBlockDefinitions.all,
+    ...BookingMapBlockDefinitions.all,
+    ...NewsFooterBlockDefinitions.all,
     'heading': BlockDefinition(
       type: 'heading',
       label: 'Heading',
@@ -262,16 +278,17 @@ class _HeadingBlock extends StatelessWidget {
       node.style.padding?.bottom ?? 20,
     ),
     child: Text(
-    node.props['text']?.toString() ?? 'Heading',
-    style: TextStyle(
-      color: _color(node.style.foregroundColor, Colors.white),
-      fontSize: node.style.fontSize ?? 42,
-      fontFamily: node.style.fontFamily,
-      fontWeight: FontWeight.w700,
-      height: node.style.lineHeight ?? 1.15,
-      letterSpacing: node.style.letterSpacing,
+      node.props['text']?.toString() ?? 'Heading',
+      style: TextStyle(
+        color: _color(node.style.foregroundColor, Colors.white),
+        fontSize: node.style.fontSize ?? 42,
+        fontFamily: node.style.fontFamily,
+        fontWeight: FontWeight.w700,
+        height: node.style.lineHeight ?? 1.15,
+        letterSpacing: node.style.letterSpacing,
+      ),
     ),
-  ));
+  );
 }
 
 class _TextBlock extends StatelessWidget {
@@ -287,14 +304,15 @@ class _TextBlock extends StatelessWidget {
       node.style.padding?.bottom ?? 12,
     ),
     child: Text(
-    node.props['text']?.toString() ?? '',
-    style: TextStyle(
-      color: _color(node.style.foregroundColor, const Color(0xFFC0D0D8)),
-      fontSize: node.style.fontSize ?? 16,
-      fontFamily: node.style.fontFamily,
-      height: node.style.lineHeight ?? 1.6,
+      node.props['text']?.toString() ?? '',
+      style: TextStyle(
+        color: _color(node.style.foregroundColor, const Color(0xFFC0D0D8)),
+        fontSize: node.style.fontSize ?? 16,
+        fontFamily: node.style.fontFamily,
+        height: node.style.lineHeight ?? 1.6,
+      ),
     ),
-  ));
+  );
 }
 
 class _HeroBlock extends ConsumerWidget {

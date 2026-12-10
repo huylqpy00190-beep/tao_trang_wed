@@ -3,7 +3,16 @@ import 'package:flutter/material.dart';
 import '../../core/models/block_node.dart';
 import '../../core/models/block_style.dart';
 
-enum PropertyKind { text, multiline, color, number, image, choice, toggle }
+enum PropertyKind {
+  text,
+  multiline,
+  color,
+  number,
+  image,
+  imageList,
+  choice,
+  toggle,
+}
 
 class BlockProperty {
   const BlockProperty({
@@ -51,10 +60,10 @@ class BlockDefinition {
   final Widget Function(BlockNode node, BuildContext context) builder;
 
   BlockNode create(String id) => BlockNode(
-        id: id,
-        type: type,
-        props: defaultProps,
-        style: defaultStyle,
-        responsive: defaultResponsive,
-      );
+    id: id,
+    type: type,
+    props: defaultProps,
+    style: defaultStyle,
+    responsive: defaultResponsive,
+  );
 }

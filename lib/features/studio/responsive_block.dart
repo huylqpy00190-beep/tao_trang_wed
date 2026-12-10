@@ -3,36 +3,29 @@ import 'package:flutter/material.dart';
 import '../../core/models/block_node.dart';
 import '../../core/models/block_style.dart';
 
-typedef ResponsiveBlockBuilder = Widget Function(
-  BuildContext context,
-  BlockNode node,
-  double width,
-);
+typedef ResponsiveBlockBuilder =
+    Widget Function(BuildContext context, BlockNode node, double width);
 
 class ResponsiveBlock extends StatelessWidget {
-  const ResponsiveBlock({
-    required this.node,
-    required this.builder,
-    super.key,
-  });
+  const ResponsiveBlock({required this.node, required this.builder, super.key});
 
   final BlockNode node;
   final ResponsiveBlockBuilder builder;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, constraints) {
-          final width = constraints.maxWidth.isFinite
-              ? constraints.maxWidth
-              : MediaQuery.sizeOf(context).width;
-          final override = width < 600
-              ? node.responsive?.mobile
-              : width < 900
-                  ? node.responsive?.tablet
-                  : node.responsive?.desktop;
-          return builder(context, _mergeResponsive(node, override), width);
-        },
-      );
+    builder: (context, constraints) {
+      final width = constraints.maxWidth.isFinite
+          ? constraints.maxWidth
+          : MediaQuery.sizeOf(context).width;
+      final override = width < 600
+          ? node.responsive?.mobile
+          : width < 900
+          ? node.responsive?.tablet
+          : node.responsive?.desktop;
+      return builder(context, _mergeResponsive(node, override), width);
+    },
+  );
 }
 
 BlockNode _mergeResponsive(BlockNode node, BlockStyle? override) {

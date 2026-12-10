@@ -9,6 +9,7 @@ import '../../features/presentation/app_shell.dart';
 import '../../features/presentation/loading_screen.dart';
 import '../../features/studio/studio_editor_screen.dart';
 import '../../features/studio/studio_home_screen.dart';
+import '../../features/studio/studio_preview_screen.dart';
 import '../auth/auth_provider.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -46,6 +47,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/app/studio/page/:pageId',
         builder: (_, state) =>
             StudioEditorScreen(pageId: state.pathParameters['pageId']!),
+      ),
+      GoRoute(
+        path: '/app/studio/page/:pageId/preview',
+        builder: (_, state) =>
+            StudioPreviewScreen(pageId: state.pathParameters['pageId']!),
       ),
       ShellRoute(
         builder: (context, state, child) =>

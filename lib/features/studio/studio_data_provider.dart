@@ -49,13 +49,18 @@ class StudioDataController {
     return pageId;
   }
 
-  Future<String> createPage(String siteId, String title, String slug) async {
+  Future<String> createPage(
+    String siteId,
+    String title,
+    String slug, {
+    required String pageType,
+  }) async {
     final response = await ref
         .read(apiClientProvider)
         .dio
         .post<Map<String, dynamic>>(
           '/sites/$siteId/pages',
-          data: {'title': title, 'slug': slug},
+          data: {'title': title, 'slug': slug, 'pageType': pageType},
         );
     ref.invalidate(sitePagesProvider(siteId));
     final page = response.data?['page'];

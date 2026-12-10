@@ -44,7 +44,9 @@ Future<Response> onRequest(RequestContext context, String siteId) async {
   final body = await readJson(context);
   final title = stringValue(body?['title']);
   final slug = stringValue(body?['slug']);
-  if (title == null || slug == null) {
+  final pageType = stringValue(body?['pageType']) ?? 'blank';
+  const allowedPageTypes = {'intro', 'home', 'shop', 'booking', 'blank'};
+  if (title == null || slug == null || !allowedPageTypes.contains(pageType)) {
     return errorResponse(
         'invalid_input', 'Page title and slug are required', 400);
   }
@@ -63,7 +65,9 @@ Future<Response> onRequest(RequestContext context, String siteId) async {
     'schemaVersion': 1,
     'sections': sections,
     'seo': <String, dynamic>{},
-    'settings': <String, dynamic>{},
+    'settings': <String, dynamic>{
+      'extra': <String, dynamic>{'pageType': pageType, 'studioMode': 'classic'},
+    },
   };
   try {
     await db.runTx((tx) async {

@@ -6,8 +6,11 @@ import '../../shared/widgets/app_components.dart';
 import 'block_registry.dart';
 import 'editor_provider.dart';
 import 'property_panel.dart';
+import 'modular_components.dart';
 
-final hiddenBlockTypesProvider = StateProvider<Set<String>>((ref) => <String>{});
+final hiddenBlockTypesProvider = StateProvider<Set<String>>(
+  (ref) => <String>{},
+);
 
 enum StudioPanel { blocks, columns, components, layers, settings }
 
@@ -93,9 +96,9 @@ class _PanelBody extends ConsumerWidget {
         onDragStart: onDragStart,
         onAddBlock: onAddBlock,
       ),
-      StudioPanel.components => _BlockLibrary(
-        onDragStart: onDragStart,
-        onAddBlock: onAddBlock,
+      StudioPanel.components => ModularComponentLibrary(
+        pageId: pageId,
+        onAddComponent: onAddBlock,
       ),
       StudioPanel.columns => const _ColumnsPanel(),
       StudioPanel.layers => _LayersPanel(pageId: pageId),
@@ -123,24 +126,33 @@ class _BlockLibraryState extends ConsumerState<_BlockLibrary> {
   Widget build(BuildContext context) {
     final hidden = ref.watch(hiddenBlockTypesProvider);
     final all = BlockRegistry.all;
-    final categories = all.map((item) => item.category).toSet().toList()..sort();
+    final categories = all.map((item) => item.category).toSet().toList()
+      ..sort();
     final query = _query.trim().toLowerCase();
-    final visible = all.where((definition) {
-      final matchesQuery = query.isEmpty ||
-          definition.label.toLowerCase().contains(query) ||
-          definition.category.toLowerCase().contains(query) ||
-          definition.type.toLowerCase().contains(query);
-      final matchesCategory = _category == _allCategories ||
-          definition.category == _category;
-      return !hidden.contains(definition.type) && matchesQuery && matchesCategory;
-    }).toList(growable: false);
-    final hiddenDefinitions = all.where((definition) {
-      final matchesQuery = query.isEmpty ||
-          definition.label.toLowerCase().contains(query) ||
-          definition.category.toLowerCase().contains(query) ||
-          definition.type.toLowerCase().contains(query);
-      return hidden.contains(definition.type) && matchesQuery;
-    }).toList(growable: false);
+    final visible = all
+        .where((definition) {
+          final matchesQuery =
+              query.isEmpty ||
+              definition.label.toLowerCase().contains(query) ||
+              definition.category.toLowerCase().contains(query) ||
+              definition.type.toLowerCase().contains(query);
+          final matchesCategory =
+              _category == _allCategories || definition.category == _category;
+          return !hidden.contains(definition.type) &&
+              matchesQuery &&
+              matchesCategory;
+        })
+        .toList(growable: false);
+    final hiddenDefinitions = all
+        .where((definition) {
+          final matchesQuery =
+              query.isEmpty ||
+              definition.label.toLowerCase().contains(query) ||
+              definition.category.toLowerCase().contains(query) ||
+              definition.type.toLowerCase().contains(query);
+          return hidden.contains(definition.type) && matchesQuery;
+        })
+        .toList(growable: false);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -166,12 +178,15 @@ class _BlockLibraryState extends ConsumerState<_BlockLibrary> {
               value: _allCategories,
               child: Text(_allCategories),
             ),
-            ...categories.map((category) => DropdownMenuItem(
-                  value: category,
-                  child: Text(category, overflow: TextOverflow.ellipsis),
-                )),
+            ...categories.map(
+              (category) => DropdownMenuItem(
+                value: category,
+                child: Text(category, overflow: TextOverflow.ellipsis),
+              ),
+            ),
           ],
-          onChanged: (value) => setState(() => _category = value ?? _allCategories),
+          onChanged: (value) =>
+              setState(() => _category = value ?? _allCategories),
         ),
         const SizedBox(height: 8),
         Expanded(

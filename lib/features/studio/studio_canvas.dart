@@ -198,7 +198,8 @@ class _BlockCanvasTile extends ConsumerWidget {
               width: 2,
             ),
           ),
-          child: definition?.builder(node, context) ??
+          child:
+              definition?.builder(node, context) ??
               Text('Unsupported block: ${node.type}'),
         ),
       ),

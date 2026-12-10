@@ -19,6 +19,10 @@ final selectedBlockProvider = StateProvider.family<String?, String>(
   (ref, pageId) => null,
 );
 
+final selectedSectionProvider = StateProvider.family<String?, String>(
+  (ref, pageId) => null,
+);
+
 final pageEditorProvider =
     AsyncNotifierProvider.family<PageEditorController, PageModel, String>(
       PageEditorController.new,
@@ -34,11 +38,16 @@ final blockProvider =
     );
 
 final blockOrderProvider = Provider.family<List<String>, String>((ref, pageId) {
+  final selectedSection = ref.watch(selectedSectionProvider(pageId));
   final key = ref.watch(
     pageEditorProvider(pageId).select((value) {
       final sections = value.valueOrNull?.sections ?? const <SectionModel>[];
       if (sections.isEmpty) return '';
-      return sections.first.children.map((node) => node.id).join('|~|');
+      final section = sections.firstWhere(
+        (item) => item.id == selectedSection,
+        orElse: () => sections.first,
+      );
+      return section.children.map((node) => node.id).join('|~|');
     }),
   );
   return key.isEmpty ? const <String>[] : key.split('|~|');
@@ -80,6 +89,28 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
     );
   }
 
+  void addSection() {
+    final page = state.valueOrNull;
+    if (page == null) return;
+    final section = SectionModel(id: const Uuid().v4());
+    _commit(
+      page,
+      (current) => current.copyWith(sections: [...current.sections, section]),
+    );
+    ref.read(selectedSectionProvider(pageId).notifier).state = section.id;
+  }
+
+  void updatePageExtra(String key, Object? value) {
+    final page = state.valueOrNull;
+    if (page == null) return;
+    final extra = <String, dynamic>{...?page.settings.extra, key: value};
+    _commit(
+      page,
+      (current) =>
+          current.copyWith(settings: current.settings.copyWith(extra: extra)),
+    );
+  }
+
   void addBlock(String type, {int? index}) {
     final definition = _definition(type);
     if (definition == null) return;
@@ -91,8 +122,16 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
       final sections = current.sections.isEmpty
           ? <SectionModel>[SectionModel(id: const Uuid().v4())]
           : current.sections.toList();
-      final sectionIndex = sections.indexWhere((section) => section.visible);
-      final selected = sectionIndex < 0 ? 0 : sectionIndex;
+      final requestedSection = ref.read(selectedSectionProvider(pageId));
+      final sectionIndex = sections.indexWhere(
+        (section) => section.id == requestedSection && section.visible,
+      );
+      final visibleIndex = sections.indexWhere((section) => section.visible);
+      final selected = sectionIndex >= 0
+          ? sectionIndex
+          : (visibleIndex < 0 ? 0 : visibleIndex);
+      ref.read(selectedSectionProvider(pageId).notifier).state =
+          sections[selected].id;
       final children = sections[selected].children.toList();
       final insertAt = (index ?? children.length).clamp(0, children.length);
       children.insert(insertAt, block);

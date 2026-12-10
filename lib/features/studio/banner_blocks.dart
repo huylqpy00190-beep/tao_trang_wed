@@ -63,116 +63,129 @@ abstract final class BannerBlockDefinitions {
     required IconData icon,
     required String mode,
     required double height,
-  }) =>
-      BlockDefinition(
-        type: type,
-        label: label,
-        category: '02 · Banner đầu',
-        icon: icon,
-        defaultProps: {
-          'title': 'Tạo ấn tượng đầu tiên',
-          'subtitle': 'Giới thiệu doanh nghiệp bằng nội dung của bạn.',
-          'buttonLabel': 'Khám phá ngay',
-          'imageId': '',
-          'videoUrl': '',
-          'slideTitles': 'Không gian của bạn|Dịch vụ nổi bật|Ưu đãi mới',
-          'badge': 'MỚI',
-          'mobileLayout': mode == 'split' ? 'stack' : 'compact',
-        },
-        defaultStyle: const BlockStyle(
-          backgroundColor: '#103044',
-          foregroundColor: '#FFFFFF',
-          borderRadius: 20,
-          padding: BlockSpacing(top: 52, right: 48, bottom: 52, left: 48),
-        ),
-        defaultResponsive: const ResponsiveStyle(
-          tablet: BlockStyle(
-            fontSize: 36,
-            padding: BlockSpacing(top: 36, right: 32, bottom: 36, left: 32),
-          ),
-          mobile: BlockStyle(
-            fontSize: 28,
-            padding: BlockSpacing(top: 24, right: 20, bottom: 24, left: 20),
-          ),
-        ),
-        propertySchema: const [
-          BlockProperty(
-            key: 'title',
-            label: 'Tiêu đề',
-            kind: PropertyKind.text,
-            defaultValue: 'Tạo ấn tượng đầu tiên',
-          ),
-          BlockProperty(
-            key: 'subtitle',
-            label: 'Mô tả',
-            kind: PropertyKind.multiline,
-            defaultValue: 'Giới thiệu doanh nghiệp bằng nội dung của bạn.',
-          ),
-          BlockProperty(
-            key: 'buttonLabel',
-            label: 'Nhãn nút',
-            kind: PropertyKind.text,
-            defaultValue: 'Khám phá ngay',
-          ),
-          BlockProperty(key: 'imageId', label: 'Ảnh từ Media Library', kind: PropertyKind.image),
-          BlockProperty(key: 'videoUrl', label: 'URL video', kind: PropertyKind.text),
-          BlockProperty(key: 'slideTitles', label: 'Tiêu đề slide (dùng | để ngăn cách)', kind: PropertyKind.multiline),
-          BlockProperty(key: 'badge', label: 'Nhãn quảng cáo', kind: PropertyKind.text, defaultValue: 'MỚI'),
-          BlockProperty(
-            key: 'mobileLayout',
-            label: 'Bố cục mobile',
-            kind: PropertyKind.choice,
-            choices: ['compact', 'stack'],
-            defaultValue: 'compact',
-          ),
-          BlockProperty(
-            key: 'backgroundColor',
-            label: 'Màu nền',
-            kind: PropertyKind.color,
-            targetStyle: true,
-            defaultValue: '#103044',
-          ),
-          BlockProperty(
-            key: 'foregroundColor',
-            label: 'Màu chữ',
-            kind: PropertyKind.color,
-            targetStyle: true,
-            defaultValue: '#FFFFFF',
-          ),
-          BlockProperty(
-            key: 'fontSize',
-            label: 'Cỡ tiêu đề',
-            kind: PropertyKind.number,
-            targetStyle: true,
-            min: 20,
-            max: 80,
-            defaultValue: 42,
-          ),
-          BlockProperty(
-            key: 'borderRadius',
-            label: 'Bo góc',
-            kind: PropertyKind.number,
-            targetStyle: true,
-            min: 0,
-            max: 48,
-            defaultValue: 20,
-          ),
-          BlockProperty(
-            key: 'padding',
-            label: 'Khoảng cách',
-            kind: PropertyKind.number,
-            targetStyle: true,
-            min: 8,
-            max: 120,
-            defaultValue: 52,
-          ),
-        ],
-        builder: (node, context) => BannerBlockWidget(
-          node: node,
-          mode: mode,
-          minimumHeight: height,
-        ),
-      );
+  }) => BlockDefinition(
+    type: type,
+    label: label,
+    category: '02 · Banner đầu',
+    icon: icon,
+    defaultProps: {
+      'title': 'Tạo ấn tượng đầu tiên',
+      'subtitle': 'Giới thiệu doanh nghiệp bằng nội dung của bạn.',
+      'buttonLabel': 'Khám phá ngay',
+      'imageId': '',
+      'videoUrl': '',
+      'slideTitles': 'Không gian của bạn|Dịch vụ nổi bật|Ưu đãi mới',
+      'badge': 'MỚI',
+      'mobileLayout': mode == 'split' ? 'stack' : 'compact',
+    },
+    defaultStyle: const BlockStyle(
+      backgroundColor: '#103044',
+      foregroundColor: '#FFFFFF',
+      borderRadius: 20,
+      padding: BlockSpacing(top: 52, right: 48, bottom: 52, left: 48),
+    ),
+    defaultResponsive: const ResponsiveStyle(
+      tablet: BlockStyle(
+        fontSize: 36,
+        padding: BlockSpacing(top: 36, right: 32, bottom: 36, left: 32),
+      ),
+      mobile: BlockStyle(
+        fontSize: 28,
+        padding: BlockSpacing(top: 24, right: 20, bottom: 24, left: 20),
+      ),
+    ),
+    propertySchema: const [
+      BlockProperty(
+        key: 'title',
+        label: 'Tiêu đề',
+        kind: PropertyKind.text,
+        defaultValue: 'Tạo ấn tượng đầu tiên',
+      ),
+      BlockProperty(
+        key: 'subtitle',
+        label: 'Mô tả',
+        kind: PropertyKind.multiline,
+        defaultValue: 'Giới thiệu doanh nghiệp bằng nội dung của bạn.',
+      ),
+      BlockProperty(
+        key: 'buttonLabel',
+        label: 'Nhãn nút',
+        kind: PropertyKind.text,
+        defaultValue: 'Khám phá ngay',
+      ),
+      BlockProperty(
+        key: 'imageId',
+        label: 'Ảnh từ Media Library',
+        kind: PropertyKind.image,
+      ),
+      BlockProperty(
+        key: 'videoUrl',
+        label: 'URL video',
+        kind: PropertyKind.text,
+      ),
+      BlockProperty(
+        key: 'slideTitles',
+        label: 'Tiêu đề slide (dùng | để ngăn cách)',
+        kind: PropertyKind.multiline,
+      ),
+      BlockProperty(
+        key: 'badge',
+        label: 'Nhãn quảng cáo',
+        kind: PropertyKind.text,
+        defaultValue: 'MỚI',
+      ),
+      BlockProperty(
+        key: 'mobileLayout',
+        label: 'Bố cục mobile',
+        kind: PropertyKind.choice,
+        choices: ['compact', 'stack'],
+        defaultValue: 'compact',
+      ),
+      BlockProperty(
+        key: 'backgroundColor',
+        label: 'Màu nền',
+        kind: PropertyKind.color,
+        targetStyle: true,
+        defaultValue: '#103044',
+      ),
+      BlockProperty(
+        key: 'foregroundColor',
+        label: 'Màu chữ',
+        kind: PropertyKind.color,
+        targetStyle: true,
+        defaultValue: '#FFFFFF',
+      ),
+      BlockProperty(
+        key: 'fontSize',
+        label: 'Cỡ tiêu đề',
+        kind: PropertyKind.number,
+        targetStyle: true,
+        min: 20,
+        max: 80,
+        defaultValue: 42,
+      ),
+      BlockProperty(
+        key: 'borderRadius',
+        label: 'Bo góc',
+        kind: PropertyKind.number,
+        targetStyle: true,
+        min: 0,
+        max: 48,
+        defaultValue: 20,
+      ),
+      BlockProperty(
+        key: 'padding',
+        label: 'Khoảng cách',
+        kind: PropertyKind.number,
+        targetStyle: true,
+        min: 8,
+        max: 120,
+        defaultValue: 52,
+      ),
+    ],
+    builder: (node, context) =>
+        BannerBlockWidget(node: node, mode: mode, minimumHeight: height),
+  );
 }
 
 class BannerBlockWidget extends StatelessWidget {
@@ -189,113 +202,105 @@ class BannerBlockWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ResponsiveBlock(
-        node: node,
-        builder: (context, node, width) {
-          final compact = width < 680;
-          final foreground = blockColor(
-            node.style.foregroundColor,
-            Colors.white,
-          );
-          final background = blockColor(
-            node.style.backgroundColor,
-            const Color(0xFF103044),
-          );
-          final title = node.props['title']?.toString() ?? '';
-          final subtitle = node.props['subtitle']?.toString() ?? '';
-          final imageId = node.props['imageId']?.toString() ?? '';
-          final padding = blockPadding(node, fallback: 44);
+    node: node,
+    builder: (context, node, width) {
+      final compact = width < 680;
+      final foreground = blockColor(node.style.foregroundColor, Colors.white);
+      final background = blockColor(
+        node.style.backgroundColor,
+        const Color(0xFF103044),
+      );
+      final title = node.props['title']?.toString() ?? '';
+      final subtitle = node.props['subtitle']?.toString() ?? '';
+      final imageId = node.props['imageId']?.toString() ?? '';
+      final padding = blockPadding(node, fallback: 44);
 
-          if (mode == 'video') {
-            return _VideoBanner(
+      if (mode == 'video') {
+        return _VideoBanner(
+          node: node,
+          minimumHeight: minimumHeight,
+          title: title,
+          subtitle: subtitle,
+          buttonLabel: node.props['buttonLabel']?.toString() ?? '',
+        );
+      }
+
+      if (mode == 'slider') {
+        final titles = (node.props['slideTitles']?.toString() ?? '')
+            .split('|')
+            .map((value) => value.trim())
+            .where((value) => value.isNotEmpty)
+            .toList(growable: false);
+        final slides = titles.isEmpty ? <String>[title] : titles;
+        return SizedBox(
+          height: compact ? minimumHeight * .8 : minimumHeight,
+          child: PageView.builder(
+            itemCount: slides.length,
+            itemBuilder: (context, index) => _BannerSurface(
               node: node,
-              minimumHeight: minimumHeight,
-              title: title,
+              height: minimumHeight,
+              background: background,
+              foreground: foreground,
+              imageId: imageId,
+              padding: padding,
+              title: slides[index],
               subtitle: subtitle,
               buttonLabel: node.props['buttonLabel']?.toString() ?? '',
-            );
-          }
+              badge: null,
+            ),
+          ),
+        );
+      }
 
-          if (mode == 'slider') {
-            final titles = (node.props['slideTitles']?.toString() ?? '')
-                .split('|')
-                .map((value) => value.trim())
-                .where((value) => value.isNotEmpty)
-                .toList(growable: false);
-            final slides = titles.isEmpty ? <String>[title] : titles;
-            return SizedBox(
-              height: compact ? minimumHeight * .8 : minimumHeight,
-              child: PageView.builder(
-                itemCount: slides.length,
-                itemBuilder: (context, index) => _BannerSurface(
-                  node: node,
-                  height: minimumHeight,
-                  background: background,
-                  foreground: foreground,
-                  imageId: imageId,
-                  padding: padding,
-                  title: slides[index],
-                  subtitle: subtitle,
-                  buttonLabel: node.props['buttonLabel']?.toString() ?? '',
-                  badge: null,
-                ),
-              ),
-            );
-          }
-
-          if (mode == 'split') {
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(node.style.borderRadius ?? 20),
-              child: Flex(
-                direction: compact ? Axis.vertical : Axis.horizontal,
-                children: [
-                  Expanded(
-                    flex: compact ? 0 : 1,
-                    child: Container(
-                      constraints: BoxConstraints(
-                        minHeight: compact ? 230 : minimumHeight,
-                      ),
-                      width: double.infinity,
-                      color: background,
-                      padding: padding,
-                      child: _BannerCopy(
-                        title: title,
-                        subtitle: subtitle,
-                        buttonLabel: node.props['buttonLabel']?.toString() ?? '',
-                        foreground: foreground,
-                        fontSize: node.style.fontSize ?? 42,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    flex: compact ? 0 : 1,
-                    child: SizedBox(
-                      height: compact ? 240 : minimumHeight,
-                      width: double.infinity,
-                      child: _MediaImage(imageId: imageId),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }
-
-          return _BannerSurface(
-            node: node,
-            height: mode == 'fullscreen' ? minimumHeight : null,
-            background: background,
-            foreground: foreground,
-            imageId: imageId,
-            padding: padding,
-            title: mode == 'ad' ? node.props['badge']?.toString() ?? title : title,
+      if (mode == 'split') {
+        final copy = Container(
+          constraints: BoxConstraints(minHeight: compact ? 230 : minimumHeight),
+          width: double.infinity,
+          color: background,
+          padding: padding,
+          child: _BannerCopy(
+            title: title,
             subtitle: subtitle,
             buttonLabel: node.props['buttonLabel']?.toString() ?? '',
-            badge: mode == 'ad' ? 'ƯU ĐÃI' : null,
-            alignment: mode == 'cta' ? Alignment.center : Alignment.centerLeft,
-            centered: mode == 'cta',
-            mode: mode,
-          );
-        },
+            foreground: foreground,
+            fontSize: node.style.fontSize ?? 42,
+          ),
+        );
+        final image = SizedBox(
+          height: compact ? 240 : minimumHeight,
+          width: double.infinity,
+          child: _MediaImage(imageId: imageId),
+        );
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(node.style.borderRadius ?? 20),
+          child: compact
+              ? Column(children: [copy, image])
+              : Row(
+                  children: [
+                    Expanded(child: copy),
+                    Expanded(child: image),
+                  ],
+                ),
+        );
+      }
+
+      return _BannerSurface(
+        node: node,
+        height: mode == 'fullscreen' ? minimumHeight : null,
+        background: background,
+        foreground: foreground,
+        imageId: imageId,
+        padding: padding,
+        title: mode == 'ad' ? node.props['badge']?.toString() ?? title : title,
+        subtitle: subtitle,
+        buttonLabel: node.props['buttonLabel']?.toString() ?? '',
+        badge: mode == 'ad' ? 'ƯU ĐÃI' : null,
+        alignment: mode == 'cta' ? Alignment.center : Alignment.centerLeft,
+        centered: mode == 'cta',
+        mode: mode,
       );
+    },
+  );
 }
 
 class _BannerSurface extends StatelessWidget {
@@ -331,47 +336,47 @@ class _BannerSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(node.style.borderRadius ?? 20),
-        child: Stack(
-          alignment: alignment,
-          children: [
-            Container(
-              constraints: BoxConstraints(
-                minHeight: height ?? (mode == 'cta' ? 220 : 280),
-              ),
-              width: double.infinity,
-              color: background,
-              child: imageId.isEmpty ? null : _MediaImage(imageId: imageId),
-            ),
-            Container(
-              width: double.infinity,
-              constraints: BoxConstraints(
-                minHeight: height ?? (mode == 'cta' ? 220 : 280),
-              ),
-              padding: padding,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                  colors: [
-                    Colors.black.withValues(alpha: .62),
-                    Colors.black.withValues(alpha: .12),
-                  ],
-                ),
-              ),
-              child: _BannerCopy(
-                title: title,
-                subtitle: subtitle,
-                buttonLabel: buttonLabel,
-                foreground: foreground,
-                fontSize: node.style.fontSize ?? 42,
-                centered: centered,
-                badge: badge,
-              ),
-            ),
-          ],
+    borderRadius: BorderRadius.circular(node.style.borderRadius ?? 20),
+    child: Stack(
+      alignment: alignment,
+      children: [
+        Container(
+          constraints: BoxConstraints(
+            minHeight: height ?? (mode == 'cta' ? 220 : 280),
+          ),
+          width: double.infinity,
+          color: background,
+          child: imageId.isEmpty ? null : _MediaImage(imageId: imageId),
         ),
-      );
+        Container(
+          width: double.infinity,
+          constraints: BoxConstraints(
+            minHeight: height ?? (mode == 'cta' ? 220 : 280),
+          ),
+          padding: padding,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+              colors: [
+                Colors.black.withValues(alpha: .62),
+                Colors.black.withValues(alpha: .12),
+              ],
+            ),
+          ),
+          child: _BannerCopy(
+            title: title,
+            subtitle: subtitle,
+            buttonLabel: buttonLabel,
+            foreground: foreground,
+            fontSize: node.style.fontSize ?? 42,
+            centered: centered,
+            badge: badge,
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _BannerCopy extends StatelessWidget {
@@ -395,53 +400,48 @@ class _BannerCopy extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment:
-            centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (badge != null)
-            Chip(
-              label: Text(badge!),
-              visualDensity: VisualDensity.compact,
-            ),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: Text(
-              title,
-              textAlign: centered ? TextAlign.center : TextAlign.start,
-              style: TextStyle(
-                color: foreground,
-                fontSize: fontSize,
-                fontWeight: FontWeight.w700,
-                height: 1.08,
-              ),
+    crossAxisAlignment: centered
+        ? CrossAxisAlignment.center
+        : CrossAxisAlignment.start,
+    mainAxisAlignment: MainAxisAlignment.center,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (badge != null)
+        Chip(label: Text(badge!), visualDensity: VisualDensity.compact),
+      ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 720),
+        child: Text(
+          title,
+          textAlign: centered ? TextAlign.center : TextAlign.start,
+          style: TextStyle(
+            color: foreground,
+            fontSize: fontSize,
+            fontWeight: FontWeight.w700,
+            height: 1.08,
+          ),
+        ),
+      ),
+      if (subtitle.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 650),
+          child: Text(
+            subtitle,
+            textAlign: centered ? TextAlign.center : TextAlign.start,
+            style: TextStyle(
+              color: foreground.withValues(alpha: .86),
+              fontSize: 16,
+              height: 1.5,
             ),
           ),
-          if (subtitle.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 650),
-              child: Text(
-                subtitle,
-                textAlign: centered ? TextAlign.center : TextAlign.start,
-                style: TextStyle(
-                  color: foreground.withValues(alpha: .86),
-                  fontSize: 16,
-                  height: 1.5,
-                ),
-              ),
-            ),
-          ],
-          if (buttonLabel.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            FilledButton.tonal(
-              onPressed: () {},
-              child: Text(buttonLabel),
-            ),
-          ],
-        ],
-      );
+        ),
+      ],
+      if (buttonLabel.isNotEmpty) ...[
+        const SizedBox(height: 20),
+        FilledButton.tonal(onPressed: () {}, child: Text(buttonLabel)),
+      ],
+    ],
+  );
 }
 
 final _mediaBytesProvider = FutureProvider.family<Uint8List?, String>((
@@ -583,7 +583,9 @@ class _VideoBannerState extends State<_VideoBanner> {
               padding: blockPadding(widget.node, fallback: 48),
               child: _BannerCopy(
                 title: widget.title,
-                subtitle: _error == null ? widget.subtitle : 'Không tải được video.',
+                subtitle: _error == null
+                    ? widget.subtitle
+                    : 'Không tải được video.',
                 buttonLabel: widget.buttonLabel,
                 foreground: foreground,
                 fontSize: widget.node.style.fontSize ?? 42,

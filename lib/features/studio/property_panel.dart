@@ -165,7 +165,10 @@ class _PropertyField extends ConsumerWidget {
               ? value.toString()
               : property.choices.firstOrNull,
           items: property.choices
-              .map((choice) => DropdownMenuItem(value: choice, child: Text(choice)))
+              .map(
+                (choice) =>
+                    DropdownMenuItem(value: choice, child: Text(choice)),
+              )
               .toList(growable: false),
           onChanged: (choice) {
             if (choice != null) _update(ref, choice);
@@ -185,6 +188,10 @@ class _PropertyField extends ConsumerWidget {
         PropertyKind.image => _ImageProperty(
           value: value?.toString() ?? '',
           onChanged: (id) => _update(ref, id),
+        ),
+        PropertyKind.imageList => _ImageListProperty(
+          value: value?.toString() ?? '',
+          onChanged: (ids) => _update(ref, ids),
         ),
       },
     ],
@@ -311,8 +318,8 @@ class _ImageProperty extends ConsumerWidget {
       data: (items) => items.isEmpty
           ? 'Chưa có ảnh · Mở Media Library'
           : value.isEmpty
-              ? 'Chọn từ Media Library'
-              : 'Đổi ảnh nền',
+          ? 'Chọn từ Media Library'
+          : 'Đổi ảnh nền',
     );
     return OutlinedButton.icon(
       onPressed: assets.isLoading
@@ -338,6 +345,130 @@ class _ImageProperty extends ConsumerWidget {
             },
       icon: const Icon(Icons.image_search_outlined),
       label: Text(label),
+    );
+  }
+}
+
+class _ImageListProperty extends ConsumerWidget {
+  const _ImageListProperty({required this.value, required this.onChanged});
+
+  final String value;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final assets = ref.watch(mediaProvider);
+    return OutlinedButton.icon(
+      onPressed: assets.isLoading
+          ? null
+          : () async {
+              try {
+                final images = await ref.read(mediaProvider.future);
+                if (!context.mounted) return;
+                final selected = await showDialog<List<String>>(
+                  context: context,
+                  builder: (context) => _MultiImagePickerDialog(
+                    assets: images,
+                    initialSelection: value
+                        .split(',')
+                        .map((id) => id.trim())
+                        .where((id) => id.isNotEmpty)
+                        .toSet(),
+                  ),
+                );
+                if (selected != null) onChanged(selected.join(','));
+              } catch (error) {
+                if (context.mounted) {
+                  AppToast.show(
+                    context,
+                    'Không tải được Media Library: $error',
+                    error: true,
+                  );
+                }
+              }
+            },
+      icon: const Icon(Icons.photo_library_outlined),
+      label: Text(
+        assets.when(
+          loading: () => 'Đang tải Media Library…',
+          error: (error, stackTrace) => 'Media Library lỗi · Thử lại',
+          data: (items) => value.isEmpty
+              ? 'Chọn nhiều ảnh từ Media Library'
+              : '${value.split(',').where((id) => id.trim().isNotEmpty).length} ảnh đã chọn',
+        ),
+      ),
+    );
+  }
+}
+
+class _MultiImagePickerDialog extends StatefulWidget {
+  const _MultiImagePickerDialog({
+    required this.assets,
+    required this.initialSelection,
+  });
+
+  final List<Map<String, dynamic>> assets;
+  final Set<String> initialSelection;
+
+  @override
+  State<_MultiImagePickerDialog> createState() =>
+      _MultiImagePickerDialogState();
+}
+
+class _MultiImagePickerDialogState extends State<_MultiImagePickerDialog> {
+  late final Set<String> _selected = {...widget.initialSelection};
+
+  @override
+  Widget build(BuildContext context) {
+    final images = widget.assets
+        .where(
+          (asset) =>
+              asset['mime_type']?.toString().startsWith('image/') == true,
+        )
+        .toList(growable: false);
+    return AlertDialog(
+      title: const Text('Chọn nhiều ảnh từ Media Library'),
+      content: SizedBox(
+        width: 540,
+        height: 440,
+        child: images.isEmpty
+            ? const EmptyStateView(
+                title: 'Chưa có ảnh',
+                description: 'Tải ảnh lên Media Library trước khi chọn.',
+                icon: Icons.image_not_supported_outlined,
+              )
+            : ListView.builder(
+                itemCount: images.length,
+                itemBuilder: (context, index) {
+                  final image = images[index];
+                  final id = image['id']?.toString() ?? '';
+                  if (id.isEmpty) return const SizedBox.shrink();
+                  return CheckboxListTile(
+                    value: _selected.contains(id),
+                    onChanged: (checked) => setState(() {
+                      if (checked == true) {
+                        _selected.add(id);
+                      } else {
+                        _selected.remove(id);
+                      }
+                    }),
+                    secondary: const Icon(Icons.image_outlined),
+                    title: Text(image['name']?.toString() ?? id),
+                    subtitle: Text(id),
+                  );
+                },
+              ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Hủy'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _selected.toList()),
+          child: Text('Dùng ${_selected.length} ảnh'),
+        ),
+      ],
     );
   }
 }

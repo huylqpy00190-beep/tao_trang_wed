@@ -90,48 +90,64 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
   Future<void> _createPage(String siteId) async {
     final title = TextEditingController();
     final slug = TextEditingController();
-    final result = await showDialog<(String, String)>(
+    var pageType = 'blank';
+    final result = await showDialog<(String, String, String)>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Tạo trang mới'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: title,
-              decoration: const InputDecoration(labelText: 'Tên trang'),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: slug,
-              decoration: const InputDecoration(
-                labelText: 'Slug (trang trống dùng /)',
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Tạo trang mới'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: title,
+                decoration: const InputDecoration(labelText: 'Tên trang'),
               ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: slug,
+                decoration: const InputDecoration(labelText: 'Slug'),
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<String>(
+                value: pageType,
+                decoration: const InputDecoration(labelText: 'Loại trang'),
+                items: const [
+                  DropdownMenuItem(value: 'intro', child: Text('Intro')),
+                  DropdownMenuItem(value: 'home', child: Text('Home')),
+                  DropdownMenuItem(value: 'shop', child: Text('Shop')),
+                  DropdownMenuItem(value: 'booking', child: Text('Đặt hẹn')),
+                  DropdownMenuItem(value: 'blank', child: Text('Trang trống')),
+                ],
+                onChanged: (value) =>
+                    setDialogState(() => pageType = value ?? 'blank'),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Hủy'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, (
+                title.text.trim(),
+                slug.text.trim(),
+                pageType,
+              )),
+              child: const Text('Tạo trang'),
             ),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Hủy'),
-          ),
-          FilledButton(
-            onPressed: () =>
-                Navigator.pop(context, (title.text.trim(), slug.text.trim())),
-            child: const Text('Tạo trang'),
-          ),
-        ],
       ),
     );
-    final pageTitle = title.text.trim();
-    final pageSlug = slug.text.trim();
     title.dispose();
     slug.dispose();
-    if (result == null || pageTitle.isEmpty || !mounted) return;
+    if (result == null || result.$1.isEmpty || !mounted) return;
     try {
       final pageId = await ref
           .read(studioDataControllerProvider)
-          .createPage(siteId, pageTitle, pageSlug);
+          .createPage(siteId, result.$1, result.$2, pageType: result.$3);
       if (mounted) context.go('/app/studio/page/$pageId');
     } catch (error) {
       if (mounted) AppToast.show(context, apiErrorMessage(error), error: true);
@@ -186,6 +202,14 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
                     .canRedo,
                 preview: _preview,
                 viewport: _viewport,
+                studioMode:
+                    document.settings.extra?['studioMode']?.toString() ??
+                    'classic',
+                onStudioMode: (mode) => ref
+                    .read(pageEditorProvider(widget.pageId).notifier)
+                    .updatePageExtra('studioMode', mode),
+                onFullPreview: () =>
+                    context.go('/app/studio/page/${widget.pageId}/preview'),
                 onBack: _leave,
                 onUndo: () =>
                     ref.read(pageEditorProvider(widget.pageId).notifier).undo(),
@@ -296,6 +320,9 @@ class _StudioTopbar extends StatelessWidget {
     required this.canRedo,
     required this.preview,
     required this.viewport,
+    required this.studioMode,
+    required this.onStudioMode,
+    required this.onFullPreview,
     required this.onBack,
     required this.onUndo,
     required this.onRedo,
@@ -313,6 +340,9 @@ class _StudioTopbar extends StatelessWidget {
   final bool canRedo;
   final bool preview;
   final StudioViewport viewport;
+  final String studioMode;
+  final ValueChanged<String> onStudioMode;
+  final VoidCallback onFullPreview;
   final VoidCallback onBack;
   final VoidCallback onUndo;
   final VoidCallback onRedo;
@@ -360,6 +390,17 @@ class _StudioTopbar extends StatelessWidget {
             icon: const Icon(Icons.redo),
           ),
           const Spacer(),
+          DropdownButton<String>(
+            value: studioMode == 'modular' ? 'modular' : 'classic',
+            underline: const SizedBox.shrink(),
+            onChanged: (value) {
+              if (value != null) onStudioMode(value);
+            },
+            items: const [
+              DropdownMenuItem(value: 'classic', child: Text('Classic Studio')),
+              DropdownMenuItem(value: 'modular', child: Text('Modular')),
+            ],
+          ),
           IconButton(
             onPressed: onToggleLeft,
             tooltip: 'Thu gọn panel trái',
@@ -412,6 +453,12 @@ class _StudioTopbar extends StatelessWidget {
               size: 18,
             ),
             label: Text(preview ? 'Chỉnh sửa' : 'Xem trước'),
+          ),
+          const SizedBox(width: 6),
+          OutlinedButton.icon(
+            onPressed: onFullPreview,
+            icon: const Icon(Icons.open_in_new, size: 18),
+            label: const Text('Toàn trang'),
           ),
           const SizedBox(width: 8),
           FilledButton.icon(

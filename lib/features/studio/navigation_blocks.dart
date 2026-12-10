@@ -57,84 +57,83 @@ abstract final class NavigationBlockDefinitions {
     required IconData icon,
     required String mode,
     required int tierCount,
-  }) =>
-      BlockDefinition(
-        type: type,
-        label: label,
-        category: '01 · Điều hướng',
-        icon: icon,
-        defaultProps: {
-          'brand': 'Studio Sandbox',
-          'menuLabels': 'Trang chủ,Giới thiệu,Sản phẩm,Dịch vụ,Liên hệ',
-          'utilityLabels': 'Hotline,Đăng nhập',
-          'mobileBehavior': 'menu',
-          'searchEnabled': mode == 'search',
-        },
-        defaultStyle: const BlockStyle(
-          backgroundColor: '#0D2030',
-          foregroundColor: '#EAF4F7',
-          borderColor: '#244253',
-          borderWidth: 1,
-          padding: BlockSpacing(top: 14, right: 24, bottom: 14, left: 24),
+  }) => BlockDefinition(
+    type: type,
+    label: label,
+    category: '01 · Điều hướng',
+    icon: icon,
+    defaultProps: {
+      'brand': 'Studio Sandbox',
+      'menuLabels': 'Trang chủ,Giới thiệu,Sản phẩm,Dịch vụ,Liên hệ',
+      'utilityLabels': 'Hotline,Đăng nhập',
+      'mobileBehavior': 'menu',
+      'searchEnabled': mode == 'search',
+    },
+    defaultStyle: const BlockStyle(
+      backgroundColor: '#0D2030',
+      foregroundColor: '#EAF4F7',
+      borderColor: '#244253',
+      borderWidth: 1,
+      padding: BlockSpacing(top: 14, right: 24, bottom: 14, left: 24),
+    ),
+    defaultResponsive: const ResponsiveStyle(
+      mobile: BlockStyle(
+        padding: BlockSpacing(top: 12, right: 12, bottom: 12, left: 12),
+      ),
+    ),
+    propertySchema: [
+      const BlockProperty(
+        key: 'brand',
+        label: 'Tên thương hiệu',
+        kind: PropertyKind.text,
+        defaultValue: 'Studio Sandbox',
+      ),
+      const BlockProperty(
+        key: 'menuLabels',
+        label: 'Nhãn menu (phân cách bằng dấu phẩy)',
+        kind: PropertyKind.multiline,
+        defaultValue: 'Trang chủ,Giới thiệu,Sản phẩm,Dịch vụ,Liên hệ',
+      ),
+      if (tierCount == 2)
+        const BlockProperty(
+          key: 'utilityLabels',
+          label: 'Nhãn thanh trên',
+          kind: PropertyKind.text,
+          defaultValue: 'Hotline,Đăng nhập',
         ),
-        defaultResponsive: const ResponsiveStyle(
-          mobile: BlockStyle(
-            padding: BlockSpacing(top: 12, right: 12, bottom: 12, left: 12),
-          ),
-        ),
-        propertySchema: [
-          const BlockProperty(
-            key: 'brand',
-            label: 'Tên thương hiệu',
-            kind: PropertyKind.text,
-            defaultValue: 'Studio Sandbox',
-          ),
-          const BlockProperty(
-            key: 'menuLabels',
-            label: 'Nhãn menu (phân cách bằng dấu phẩy)',
-            kind: PropertyKind.multiline,
-            defaultValue: 'Trang chủ,Giới thiệu,Sản phẩm,Dịch vụ,Liên hệ',
-          ),
-          if (tierCount == 2)
-            const BlockProperty(
-              key: 'utilityLabels',
-              label: 'Nhãn thanh trên',
-              kind: PropertyKind.text,
-              defaultValue: 'Hotline,Đăng nhập',
-            ),
-          const BlockProperty(
-            key: 'mobileBehavior',
-            label: 'Bố cục trên mobile',
-            kind: PropertyKind.choice,
-            choices: ['menu', 'stack', 'scroll'],
-            defaultValue: 'menu',
-          ),
-          const BlockProperty(
-            key: 'backgroundColor',
-            label: 'Màu nền',
-            kind: PropertyKind.color,
-            targetStyle: true,
-            defaultValue: '#0D2030',
-          ),
-          const BlockProperty(
-            key: 'foregroundColor',
-            label: 'Màu chữ',
-            kind: PropertyKind.color,
-            targetStyle: true,
-            defaultValue: '#EAF4F7',
-          ),
-          const BlockProperty(
-            key: 'padding',
-            label: 'Khoảng cách',
-            kind: PropertyKind.number,
-            targetStyle: true,
-            min: 0,
-            max: 56,
-            defaultValue: 14,
-          ),
-        ],
-        builder: (node, context) => NavigationPreset(node: node, mode: mode),
-      );
+      const BlockProperty(
+        key: 'mobileBehavior',
+        label: 'Bố cục trên mobile',
+        kind: PropertyKind.choice,
+        choices: ['menu', 'stack', 'scroll'],
+        defaultValue: 'menu',
+      ),
+      const BlockProperty(
+        key: 'backgroundColor',
+        label: 'Màu nền',
+        kind: PropertyKind.color,
+        targetStyle: true,
+        defaultValue: '#0D2030',
+      ),
+      const BlockProperty(
+        key: 'foregroundColor',
+        label: 'Màu chữ',
+        kind: PropertyKind.color,
+        targetStyle: true,
+        defaultValue: '#EAF4F7',
+      ),
+      const BlockProperty(
+        key: 'padding',
+        label: 'Khoảng cách',
+        kind: PropertyKind.number,
+        targetStyle: true,
+        min: 0,
+        max: 56,
+        defaultValue: 14,
+      ),
+    ],
+    builder: (node, context) => NavigationPreset(node: node, mode: mode),
+  );
 }
 
 class NavigationPreset extends StatefulWidget {
@@ -153,126 +152,129 @@ class _NavigationPresetState extends State<NavigationPreset> {
 
   @override
   Widget build(BuildContext context) => ResponsiveBlock(
-        node: widget.node,
-        builder: (context, node, width) {
-          final labels = (node.props['menuLabels']?.toString() ?? '')
-              .split(',')
-              .map((label) => label.trim())
-              .where((label) => label.isNotEmpty)
-              .toList(growable: false);
-          final isMobile = width < 620;
-          final vertical = widget.mode == 'vertical';
-          final background = blockColor(
-            node.style.backgroundColor,
-            const Color(0xFF0D2030),
-          );
-          final foreground = blockColor(
-            node.style.foregroundColor,
-            const Color(0xFFEAF4F7),
-          );
-          final links = _buildLinks(labels, foreground);
-          final brand = node.props['brand']?.toString() ?? '';
+    node: widget.node,
+    builder: (context, node, width) {
+      final labels = (node.props['menuLabels']?.toString() ?? '')
+          .split(',')
+          .map((label) => label.trim())
+          .where((label) => label.isNotEmpty)
+          .toList(growable: false);
+      final isMobile = width < 620;
+      final vertical = widget.mode == 'vertical';
+      final background = blockColor(
+        node.style.backgroundColor,
+        const Color(0xFF0D2030),
+      );
+      final foreground = blockColor(
+        node.style.foregroundColor,
+        const Color(0xFFEAF4F7),
+      );
+      final links = _buildLinks(labels, foreground);
+      final brand = node.props['brand']?.toString() ?? '';
 
-          return Container(
-            width: double.infinity,
-            color: background,
-            padding: blockPadding(node, fallback: 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+      return Container(
+        width: double.infinity,
+        color: background,
+        padding: blockPadding(node, fallback: 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.mode == 'two_tier')
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  node.props['utilityLabels']?.toString() ?? '',
+                  style: TextStyle(color: foreground.withValues(alpha: .75)),
+                ),
+              ),
+            if (widget.mode == 'two_tier') const Divider(height: 16),
+            Row(
               children: [
-                if (widget.mode == 'two_tier')
-                  Align(
-                    alignment: Alignment.centerRight,
+                if (widget.mode == 'logo' || widget.mode == 'mega')
+                  Padding(
+                    padding: const EdgeInsets.only(right: 18),
+                    child: Icon(Icons.waves_rounded, color: foreground),
+                  ),
+                if (widget.mode == 'logo' || widget.mode == 'mega')
+                  Flexible(
                     child: Text(
-                      node.props['utilityLabels']?.toString() ?? '',
-                      style: TextStyle(color: foreground.withValues(alpha: .75)),
+                      brand,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: foreground,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
-                if (widget.mode == 'two_tier') const Divider(height: 16),
-                Row(
-                  children: [
-                    if (widget.mode == 'logo' || widget.mode == 'mega')
-                      Padding(
-                        padding: const EdgeInsets.only(right: 18),
-                        child: Icon(Icons.waves_rounded, color: foreground),
+                if (widget.mode == 'classic' && !isMobile)
+                  Text(
+                    brand,
+                    style: TextStyle(
+                      color: foreground,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                if (!vertical && !isMobile) const Spacer(),
+                if (_searchOpen && widget.mode == 'search')
+                  const Expanded(
+                    child: TextField(
+                      decoration: InputDecoration(
+                        isDense: true,
+                        hintText: 'Tìm kiếm',
+                        prefixIcon: Icon(Icons.search),
                       ),
-                    if (widget.mode == 'logo' || widget.mode == 'mega')
-                      Flexible(
-                        child: Text(
-                          brand,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: foreground,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    if (widget.mode == 'classic' && !isMobile)
-                      Text(
-                        brand,
-                        style: TextStyle(
-                          color: foreground,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    if (!vertical && !isMobile) const Spacer(),
-                    if (_searchOpen && widget.mode == 'search')
-                      const Expanded(
-                        child: TextField(
-                          decoration: InputDecoration(
-                            isDense: true,
-                            hintText: 'Tìm kiếm',
-                            prefixIcon: Icon(Icons.search),
-                          ),
-                        ),
-                      ),
-                    if (isMobile && widget.mode != 'vertical')
-                      IconButton(
-                        tooltip: _mobileMenuOpen ? 'Đóng menu' : 'Mở menu',
-                        onPressed: () =>
-                            setState(() => _mobileMenuOpen = !_mobileMenuOpen),
-                        icon: Icon(
-                          _mobileMenuOpen ? Icons.close : Icons.menu,
-                          color: foreground,
-                        ),
-                      ),
-                    if (widget.mode == 'search')
-                      IconButton(
-                        tooltip: 'Tìm kiếm',
-                        onPressed: () => setState(() => _searchOpen = !_searchOpen),
-                        icon: Icon(Icons.search, color: foreground),
-                      ),
-                    if (widget.mode == 'classic' && isMobile)
-                      Text(
-                        brand,
-                        style: TextStyle(
-                          color: foreground,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                  ],
-                ),
-                if (!isMobile || _mobileMenuOpen || vertical)
-                  Padding(
-                    padding: EdgeInsets.only(top: widget.mode == 'two_tier' ? 10 : 0),
-                    child: widget.mode == 'mega'
-                        ? _MegaLinks(labels: labels, color: foreground)
-                        : vertical || (isMobile && node.props['mobileBehavior'] == 'stack')
-                            ? Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: links,
-                              )
-                            : SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                child: Row(children: links),
-                              ),
+                    ),
+                  ),
+                if (isMobile && widget.mode != 'vertical')
+                  IconButton(
+                    tooltip: _mobileMenuOpen ? 'Đóng menu' : 'Mở menu',
+                    onPressed: () =>
+                        setState(() => _mobileMenuOpen = !_mobileMenuOpen),
+                    icon: Icon(
+                      _mobileMenuOpen ? Icons.close : Icons.menu,
+                      color: foreground,
+                    ),
+                  ),
+                if (widget.mode == 'search')
+                  IconButton(
+                    tooltip: 'Tìm kiếm',
+                    onPressed: () => setState(() => _searchOpen = !_searchOpen),
+                    icon: Icon(Icons.search, color: foreground),
+                  ),
+                if (widget.mode == 'classic' && isMobile)
+                  Text(
+                    brand,
+                    style: TextStyle(
+                      color: foreground,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
               ],
             ),
-          );
-        },
+            if (!isMobile || _mobileMenuOpen || vertical)
+              Padding(
+                padding: EdgeInsets.only(
+                  top: widget.mode == 'two_tier' ? 10 : 0,
+                ),
+                child: widget.mode == 'mega'
+                    ? _MegaLinks(labels: labels, color: foreground)
+                    : vertical ||
+                          (isMobile && node.props['mobileBehavior'] == 'stack')
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: links,
+                      )
+                    : SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(children: links),
+                      ),
+              ),
+          ],
+        ),
       );
+    },
+  );
 
   List<Widget> _buildLinks(List<String> labels, Color color) => labels
       .map(
@@ -295,16 +297,16 @@ class _MegaLinks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: labels
-            .map(
-              (label) => ActionChip(
-                avatar: Icon(Icons.arrow_outward, size: 15, color: color),
-                label: Text(label),
-                onPressed: () {},
-              ),
-            )
-            .toList(growable: false),
-      );
+    spacing: 8,
+    runSpacing: 8,
+    children: labels
+        .map(
+          (label) => ActionChip(
+            avatar: Icon(Icons.arrow_outward, size: 15, color: color),
+            label: Text(label),
+            onPressed: () {},
+          ),
+        )
+        .toList(growable: false),
+  );
 }
