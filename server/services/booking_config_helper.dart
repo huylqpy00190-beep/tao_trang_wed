@@ -173,6 +173,57 @@ abstract final class BookingConfigHelper {
     return result;
   }
 
+  /// Validates that [startsAtUtc]..[endsAtUtc] falls on an open working day,
+  /// within configured [openTime]..[closeTime], and optionally not in the past.
+  static String? validateBookingWindow({
+    required NormalizedBookingConfig config,
+    required DateTime startsAtUtc,
+    required DateTime endsAtUtc,
+    bool enforceFuture = true,
+  }) {
+    if (!endsAtUtc.isAfter(startsAtUtc)) {
+      return 'Thời gian kết thúc phải lớn hơn thời gian bắt đầu.';
+    }
+    if (enforceFuture &&
+        startsAtUtc.isBefore(
+          DateTime.now().toUtc().subtract(const Duration(minutes: 2)),
+        )) {
+      return 'Không thể đặt lịch hẹn cho khung giờ đã qua.';
+    }
+
+    final offset = Duration(minutes: config.timezoneOffsetMinutes);
+    final localStart = startsAtUtc.toUtc().add(offset);
+    final localEnd = endsAtUtc.toUtc().add(offset);
+
+    final dowZeroSunday = localStart.weekday % 7;
+    if (!config.workingDays.contains(dowZeroSunday)) {
+      return 'Cơ sở không nhận lịch hẹn vào ngày nghỉ đã chọn.';
+    }
+
+    final sameLocalDate = localStart.year == localEnd.year &&
+        localStart.month == localEnd.month &&
+        localStart.day == localEnd.day;
+    final endsAtMidnightNextDay = !sameLocalDate &&
+        localEnd.difference(DateTime.utc(localStart.year, localStart.month, localStart.day)).inMinutes <= 24 * 60 &&
+        localEnd.hour == 0 &&
+        localEnd.minute == 0;
+    if (!sameLocalDate && !endsAtMidnightNextDay) {
+      return 'Khung giờ đặt lịch không được vượt qua ngày hôm sau.';
+    }
+
+    final openMins = _minutesSinceMidnight(config.openTime, 8 * 60 + 30);
+    final closeMins = _minutesSinceMidnight(config.closeTime, 20 * 60 + 30);
+    final startMins = localStart.hour * 60 + localStart.minute;
+    final endMins = endsAtMidnightNextDay
+        ? 24 * 60
+        : (localEnd.hour * 60 + localEnd.minute);
+
+    if (startMins < openMins || endMins > closeMins) {
+      return 'Khung giờ đã chọn nằm ngoài giờ phục vụ (${config.openTime} - ${config.closeTime}).';
+    }
+    return null;
+  }
+
   static String _normalizeTime(String? raw, String fallback) {
     if (raw == null) return fallback;
     final match = RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch(raw.trim());

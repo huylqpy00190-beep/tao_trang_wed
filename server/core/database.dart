@@ -6,15 +6,54 @@ class Database {
   Database._();
 
   static final Database instance = Database._();
-  Connection? _connection;
+
+  late final int _poolSize =
+      (int.tryParse(Platform.environment['DATABASE_POOL_SIZE'] ?? '') ?? 4)
+          .clamp(1, 16);
+
+  final Map<int, Connection> _pool = <int, Connection>{};
+  final Map<int, Future<Connection>> _opening = <int, Future<Connection>>{};
+  int _cursor = 0;
 
   Future<Connection> get connection async {
-    final existing = _connection;
-    if (existing != null) return existing;
+    final slot = _cursor++ % _poolSize;
+    final existing = _pool[slot];
+    if (existing != null && existing.isOpen) {
+      return existing;
+    }
+
+    final inFlight = _opening[slot];
+    if (inFlight != null) {
+      return inFlight;
+    }
+
+    final future = _openNewConnection(slot);
+    _opening[slot] = future;
+    try {
+      return await future;
+    } finally {
+      if (identical(_opening[slot], future)) {
+        _opening.remove(slot);
+      }
+    }
+  }
+
+  Future<Connection> _openNewConnection(int slot) async {
+    final previous = _pool.remove(slot);
+    if (previous != null && previous.isOpen) {
+      try {
+        await previous.close();
+      } on Object {
+        // Ignore cleanup errors on stale socket.
+      }
+    }
+
     final value = Platform.environment['DATABASE_URL'];
-    if (value == null) throw StateError('DATABASE_URL is required');
+    if (value == null || value.trim().isEmpty) {
+      throw StateError('DATABASE_URL is required');
+    }
     final uri = Uri.parse(value);
-    final connection = await Connection.open(
+    final opened = await Connection.open(
       Endpoint(
         host: uri.host,
         port: uri.port == 0 ? 5432 : uri.port,
@@ -22,7 +61,9 @@ class Database {
             uri.pathSegments.isEmpty ? 'postgres' : uri.pathSegments.first,
         username: uri.userInfo.split(':').first,
         password: uri.userInfo.contains(':')
-            ? uri.userInfo.substring(uri.userInfo.indexOf(':') + 1)
+            ? Uri.decodeComponent(
+                uri.userInfo.substring(uri.userInfo.indexOf(':') + 1),
+              )
             : '',
       ),
       settings: ConnectionSettings(
@@ -31,7 +72,7 @@ class Database {
             : SslMode.disable,
       ),
     );
-    _connection = connection;
-    return connection;
+    _pool[slot] = opened;
+    return opened;
   }
 }

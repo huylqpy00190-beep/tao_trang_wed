@@ -13,6 +13,14 @@ Future<Response> onRequest(RequestContext context, String siteId) async {
   if (context.request.method != HttpMethod.get) {
     return errorResponse('method_not_allowed', 'GET required', 405);
   }
+  if (!hasPermission(context, 'site.manage') &&
+      !hasPermission(context, 'content.publish')) {
+    return errorResponse(
+      'forbidden',
+      'site.manage or content.publish permission required',
+      403,
+    );
+  }
 
   final claims = authClaims(context)!;
   final tenant = UuidValue.fromString(claims['tid'] as String);

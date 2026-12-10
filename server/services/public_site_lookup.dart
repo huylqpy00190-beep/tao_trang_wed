@@ -192,47 +192,72 @@ abstract final class PublicSiteLookup {
 
     final pagesSummary = <Map<String, dynamic>>[];
     Map<String, dynamic>? matchedRowMap;
+    Map<String, dynamic>? matchedDoc;
 
     for (final row in pageRows) {
       final map = row.toColumnMap();
-      final slug = map['slug']?.toString() ?? '';
-      final isHome = map['is_home'] == true;
+      final snapDoc = Map<String, dynamic>.from(
+        SiteResolver.decodeMap(map['document']),
+      )..remove('_versionMeta');
+
+      final snapTitle = (snapDoc['title']?.toString().trim().isNotEmpty ?? false)
+          ? snapDoc['title'].toString()
+          : (map['title']?.toString() ?? 'Trang');
+      final snapSlug = snapDoc.containsKey('slug')
+          ? (snapDoc['slug']?.toString() ?? '')
+          : (map['slug']?.toString() ?? '');
+      final snapIsHome = snapDoc['isHome'] is bool
+          ? snapDoc['isHome'] as bool
+          : (map['is_home'] == true);
+      final snapSortOrder = (snapDoc['sortOrder'] as num?)?.toInt() ??
+          (map['sort_order'] as num?)?.toInt() ??
+          0;
+
       pagesSummary.add(<String, dynamic>{
         'id': map['id']?.toString() ?? '',
-        'title': map['title']?.toString() ?? 'Trang',
-        'slug': slug,
-        'isHome': isHome,
-        'sortOrder': (map['sort_order'] as num?)?.toInt() ?? 0,
+        'title': snapTitle,
+        'slug': snapSlug,
+        'isHome': snapIsHome,
+        'sortOrder': snapSortOrder,
       });
 
       if (cleanPageSlug.isEmpty) {
-        if (isHome && matchedRowMap == null) {
+        if (snapIsHome && matchedRowMap == null) {
           matchedRowMap = map;
+          matchedDoc = snapDoc;
         }
-      } else if (slug.toLowerCase() == cleanPageSlug) {
+      } else if (snapSlug.toLowerCase() == cleanPageSlug) {
         matchedRowMap = map;
+        matchedDoc = snapDoc;
       }
     }
 
     if (cleanPageSlug.isEmpty && matchedRowMap == null) {
       matchedRowMap = pageRows.first.toColumnMap();
+      matchedDoc = Map<String, dynamic>.from(
+        SiteResolver.decodeMap(matchedRowMap['document']),
+      )..remove('_versionMeta');
     }
-    if (matchedRowMap == null) {
+    if (matchedRowMap == null || matchedDoc == null) {
       return null;
     }
 
+    final doc = matchedDoc;
     final pageId = matchedRowMap['id']?.toString() ?? '';
-    final pageTitle = matchedRowMap['title']?.toString() ?? site.name;
-    final pageSlug = matchedRowMap['slug']?.toString() ?? '';
-    final isHome = matchedRowMap['is_home'] == true;
-    final doc = Map<String, dynamic>.from(
-      SiteResolver.decodeMap(matchedRowMap['document']),
-    )..remove('_versionMeta');
+    final pageTitle = (doc['title']?.toString().trim().isNotEmpty ?? false)
+        ? doc['title'].toString()
+        : (matchedRowMap['title']?.toString() ?? site.name);
+    final pageSlug = doc.containsKey('slug')
+        ? (doc['slug']?.toString() ?? '')
+        : (matchedRowMap['slug']?.toString() ?? '');
+    final isHome = doc['isHome'] is bool
+        ? doc['isHome'] as bool
+        : (matchedRowMap['is_home'] == true);
 
-    final mergedSeo = <String, dynamic>{
-      ...SiteResolver.decodeMap(doc['seo']),
-      ...SiteResolver.decodeMap(matchedRowMap['seo']),
-    };
+    final snapshotSeo = SiteResolver.decodeMap(doc['seo']);
+    final mergedSeo = snapshotSeo.isNotEmpty
+        ? snapshotSeo
+        : SiteResolver.decodeMap(matchedRowMap['seo']);
 
     final snapshot = site.publishedSnapshot;
     final defaults = TemplateSeeds.defaultSiteSettings(

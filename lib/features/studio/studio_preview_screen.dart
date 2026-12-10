@@ -8,6 +8,7 @@ import '../../core/auth/auth_provider.dart';
 import '../../core/models/page_model.dart';
 import '../../core/models/site_settings_model.dart';
 import '../../shared/widgets/app_components.dart';
+import '../business_modules/business_providers.dart';
 import '../publish/publish_preflight_dialog.dart';
 import 'block_registry.dart';
 import 'editor_provider.dart';
@@ -290,6 +291,16 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
                   message: legacyPopupText,
                   ctaLabel: 'Đóng',
                 );
+
+          if (ref.read(selectedBusinessSiteIdProvider) != page.siteId) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!mounted) return;
+              if (ref.read(selectedBusinessSiteIdProvider) != page.siteId) {
+                ref.read(selectedBusinessSiteIdProvider.notifier).state =
+                    page.siteId;
+              }
+            });
+          }
 
           return Stack(
             children: [

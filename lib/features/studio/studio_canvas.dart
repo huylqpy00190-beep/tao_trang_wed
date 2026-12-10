@@ -44,9 +44,20 @@ class _StudioCanvasState extends ConsumerState<StudioCanvas> {
 
   @override
   Widget build(BuildContext context) {
-    final order = ref.watch(blockOrderProvider(widget.pageId));
-    final page = ref.watch(pageEditorProvider(widget.pageId)).valueOrNull;
-    final siteId = page?.siteId;
+    final siteId = ref.watch(
+      pageEditorProvider(
+        widget.pageId,
+      ).select((value) => value.valueOrNull?.siteId),
+    );
+    final sectionIds = ref.watch(visibleSectionIdsProvider(widget.pageId));
+    final hasAnyBlocks = ref.watch(
+      pageEditorProvider(widget.pageId).select((value) {
+        final sections = value.valueOrNull?.sections;
+        if (sections == null) return false;
+        return sections.any((s) => s.visible && s.children.isNotEmpty);
+      }),
+    );
+
     final siteSettings = siteId == null
         ? const SiteSettingsModel()
         : (ref.watch(siteSettingsProvider(siteId)).valueOrNull ??
@@ -70,202 +81,213 @@ class _StudioCanvasState extends ConsumerState<StudioCanvas> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width = widget.viewport.width;
-        const height = 820.0;
-        return ColoredBox(
-          color: outerBackground,
-          child: InteractiveViewer(
-            transformationController: widget.transformationController,
-            constrained: false,
-            minScale: .45,
-            maxScale: 1.65,
-            boundaryMargin: const EdgeInsets.all(180),
-            child: CustomPaint(
-              painter: StudioGridPainter(
-                surfaceColor: Theme.of(context).colorScheme.surface,
-                gridColor: Theme.of(
-                  context,
-                ).dividerColor.withValues(alpha: .32),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(
-                  left: 36,
-                  top: 30,
-                  right: 40,
-                  bottom: 40,
+          final width = widget.viewport.width;
+          const height = 820.0;
+          return ColoredBox(
+            color: outerBackground,
+            child: InteractiveViewer(
+              transformationController: widget.transformationController,
+              constrained: false,
+              minScale: .45,
+              maxScale: 1.65,
+              boundaryMargin: const EdgeInsets.all(180),
+              child: CustomPaint(
+                painter: StudioGridPainter(
+                  surfaceColor: Theme.of(context).colorScheme.surface,
+                  gridColor: Theme.of(
+                    context,
+                  ).dividerColor.withValues(alpha: .32),
                 ),
-                child: SizedBox(
-                  width: width,
-                  height: height,
-                  child: DragTarget<String>(
-                    onWillAcceptWithDetails: (details) =>
-                        !widget.previewMode && order.isEmpty,
-                    onAcceptWithDetails: (details) {
-                      final data = details.data;
-                      if (data.startsWith('new:')) {
-                        ref
-                            .read(pageEditorProvider(widget.pageId).notifier)
-                            .addBlock(data.substring(4));
-                      } else if (!widget.previewMode) {
-                        ref
-                            .read(pageEditorProvider(widget.pageId).notifier)
-                            .moveBlock(data, order.length);
-                      }
-                    },
-                    builder: (context, candidates, rejected) => Theme(
-                      data: siteThemeData,
-                      child: DefaultTextStyle.merge(
-                        style: TextStyle(color: siteTheme.text),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 120),
-                          decoration: BoxDecoration(
-                            color: siteTheme.background,
-                            border: Border.all(
-                              color: candidates.isNotEmpty
-                                  ? siteTheme.primary
-                                  : siteTheme.text.withValues(alpha: 0.16),
-                              width: candidates.isNotEmpty ? 2 : 1,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: .16),
-                                blurRadius: 24,
-                                offset: const Offset(0, 8),
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    left: 36,
+                    top: 30,
+                    right: 40,
+                    bottom: 40,
+                  ),
+                  child: SizedBox(
+                    width: width,
+                    height: height,
+                    child: DragTarget<String>(
+                      onWillAcceptWithDetails: (details) =>
+                          !widget.previewMode && !hasAnyBlocks,
+                      onAcceptWithDetails: (details) {
+                        final data = details.data;
+                        if (data.startsWith('new:')) {
+                          ref
+                              .read(pageEditorProvider(widget.pageId).notifier)
+                              .addBlock(data.substring(4));
+                        } else if (!widget.previewMode) {
+                          ref
+                              .read(pageEditorProvider(widget.pageId).notifier)
+                              .moveBlock(data, 0);
+                        }
+                      },
+                      builder: (context, candidates, rejected) => Theme(
+                        data: siteThemeData,
+                        child: DefaultTextStyle.merge(
+                          style: TextStyle(color: siteTheme.text),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 120),
+                            decoration: BoxDecoration(
+                              color: siteTheme.background,
+                              border: Border.all(
+                                color: candidates.isNotEmpty
+                                    ? siteTheme.primary
+                                    : siteTheme.text.withValues(alpha: 0.16),
+                                width: candidates.isNotEmpty ? 2 : 1,
                               ),
-                            ],
-                          ),
-                          clipBehavior: Clip.hardEdge,
-                          child: Stack(
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  if (siteId != null)
-                                    SiteChromeHeader(
-                                      siteId: siteId,
-                                      compact: isMobile,
-                                    ),
-                                  if (siteSettings.popup.enabled &&
-                                      !widget.previewMode)
-                                    _CanvasPopupIndicatorBar(
-                                      popup: siteSettings.popup,
-                                      theme: siteTheme,
-                                      onTestPopup: () => setState(
-                                        () => _testingPopupOnCanvas = true,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: .16),
+                                  blurRadius: 24,
+                                  offset: const Offset(0, 8),
+                                ),
+                              ],
+                            ),
+                            clipBehavior: Clip.hardEdge,
+                            child: Stack(
+                              children: [
+                                Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    if (siteId != null)
+                                      SiteChromeHeader(
+                                        siteId: siteId,
+                                        compact: isMobile,
                                       ),
-                                    ),
-                                  Expanded(
-                                    child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        if (siteId != null &&
-                                            siteSettings
-                                                .layout
-                                                .leftMenuEnabled &&
-                                            !isMobile)
-                                          SingleChildScrollView(
-                                            child: SiteSideMenuPanel(
-                                              siteId: siteId,
-                                              width: leftSideWidth,
-                                              isLeft: true,
+                                    if (siteSettings.popup.enabled &&
+                                        !widget.previewMode)
+                                      _CanvasPopupIndicatorBar(
+                                        popup: siteSettings.popup,
+                                        theme: siteTheme,
+                                        onTestPopup: () => setState(
+                                          () => _testingPopupOnCanvas = true,
+                                        ),
+                                      ),
+                                    Expanded(
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: [
+                                          if (siteId != null &&
+                                              siteSettings
+                                                  .layout
+                                                  .leftMenuEnabled &&
+                                              !isMobile)
+                                            SingleChildScrollView(
+                                              child: SiteSideMenuPanel(
+                                                siteId: siteId,
+                                                width: leftSideWidth,
+                                                isLeft: true,
+                                              ),
                                             ),
-                                          ),
-                                        Expanded(
-                                          child: ListView(
-                                            padding: EdgeInsets.zero,
-                                            children: [
-                                              if (order.isEmpty)
-                                                SizedBox(
-                                                  height: 460,
-                                                  child: EmptyStateView(
-                                                    title: 'Trang đang trống',
-                                                    description:
-                                                        'Kéo Heading, Text hoặc Hero Banner từ panel trái vào đây.',
-                                                    icon: Icons.add_box_outlined,
-                                                    action: AppButton(
-                                                      label: 'Thêm Hero Banner',
-                                                      icon: Icons.add,
-                                                      onPressed:
-                                                          widget.previewMode
-                                                          ? null
-                                                          : () => ref
-                                                                .read(
-                                                                  pageEditorProvider(
-                                                                    widget
-                                                                        .pageId,
-                                                                  ).notifier,
-                                                                )
-                                                                .addBlock(
-                                                                  'hero_banner',
-                                                                ),
+                                          Expanded(
+                                            child: ListView(
+                                              padding: EdgeInsets.zero,
+                                              children: [
+                                                if (!hasAnyBlocks &&
+                                                    sectionIds.length <= 1)
+                                                  SizedBox(
+                                                    height: 460,
+                                                    child: EmptyStateView(
+                                                      title: 'Trang đang trống',
+                                                      description:
+                                                          'Kéo Heading, Text hoặc Hero Banner từ panel trái vào đây.',
+                                                      icon: Icons
+                                                          .add_box_outlined,
+                                                      action: AppButton(
+                                                        label:
+                                                            'Thêm Hero Banner',
+                                                        icon: Icons.add,
+                                                        onPressed:
+                                                            widget.previewMode
+                                                            ? null
+                                                            : () => ref
+                                                                  .read(
+                                                                    pageEditorProvider(
+                                                                      widget
+                                                                          .pageId,
+                                                                    ).notifier,
+                                                                  )
+                                                                  .addBlock(
+                                                                    'hero_banner',
+                                                                  ),
+                                                      ),
+                                                    ),
+                                                  )
+                                                else
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          vertical: 16,
+                                                          horizontal: 16,
+                                                        ),
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .stretch,
+                                                      children: [
+                                                        for (
+                                                          var s = 0;
+                                                          s < sectionIds.length;
+                                                          s++
+                                                        )
+                                                          _SectionCanvasGroup(
+                                                            key: ValueKey(
+                                                              'section_${sectionIds[s]}',
+                                                            ),
+                                                            pageId:
+                                                                widget.pageId,
+                                                            sectionId:
+                                                                sectionIds[s],
+                                                            sectionIndex: s,
+                                                            totalSections:
+                                                                sectionIds
+                                                                    .length,
+                                                            previewMode: widget
+                                                                .previewMode,
+                                                            siteTheme:
+                                                                siteTheme,
+                                                          ),
+                                                      ],
                                                     ),
                                                   ),
-                                                )
-                                              else
-                                                Padding(
-                                                  padding:
-                                                      const EdgeInsets.symmetric(
-                                                        vertical: 24,
-                                                        horizontal: 22,
-                                                      ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .stretch,
-                                                    children: [
-                                                      for (
-                                                        var i = 0;
-                                                        i < order.length;
-                                                        i++
-                                                      )
-                                                        _BlockCanvasTile(
-                                                          key: ValueKey(
-                                                            order[i],
-                                                          ),
-                                                          pageId: widget.pageId,
-                                                          blockId: order[i],
-                                                          index: i,
-                                                          count: order.length,
-                                                          previewMode:
-                                                              widget.previewMode,
-                                                        ),
-                                                    ],
+                                                if (siteId != null)
+                                                  SiteChromeFooter(
+                                                    siteId: siteId,
                                                   ),
-                                                ),
-                                              if (siteId != null)
-                                                SiteChromeFooter(
-                                                  siteId: siteId,
-                                                ),
-                                            ],
-                                          ),
-                                        ),
-                                        if (siteId != null &&
-                                            siteSettings
-                                                .layout
-                                                .rightMenuEnabled &&
-                                            !isMobile)
-                                          SingleChildScrollView(
-                                            child: SiteSideMenuPanel(
-                                              siteId: siteId,
-                                              width: rightSideWidth,
-                                              isLeft: false,
+                                              ],
                                             ),
                                           ),
-                                      ],
+                                          if (siteId != null &&
+                                              siteSettings
+                                                  .layout
+                                                  .rightMenuEnabled &&
+                                              !isMobile)
+                                            SingleChildScrollView(
+                                              child: SiteSideMenuPanel(
+                                                siteId: siteId,
+                                                width: rightSideWidth,
+                                                isLeft: false,
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                if (_testingPopupOnCanvas)
+                                  SitePopupModal(
+                                    popup: siteSettings.popup,
+                                    theme: siteTheme,
+                                    onClose: () => setState(
+                                      () => _testingPopupOnCanvas = false,
                                     ),
                                   ),
-                                ],
-                              ),
-                              if (_testingPopupOnCanvas)
-                                SitePopupModal(
-                                  popup: siteSettings.popup,
-                                  theme: siteTheme,
-                                  onClose: () => setState(
-                                    () => _testingPopupOnCanvas = false,
-                                  ),
-                                ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -274,9 +296,154 @@ class _StudioCanvasState extends ConsumerState<StudioCanvas> {
                 ),
               ),
             ),
-          ),
         );
       },
+    );
+  }
+}
+
+class _SectionCanvasGroup extends ConsumerWidget {
+  const _SectionCanvasGroup({
+    required this.pageId,
+    required this.sectionId,
+    required this.sectionIndex,
+    required this.totalSections,
+    required this.previewMode,
+    required this.siteTheme,
+    super.key,
+  });
+
+  final String pageId;
+  final String sectionId;
+  final int sectionIndex;
+  final int totalSections;
+  final bool previewMode;
+  final SiteThemeConfig siteTheme;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final blockIds = ref.watch(
+      sectionBlockOrderProvider((pageId: pageId, sectionId: sectionId)),
+    );
+    final isActiveSection = ref.watch(
+      selectedSectionProvider(pageId).select(
+        (sel) => sel == null ? sectionIndex == 0 : sel == sectionId,
+      ),
+    );
+    final editor = ref.read(pageEditorProvider(pageId).notifier);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (totalSections > 1 && !previewMode)
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 6),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () =>
+                  ref.read(selectedSectionProvider(pageId).notifier).state =
+                      sectionId,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: isActiveSection
+                      ? siteTheme.primary.withValues(alpha: 0.14)
+                      : siteTheme.text.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: isActiveSection
+                        ? siteTheme.primary
+                        : siteTheme.text.withValues(alpha: 0.14),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.view_agenda_outlined,
+                      size: 14,
+                      color: isActiveSection
+                          ? siteTheme.primary
+                          : siteTheme.text.withValues(alpha: 0.7),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'Section ${sectionIndex + 1}${isActiveSection ? ' · Đang chọn' : ''}',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: isActiveSection
+                            ? siteTheme.primary
+                            : siteTheme.text.withValues(alpha: 0.75),
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      '${blockIds.length} khối',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: siteTheme.text.withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        if (blockIds.isEmpty && !previewMode)
+          DragTarget<String>(
+            onWillAcceptWithDetails: (_) => !previewMode,
+            onAcceptWithDetails: (details) {
+              ref.read(selectedSectionProvider(pageId).notifier).state =
+                  sectionId;
+              if (details.data.startsWith('new:')) {
+                editor.addBlock(
+                  details.data.substring(4),
+                  sectionId: sectionId,
+                );
+              } else {
+                editor.moveBlock(
+                  details.data,
+                  0,
+                  targetSectionId: sectionId,
+                );
+              }
+            },
+            builder: (context, candidates, _) => Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: candidates.isNotEmpty
+                      ? siteTheme.primary
+                      : siteTheme.text.withValues(alpha: 0.18),
+                ),
+              ),
+              child: Text(
+                'Section ${sectionIndex + 1} đang trống · Kéo thả hoặc chọn Section này để thêm khối',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: siteTheme.text.withValues(alpha: 0.65),
+                ),
+              ),
+            ),
+          )
+        else
+          for (var i = 0; i < blockIds.length; i++)
+            _BlockCanvasTile(
+              key: ValueKey(blockIds[i]),
+              pageId: pageId,
+              sectionId: sectionId,
+              blockId: blockIds[i],
+              index: i,
+              count: blockIds.length,
+              previewMode: previewMode,
+            ),
+      ],
     );
   }
 }
@@ -331,6 +498,7 @@ class _CanvasPopupIndicatorBar extends StatelessWidget {
 class _BlockCanvasTile extends ConsumerWidget {
   const _BlockCanvasTile({
     required this.pageId,
+    required this.sectionId,
     required this.blockId,
     required this.index,
     required this.count,
@@ -339,6 +507,7 @@ class _BlockCanvasTile extends ConsumerWidget {
   });
 
   final String pageId;
+  final String sectionId;
   final String blockId;
   final int index;
   final int count;
@@ -387,10 +556,19 @@ class _BlockCanvasTile extends ConsumerWidget {
       onWillAcceptWithDetails: (details) =>
           !previewMode && details.data != blockId,
       onAcceptWithDetails: (details) {
+        ref.read(selectedSectionProvider(pageId).notifier).state = sectionId;
         if (details.data.startsWith('new:')) {
-          editor.addBlock(details.data.substring(4), index: index);
+          editor.addBlock(
+            details.data.substring(4),
+            index: index,
+            sectionId: sectionId,
+          );
         } else {
-          editor.moveBlock(details.data, index);
+          editor.moveBlock(
+            details.data,
+            index,
+            targetSectionId: sectionId,
+          );
         }
       },
       builder: (context, candidates, rejected) {
@@ -399,8 +577,12 @@ class _BlockCanvasTile extends ConsumerWidget {
           behavior: HitTestBehavior.opaque,
           onTap: previewMode
               ? null
-              : () => ref.read(selectedBlockProvider(pageId).notifier).state =
-                    blockId,
+              : () {
+                  ref.read(selectedSectionProvider(pageId).notifier).state =
+                      sectionId;
+                  ref.read(selectedBlockProvider(pageId).notifier).state =
+                      blockId;
+                },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 100),
             decoration: BoxDecoration(
@@ -419,8 +601,16 @@ class _BlockCanvasTile extends ConsumerWidget {
                     child: _QuickToolbar(
                       index: index,
                       count: count,
-                      onUp: () => editor.moveBlock(blockId, index - 1),
-                      onDown: () => editor.moveBlock(blockId, index + 2),
+                      onUp: () => editor.moveBlock(
+                        blockId,
+                        index - 1,
+                        targetSectionId: sectionId,
+                      ),
+                      onDown: () => editor.moveBlock(
+                        blockId,
+                        index + 2,
+                        targetSectionId: sectionId,
+                      ),
                       onDuplicate: () => editor.duplicateBlock(blockId),
                       onToggleVisibility: () => editor.setVisibility(
                         blockId,

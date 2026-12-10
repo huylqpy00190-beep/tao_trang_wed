@@ -7,6 +7,7 @@ import '../../core/models/site_settings_model.dart';
 import '../../core/network/api_client.dart';
 import '../../shared/widgets/app_components.dart';
 import '../studio/block_registry.dart';
+import '../studio/responsive_block.dart';
 import 'public_site_models.dart';
 import 'public_site_providers.dart';
 
@@ -109,38 +110,70 @@ class _PublicShopBlockViewState extends ConsumerState<PublicShopBlockView> {
     final title = props['title']?.toString() ?? 'Cửa hàng';
 
     if (widget.node.type == 'shop_cart_summary') {
-      return _PublicCartSummaryInline(
-        title: title,
-        cart: cart,
-        theme: widget.theme,
-        onOpenCart: widget.onOpenCart,
+      return ResponsiveBlock(
+        node: widget.node,
+        builder: (context, styledNode, _) => _PublicCartSummaryInline(
+          node: styledNode,
+          title: title,
+          cart: cart,
+          theme: widget.theme,
+          onOpenCart: widget.onOpenCart,
+        ),
       );
     }
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                    color: widget.theme.text,
-                  ),
-                ),
-              ),
-              FilledButton.tonalIcon(
-                onPressed: widget.onOpenCart,
-                icon: const Icon(Icons.shopping_bag_outlined, size: 18),
-                label: Text('Giỏ hàng (${cart.totalQuantity})'),
-              ),
-            ],
+    return ResponsiveBlock(
+      node: widget.node,
+      builder: (context, styledNode, width) {
+        final hasBg = styledNode.style.backgroundColor != null;
+        final fg = blockColor(
+          styledNode.style.foregroundColor,
+          widget.theme.text,
+        );
+        return Container(
+          padding: blockPadding(styledNode, fallback: 24),
+          decoration: BoxDecoration(
+            color: hasBg
+                ? blockColor(
+                    styledNode.style.backgroundColor,
+                    widget.theme.background,
+                  )
+                : null,
+            borderRadius: styledNode.style.borderRadius != null
+                ? BorderRadius.circular(styledNode.style.borderRadius!)
+                : null,
+            border: (styledNode.style.borderWidth ?? 0) > 0
+                ? Border.all(
+                    color: blockColor(
+                      styledNode.style.borderColor,
+                      widget.theme.text.withValues(alpha: 0.16),
+                    ),
+                    width: styledNode.style.borderWidth!,
+                  )
+                : null,
           ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: styledNode.style.fontSize ?? 24,
+                        fontWeight: FontWeight.w800,
+                        color: fg,
+                      ),
+                    ),
+                  ),
+                  FilledButton.tonalIcon(
+                    onPressed: widget.onOpenCart,
+                    icon: const Icon(Icons.shopping_bag_outlined, size: 18),
+                    label: Text('Giỏ hàng (${cart.totalQuantity})'),
+                  ),
+                ],
+              ),
           const SizedBox(height: 16),
           catalogAsync.when(
             loading: () => const Padding(
@@ -327,6 +360,8 @@ class _PublicShopBlockViewState extends ConsumerState<PublicShopBlockView> {
           ),
         ],
       ),
+    );
+      },
     );
   }
 }
@@ -562,12 +597,14 @@ class _PublicProductRowTile extends StatelessWidget {
 
 class _PublicCartSummaryInline extends StatelessWidget {
   const _PublicCartSummaryInline({
+    required this.node,
     required this.title,
     required this.cart,
     required this.theme,
     required this.onOpenCart,
   });
 
+  final BlockNode node;
   final String title;
   final PublicCartState cart;
   final SiteThemeConfig theme;
@@ -575,11 +612,19 @@ class _PublicCartSummaryInline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-    padding: const EdgeInsets.all(20),
+    padding: blockPadding(node, fallback: 20),
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: theme.primary.withValues(alpha: 0.35)),
+      color: node.style.backgroundColor != null
+          ? blockColor(node.style.backgroundColor, theme.background)
+          : null,
+      borderRadius: BorderRadius.circular(node.style.borderRadius ?? 14),
+      border: Border.all(
+        color: blockColor(
+          node.style.borderColor,
+          theme.primary.withValues(alpha: 0.35),
+        ),
+        width: node.style.borderWidth ?? 1,
+      ),
     ),
     child: Row(
       children: [
@@ -651,41 +696,58 @@ class PublicServicePackagesBlockView extends ConsumerWidget {
               const SizedBox.shrink();
         }
         final title = node.props['title']?.toString() ?? 'Gói dịch vụ';
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w800,
-                  color: theme.text,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 16,
-                runSpacing: 16,
-                children: [
-                  for (final item in pkgItems)
-                    SizedBox(
-                      width: 300,
-                      child: _PublicProductCard(
-                        product: item,
-                        theme: theme,
-                        onAdd: (pkg) {
-                          ref
-                              .read(publicCartProvider(siteSlug).notifier)
-                              .addItem(product: item, package: pkg);
-                          onOpenCart();
-                        },
-                      ),
+        return ResponsiveBlock(
+          node: node,
+          builder: (context, styledNode, _) => Container(
+            padding: blockPadding(styledNode, fallback: 24),
+            decoration: BoxDecoration(
+              color: styledNode.style.backgroundColor != null
+                  ? blockColor(
+                      styledNode.style.backgroundColor,
+                      theme.background,
+                    )
+                  : null,
+              borderRadius: styledNode.style.borderRadius != null
+                  ? BorderRadius.circular(styledNode.style.borderRadius!)
+                  : null,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: styledNode.style.fontSize ?? 24,
+                    fontWeight: FontWeight.w800,
+                    color: blockColor(
+                      styledNode.style.foregroundColor,
+                      theme.text,
                     ),
-                ],
-              ),
-            ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 16,
+                  runSpacing: 16,
+                  children: [
+                    for (final item in pkgItems)
+                      SizedBox(
+                        width: 300,
+                        child: _PublicProductCard(
+                          product: item,
+                          theme: theme,
+                          onAdd: (pkg) {
+                            ref
+                                .read(publicCartProvider(siteSlug).notifier)
+                                .addItem(product: item, package: pkg);
+                            onOpenCart();
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -826,31 +888,48 @@ class _PublicBookingFormBlockViewState
         widget.node.props['title']?.toString() ?? 'Đặt bàn / Đặt lịch hẹn';
     final desc = widget.node.props['description']?.toString() ?? '';
 
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: widget.theme.isDark
-            ? Colors.white.withValues(alpha: 0.04)
-            : Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: widget.theme.text.withValues(alpha: 0.14)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: widget.theme.text,
+    return ResponsiveBlock(
+      node: widget.node,
+      builder: (context, styledNode, _) {
+        final fg = blockColor(
+          styledNode.style.foregroundColor,
+          widget.theme.text,
+        );
+        return Container(
+          padding: blockPadding(styledNode, fallback: 24),
+          decoration: BoxDecoration(
+            color: blockColor(
+              styledNode.style.backgroundColor,
+              widget.theme.isDark
+                  ? Colors.white.withValues(alpha: 0.04)
+                  : Colors.white,
+            ),
+            borderRadius: BorderRadius.circular(
+              styledNode.style.borderRadius ?? 16,
+            ),
+            border: Border.all(
+              color: blockColor(
+                styledNode.style.borderColor,
+                widget.theme.text.withValues(alpha: 0.14),
+              ),
+              width: styledNode.style.borderWidth ?? 1,
             ),
           ),
-          if (desc.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(desc),
-          ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: styledNode.style.fontSize ?? 22,
+                  fontWeight: FontWeight.w800,
+                  color: fg,
+                ),
+              ),
+              if (desc.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(desc, style: TextStyle(color: fg.withValues(alpha: 0.82))),
+              ],
           const SizedBox(height: 16),
           if (_confirmedBooking != null)
             Container(
@@ -1054,6 +1133,8 @@ class _PublicBookingFormBlockViewState
         ],
       ),
     );
+      },
+    );
   }
 }
 
@@ -1123,66 +1204,110 @@ class _PublicContactFormBlockViewState
   @override
   Widget build(BuildContext context) {
     final title = widget.node.props['title']?.toString() ?? 'Liên hệ tư vấn';
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: widget.theme.text.withValues(alpha: 0.14)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+    return ResponsiveBlock(
+      node: widget.node,
+      builder: (context, styledNode, width) {
+        final fg = blockColor(
+          styledNode.style.foregroundColor,
+          widget.theme.text,
+        );
+        final stackInputs = width < 520;
+        return Container(
+          padding: blockPadding(styledNode, fallback: 24),
+          decoration: BoxDecoration(
+            color: styledNode.style.backgroundColor != null
+                ? blockColor(
+                    styledNode.style.backgroundColor,
+                    widget.theme.background,
+                  )
+                : null,
+            borderRadius: BorderRadius.circular(
+              styledNode.style.borderRadius ?? 16,
+            ),
+            border: Border.all(
+              color: blockColor(
+                styledNode.style.borderColor,
+                widget.theme.text.withValues(alpha: 0.14),
+              ),
+              width: styledNode.style.borderWidth ?? 1,
+            ),
           ),
-          const SizedBox(height: 14),
-          Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: TextField(
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: styledNode.style.fontSize ?? 20,
+                  fontWeight: FontWeight.w800,
+                  color: fg,
+                ),
+              ),
+              const SizedBox(height: 14),
+              if (stackInputs) ...[
+                TextField(
                   controller: _nameCtrl,
                   decoration: const InputDecoration(labelText: 'Họ và tên *'),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: TextField(
+                const SizedBox(height: 12),
+                TextField(
                   controller: _phoneCtrl,
                   decoration: const InputDecoration(
                     labelText: 'Số điện thoại *',
                   ),
                 ),
+              ] else
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _nameCtrl,
+                        decoration: const InputDecoration(
+                          labelText: 'Họ và tên *',
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: TextField(
+                        controller: _phoneCtrl,
+                        decoration: const InputDecoration(
+                          labelText: 'Số điện thoại *',
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _emailCtrl,
+                decoration: const InputDecoration(labelText: 'Email'),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _msgCtrl,
+                maxLines: 3,
+                decoration: const InputDecoration(
+                  labelText: 'Nội dung cần hỗ trợ',
+                ),
+              ),
+              const SizedBox(height: 14),
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: widget.theme.primary,
+                    foregroundColor: Colors.white,
+                  ),
+                  onPressed: _sending ? null : _send,
+                  icon: const Icon(Icons.send_outlined, size: 17),
+                  label: const Text('Gửi thông tin'),
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _emailCtrl,
-            decoration: const InputDecoration(labelText: 'Email'),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _msgCtrl,
-            maxLines: 3,
-            decoration: const InputDecoration(labelText: 'Nội dung cần hỗ trợ'),
-          ),
-          const SizedBox(height: 14),
-          Align(
-            alignment: Alignment.centerRight,
-            child: FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: widget.theme.primary,
-                foregroundColor: Colors.white,
-              ),
-              onPressed: _sending ? null : _send,
-              icon: const Icon(Icons.send_outlined, size: 17),
-              label: const Text('Gửi thông tin'),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

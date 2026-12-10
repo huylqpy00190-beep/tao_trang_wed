@@ -5,14 +5,14 @@ import 'package:postgres/postgres.dart';
 
 import '../core/auth.dart';
 import '../core/database.dart';
+import '../core/rate_limiter.dart';
 
 Handler middleware(Handler handler) {
   return (context) async {
     final origin = context.request.headers['origin'];
     final configured = Platform.environment['CORS_ALLOWED_ORIGINS'];
     final localUri = origin == null ? null : Uri.tryParse(origin);
-    final isPublicApi =
-        context.request.uri.path.startsWith('/api/v1/public/');
+    final isPublicApi = context.request.uri.path.startsWith('/api/v1/public/');
     final localDevelopmentOrigin = configured == null &&
         localUri != null &&
         (localUri.host == 'localhost' ||
@@ -41,11 +41,28 @@ Handler middleware(Handler handler) {
             'Authorization, Content-Type, Range, X-Site-Host',
       if (allowed)
         'access-control-expose-headers':
-            'Content-Length, Content-Range, Accept-Ranges',
+            'Content-Length, Content-Range, Accept-Ranges, Retry-After',
       if (allowed) 'access-control-max-age': '600',
     };
     if (context.request.method == HttpMethod.options) {
       return Response(statusCode: 204, headers: corsHeaders);
+    }
+
+    final securityHeaders = <String, Object>{
+      'x-content-type-options': 'nosniff',
+      'x-frame-options': 'SAMEORIGIN',
+    };
+
+    final throttled =
+        SlidingWindowRateLimiter.instance.enforceForRequest(context);
+    if (throttled != null) {
+      return throttled.copyWith(
+        headers: {
+          ...throttled.headers,
+          ...securityHeaders,
+          if (allowed) ...corsHeaders,
+        },
+      );
     }
 
     final connection = await Database.instance.connection;
@@ -54,7 +71,12 @@ Handler middleware(Handler handler) {
         .provide<Connection>(() => connection)
         .provide<AuthService>(() => auth);
     final response = await handler(scoped);
-    if (!allowed) return response;
-    return response.copyWith(headers: {...response.headers, ...corsHeaders});
+    return response.copyWith(
+      headers: {
+        ...securityHeaders,
+        ...response.headers,
+        if (allowed) ...corsHeaders,
+      },
+    );
   };
 }

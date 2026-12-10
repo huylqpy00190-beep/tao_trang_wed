@@ -532,12 +532,17 @@ class _VideoBannerState extends State<_VideoBanner> {
     _controller = controller;
     try {
       await controller.initialize();
+      if (!mounted || !identical(_controller, controller)) return;
       await controller.setLooping(true);
+      if (!mounted || !identical(_controller, controller)) return;
       await controller.setVolume(0);
+      if (!mounted || !identical(_controller, controller)) return;
       await controller.play();
-      if (mounted) setState(() {});
+      if (mounted && identical(_controller, controller)) setState(() {});
     } catch (error) {
-      if (mounted) setState(() => _error = error);
+      if (mounted && identical(_controller, controller)) {
+        setState(() => _error = error);
+      }
     }
   }
 

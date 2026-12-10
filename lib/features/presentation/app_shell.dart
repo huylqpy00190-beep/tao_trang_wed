@@ -27,7 +27,8 @@ class AppShell extends ConsumerWidget {
     final industry = profile?['industry'] ?? 'business';
     final pendingBookings =
         ref.watch(pendingBookingsCountProvider).valueOrNull ?? 0;
-    final items = _navigation(context, industry.toString(), pendingBookings);
+    final industryStr = industry.toString();
+    final items = _navigation(context, industryStr, pendingBookings);
     final selected = items.indexWhere((item) => location.startsWith(item.route));
     final activeIndex = selected == -1 ? 0 : selected;
 
@@ -49,7 +50,7 @@ class AppShell extends ConsumerWidget {
               child: Column(
                 children: [
                   _Topbar(compact: compact),
-                  _Breadcrumb(location: location),
+                  _Breadcrumb(location: location, industry: industryStr),
                   Expanded(child: child),
                 ],
               ),
@@ -66,14 +67,8 @@ class AppShell extends ConsumerWidget {
     int pendingBookings,
   ) {
     final strings = AppLocalizations.of(context)!;
-    final offering = switch (industry) {
-      'restaurant' => 'Thực đơn & Đơn hàng',
-      'beauty_salon' => 'Gói dịch vụ & Đơn hàng',
-      'market' => 'Cửa hàng & Đơn hàng',
-      'pos_tech' => 'Thiết bị & Đơn hàng',
-      'design_coding' => 'Gói giải pháp & Đơn',
-      _ => 'Cửa hàng & Đơn hàng',
-    };
+    final offering = _offeringLabelForIndustry(industry);
+    final bookingLabel = _bookingLabelForIndustry(industry);
     return [
       const _NavItem(
         'Dashboard & Khách hàng',
@@ -87,7 +82,7 @@ class AppShell extends ConsumerWidget {
       ),
       _NavItem(offering, Icons.shopping_bag_outlined, '/app/shop'),
       _NavItem(
-        'Đặt bàn & Lịch hẹn',
+        bookingLabel,
         Icons.event_available_outlined,
         '/app/bookings',
         badgeCount: pendingBookings,
@@ -390,24 +385,44 @@ class _Topbar extends ConsumerWidget {
   }
 }
 
+String _offeringLabelForIndustry(String industry) => switch (industry) {
+  'restaurant' => 'Thực đơn & Đơn hàng',
+  'beauty_salon' => 'Gói dịch vụ & Đơn hàng',
+  'market' => 'Cửa hàng & Đơn hàng',
+  'pos_tech' => 'Thiết bị & Đơn hàng',
+  'design_coding' => 'Gói giải pháp & Đơn',
+  _ => 'Cửa hàng & Đơn hàng',
+};
+
+String _bookingLabelForIndustry(String industry) => switch (industry) {
+  'restaurant' => 'Đặt bàn & Chỗ ngồi',
+  'beauty_salon' => 'Lịch hẹn dịch vụ',
+  'pos_tech' => 'Lịch demo & Kỹ thuật',
+  'design_coding' => 'Lịch tư vấn dự án',
+  _ => 'Đặt bàn & Lịch hẹn',
+};
+
 class _Breadcrumb extends StatelessWidget {
-  const _Breadcrumb({required this.location});
+  const _Breadcrumb({required this.location, required this.industry});
   final String location;
+  final String industry;
 
   @override
   Widget build(BuildContext context) {
     final label = location.contains('analytics')
         ? 'Dashboard Analytics & Khách hàng'
         : location.contains('shop')
-        ? 'Cửa hàng & Đơn hàng'
+        ? _offeringLabelForIndustry(industry)
         : location.contains('bookings')
-        ? 'Đặt bàn & Lịch hẹn'
+        ? _bookingLabelForIndustry(industry)
         : location.contains('vouchers')
         ? 'Ưu đãi & Voucher'
         : location.contains('media')
         ? 'Thư viện Media'
         : location.contains('templates')
         ? 'Kho mẫu giao diện'
+        : location.contains('studio')
+        ? 'Webbuilder Studio'
         : 'Hồ sơ doanh nghiệp';
     return Container(
       height: 42,
@@ -417,7 +432,14 @@ class _Breadcrumb extends StatelessWidget {
         children: [
           Text('Workspace', style: Theme.of(context).textTheme.bodySmall),
           const Icon(Icons.chevron_right, size: 16),
-          Text(label, style: Theme.of(context).textTheme.bodySmall),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
         ],
       ),
     );

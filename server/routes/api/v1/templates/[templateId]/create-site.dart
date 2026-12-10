@@ -8,6 +8,10 @@ import '../../../../../core/auth.dart';
 import '../../../../../core/http.dart';
 import '../../../../../services/template_seeds.dart';
 
+class _TemplateSiteSlugConflict implements Exception {
+  const _TemplateSiteSlugConflict();
+}
+
 Future<Response> onRequest(RequestContext context, String templateId) async {
   if (context.request.method != HttpMethod.post) {
     return errorResponse('method_not_allowed', 'POST required', 405);
@@ -29,7 +33,7 @@ Future<Response> onRequest(RequestContext context, String templateId) async {
 
   final body = await readJson(context);
   final name = stringValue(body?['name']);
-  final slug = stringValue(body?['slug']);
+  final slug = stringValue(body?['slug'])?.toLowerCase();
   if (name == null || slug == null || !_validSlug(slug)) {
     return errorResponse(
       'invalid_input',
@@ -92,6 +96,22 @@ Future<Response> onRequest(RequestContext context, String templateId) async {
   try {
     await db.runTx((tx) async {
       await tx.execute(
+        Sql.named('SELECT pg_advisory_xact_lock(hashtext(@slug))'),
+        parameters: {'slug': 'site_slug:$slug'},
+      );
+      final taken = await tx.execute(
+        Sql.named('''
+          SELECT 1 FROM sites
+          WHERE lower(slug) = @slug AND status <> 'archived'
+          LIMIT 1
+        '''),
+        parameters: {'slug': slug},
+      );
+      if (taken.isNotEmpty) {
+        throw const _TemplateSiteSlugConflict();
+      }
+
+      await tx.execute(
         Sql.named('''
           INSERT INTO sites(id, tenant_id, name, slug, status, environment, settings)
           VALUES (@id, @tenant, @name, @slug, 'draft', 'production', @settings::jsonb)
@@ -145,6 +165,12 @@ Future<Response> onRequest(RequestContext context, String templateId) async {
         },
       );
     });
+  } on _TemplateSiteSlugConflict {
+    return errorResponse(
+      'slug_conflict',
+      'Đường dẫn slug "$slug" đã được sử dụng trên hệ thống. Vui lòng chọn slug khác.',
+      409,
+    );
   } on Object {
     return errorResponse(
       'site_create_failed',

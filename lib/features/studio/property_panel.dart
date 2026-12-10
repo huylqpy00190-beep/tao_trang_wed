@@ -71,6 +71,7 @@ class PropertyPanel extends ConsumerWidget {
                   itemCount: properties.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 14),
                   itemBuilder: (context, index) => _PropertyField(
+                    key: ValueKey('${selected}_${properties[index].key}'),
                     pageId: pageId,
                     blockId: selected,
                     property: properties[index],
@@ -83,19 +84,22 @@ class PropertyPanel extends ConsumerWidget {
   }
 
   Object? _readValue(BlockNode node, BlockProperty property) {
-    if (!property.targetStyle)
+    if (!property.targetStyle) {
       return node.props[property.key] ?? property.defaultValue;
+    }
     return switch (property.key) {
       'backgroundColor' => node.style.backgroundColor ?? property.defaultValue,
       'foregroundColor' => node.style.foregroundColor ?? property.defaultValue,
+      'borderColor' => node.style.borderColor ?? property.defaultValue,
       'borderRadius' => node.style.borderRadius ?? property.defaultValue,
       'borderWidth' => node.style.borderWidth ?? property.defaultValue,
       'fontSize' => node.style.fontSize ?? property.defaultValue,
       'lineHeight' => node.style.lineHeight ?? property.defaultValue,
+      'letterSpacing' => node.style.letterSpacing ?? property.defaultValue,
       'fontFamily' => node.style.fontFamily ?? property.defaultValue,
       'padding' => node.style.padding?.top ?? property.defaultValue,
       'margin' => node.style.margin?.top ?? property.defaultValue,
-      _ => property.defaultValue,
+      _ => node.style.extra?[property.key] ?? property.defaultValue,
     };
   }
 }
@@ -106,6 +110,7 @@ class _PropertyField extends ConsumerWidget {
     required this.blockId,
     required this.property,
     required this.value,
+    super.key,
   });
 
   final String pageId;
@@ -215,26 +220,36 @@ class _PropertyText extends StatefulWidget {
 
 class _PropertyTextState extends State<_PropertyText> {
   late final TextEditingController _controller;
+  late final FocusNode _focusNode;
 
   @override
   void initState() {
     super.initState();
     _controller = TextEditingController(text: widget.value);
+    _focusNode = FocusNode();
   }
 
   @override
   void didUpdateWidget(covariant _PropertyText oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.value != widget.value && !_controller.selection.isValid) {
+    // Sync controller when external value changes (e.g. Undo/Redo or JSON import),
+    // while avoiding cursor jumps during normal user typing where _controller.text == widget.value.
+    if (widget.value != _controller.text &&
+        (!_focusNode.hasFocus || oldWidget.value != widget.value)) {
+      final prevOffset = _controller.selection.isValid
+          ? _controller.selection.baseOffset
+          : widget.value.length;
+      final clampedOffset = prevOffset.clamp(0, widget.value.length);
       _controller.value = TextEditingValue(
         text: widget.value,
-        selection: TextSelection.collapsed(offset: widget.value.length),
+        selection: TextSelection.collapsed(offset: clampedOffset),
       );
     }
   }
 
   @override
   void dispose() {
+    _focusNode.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -242,6 +257,7 @@ class _PropertyTextState extends State<_PropertyText> {
   @override
   Widget build(BuildContext context) => TextField(
     controller: _controller,
+    focusNode: _focusNode,
     maxLines: widget.maxLines,
     onChanged: widget.onChanged,
     decoration: const InputDecoration(isDense: true),

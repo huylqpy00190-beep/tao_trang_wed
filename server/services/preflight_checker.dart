@@ -246,15 +246,38 @@ abstract final class PreflightChecker {
         ),
       );
     } else {
-      checks.add(
-        PreflightCheckItem(
-          id: 'site_slug_valid',
-          category: 'slug_check',
-          title: 'Subdomain / Slug Website',
-          severity: 'passed',
-          message: 'Định danh website "$siteSlug" hợp lệ cho URL công khai.',
-        ),
+      final slugCollision = await db.execute(
+        Sql.named('''
+          SELECT 1 FROM sites
+          WHERE lower(slug) = @slug
+            AND id <> @site
+            AND status = 'published'
+          LIMIT 1
+        '''),
+        parameters: {'slug': siteSlug.toLowerCase(), 'site': site},
       );
+      if (slugCollision.isNotEmpty) {
+        checks.add(
+          PreflightCheckItem(
+            id: 'site_slug_conflict',
+            category: 'slug_check',
+            title: 'Subdomain / Slug Website',
+            severity: 'error',
+            message:
+                'Subdomain "$siteSlug" đang được sử dụng bởi một website đã xuất bản khác. Vui lòng đổi Subdomain trong mục Tên miền trước khi Publish.',
+          ),
+        );
+      } else {
+        checks.add(
+          PreflightCheckItem(
+            id: 'site_slug_valid',
+            category: 'slug_check',
+            title: 'Subdomain / Slug Website',
+            severity: 'passed',
+            message: 'Định danh website "$siteSlug" hợp lệ cho URL công khai.',
+          ),
+        );
+      }
     }
 
     final seenSlugs = <String, String>{};

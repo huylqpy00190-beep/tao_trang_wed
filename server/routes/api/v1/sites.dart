@@ -8,6 +8,10 @@ import 'package:uuid/uuid.dart';
 import '../../../core/auth.dart';
 import '../../../core/http.dart';
 
+class _GlobalSlugConflict implements Exception {
+  const _GlobalSlugConflict();
+}
+
 Future<Response> onRequest(RequestContext context) async {
   final error = await requireAuth(context);
   if (error != null) return error;
@@ -76,7 +80,7 @@ Future<Response> onRequest(RequestContext context) async {
   }
   final body = await readJson(context);
   final name = stringValue(body?['name']);
-  final slug = stringValue(body?['slug']);
+  final slug = stringValue(body?['slug'])?.toLowerCase();
   if (name == null || slug == null || !_validSlug(slug)) {
     return errorResponse(
       'invalid_input',
@@ -90,6 +94,22 @@ Future<Response> onRequest(RequestContext context) async {
   final tenant = UuidValue.fromString(tenantId);
   try {
     await db.runTx((tx) async {
+      await tx.execute(
+        Sql.named('SELECT pg_advisory_xact_lock(hashtext(@slug))'),
+        parameters: {'slug': 'site_slug:$slug'},
+      );
+      final taken = await tx.execute(
+        Sql.named('''
+          SELECT 1 FROM sites
+          WHERE lower(slug) = @slug AND status <> 'archived'
+          LIMIT 1
+        '''),
+        parameters: {'slug': slug},
+      );
+      if (taken.isNotEmpty) {
+        throw const _GlobalSlugConflict();
+      }
+
       await tx.execute(
         Sql.named(
           "INSERT INTO sites(id,tenant_id,name,slug,status,environment) VALUES(@id,@tenant,@name,@slug,'draft','production')",
@@ -141,6 +161,12 @@ Future<Response> onRequest(RequestContext context) async {
         },
       );
     });
+  } on _GlobalSlugConflict {
+    return errorResponse(
+      'slug_conflict',
+      'Subdomain/Slug "$slug" đã được sử dụng trên hệ thống. Vui lòng chọn slug khác.',
+      409,
+    );
   } on Object {
     return errorResponse(
       'site_create_failed',

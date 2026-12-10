@@ -34,6 +34,13 @@ Future<Response> onRequest(RequestContext context) async {
   final params = context.request.uri.queryParameters;
 
   if (context.request.method == HttpMethod.get) {
+    if (!hasPermission(context, 'booking.manage')) {
+      return errorResponse(
+        'forbidden',
+        'booking.manage permission required',
+        403,
+      );
+    }
     final site = await SiteResolver.resolve(
       db,
       tenantId: tenantId,
@@ -144,6 +151,14 @@ Future<Response> onRequest(RequestContext context) async {
   if (context.request.method != HttpMethod.post) {
     return errorResponse('method_not_allowed', 'GET or POST required', 405);
   }
+  if (!hasPermission(context, 'booking.manage') &&
+      !hasPermission(context, 'site.manage')) {
+    return errorResponse(
+      'forbidden',
+      'booking.manage permission required',
+      403,
+    );
+  }
 
   final body = await readJson(context);
   final site = await SiteResolver.resolve(
@@ -184,6 +199,16 @@ Future<Response> onRequest(RequestContext context) async {
     );
   }
 
+  final windowError = BookingConfigHelper.validateBookingWindow(
+    config: config,
+    startsAtUtc: parsedStart,
+    endsAtUtc: parsedEnd,
+    enforceFuture: true,
+  );
+  if (windowError != null) {
+    return errorResponse('invalid_booking_window', windowError, 400);
+  }
+
   final customerMap = SiteResolver.decodeMap(body?['customer']);
   final fullName =
       stringValue(customerMap['fullName']) ??
@@ -206,6 +231,16 @@ Future<Response> onRequest(RequestContext context) async {
 
   try {
     await db.runTx((tx) async {
+      // Lock parent site row so empty-slot concurrent inserts are strictly serialized
+      await tx.execute(
+        Sql.named('''
+          SELECT id FROM sites
+          WHERE tenant_id = @tenant AND id = @site
+          FOR UPDATE
+        '''),
+        parameters: {'tenant': tenant, 'site': site.uuid},
+      );
+
       final overlapping = await tx.execute(
         Sql.named('''
           SELECT id::text

@@ -76,30 +76,42 @@ Future<Response> onRequest(RequestContext context, String siteId) async {
       );
     }
 
-    final conflict = await db.execute(
-      Sql.named('''
-        SELECT 1 FROM sites
-        WHERE lower(slug) = @slug AND id <> @site
-        LIMIT 1
-      '''),
-      parameters: {'slug': nextSlug, 'site': site},
-    );
-    if (conflict.isNotEmpty) {
+    var slugTaken = false;
+    await db.runTx((tx) async {
+      await tx.execute(
+        Sql.named('SELECT pg_advisory_xact_lock(hashtext(@slug))'),
+        parameters: {'slug': 'site_slug:$nextSlug'},
+      );
+      final conflict = await tx.execute(
+        Sql.named('''
+          SELECT 1 FROM sites
+          WHERE lower(slug) = @slug AND id <> @site AND status <> 'archived'
+          LIMIT 1
+        '''),
+        parameters: {'slug': nextSlug, 'site': site},
+      );
+      if (conflict.isNotEmpty) {
+        slugTaken = true;
+        return;
+      }
+
+      await tx.execute(
+        Sql.named('''
+          UPDATE sites
+          SET slug = @slug, updated_at = now()
+          WHERE id = @site AND tenant_id = @tenant
+        '''),
+        parameters: {'slug': nextSlug, 'site': site, 'tenant': tenant},
+      );
+    });
+
+    if (slugTaken) {
       return errorResponse(
         'slug_conflict',
         'Subdomain "$nextSlug.$baseDomain" đã được sử dụng bởi một website khác.',
         409,
       );
     }
-
-    await db.execute(
-      Sql.named('''
-        UPDATE sites
-        SET slug = @slug, updated_at = now()
-        WHERE id = @site AND tenant_id = @tenant
-      '''),
-      parameters: {'slug': nextSlug, 'site': site, 'tenant': tenant},
-    );
 
     return _buildDomainsPayload(
       db,

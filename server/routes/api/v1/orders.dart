@@ -38,6 +38,13 @@ Future<Response> onRequest(RequestContext context) async {
   final params = context.request.uri.queryParameters;
 
   if (context.request.method == HttpMethod.get) {
+    if (!hasPermission(context, 'commerce.manage')) {
+      return errorResponse(
+        'forbidden',
+        'commerce.manage permission required',
+        403,
+      );
+    }
     final site = await SiteResolver.resolve(
       db,
       tenantId: tenantId,

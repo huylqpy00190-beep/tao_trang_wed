@@ -165,6 +165,16 @@ Future<Response> onRequest(RequestContext context, String siteSlug) async {
     );
   }
 
+  final windowError = BookingConfigHelper.validateBookingWindow(
+    config: config,
+    startsAtUtc: parsedStart,
+    endsAtUtc: parsedEnd,
+    enforceFuture: true,
+  );
+  if (windowError != null) {
+    return errorResponse('invalid_booking_window', windowError, 400);
+  }
+
   final customerMap = SiteResolver.decodeMap(body?['customer']);
   final fullName =
       stringValue(customerMap['fullName']) ??
@@ -197,6 +207,16 @@ Future<Response> onRequest(RequestContext context, String siteSlug) async {
 
   try {
     await db.runTx((tx) async {
+      // Lock parent site row to serialize concurrent bookings even when slot has 0 existing rows
+      await tx.execute(
+        Sql.named('''
+          SELECT id FROM sites
+          WHERE tenant_id = @tenant AND id = @site
+          FOR UPDATE
+        '''),
+        parameters: {'tenant': site.tenantUuid, 'site': site.siteUuid},
+      );
+
       final overlapping = await tx.execute(
         Sql.named('''
           SELECT id::text

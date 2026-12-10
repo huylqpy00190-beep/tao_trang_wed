@@ -12,6 +12,15 @@ Future<Response> onRequest(RequestContext context) async {
   if (context.request.method != HttpMethod.get) {
     return errorResponse('method_not_allowed', 'GET required', 405);
   }
+  if (!hasPermission(context, 'commerce.manage') &&
+      !hasPermission(context, 'booking.manage') &&
+      !hasPermission(context, 'analytics.read')) {
+    return errorResponse(
+      'forbidden',
+      'analytics.read, commerce.manage or booking.manage permission required',
+      403,
+    );
+  }
 
   final tenantId = authClaims(context)!['tid'] as String;
   final tenant = UuidValue.fromString(tenantId);

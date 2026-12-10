@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -15,6 +16,11 @@ final draftSaveStatusProvider = StateProvider.family<DraftSaveStatus, String>(
   (ref, pageId) => DraftSaveStatus.saved,
 );
 
+final undoRedoStateProvider =
+    StateProvider.family<({bool canUndo, bool canRedo}), String>(
+      (ref, pageId) => (canUndo: false, canRedo: false),
+    );
+
 final selectedBlockProvider = StateProvider.family<String?, String>(
   (ref, pageId) => null,
 );
@@ -22,6 +28,10 @@ final selectedBlockProvider = StateProvider.family<String?, String>(
 final selectedSectionProvider = StateProvider.family<String?, String>(
   (ref, pageId) => null,
 );
+
+/// Provides the `siteId` of the page currently being edited or previewed in Studio,
+/// so interactive blocks (Shop, Pricing, Booking) query the exact active website.
+final currentStudioSiteIdProvider = Provider<String?>((ref) => null);
 
 final pageEditorProvider =
     AsyncNotifierProvider.family<PageEditorController, PageModel, String>(
@@ -36,6 +46,42 @@ final blockProvider =
         ).select((value) => _findBlock(value.valueOrNull, key.blockId)),
       ),
     );
+
+final visibleSectionIdsProvider = Provider.family<List<String>, String>((
+  ref,
+  pageId,
+) {
+  final joined = ref.watch(
+    pageEditorProvider(pageId).select((value) {
+      final sections = value.valueOrNull?.sections ?? const <SectionModel>[];
+      return sections
+          .where((s) => s.visible)
+          .map((s) => s.id)
+          .join('|~|');
+    }),
+  );
+  return joined.isEmpty ? const <String>[] : joined.split('|~|');
+});
+
+final sectionBlockOrderProvider =
+    Provider.family<List<String>, ({String pageId, String sectionId})>((
+      ref,
+      key,
+    ) {
+      final joined = ref.watch(
+        pageEditorProvider(key.pageId).select((value) {
+          final sections =
+              value.valueOrNull?.sections ?? const <SectionModel>[];
+          for (final section in sections) {
+            if (section.id == key.sectionId) {
+              return section.children.map((n) => n.id).join('|~|');
+            }
+          }
+          return '';
+        }),
+      );
+      return joined.isEmpty ? const <String>[] : joined.split('|~|');
+    });
 
 final blockOrderProvider = Provider.family<List<String>, String>((ref, pageId) {
   final selectedSection = ref.watch(selectedSectionProvider(pageId));
@@ -57,6 +103,10 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
   String get pageId => arg;
 
   Timer? _debounce;
+  Future<void>? _inFlightSave;
+  bool _queuedSave = false;
+  bool _disposed = false;
+
   final List<PageModel> _undo = [];
   final List<PageModel> _redo = [];
   int _version = 1;
@@ -69,10 +119,27 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
 
   @override
   Future<PageModel> build(String pageId) async {
-    ref.onDispose(() => _debounce?.cancel());
+    _disposed = false;
+    ref.onDispose(() {
+      _disposed = true;
+      _debounce?.cancel();
+    });
     final page = await _load(pageId);
     _version = page.versionNumber;
+    _syncHistoryFlags();
     return page.document;
+  }
+
+  void _syncHistoryFlags() {
+    if (_disposed) return;
+    Future.microtask(() {
+      if (_disposed) return;
+      final next = (canUndo: _undo.isNotEmpty, canRedo: _redo.isNotEmpty);
+      final notifier = ref.read(undoRedoStateProvider(pageId).notifier);
+      if (notifier.state != next) {
+        notifier.state = next;
+      }
+    });
   }
 
   Future<({PageModel document, int versionNumber})> _load(String pageId) async {
@@ -95,8 +162,11 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
     final loaded = await _load(pageId);
     _version = loaded.versionNumber;
     state = AsyncData(loaded.document);
-    ref.read(draftSaveStatusProvider(pageId).notifier).state =
-        DraftSaveStatus.saved;
+    if (!_disposed) {
+      ref.read(draftSaveStatusProvider(pageId).notifier).state =
+          DraftSaveStatus.saved;
+    }
+    _syncHistoryFlags();
   }
 
   void addSection() {
@@ -121,7 +191,7 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
     );
   }
 
-  void addBlock(String type, {int? index}) {
+  void addBlock(String type, {int? index, String? sectionId}) {
     final definition = _definition(type);
     if (definition == null) return;
     final page = state.valueOrNull;
@@ -132,7 +202,8 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
       final sections = current.sections.isEmpty
           ? <SectionModel>[SectionModel(id: const Uuid().v4())]
           : current.sections.toList();
-      final requestedSection = ref.read(selectedSectionProvider(pageId));
+      final requestedSection =
+          sectionId ?? ref.read(selectedSectionProvider(pageId));
       final sectionIndex = sections.indexWhere(
         (section) => section.id == requestedSection && section.visible,
       );
@@ -181,7 +252,7 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
     return node.copyWith(style: next);
   });
 
-  void moveBlock(String id, int targetIndex) {
+  void moveBlock(String id, int targetIndex, {String? targetSectionId}) {
     final page = state.valueOrNull;
     if (page == null || page.sections.isEmpty) return;
     _commit(page, (current) {
@@ -190,18 +261,41 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
         (section) => section.children.any((node) => node.id == id),
       );
       if (sourceSection < 0) return current;
-      final nodes = sections[sourceSection].children.toList();
-      final sourceIndex = nodes.indexWhere((node) => node.id == id);
-      if (sourceIndex < 0) return current;
-      final node = nodes.removeAt(sourceIndex);
-      final adjustedIndex = sourceIndex < targetIndex
-          ? targetIndex - 1
-          : targetIndex;
-      final target = adjustedIndex.clamp(0, nodes.length);
-      nodes.insert(target, node);
-      sections[sourceSection] = sections[sourceSection].copyWith(
-        children: nodes,
-      );
+      final destSection = targetSectionId == null
+          ? sourceSection
+          : sections.indexWhere((s) => s.id == targetSectionId);
+      final effectiveDest = destSection < 0 ? sourceSection : destSection;
+
+      if (effectiveDest == sourceSection) {
+        final nodes = sections[sourceSection].children.toList();
+        final sourceIndex = nodes.indexWhere((node) => node.id == id);
+        if (sourceIndex < 0) return current;
+        final node = nodes.removeAt(sourceIndex);
+        final adjustedIndex = sourceIndex < targetIndex
+            ? targetIndex - 1
+            : targetIndex;
+        final target = adjustedIndex.clamp(0, nodes.length);
+        nodes.insert(target, node);
+        sections[sourceSection] = sections[sourceSection].copyWith(
+          children: nodes,
+        );
+      } else {
+        final sourceNodes = sections[sourceSection].children.toList();
+        final sourceIndex = sourceNodes.indexWhere((node) => node.id == id);
+        if (sourceIndex < 0) return current;
+        final node = sourceNodes.removeAt(sourceIndex);
+        final destNodes = sections[effectiveDest].children.toList();
+        final target = targetIndex.clamp(0, destNodes.length);
+        destNodes.insert(target, node);
+        sections[sourceSection] = sections[sourceSection].copyWith(
+          children: sourceNodes,
+        );
+        sections[effectiveDest] = sections[effectiveDest].copyWith(
+          children: destNodes,
+        );
+        ref.read(selectedSectionProvider(pageId).notifier).state =
+            sections[effectiveDest].id;
+      }
       return current.copyWith(sections: sections);
     });
   }
@@ -258,6 +352,7 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
     if (current == null || _undo.isEmpty) return;
     _redo.add(current);
     state = AsyncData(_undo.removeLast());
+    _syncHistoryFlags();
     _scheduleSave();
   }
 
@@ -266,31 +361,104 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
     if (current == null || _redo.isEmpty) return;
     _undo.add(current);
     state = AsyncData(_redo.removeLast());
+    _syncHistoryFlags();
     _scheduleSave();
   }
 
+  /// Single-flight serialized save preventing concurrent PUT 409 races.
   Future<void> saveNow() async {
     _debounce?.cancel();
-    final document = state.valueOrNull;
-    if (document == null) return;
-    ref.read(draftSaveStatusProvider(pageId).notifier).state =
-        DraftSaveStatus.saving;
-    try {
-      final response = await ref
-          .read(apiClientProvider)
-          .dio
-          .put<Map<String, dynamic>>(
-            '/pages/$pageId',
-            data: {'document': document.toJson(), 'expectedVersion': _version},
-          );
-      _version = response.data?['versionNumber'] as int? ?? _version + 1;
-      ref.read(draftSaveStatusProvider(pageId).notifier).state =
-          DraftSaveStatus.saved;
-      if (state.valueOrNull != document) _scheduleSave();
-    } catch (_) {
-      ref.read(draftSaveStatusProvider(pageId).notifier).state =
-          DraftSaveStatus.error;
+    if (_inFlightSave != null) {
+      _queuedSave = true;
+      await _inFlightSave;
+      return;
     }
+
+    final runner = _performSaveLoop();
+    _inFlightSave = runner;
+    try {
+      await runner;
+    } finally {
+      if (identical(_inFlightSave, runner)) {
+        _inFlightSave = null;
+      }
+    }
+  }
+
+  Future<void> _performSaveLoop() async {
+    do {
+      _queuedSave = false;
+      final document = state.valueOrNull;
+      if (document == null || _disposed) return;
+
+      ref.read(draftSaveStatusProvider(pageId).notifier).state =
+          DraftSaveStatus.saving;
+
+      try {
+        final response = await ref
+            .read(apiClientProvider)
+            .dio
+            .put<Map<String, dynamic>>(
+              '/pages/$pageId',
+              data: {
+                'document': document.toJson(),
+                'expectedVersion': _version,
+              },
+            );
+        _version = response.data?['versionNumber'] as int? ?? _version + 1;
+        if (state.valueOrNull != document) {
+          _queuedSave = true;
+        } else if (!_disposed) {
+          ref.read(draftSaveStatusProvider(pageId).notifier).state =
+              DraftSaveStatus.saved;
+        }
+      } on DioException catch (err) {
+        if (err.response?.statusCode == 409) {
+          final data = err.response?.data;
+          final latest = data is Map ? data['latestVersion'] : null;
+          if (latest is int && latest > 0 && latest != _version) {
+            // Retry once against latest draft version if local counter drifted
+            _version = latest;
+            try {
+              final latestDoc = state.valueOrNull ?? document;
+              final retryRes = await ref
+                  .read(apiClientProvider)
+                  .dio
+                  .put<Map<String, dynamic>>(
+                    '/pages/$pageId',
+                    data: {
+                      'document': latestDoc.toJson(),
+                      'expectedVersion': _version,
+                    },
+                  );
+              _version =
+                  retryRes.data?['versionNumber'] as int? ?? _version + 1;
+              if (!_disposed) {
+                ref.read(draftSaveStatusProvider(pageId).notifier).state =
+                    DraftSaveStatus.saved;
+              }
+              if (state.valueOrNull != latestDoc) {
+                _queuedSave = true;
+              }
+              continue;
+            } on Object {
+              // Fall through to error status
+            }
+          }
+        }
+        if (!_disposed) {
+          ref.read(draftSaveStatusProvider(pageId).notifier).state =
+              DraftSaveStatus.error;
+        }
+        return;
+      } on Object {
+        if (!_disposed) {
+          ref.read(draftSaveStatusProvider(pageId).notifier).state =
+              DraftSaveStatus.error;
+        }
+        return;
+      }
+    } while (_queuedSave && !_disposed);
   }
 
   Future<Map<String, dynamic>> createNamedVersion({
@@ -298,6 +466,9 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
     String note = '',
   }) async {
     _debounce?.cancel();
+    if (_inFlightSave != null) {
+      await _inFlightSave;
+    }
     final document = state.valueOrNull;
     if (document == null) {
       throw StateError('Trang chưa sẵn sàng để tạo phiên bản.');
@@ -317,20 +488,28 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
             },
           );
       _version = response.data?['versionNumber'] as int? ?? _version + 1;
-      ref.read(draftSaveStatusProvider(pageId).notifier).state =
-          DraftSaveStatus.saved;
+      if (!_disposed) {
+        ref.read(draftSaveStatusProvider(pageId).notifier).state =
+            DraftSaveStatus.saved;
+      }
       final rawVersion = response.data?['version'];
       return rawVersion is Map
           ? Map<String, dynamic>.from(rawVersion)
           : const <String, dynamic>{};
     } catch (_) {
-      ref.read(draftSaveStatusProvider(pageId).notifier).state =
-          DraftSaveStatus.error;
+      if (!_disposed) {
+        ref.read(draftSaveStatusProvider(pageId).notifier).state =
+            DraftSaveStatus.error;
+      }
       rethrow;
     }
   }
 
   Future<void> restoreVersion(String versionId) async {
+    _debounce?.cancel();
+    if (_inFlightSave != null) {
+      await _inFlightSave;
+    }
     final current = state.valueOrNull;
     if (current != null) _push(_undo, current);
     ref.read(draftSaveStatusProvider(pageId).notifier).state =
@@ -347,11 +526,16 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
       final loaded = await _load(pageId);
       state = AsyncData(loaded.document);
       _version = loaded.versionNumber;
-      ref.read(draftSaveStatusProvider(pageId).notifier).state =
-          DraftSaveStatus.saved;
+      _syncHistoryFlags();
+      if (!_disposed) {
+        ref.read(draftSaveStatusProvider(pageId).notifier).state =
+            DraftSaveStatus.saved;
+      }
     } catch (_) {
-      ref.read(draftSaveStatusProvider(pageId).notifier).state =
-          DraftSaveStatus.error;
+      if (!_disposed) {
+        ref.read(draftSaveStatusProvider(pageId).notifier).state =
+            DraftSaveStatus.error;
+      }
       rethrow;
     }
   }
@@ -401,10 +585,12 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
     _push(_undo, previous);
     _redo.clear();
     state = AsyncData(next);
+    _syncHistoryFlags();
     _scheduleSave();
   }
 
   void _scheduleSave() {
+    if (_disposed) return;
     ref.read(draftSaveStatusProvider(pageId).notifier).state =
         DraftSaveStatus.unsaved;
     _debounce?.cancel();

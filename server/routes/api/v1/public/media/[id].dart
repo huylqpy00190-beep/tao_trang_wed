@@ -20,7 +20,7 @@ Future<Response> onRequest(RequestContext context, String id) async {
   final db = context.read<Connection>();
   final rows = await db.execute(
     Sql.named('''
-      SELECT ma.mime_type, ma.byte_size, ma.object_key
+      SELECT ma.mime_type, ma.size_bytes, ma.object_key, ma.name
       FROM media_assets ma
       WHERE ma.id = @id
         AND ma.status = 'ready'
@@ -28,7 +28,7 @@ Future<Response> onRequest(RequestContext context, String id) async {
           SELECT 1 FROM sites s
           WHERE s.tenant_id = ma.tenant_id
             AND (ma.site_id IS NULL OR s.id = ma.site_id)
-            AND s.status <> 'archived'
+            AND s.status = 'published'
         )
       LIMIT 1
     '''),
@@ -40,9 +40,9 @@ Future<Response> onRequest(RequestContext context, String id) async {
   }
 
   final asset = rows.first.toColumnMap();
-  final mime =
-      asset['mime_type']?.toString() ?? 'application/octet-stream';
+  final mime = asset['mime_type']?.toString() ?? 'application/octet-stream';
   final objectKey = asset['object_key']?.toString() ?? '';
+  final name = asset['name']?.toString();
 
   late final List<int> bytes;
   try {
@@ -51,8 +51,14 @@ Future<Response> onRequest(RequestContext context, String id) async {
     return errorResponse('not_found', 'Tệp media không tồn tại trên đĩa.', 404);
   }
 
+  final baseHeaders = MediaStorage.safeServeHeaders(
+    mime: mime,
+    cacheControl: 'public, max-age=86400',
+    filename: name,
+  );
+
   final range = context.request.headers['range'];
-  if (range != null && range.startsWith('bytes=')) {
+  if (range != null && range.startsWith('bytes=') && bytes.isNotEmpty) {
     final parts = range.substring(6).split('-');
     final start = int.tryParse(parts.first) ?? 0;
     final requestedEnd = parts.length > 1 && parts[1].isNotEmpty
@@ -65,11 +71,10 @@ Future<Response> onRequest(RequestContext context, String id) async {
         statusCode: 206,
         body: slice,
         headers: {
-          'content-type': mime,
+          ...baseHeaders,
           'accept-ranges': 'bytes',
           'content-range': 'bytes $start-$end/${bytes.length}',
           'content-length': '${slice.length}',
-          'cache-control': 'public, max-age=86400',
         },
       );
     }
@@ -78,10 +83,9 @@ Future<Response> onRequest(RequestContext context, String id) async {
   return Response.bytes(
     body: bytes,
     headers: {
-      'content-type': mime,
+      ...baseHeaders,
       'accept-ranges': 'bytes',
       'content-length': '${bytes.length}',
-      'cache-control': 'public, max-age=86400',
     },
   );
 }
