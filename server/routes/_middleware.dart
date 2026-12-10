@@ -11,21 +11,34 @@ Handler middleware(Handler handler) {
     final origin = context.request.headers['origin'];
     final configured = Platform.environment['CORS_ALLOWED_ORIGINS'];
     final localUri = origin == null ? null : Uri.tryParse(origin);
+    final isPublicApi =
+        context.request.uri.path.startsWith('/api/v1/public/');
     final localDevelopmentOrigin = configured == null &&
         localUri != null &&
-        (localUri.host == 'localhost' || localUri.host == '127.0.0.1');
-    final allowed = localDevelopmentOrigin ||
-        (configured ?? '')
-            .split(',')
-            .map((value) => value.trim())
-            .contains(origin);
+        (localUri.host == 'localhost' ||
+            localUri.host == '127.0.0.1' ||
+            localUri.host.endsWith('.localhost'));
+    final configuredList = (configured ?? '')
+        .split(',')
+        .map((value) => value.trim())
+        .where((value) => value.isNotEmpty)
+        .toSet();
+    final allowed = isPublicApi ||
+        localDevelopmentOrigin ||
+        configuredList.contains('*') ||
+        (origin != null && configuredList.contains(origin));
+
     final corsHeaders = <String, Object>{
-      if (allowed && origin != null) 'access-control-allow-origin': origin,
+      if (allowed && origin != null)
+        'access-control-allow-origin': origin
+      else if (isPublicApi)
+        'access-control-allow-origin': '*',
       if (allowed) 'vary': 'Origin',
       if (allowed)
         'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS',
       if (allowed)
-        'access-control-allow-headers': 'Authorization, Content-Type, Range',
+        'access-control-allow-headers':
+            'Authorization, Content-Type, Range, X-Site-Host',
       if (allowed)
         'access-control-expose-headers':
             'Content-Length, Content-Range, Accept-Ranges',

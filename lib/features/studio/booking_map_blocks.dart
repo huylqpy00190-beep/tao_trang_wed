@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/auth/auth_provider.dart';
 import '../../core/models/block_node.dart';
 import '../../core/models/block_style.dart';
+import '../../core/network/api_client.dart';
 import '../../features/business_profile/profile_provider.dart';
 import '../../shared/widgets/app_components.dart';
+import '../business_modules/business_models.dart';
+import '../business_modules/business_providers.dart';
 import 'block_types.dart';
 import 'responsive_block.dart';
 
@@ -417,52 +421,53 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _phone = TextEditingController();
-  final _service = TextEditingController();
   final _note = TextEditingController();
-  DateTime? _appointment;
+
+  late DateTime _selectedDate;
+  String _selectedService = '';
+  BookingSlotItem? _selectedSlot;
   bool _submitting = false;
   String? _error;
   bool _sent = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final now = DateTime.now();
+    _selectedDate = DateTime(now.year, now.month, now.day);
+  }
 
   @override
   void dispose() {
     _name.dispose();
     _email.dispose();
     _phone.dispose();
-    _service.dispose();
     _note.dispose();
     super.dispose();
   }
 
-  Future<void> _chooseDateTime() async {
+  String get _dateYmd => DateFormat('yyyy-MM-dd').format(_selectedDate);
+
+  Future<void> _chooseDate() async {
     final now = DateTime.now();
     final date = await showDatePicker(
       context: context,
-      firstDate: now,
+      firstDate: DateTime(now.year, now.month, now.day),
       lastDate: DateTime(now.year + 2),
-      initialDate: _appointment ?? now,
+      initialDate: _selectedDate,
     );
     if (!mounted || date == null) return;
-    final time = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(_appointment ?? now),
-    );
-    if (!mounted || time == null) return;
     setState(() {
-      _appointment = DateTime(
-        date.year,
-        date.month,
-        date.day,
-        time.hour,
-        time.minute,
-      );
+      _selectedDate = DateTime(date.year, date.month, date.day);
+      _selectedSlot = null;
     });
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit(String serviceName) async {
     if (!_formKey.currentState!.validate()) return;
-    if (_appointment == null) {
-      setState(() => _error = 'Chọn ngày và giờ đặt lịch.');
+    final slot = _selectedSlot;
+    if (slot == null) {
+      setState(() => _error = 'Vui lòng chọn một khung giờ còn trống.');
       return;
     }
     setState(() {
@@ -472,24 +477,22 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
     });
     try {
       await ref
-          .read(apiClientProvider)
-          .dio
-          .post(
-            '/bookings',
-            data: {
-              'serviceName': _service.text.trim(),
-              'startsAt': _appointment!.toUtc().toIso8601String(),
-              'customer': {
-                'fullName': _name.text.trim(),
-                'email': _email.text.trim(),
-                'phone': _phone.text.trim(),
-              },
-              'notes': _note.text.trim(),
-            },
+          .read(businessActionsProvider)
+          .createBooking(
+            serviceName: serviceName,
+            startsAtIso: slot.startsAt,
+            endsAtIso: slot.endsAt,
+            fullName: _name.text.trim(),
+            email: _email.text.trim(),
+            phone: _phone.text.trim(),
+            notes: _note.text.trim(),
           );
       if (mounted) setState(() => _sent = true);
     } catch (error) {
-      if (mounted) setState(() => _error = error.toString());
+      if (mounted) {
+        setState(() => _error = apiErrorMessage(error));
+        ref.invalidate(bookingAvailabilityProvider);
+      }
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -501,50 +504,130 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
       return EmptyStateView(
         title:
             widget.node.props['successMessage']?.toString() ??
-            'Đã gửi yêu cầu.',
+            'Đã gửi yêu cầu đặt lịch.',
         icon: Icons.check_circle_outline,
+        action: TextButton(
+          onPressed: () => setState(() {
+            _sent = false;
+            _selectedSlot = null;
+          }),
+          child: const Text('Đặt lịch khác'),
+        ),
       );
     }
+
+    final configAsync = ref.watch(bookingConfigProvider);
+    final services = configAsync.valueOrNull?.services ?? const [];
+    final effectiveService =
+        _selectedService.isNotEmpty &&
+            services.any((s) => s.name == _selectedService)
+        ? _selectedService
+        : (services.isNotEmpty ? services.first.name : 'Tư vấn');
+
+    final slotsAsync = ref.watch(
+      bookingAvailabilityProvider((
+        date: _dateYmd,
+        serviceName: effectiveService,
+      )),
+    );
+
     return Form(
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (services.isNotEmpty)
+            DropdownButtonFormField<String>(
+              initialValue: effectiveService,
+              decoration: const InputDecoration(
+                labelText: 'Dịch vụ / Loại bàn',
+              ),
+              items: services
+                  .map(
+                    (s) => DropdownMenuItem(
+                      value: s.name,
+                      child: Text('${s.name} (${s.durationMinutes} phút)'),
+                    ),
+                  )
+                  .toList(growable: false),
+              onChanged: (v) {
+                if (v != null) {
+                  setState(() {
+                    _selectedService = v;
+                    _selectedSlot = null;
+                  });
+                }
+              },
+            ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: _submitting ? null : _chooseDate,
+            icon: const Icon(Icons.calendar_month_outlined),
+            label: Text(
+              'Ngày hẹn: ${DateFormat('dd/MM/yyyy').format(_selectedDate)}',
+            ),
+          ),
+          const SizedBox(height: 10),
+          slotsAsync.when(
+            loading: () => const LinearProgressIndicator(),
+            error: (err, _) => Text(
+              apiErrorMessage(err),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+            data: (availability) {
+              if (!availability.isWorkingDay || availability.slots.isEmpty) {
+                return const Text(
+                  'Không còn khung giờ trống trong ngày này. Hãy chọn ngày khác.',
+                );
+              }
+              return Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: availability.slots
+                    .map((slot) {
+                      final selected =
+                          _selectedSlot?.startsAt == slot.startsAt;
+                      final tag = slot.isPast
+                          ? ' (Đã qua)'
+                          : (!slot.available ? ' (Kín)' : '');
+                      return ChoiceChip(
+                        label: Text('${slot.label}$tag'),
+                        selected: selected,
+                        onSelected: slot.available
+                            ? (_) => setState(() => _selectedSlot = slot)
+                            : null,
+                      );
+                    })
+                    .toList(growable: false),
+              );
+            },
+          ),
+          const SizedBox(height: 10),
           _RequiredTextField(controller: _name, label: 'Họ tên'),
+          const SizedBox(height: 8),
           _RequiredTextField(controller: _email, label: 'Email', email: true),
+          const SizedBox(height: 8),
           TextField(
             controller: _phone,
             keyboardType: TextInputType.phone,
             decoration: const InputDecoration(labelText: 'Số điện thoại'),
           ),
-          TextField(
-            controller: _service,
-            decoration: const InputDecoration(labelText: 'Dịch vụ cần đặt'),
-          ),
+          const SizedBox(height: 8),
           TextField(
             controller: _note,
-            maxLines: 3,
+            maxLines: 2,
             decoration: const InputDecoration(labelText: 'Ghi chú'),
           ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _submitting ? null : _chooseDateTime,
-            icon: const Icon(Icons.calendar_month_outlined),
-            label: Text(
-              _appointment == null
-                  ? 'Chọn ngày và giờ'
-                  : '${MaterialLocalizations.of(context).formatFullDate(_appointment!)} · '
-                        '${TimeOfDay.fromDateTime(_appointment!).format(context)}',
-            ),
-          ),
-          if (_error != null)
+          if (_error != null) ...[
+            const SizedBox(height: 8),
             Text(
               _error!,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
-          const SizedBox(height: 8),
+          ],
+          const SizedBox(height: 10),
           FilledButton(
-            onPressed: _submitting ? null : _submit,
+            onPressed: _submitting ? null : () => _submit(effectiveService),
             child: _submitting
                 ? const SizedBox(
                     width: 18,
@@ -553,7 +636,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
                   )
                 : Text(
                     widget.node.props['buttonLabel']?.toString() ??
-                        'Gửi yêu cầu',
+                        'Gửi yêu cầu đặt lịch',
                   ),
           ),
         ],
@@ -595,20 +678,24 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
       _error = null;
     });
     try {
+      final siteId = ref.read(activeBusinessSiteIdProvider);
       await ref
           .read(apiClientProvider)
           .dio
-          .post(
+          .post<Map<String, dynamic>>(
             '/contact-messages',
             data: {
+              if (siteId != null) 'siteId': siteId,
               'fullName': _name.text.trim(),
               'email': _email.text.trim(),
               'message': _message.text.trim(),
             },
           );
+      ref.invalidate(customersListProvider);
+      ref.invalidate(dashboardAnalyticsProvider);
       if (mounted) setState(() => _sent = true);
     } catch (error) {
-      if (mounted) setState(() => _error = error.toString());
+      if (mounted) setState(() => _error = apiErrorMessage(error));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -630,7 +717,9 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _RequiredTextField(controller: _name, label: 'Họ tên'),
+          const SizedBox(height: 8),
           _RequiredTextField(controller: _email, label: 'Email', email: true),
+          const SizedBox(height: 8),
           TextFormField(
             controller: _message,
             maxLines: 4,
@@ -696,7 +785,7 @@ class _ProfileError extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      Text('Không tải được hồ sơ: $error'),
+      Text('Không tải được hồ sơ: ${apiErrorMessage(error)}'),
       TextButton.icon(
         onPressed: onRetry,
         icon: const Icon(Icons.refresh),

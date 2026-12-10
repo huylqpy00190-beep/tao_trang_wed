@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/auth/auth_provider.dart';
 import '../../core/localization/generated/app_localizations.dart';
 import '../../core/theme/theme_provider.dart';
+import '../../features/business_modules/business_providers.dart';
 import '../../features/business_profile/profile_provider.dart';
 import '../../features/media/media_provider.dart';
 import '../../features/studio/site_settings_provider.dart';
@@ -24,18 +25,16 @@ class AppShell extends ConsumerWidget {
     final compact = width < 900;
     final profile = ref.watch(businessProfileProvider).valueOrNull;
     final industry = profile?['industry'] ?? 'business';
-    final items = _navigation(context, industry.toString());
-    final selected = location.contains('/media')
-        ? 4
-        : location.contains('/templates')
-        ? 3
-        : location.contains('/studio')
-        ? 2
-        : 0;
+    final pendingBookings =
+        ref.watch(pendingBookingsCountProvider).valueOrNull ?? 0;
+    final items = _navigation(context, industry.toString(), pendingBookings);
+    final selected = items.indexWhere((item) => location.startsWith(item.route));
+    final activeIndex = selected == -1 ? 0 : selected;
+
     return Scaffold(
       drawer: compact
           ? Drawer(
-              child: _Sidebar(items: items, selected: selected),
+              child: _Sidebar(items: items, selected: activeIndex),
             )
           : null,
       body: SafeArea(
@@ -43,8 +42,8 @@ class AppShell extends ConsumerWidget {
           children: [
             if (!compact)
               SizedBox(
-                width: 250,
-                child: _Sidebar(items: items, selected: selected),
+                width: 256,
+                child: _Sidebar(items: items, selected: activeIndex),
               ),
             Expanded(
               child: Column(
@@ -61,23 +60,43 @@ class AppShell extends ConsumerWidget {
     );
   }
 
-  List<_NavItem> _navigation(BuildContext context, String industry) {
+  List<_NavItem> _navigation(
+    BuildContext context,
+    String industry,
+    int pendingBookings,
+  ) {
     final strings = AppLocalizations.of(context)!;
     final offering = switch (industry) {
-      'restaurant' => 'Thực đơn & món ăn',
-      'beauty_salon' => 'Dịch vụ & lịch hẹn',
-      'market' => 'Sản phẩm & cửa hàng',
-      'pos_tech' => 'Thiết bị & giải pháp',
-      'design_coding' => 'Mẫu thiết kế',
-      _ => 'Sản phẩm & dịch vụ',
+      'restaurant' => 'Thực đơn & Đơn hàng',
+      'beauty_salon' => 'Gói dịch vụ & Đơn hàng',
+      'market' => 'Cửa hàng & Đơn hàng',
+      'pos_tech' => 'Thiết bị & Đơn hàng',
+      'design_coding' => 'Gói giải pháp & Đơn',
+      _ => 'Cửa hàng & Đơn hàng',
     };
     return [
+      const _NavItem(
+        'Dashboard & Khách hàng',
+        Icons.insights_outlined,
+        '/app/analytics',
+      ),
       _NavItem(
         strings.businessProfile,
         Icons.storefront_outlined,
         '/app/business',
       ),
-      _NavItem(offering, Icons.category_outlined, '/app/business'),
+      _NavItem(offering, Icons.shopping_bag_outlined, '/app/shop'),
+      _NavItem(
+        'Đặt bàn & Lịch hẹn',
+        Icons.event_available_outlined,
+        '/app/bookings',
+        badgeCount: pendingBookings,
+      ),
+      const _NavItem(
+        'Ưu đãi & Voucher',
+        Icons.local_offer_outlined,
+        '/app/vouchers',
+      ),
       const _NavItem(
         'Webbuilder Studio',
         Icons.design_services_outlined,
@@ -98,10 +117,11 @@ class AppShell extends ConsumerWidget {
 }
 
 class _NavItem {
-  const _NavItem(this.label, this.icon, this.route);
+  const _NavItem(this.label, this.icon, this.route, {this.badgeCount = 0});
   final String label;
   final IconData icon;
   final String route;
+  final int badgeCount;
 }
 
 class _Sidebar extends ConsumerWidget {
@@ -159,7 +179,7 @@ class _Sidebar extends ConsumerWidget {
               style: OutlinedButton.styleFrom(alignment: Alignment.centerLeft),
             ),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 18),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
@@ -167,10 +187,15 @@ class _Sidebar extends ConsumerWidget {
               style: Theme.of(context).textTheme.labelSmall,
             ),
           ),
-          const SizedBox(height: 8),
-          for (var i = 0; i < items.length; i++)
-            _SidebarItem(item: items[i], selected: i == selected),
-          const Spacer(),
+          const SizedBox(height: 6),
+          Expanded(
+            child: ListView.builder(
+              padding: EdgeInsets.zero,
+              itemCount: items.length,
+              itemBuilder: (context, i) =>
+                  _SidebarItem(item: items[i], selected: i == selected),
+            ),
+          ),
           const Divider(height: 1),
           Padding(
             padding: const EdgeInsets.all(14),
@@ -196,15 +221,27 @@ class _Sidebar extends ConsumerWidget {
       await ref
           .read(workspaceSwitcherProvider)
           .switchTo(selected['id'] as String);
+      ref.read(selectedBusinessSiteIdProvider.notifier).state = null;
       ref.invalidate(businessProfileProvider);
       ref.invalidate(mediaProvider);
       ref.invalidate(mediaFoldersProvider);
       ref.invalidate(sitesProvider);
       ref.invalidate(templatesProvider);
       ref.invalidate(workspacesProvider);
+      ref.invalidate(shopCategoriesProvider);
+      ref.invalidate(shopProductsProvider);
+      ref.invalidate(shopCartProvider);
+      ref.invalidate(shopOrdersProvider);
+      ref.invalidate(shopVouchersProvider);
+      ref.invalidate(bookingConfigProvider);
+      ref.invalidate(bookingsListProvider);
+      ref.invalidate(pendingBookingsCountProvider);
+      ref.invalidate(customersListProvider);
+      ref.invalidate(dashboardAnalyticsProvider);
     } catch (error) {
-      if (context.mounted)
+      if (context.mounted) {
         AppToast.show(context, error.toString(), error: true);
+      }
     }
   }
 }
@@ -259,10 +296,32 @@ class _SidebarItem extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
     child: ListTile(
+      dense: true,
       selected: selected,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      leading: Icon(item.icon),
-      title: Text(item.label),
+      leading: Badge(
+        isLabelVisible: item.badgeCount > 0,
+        label: Text('${item.badgeCount}'),
+        child: Icon(item.icon),
+      ),
+      title: Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      trailing: item.badgeCount > 0
+          ? Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              decoration: BoxDecoration(
+                color: Colors.redAccent,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                '${item.badgeCount}',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            )
+          : null,
       onTap: () => context.go(item.route),
     ),
   );
@@ -316,8 +375,9 @@ class _Topbar extends ConsumerWidget {
                 child: Icon(Icons.person_outline, size: 19),
               ),
               onSelected: (value) {
-                if (value == 'signout')
+                if (value == 'signout') {
                   ref.read(authProvider.notifier).signOut();
+                }
               },
               itemBuilder: (_) => const [
                 PopupMenuItem(value: 'signout', child: Text('Đăng xuất')),
@@ -336,7 +396,15 @@ class _Breadcrumb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = location.contains('media')
+    final label = location.contains('analytics')
+        ? 'Dashboard Analytics & Khách hàng'
+        : location.contains('shop')
+        ? 'Cửa hàng & Đơn hàng'
+        : location.contains('bookings')
+        ? 'Đặt bàn & Lịch hẹn'
+        : location.contains('vouchers')
+        ? 'Ưu đãi & Voucher'
+        : location.contains('media')
         ? 'Thư viện Media'
         : location.contains('templates')
         ? 'Kho mẫu giao diện'

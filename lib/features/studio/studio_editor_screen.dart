@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/auth/auth_provider.dart';
 import '../../core/models/template_model.dart';
 import '../../core/network/api_client.dart';
 import '../../shared/widgets/app_components.dart';
+import '../publish/domain_settings_dialog.dart';
+import '../publish/page_seo_dialog.dart';
+import '../publish/publish_preflight_dialog.dart';
+import '../publish/version_history_dialog.dart';
 import 'editor_provider.dart';
 import 'save_template_and_json_dialogs.dart';
 import 'site_settings_provider.dart';
@@ -71,22 +74,50 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
       if (!mounted ||
           ref.read(draftSaveStatusProvider(widget.pageId)) !=
               DraftSaveStatus.saved) {
-        if (mounted)
+        if (mounted) {
           AppToast.show(
             context,
             'Không thể lưu bản nháp. Hãy thử lại.',
             error: true,
           );
+        }
         return;
       }
     }
     if (mounted) context.go(location);
   }
 
-  Future<void> _showVersions() async {
+  Future<void> _showVersions(String pageTitle) async {
+    await showDialog<bool>(
+      context: context,
+      builder: (_) =>
+          VersionHistoryDialog(pageId: widget.pageId, pageTitle: pageTitle),
+    );
+  }
+
+  Future<void> _openPageSeo(String siteId) async {
     await showDialog<void>(
       context: context,
-      builder: (context) => _VersionsDialog(pageId: widget.pageId),
+      builder: (_) => PageSeoDialog(pageId: widget.pageId, siteId: siteId),
+    );
+  }
+
+  Future<void> _openDomainSettings(String siteId) async {
+    await showDialog<void>(
+      context: context,
+      builder: (_) => DomainSettingsDialog(siteId: siteId),
+    );
+  }
+
+  Future<void> _openPublishPreflight(String siteId) async {
+    await ref.read(pageEditorProvider(widget.pageId).notifier).saveNow();
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (_) => PublishPreflightDialog(
+        siteId: siteId,
+        activeEditorPageId: widget.pageId,
+      ),
     );
   }
 
@@ -111,8 +142,9 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
     );
   }
 
-  Future<void> _openSiteSettings(String siteId) =>
-      _navigateTo('/app/studio/site/$siteId/settings?returnPageId=${widget.pageId}');
+  Future<void> _openSiteSettings(String siteId) => _navigateTo(
+    '/app/studio/site/$siteId/settings?returnPageId=${widget.pageId}',
+  );
 
   Future<void> _openFullPreview() async {
     await ref.read(pageEditorProvider(widget.pageId).notifier).saveNow();
@@ -184,12 +216,13 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
             final siteSettings = ref
                 .watch(siteSettingsProvider(document.siteId))
                 .valueOrNull;
-            final leftPanelWidth =
-                (siteSettings?.layout.leftMenuWidth ?? 310.0)
-                    .clamp(240.0, 460.0);
+            final leftPanelWidth = (siteSettings?.layout.leftMenuWidth ?? 310.0)
+                .clamp(240.0, 460.0);
             final rightPanelWidth =
-                (siteSettings?.layout.rightMenuWidth ?? 310.0)
-                    .clamp(250.0, 460.0);
+                (siteSettings?.layout.rightMenuWidth ?? 310.0).clamp(
+                  250.0,
+                  460.0,
+                );
 
             return Column(
               children: [
@@ -210,6 +243,9 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
                   onStudioMode: (mode) => ref
                       .read(pageEditorProvider(widget.pageId).notifier)
                       .updatePageExtra('studioMode', mode),
+                  onOpenPageSeo: () => _openPageSeo(document.siteId),
+                  onOpenDomains: () => _openDomainSettings(document.siteId),
+                  onPublish: () => _openPublishPreflight(document.siteId),
                   onOpenSiteSettings: () => _openSiteSettings(document.siteId),
                   onSaveAsTemplate: () =>
                       _openSaveAsTemplate(document.siteId, document.title),
@@ -225,7 +261,7 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
                   onSave: () => ref
                       .read(pageEditorProvider(widget.pageId).notifier)
                       .saveNow(),
-                  onVersions: _showVersions,
+                  onVersions: () => _showVersions(document.title),
                   onViewport: (value) => setState(() => _viewport = value),
                   onTogglePreview: () => setState(() => _preview = !_preview),
                   onToggleLeft: () => setState(() => _showLeft = !_showLeft),
@@ -241,6 +277,10 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
                             _navigateTo('/app/studio/templates'),
                         onOpenSiteSettings: () =>
                             _openSiteSettings(document.siteId),
+                        onOpenPageSeo: () => _openPageSeo(document.siteId),
+                        onOpenDomains: () =>
+                            _openDomainSettings(document.siteId),
+                        onPublish: () => _openPublishPreflight(document.siteId),
                       ),
                       if (_showLeft && !compact)
                         SizedBox(
@@ -328,6 +368,7 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
                   siteId: document.siteId,
                   onSelect: (id) => _navigateTo('/app/studio/page/$id'),
                   onCreate: () => _createPage(document.siteId),
+                  onEditSeo: () => _openPageSeo(document.siteId),
                 ),
               ],
             );
@@ -414,6 +455,9 @@ class _StudioTopbar extends StatelessWidget {
     required this.viewport,
     required this.studioMode,
     required this.onStudioMode,
+    required this.onOpenPageSeo,
+    required this.onOpenDomains,
+    required this.onPublish,
     required this.onOpenSiteSettings,
     required this.onSaveAsTemplate,
     required this.onImportExportJson,
@@ -437,6 +481,9 @@ class _StudioTopbar extends StatelessWidget {
   final StudioViewport viewport;
   final String studioMode;
   final ValueChanged<String> onStudioMode;
+  final VoidCallback onOpenPageSeo;
+  final VoidCallback onOpenDomains;
+  final VoidCallback onPublish;
   final VoidCallback onOpenSiteSettings;
   final VoidCallback onSaveAsTemplate;
   final VoidCallback onImportExportJson;
@@ -466,7 +513,7 @@ class _StudioTopbar extends StatelessWidget {
           const Icon(Icons.waves_rounded, color: Color(0xFF43D9C3)),
           const SizedBox(width: 8),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 140),
+            constraints: const BoxConstraints(maxWidth: 130),
             child: Text(
               pageTitle,
               maxLines: 1,
@@ -523,11 +570,11 @@ class _StudioTopbar extends StatelessWidget {
                 )
                 .toList(),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Row(
                 children: [
                   Icon(viewport.icon, size: 18),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 5),
                   Text(viewport.label),
                 ],
               ),
@@ -537,6 +584,16 @@ class _StudioTopbar extends StatelessWidget {
             onPressed: onToggleProperties,
             tooltip: 'Thu gọn thuộc tính',
             icon: const Icon(Icons.chevron_right),
+          ),
+          IconButton(
+            onPressed: onOpenPageSeo,
+            tooltip: 'Cài đặt SEO & Slug Trang',
+            icon: const Icon(Icons.travel_explore_outlined),
+          ),
+          IconButton(
+            onPressed: onOpenDomains,
+            tooltip: 'Tên miền Subdomain, Custom Domain & SSL',
+            icon: const Icon(Icons.public),
           ),
           IconButton(
             onPressed: onOpenSiteSettings,
@@ -573,11 +630,21 @@ class _StudioTopbar extends StatelessWidget {
             icon: const Icon(Icons.open_in_new, size: 18),
             label: const Text('Toàn trang'),
           ),
-          const SizedBox(width: 8),
-          FilledButton.icon(
+          const SizedBox(width: 6),
+          OutlinedButton.icon(
             onPressed: saveStatus == DraftSaveStatus.saving ? null : onSave,
             icon: const Icon(Icons.save_outlined, size: 18),
             label: const Text('Lưu nháp'),
+          ),
+          const SizedBox(width: 6),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF0D9488),
+              foregroundColor: Colors.white,
+            ),
+            onPressed: onPublish,
+            icon: const Icon(Icons.rocket_launch, size: 18),
+            label: const Text('Publish'),
           ),
         ],
       ),
@@ -637,11 +704,17 @@ class _StudioAdminRail extends StatelessWidget {
     required this.onBack,
     required this.onOpenTemplates,
     required this.onOpenSiteSettings,
+    required this.onOpenPageSeo,
+    required this.onOpenDomains,
+    required this.onPublish,
   });
 
   final VoidCallback onBack;
   final VoidCallback onOpenTemplates;
   final VoidCallback onOpenSiteSettings;
+  final VoidCallback onOpenPageSeo;
+  final VoidCallback onOpenDomains;
+  final VoidCallback onPublish;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -673,6 +746,23 @@ class _StudioAdminRail extends StatelessWidget {
           tooltip: 'Theme, Menu & Cài đặt Site',
           icon: const Icon(Icons.palette_outlined),
         ),
+        IconButton(
+          onPressed: onOpenPageSeo,
+          tooltip: 'SEO & Slug trang hiện tại',
+          icon: const Icon(Icons.travel_explore_outlined),
+        ),
+        IconButton(
+          onPressed: onOpenDomains,
+          tooltip: 'Subdomain, Custom Domain & SSL',
+          icon: const Icon(Icons.public),
+        ),
+        const Spacer(),
+        IconButton(
+          onPressed: onPublish,
+          tooltip: 'Kiểm tra Pre-flight & Xuất bản',
+          icon: const Icon(Icons.rocket_launch, color: Color(0xFF0D9488)),
+        ),
+        const SizedBox(height: 12),
       ],
     ),
   );
@@ -720,12 +810,14 @@ class _PageBottomBar extends ConsumerWidget {
     required this.siteId,
     required this.onSelect,
     required this.onCreate,
+    required this.onEditSeo,
   });
 
   final String pageId;
   final String siteId;
   final ValueChanged<String> onSelect;
   final VoidCallback onCreate;
+  final VoidCallback onEditSeo;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -768,9 +860,14 @@ class _PageBottomBar extends ConsumerWidget {
             tooltip: 'Thêm trang',
             icon: const Icon(Icons.add, size: 19),
           ),
+          TextButton.icon(
+            onPressed: onEditSeo,
+            icon: const Icon(Icons.tune, size: 16),
+            label: const Text('Slug & SEO'),
+          ),
           const Spacer(),
           Text(
-            'Canvas ${StudioViewport.desktop.width.toInt()} × 820',
+            'Bản nháp độc lập với Snapshot Công khai · Canvas ${StudioViewport.desktop.width.toInt()} × 820',
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(width: 14),
@@ -778,85 +875,4 @@ class _PageBottomBar extends ConsumerWidget {
       ),
     );
   }
-}
-
-class _VersionsDialog extends ConsumerStatefulWidget {
-  const _VersionsDialog({required this.pageId});
-  final String pageId;
-
-  @override
-  ConsumerState<_VersionsDialog> createState() => _VersionsDialogState();
-}
-
-class _VersionsDialogState extends ConsumerState<_VersionsDialog> {
-  late Future<List<Map<String, dynamic>>> _future;
-
-  @override
-  void initState() {
-    super.initState();
-    _future = _load();
-  }
-
-  Future<List<Map<String, dynamic>>> _load() async {
-    final response = await ref
-        .read(apiClientProvider)
-        .dio
-        .get<Map<String, dynamic>>('/pages/${widget.pageId}/versions');
-    return (response.data?['versions'] as List<dynamic>? ?? const [])
-        .map((value) => Map<String, dynamic>.from(value as Map))
-        .toList();
-  }
-
-  Future<void> _restore(String versionId) async {
-    try {
-      await ref
-          .read(pageEditorProvider(widget.pageId).notifier)
-          .restoreVersion(versionId);
-      if (mounted) Navigator.pop(context);
-    } catch (error) {
-      if (mounted) AppToast.show(context, apiErrorMessage(error), error: true);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Phiên bản bản nháp'),
-    content: SizedBox(
-      width: 520,
-      height: 420,
-      child: FutureBuilder<List<Map<String, dynamic>>>(
-        future: _future,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) return Text(apiErrorMessage(snapshot.error!));
-          if (!snapshot.hasData)
-            return const Center(child: CircularProgressIndicator());
-          final versions = snapshot.data!;
-          if (versions.isEmpty)
-            return const EmptyStateView(title: 'Chưa có phiên bản');
-          return ListView.builder(
-            itemCount: versions.length,
-            itemBuilder: (context, index) {
-              final version = versions[index];
-              return ListTile(
-                leading: const Icon(Icons.history),
-                title: Text('Bản nháp #${version['version_number']}'),
-                subtitle: Text(version['created_at'].toString()),
-                trailing: IconButton(
-                  tooltip: 'Khôi phục',
-                  onPressed: () => _restore(version['id'].toString()),
-                  icon: const Icon(Icons.restore),
-                ),
-              );
-            },
-          );
-        },
-      ),
-    ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('Đóng'),
-      ),
-    ],
-  );
 }

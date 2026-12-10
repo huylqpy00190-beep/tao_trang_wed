@@ -11,15 +11,30 @@ final mediaAssetBytesProvider = FutureProvider.family<Uint8List?, String>((
   mediaId,
 ) async {
   if (mediaId.isEmpty) return null;
-  final response = await ref
-      .read(apiClientProvider)
-      .dio
-      .get<List<int>>(
+  final dio = ref.read(apiClientProvider).dio;
+  final isAuthenticated = ref.read(authProvider).valueOrNull != null;
+
+  if (isAuthenticated) {
+    try {
+      final response = await dio.get<List<int>>(
         '/media/$mediaId/file',
         options: Options(responseType: ResponseType.bytes),
       );
-  final bytes = response.data;
-  return bytes == null ? null : Uint8List.fromList(bytes);
+      final bytes = response.data;
+      if (bytes != null && bytes.isNotEmpty) {
+        return Uint8List.fromList(bytes);
+      }
+    } on DioException {
+      // Fallback to public media endpoint if asset is publicly accessible
+    }
+  }
+
+  final publicResponse = await dio.get<List<int>>(
+    '/public/media/$mediaId',
+    options: Options(responseType: ResponseType.bytes),
+  );
+  final publicBytes = publicResponse.data;
+  return publicBytes == null ? null : Uint8List.fromList(publicBytes);
 });
 
 class MediaAssetImage extends ConsumerWidget {

@@ -5,9 +5,9 @@ import 'package:uuid/uuid.dart';
 
 import '../../core/auth/auth_provider.dart';
 import '../../core/models/block_node.dart';
-import 'block_registry.dart';
 import '../../core/models/block_style.dart';
 import '../../core/models/page_model.dart';
+import 'block_registry.dart';
 
 enum DraftSaveStatus { saved, unsaved, saving, error }
 
@@ -65,6 +65,7 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
 
   bool get canUndo => _undo.isNotEmpty;
   bool get canRedo => _redo.isNotEmpty;
+  int get currentVersionNumber => _version;
 
   @override
   Future<PageModel> build(String pageId) async {
@@ -81,12 +82,21 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
         .get<Map<String, dynamic>>('/pages/$pageId');
     final payload = response.data ?? const <String, dynamic>{};
     final value = payload['page'];
-    if (value is! Map)
+    if (value is! Map) {
       throw const FormatException('API không trả page JSON hợp lệ.');
+    }
     return (
       document: PageModel.fromJson(Map<String, dynamic>.from(value)),
       versionNumber: payload['versionNumber'] as int? ?? 1,
     );
+  }
+
+  Future<void> reloadFromServer() async {
+    final loaded = await _load(pageId);
+    _version = loaded.versionNumber;
+    state = AsyncData(loaded.document);
+    ref.read(draftSaveStatusProvider(pageId).notifier).state =
+        DraftSaveStatus.saved;
   }
 
   void addSection() {
@@ -283,6 +293,43 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
     }
   }
 
+  Future<Map<String, dynamic>> createNamedVersion({
+    required String name,
+    String note = '',
+  }) async {
+    _debounce?.cancel();
+    final document = state.valueOrNull;
+    if (document == null) {
+      throw StateError('Trang chưa sẵn sàng để tạo phiên bản.');
+    }
+    ref.read(draftSaveStatusProvider(pageId).notifier).state =
+        DraftSaveStatus.saving;
+    try {
+      final response = await ref
+          .read(apiClientProvider)
+          .dio
+          .post<Map<String, dynamic>>(
+            '/pages/$pageId/versions',
+            data: <String, dynamic>{
+              'name': name.trim(),
+              'note': note.trim(),
+              'document': document.toJson(),
+            },
+          );
+      _version = response.data?['versionNumber'] as int? ?? _version + 1;
+      ref.read(draftSaveStatusProvider(pageId).notifier).state =
+          DraftSaveStatus.saved;
+      final rawVersion = response.data?['version'];
+      return rawVersion is Map
+          ? Map<String, dynamic>.from(rawVersion)
+          : const <String, dynamic>{};
+    } catch (_) {
+      ref.read(draftSaveStatusProvider(pageId).notifier).state =
+          DraftSaveStatus.error;
+      rethrow;
+    }
+  }
+
   Future<void> restoreVersion(String versionId) async {
     final current = state.valueOrNull;
     if (current != null) _push(_undo, current);
@@ -418,4 +465,4 @@ BlockNode? _findInNode(BlockNode node, String id) {
   return null;
 }
 
-BlockDefinition? _definition(String type) => BlockRegistry.definitions[type];
+BlockDefinition? _definition(String type) => BlockRegistry.get(type);

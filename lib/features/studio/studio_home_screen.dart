@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/network/api_client.dart';
 import '../../shared/widgets/app_components.dart';
+import '../publish/domain_settings_dialog.dart';
+import '../publish/publish_preflight_dialog.dart';
 import 'studio_data_provider.dart';
 
 class StudioHomeScreen extends ConsumerWidget {
@@ -95,8 +98,9 @@ class StudioHomeScreen extends ConsumerWidget {
           .createSite(result.$1, result.$2);
       if (context.mounted) context.go('/app/studio/page/$pageId');
     } catch (error) {
-      if (context.mounted)
+      if (context.mounted) {
         AppToast.show(context, apiErrorMessage(error), error: true);
+      }
     }
   }
 }
@@ -134,9 +138,7 @@ class _CreateBlankSiteDialogState extends State<_CreateBlankSiteDialog> {
           const SizedBox(height: 14),
           TextField(
             controller: _slug,
-            decoration: const InputDecoration(
-              labelText: 'Đường dẫn (slug)',
-            ),
+            decoration: const InputDecoration(labelText: 'Đường dẫn (slug)'),
           ),
         ],
       ),
@@ -166,7 +168,18 @@ class _SiteCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final id = site['id'].toString();
+    final slug = site['slug']?.toString() ?? '';
+    final status = site['status']?.toString() ?? 'draft';
+    final isPublished = status == 'published';
+    final primaryDomain = site['primaryDomain']?.toString();
+    final subdomainHost = site['subdomainHost']?.toString() ?? '/$slug';
+    final lastPublishedRaw = site['lastPublishedAt']?.toString();
+    final lastPublished = lastPublishedRaw == null
+        ? null
+        : DateTime.tryParse(lastPublishedRaw);
+    final fmt = DateFormat('dd/MM/yyyy HH:mm');
     final pages = ref.watch(sitePagesProvider(id));
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -178,7 +191,10 @@ class _SiteCard extends ConsumerWidget {
               runSpacing: 10,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                const Icon(Icons.language_outlined),
+                Icon(
+                  isPublished ? Icons.public : Icons.language_outlined,
+                  color: isPublished ? const Color(0xFF16A34A) : null,
+                ),
                 SizedBox(
                   width: 280,
                   child: Column(
@@ -189,15 +205,28 @@ class _SiteCard extends ConsumerWidget {
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       Text(
-                        '/${site['slug']}',
+                        primaryDomain != null && primaryDomain.isNotEmpty
+                            ? '$primaryDomain · $subdomainHost'
+                            : subdomainHost,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
+                      if (lastPublished != null)
+                        Text(
+                          'Publish: ${fmt.format(lastPublished.toLocal())}',
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(color: const Color(0xFF0D9488)),
+                        ),
                     ],
                   ),
                 ),
+                StatusPill(
+                  label: isPublished ? 'Published · Online' : 'Draft · Bản nháp',
+                  color: isPublished
+                      ? const Color(0xFF16A34A)
+                      : const Color(0xFFD97706),
+                ),
                 OutlinedButton.icon(
-                  onPressed: () =>
-                      context.go('/app/studio/site/$id/settings'),
+                  onPressed: () => context.go('/app/studio/site/$id/settings'),
                   icon: const Icon(Icons.palette_outlined, size: 17),
                   label: const Text('Theme & Cài đặt'),
                 ),
@@ -207,7 +236,32 @@ class _SiteCard extends ConsumerWidget {
                   icon: const Icon(Icons.account_tree_outlined, size: 17),
                   label: const Text('Menu đa cấp'),
                 ),
-                const Chip(label: Text('Draft')),
+                OutlinedButton.icon(
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (_) => DomainSettingsDialog(siteId: id),
+                  ),
+                  icon: const Icon(Icons.dns_outlined, size: 17),
+                  label: const Text('Tên miền & SSL'),
+                ),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF0D9488),
+                    foregroundColor: Colors.white,
+                  ),
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (_) => PublishPreflightDialog(siteId: id),
+                  ),
+                  icon: const Icon(Icons.rocket_launch, size: 17),
+                  label: const Text('Publish'),
+                ),
+                if (isPublished && slug.isNotEmpty)
+                  FilledButton.tonalIcon(
+                    onPressed: () => context.go('/s/$slug'),
+                    icon: const Icon(Icons.open_in_new, size: 17),
+                    label: const Text('Xem trang Public'),
+                  ),
               ],
             ),
             const Divider(height: 30),
@@ -222,8 +276,10 @@ class _SiteCard extends ConsumerWidget {
                       children: items
                           .map(
                             (page) => ActionChip(
-                              avatar: const Icon(
-                                Icons.description_outlined,
+                              avatar: Icon(
+                                page['is_home'] == true
+                                    ? Icons.home_outlined
+                                    : Icons.description_outlined,
                                 size: 18,
                               ),
                               label: Text(

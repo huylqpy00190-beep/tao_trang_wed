@@ -7,7 +7,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/auth/auth_provider.dart';
 import '../../core/models/block_node.dart';
 import '../../core/models/block_style.dart';
+import '../../core/network/api_client.dart';
 import '../../shared/widgets/app_components.dart';
+import '../business_modules/business_models.dart';
+import '../business_modules/business_providers.dart';
+import '../business_modules/widgets/cart_checkout_sheet.dart';
 import 'block_types.dart';
 import 'responsive_block.dart';
 
@@ -183,6 +187,7 @@ final shopResourcesProvider =
       ref,
       key,
     ) async {
+      final siteId = ref.watch(activeBusinessSiteIdProvider);
       final path = key.resource == 'categories'
           ? '/products/categories'
           : '/products';
@@ -192,8 +197,12 @@ final shopResourcesProvider =
           .get<Map<String, dynamic>>(
             path,
             queryParameters: {
+              if (siteId != null && siteId.isNotEmpty) 'siteId': siteId,
               if (key.categoryId.isNotEmpty) 'categoryId': key.categoryId,
-              if (key.resource == 'products') 'limit': key.limit,
+              if (key.resource == 'products') ...{
+                'limit': key.limit,
+                'status': 'active',
+              },
             },
           );
       final raw = response.data?[key.resource];
@@ -205,10 +214,16 @@ final shopResourcesProvider =
     });
 
 final cartResourceProvider = FutureProvider<Map<String, dynamic>?>((ref) async {
+  final siteId = ref.watch(activeBusinessSiteIdProvider);
   final response = await ref
       .read(apiClientProvider)
       .dio
-      .get<Map<String, dynamic>>('/cart');
+      .get<Map<String, dynamic>>(
+        '/cart',
+        queryParameters: {
+          if (siteId != null && siteId.isNotEmpty) 'siteId': siteId,
+        },
+      );
   final cart = response.data?['cart'];
   return cart is Map ? Map<String, dynamic>.from(cart) : null;
 });
@@ -229,6 +244,67 @@ final _shopMediaBytesProvider = FutureProvider.family<Uint8List?, String>((
   return bytes == null ? null : Uint8List.fromList(bytes);
 });
 
+Future<void> _handleAddProductToCart(
+  BuildContext context,
+  WidgetRef ref,
+  Map<String, dynamic> product,
+) async {
+  final productId = product['id']?.toString() ?? '';
+  if (productId.isEmpty) return;
+  final rawPackages = product['packages'];
+  String? packageId;
+  if (rawPackages is List && rawPackages.isNotEmpty) {
+    final pkgs = rawPackages
+        .whereType<Map>()
+        .map((e) => ProductPackageItem.fromJson(Map<String, dynamic>.from(e)))
+        .toList(growable: false);
+    if (pkgs.isNotEmpty) {
+      packageId = await showDialog<String>(
+        context: context,
+        builder: (ctx) => SimpleDialog(
+          title: Text('Chọn gói cho "${_itemName(product)}"'),
+          children: [
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, ''),
+              child: Text(
+                'Giá tiêu chuẩn — ${formatMoney((product['priceMinor'] as num?) ?? 0)}',
+              ),
+            ),
+            for (final pkg in pkgs)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, pkg.id),
+                child: Text(
+                  '${pkg.name} — ${formatMoney(pkg.priceMinor, currency: pkg.currency)}${pkg.period}',
+                ),
+              ),
+          ],
+        ),
+      );
+      if (packageId == null) return;
+    }
+  }
+  try {
+    await ref
+        .read(businessActionsProvider)
+        .addToCart(
+          productId: productId,
+          packageId: (packageId != null && packageId.isNotEmpty)
+              ? packageId
+              : null,
+        );
+    if (context.mounted) {
+      AppToast.show(
+        context,
+        'Đã thêm "${_itemName(product)}" vào giỏ hàng.',
+      );
+    }
+  } catch (err) {
+    if (context.mounted) {
+      AppToast.show(context, apiErrorMessage(err), error: true);
+    }
+  }
+}
+
 class LiveShopBlock extends ConsumerWidget {
   const LiveShopBlock({required this.node, required this.mode, super.key});
 
@@ -241,53 +317,11 @@ class LiveShopBlock extends ConsumerWidget {
     builder: (context, resolvedNode, width) {
       final title = resolvedNode.props['title']?.toString() ?? '';
       if (mode == 'cart') {
-        final cart = ref.watch(cartResourceProvider);
         return _ShopShell(
           node: resolvedNode,
           title: title,
           width: width,
-          child: cart.when(
-            loading: () => const LinearProgressIndicator(),
-            error: (error, stackTrace) => _ShopError(
-              error: error,
-              onRetry: () => ref.invalidate(cartResourceProvider),
-            ),
-            data: (value) {
-              if (value == null) {
-                return const EmptyStateView(
-                  title: 'Giỏ hàng chưa sẵn sàng',
-                  description: 'API chưa trả dữ liệu giỏ hàng.',
-                  icon: Icons.shopping_cart_outlined,
-                );
-              }
-              final items = value['items'] as List<dynamic>? ?? const [];
-              if (items.isEmpty) {
-                return const EmptyStateView(
-                  title: 'Giỏ hàng trống',
-                  description: 'Chưa có sản phẩm trong giỏ hàng.',
-                  icon: Icons.remove_shopping_cart_outlined,
-                );
-              }
-              return Column(
-                children: [
-                  for (final item in items.whereType<Map>())
-                    ListTile(
-                      title: Text(item['name']?.toString() ?? 'Sản phẩm'),
-                      subtitle: Text('Số lượng: ${item['quantity'] ?? 0}'),
-                      trailing: Text(_formatPrice(item['lineTotal'], node)),
-                    ),
-                  const Divider(),
-                  ListTile(
-                    title: const Text('Tổng cộng'),
-                    trailing: Text(
-                      _formatPrice(value['total'], node),
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
+          child: _LiveCartBlockBody(node: resolvedNode),
         );
       }
 
@@ -320,8 +354,8 @@ class LiveShopBlock extends ConsumerWidget {
                     ? 'Chưa có danh mục'
                     : 'Chưa có sản phẩm',
                 description: mode == 'categories'
-                    ? 'Tạo danh mục trong quản lý cửa hàng để hiển thị tại đây.'
-                    : 'Thêm sản phẩm trong quản lý cửa hàng để hiển thị tại đây.',
+                    ? 'Tạo danh mục trong Cửa hàng & Đơn hàng để hiển thị tại đây.'
+                    : 'Thêm sản phẩm trong Cửa hàng & Đơn hàng để hiển thị tại đây.',
                 icon: mode == 'categories'
                     ? Icons.category_outlined
                     : Icons.inventory_2_outlined,
@@ -341,7 +375,10 @@ class LiveShopBlock extends ConsumerWidget {
                     .map(
                       (item) => Chip(
                         avatar: const Icon(Icons.folder_outlined, size: 17),
-                        label: Text(_itemName(item)),
+                        label: Text(
+                          '${_itemName(item)}'
+                          '${item['productCount'] != null ? ' (${item['productCount']})' : ''}',
+                        ),
                       ),
                     )
                     .toList(growable: false),
@@ -381,7 +418,7 @@ class LiveShopBlock extends ConsumerWidget {
                 crossAxisCount: columns.clamp(1, 6),
                 crossAxisSpacing: 14,
                 mainAxisSpacing: 14,
-                childAspectRatio: mode == 'menu' ? 2.4 : .78,
+                childAspectRatio: mode == 'menu' ? 2.4 : .70,
               ),
               itemBuilder: (context, index) => _ProductCard(
                 product: filtered[index],
@@ -394,6 +431,163 @@ class LiveShopBlock extends ConsumerWidget {
       );
     },
   );
+}
+
+class _LiveCartBlockBody extends ConsumerStatefulWidget {
+  const _LiveCartBlockBody({required this.node});
+  final BlockNode node;
+
+  @override
+  ConsumerState<_LiveCartBlockBody> createState() => _LiveCartBlockBodyState();
+}
+
+class _LiveCartBlockBodyState extends ConsumerState<_LiveCartBlockBody> {
+  final _voucherCtrl = TextEditingController();
+  bool _applying = false;
+  String? _syncedCode;
+
+  @override
+  void dispose() {
+    _voucherCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _applyVoucher() async {
+    setState(() => _applying = true);
+    try {
+      await ref
+          .read(businessActionsProvider)
+          .applyCartVoucher(_voucherCtrl.text.trim());
+    } catch (err) {
+      if (mounted) AppToast.show(context, apiErrorMessage(err), error: true);
+    } finally {
+      if (mounted) setState(() => _applying = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cartAsync = ref.watch(cartResourceProvider);
+    return cartAsync.when(
+      loading: () => const LinearProgressIndicator(),
+      error: (error, _) => _ShopError(
+        error: error,
+        onRetry: () => ref.invalidate(cartResourceProvider),
+      ),
+      data: (value) {
+        if (value == null) {
+          return const EmptyStateView(
+            title: 'Giỏ hàng chưa sẵn sàng',
+            description: 'API chưa trả dữ liệu giỏ hàng.',
+            icon: Icons.shopping_cart_outlined,
+          );
+        }
+        final items = value['items'] as List<dynamic>? ?? const [];
+        if (items.isEmpty) {
+          return const EmptyStateView(
+            title: 'Giỏ hàng trống',
+            description:
+                'Nhấn "Thêm vào giỏ" trên các block Sản phẩm hoặc Gói dịch vụ để đặt mua.',
+            icon: Icons.remove_shopping_cart_outlined,
+          );
+        }
+        final code = value['voucherCode']?.toString() ?? '';
+        if (_syncedCode != code) {
+          _syncedCode = code;
+          _voucherCtrl.text = code;
+        }
+        final discount = (value['discount'] as num?)?.toInt() ?? 0;
+        final subtotal = (value['subtotal'] as num?)?.toInt() ?? 0;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final item in items.whereType<Map>())
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(item['name']?.toString() ?? 'Sản phẩm'),
+                subtitle: Text('Số lượng: ${item['quantity'] ?? 1}'),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => ref
+                          .read(businessActionsProvider)
+                          .updateCartQuantity(
+                            itemKey: item['itemKey']?.toString() ?? '',
+                            quantity:
+                                ((item['quantity'] as num?)?.toInt() ?? 1) - 1,
+                          ),
+                      icon: const Icon(Icons.remove_circle_outline, size: 19),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => ref
+                          .read(businessActionsProvider)
+                          .updateCartQuantity(
+                            itemKey: item['itemKey']?.toString() ?? '',
+                            quantity:
+                                ((item['quantity'] as num?)?.toInt() ?? 1) + 1,
+                          ),
+                      icon: const Icon(Icons.add_circle_outline, size: 19),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(_formatPrice(item['lineTotal'], widget.node)),
+                  ],
+                ),
+              ),
+            const Divider(),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _voucherCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'Mã ưu đãi / Voucher',
+                      isDense: true,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                OutlinedButton(
+                  onPressed: _applying ? null : _applyVoucher,
+                  child: const Text('Áp mã'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            if (discount > 0)
+              ListTile(
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                title: Text('Tạm tính (${_formatPrice(subtotal, widget.node)})'),
+                trailing: Text(
+                  'Giảm -${_formatPrice(discount, widget.node)}',
+                  style: const TextStyle(color: Colors.teal),
+                ),
+              ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Tổng thanh toán'),
+              trailing: Text(
+                _formatPrice(value['total'], widget.node),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
+            ),
+            const SizedBox(height: 8),
+            FilledButton.icon(
+              onPressed: () => CartCheckoutDialog.show(context),
+              icon: const Icon(Icons.shopping_cart_checkout_outlined, size: 18),
+              label: const Text('Tiến hành Đặt hàng (Checkout)'),
+            ),
+          ],
+        );
+      },
+    );
+  }
 }
 
 List<Map<String, dynamic>> _filterForMode(
@@ -517,6 +711,11 @@ class _ProductCard extends ConsumerWidget {
               ],
             ),
           ),
+          IconButton(
+            tooltip: 'Thêm vào giỏ',
+            onPressed: () => _handleAddProductToCart(context, ref, product),
+            icon: const Icon(Icons.add_shopping_cart_outlined),
+          ),
         ],
       );
     }
@@ -531,9 +730,22 @@ class _ProductCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, maxLines: 2, overflow: TextOverflow.ellipsis),
-                const SizedBox(height: 8),
+                Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                const SizedBox(height: 6),
                 Text(price, style: Theme.of(context).textTheme.titleSmall),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.tonalIcon(
+                    onPressed: () =>
+                        _handleAddProductToCart(context, ref, product),
+                    icon: const Icon(
+                      Icons.add_shopping_cart_outlined,
+                      size: 16,
+                    ),
+                    label: const Text('Thêm vào giỏ'),
+                  ),
+                ),
               ],
             ),
           ),
@@ -560,14 +772,14 @@ class _ProductCard extends ConsumerWidget {
   );
 }
 
-class _ProductListTile extends StatelessWidget {
+class _ProductListTile extends ConsumerWidget {
   const _ProductListTile({required this.product, required this.node});
 
   final Map<String, dynamic> product;
   final BlockNode node;
 
   @override
-  Widget build(BuildContext context) => ListTile(
+  Widget build(BuildContext context, WidgetRef ref) => ListTile(
     contentPadding: EdgeInsets.zero,
     title: Text(_itemName(product)),
     subtitle: product['description'] == null
@@ -577,11 +789,23 @@ class _ProductListTile extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
-    trailing: Text(
-      _formatPrice(
-        product['price'] ?? product['priceMinor'] ?? product['price_minor'],
-        node,
-      ),
+    trailing: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          _formatPrice(
+            product['price'] ?? product['priceMinor'] ?? product['price_minor'],
+            node,
+          ),
+          style: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(width: 8),
+        IconButton(
+          tooltip: 'Thêm vào giỏ',
+          onPressed: () => _handleAddProductToCart(context, ref, product),
+          icon: const Icon(Icons.add_shopping_cart_outlined),
+        ),
+      ],
     ),
   );
 }
@@ -597,7 +821,7 @@ class _ShopError extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       Text(
-        'Không tải được dữ liệu cửa hàng: $error',
+        'Không tải được dữ liệu cửa hàng: ${apiErrorMessage(error)}',
         style: TextStyle(color: Theme.of(context).colorScheme.error),
       ),
       const SizedBox(height: 8),
@@ -617,7 +841,5 @@ String _formatPrice(Object? raw, BlockNode node) {
   final amount = raw is num ? raw : num.tryParse(raw?.toString() ?? '');
   if (amount == null) return '';
   final currency = node.props['currency']?.toString() ?? 'VND';
-  return currency == 'USD'
-      ? '\$${amount.toStringAsFixed(2)}'
-      : '${amount.toStringAsFixed(0)} ₫';
+  return formatMoney(amount, currency: currency);
 }

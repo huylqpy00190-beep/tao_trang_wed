@@ -8,6 +8,7 @@ import '../../core/auth/auth_provider.dart';
 import '../../core/models/page_model.dart';
 import '../../core/models/site_settings_model.dart';
 import '../../shared/widgets/app_components.dart';
+import '../publish/publish_preflight_dialog.dart';
 import 'block_registry.dart';
 import 'editor_provider.dart';
 import 'site_chrome_widgets.dart';
@@ -212,7 +213,7 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
                   .toList(),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 8),
           IconButton(
             tooltip: 'Intro & Logo FX',
             onPressed: () => setState(() => _showIntro = true),
@@ -223,6 +224,25 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
             onPressed: () => setState(() => _showPopup = true),
             icon: const Icon(Icons.notifications_active_outlined),
           ),
+          if (siteId != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 12, left: 6),
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF0D9488),
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => PublishPreflightDialog(
+                    siteId: siteId,
+                    activeEditorPageId: widget.pageId,
+                  ),
+                ),
+                icon: const Icon(Icons.rocket_launch, size: 17),
+                label: const Text('Publish'),
+              ),
+            ),
         ],
       ),
       body: pageValue.when(

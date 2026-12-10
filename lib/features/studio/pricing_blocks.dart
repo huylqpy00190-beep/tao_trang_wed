@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/block_node.dart';
 import '../../core/models/block_style.dart';
+import '../../core/network/api_client.dart';
 import '../../shared/widgets/app_components.dart';
+import '../business_modules/business_models.dart';
+import '../business_modules/business_providers.dart';
 import 'block_types.dart';
 import 'responsive_block.dart';
 
@@ -110,7 +114,8 @@ abstract final class PricingBlockDefinitions {
       ),
       BlockProperty(
         key: 'plans',
-        label: 'Các gói (tên | giá | chu kỳ | mô tả)',
+        label:
+            'Các gói thủ công (trống = tự động lấy Gói dịch vụ thật từ Cửa hàng)',
         kind: PropertyKind.multiline,
       ),
       BlockProperty(
@@ -276,6 +281,7 @@ class _SinglePricingCard extends StatelessWidget {
       features: features,
       featured: node.props['featured'] == true,
       buttonLabel: node.props['buttonLabel']?.toString() ?? '',
+      onSelect: null,
     );
   }
 }
@@ -331,49 +337,172 @@ class _PromotionCard extends StatelessWidget {
   }
 }
 
-class _PricingPlanGrid extends StatelessWidget {
+class _PricingPlanGrid extends ConsumerWidget {
   const _PricingPlanGrid({required this.node, required this.width});
 
   final BlockNode node;
   final double width;
 
   @override
-  Widget build(BuildContext context) {
-    final plans = _plans(node.props['plans']?.toString() ?? '');
-    if (plans.isEmpty) {
-      return const EmptyStateView(
-        title: 'Chưa có gói giá',
-        description: 'Nhập mỗi gói trên một dòng trong Properties.',
-        icon: Icons.view_column_outlined,
-      );
-    }
+  Widget build(BuildContext context, WidgetRef ref) {
+    final manualPlans = _plans(node.props['plans']?.toString() ?? '');
     final requested = ((node.props['columns'] as num?) ?? 3).round();
     final columns = width < 560
         ? 1
         : width < 900
         ? 2
         : requested.clamp(1, 5);
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: plans.length,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: columns,
-        crossAxisSpacing: 14,
-        mainAxisSpacing: 14,
-        mainAxisExtent: 390,
+
+    if (manualPlans.isNotEmpty) {
+      return GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: manualPlans.length,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: columns,
+          crossAxisSpacing: 14,
+          mainAxisSpacing: 14,
+          mainAxisExtent: 390,
+        ),
+        itemBuilder: (context, index) {
+          final plan = manualPlans[index];
+          return _PlanCard(
+            node: node,
+            name: plan.$1,
+            price: plan.$2,
+            period: plan.$3,
+            description: plan.$4,
+            features: plan.$5,
+            featured: false,
+            buttonLabel: node.props['buttonLabel']?.toString() ?? '',
+            onSelect: null,
+          );
+        },
+      );
+    }
+
+    const filter = (categoryId: '', status: 'active', query: '');
+    final productsAsync = ref.watch(shopProductsProvider(filter));
+    return productsAsync.when(
+      loading: () => const Center(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: CircularProgressIndicator(),
+        ),
       ),
-      itemBuilder: (context, index) {
-        final plan = plans[index];
-        return _PlanCard(
-          node: node,
-          name: plan.$1,
-          price: plan.$2,
-          period: plan.$3,
-          description: plan.$4,
-          features: plan.$5,
-          featured: false,
-          buttonLabel: node.props['buttonLabel']?.toString() ?? '',
+      error: (err, _) => Column(
+        children: [
+          Text(
+            'Không tải được gói dịch vụ: ${apiErrorMessage(err)}',
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+          TextButton.icon(
+            onPressed: () => ref.invalidate(shopProductsProvider(filter)),
+            icon: const Icon(Icons.refresh),
+            label: const Text('Thử lại'),
+          ),
+        ],
+      ),
+      data: (products) {
+        final liveCards =
+            <({
+              String productId,
+              String? packageId,
+              String name,
+              String price,
+              String period,
+              String description,
+              List<String> features,
+              bool featured,
+            })>[];
+
+        for (final p in products) {
+          if (p.packages.isNotEmpty) {
+            for (final pkg in p.packages) {
+              liveCards.add((
+                productId: p.id,
+                packageId: pkg.id,
+                name: '${p.name} • ${pkg.name}',
+                price: formatMoney(pkg.priceMinor, currency: pkg.currency),
+                period: pkg.period,
+                description: pkg.description.isNotEmpty
+                    ? pkg.description
+                    : p.description,
+                features: pkg.features,
+                featured: pkg.isPopular || p.isFeatured,
+              ));
+            }
+          } else if (p.itemKind == 'service_package') {
+            liveCards.add((
+              productId: p.id,
+              packageId: null,
+              name: p.name,
+              price: formatMoney(p.priceMinor, currency: p.currency),
+              period: '',
+              description: p.description,
+              features: const <String>[],
+              featured: p.isFeatured,
+            ));
+          }
+        }
+
+        if (liveCards.isEmpty) {
+          return const EmptyStateView(
+            title: 'Chưa có gói dịch vụ nào',
+            description:
+                'Thêm Gói dịch vụ trong mục Cửa hàng & Đơn hàng hoặc nhập thủ công trong Properties.',
+            icon: Icons.card_membership_outlined,
+          );
+        }
+
+        final btnLabel =
+            (node.props['buttonLabel']?.toString().trim().isNotEmpty ?? false)
+            ? node.props['buttonLabel'].toString().trim()
+            : 'Chọn gói này';
+
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: liveCards.length,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            crossAxisSpacing: 14,
+            mainAxisSpacing: 14,
+            mainAxisExtent: 390,
+          ),
+          itemBuilder: (context, index) {
+            final item = liveCards[index];
+            return _PlanCard(
+              node: node,
+              name: item.name,
+              price: item.price,
+              period: item.period,
+              description: item.description,
+              features: item.features,
+              featured: item.featured,
+              buttonLabel: btnLabel,
+              onSelect: () async {
+                try {
+                  await ref
+                      .read(businessActionsProvider)
+                      .addToCart(
+                        productId: item.productId,
+                        packageId: item.packageId,
+                      );
+                  if (context.mounted) {
+                    AppToast.show(
+                      context,
+                      'Đã thêm "${item.name}" vào giỏ hàng.',
+                    );
+                  }
+                } catch (err) {
+                  if (context.mounted) {
+                    AppToast.show(context, apiErrorMessage(err), error: true);
+                  }
+                }
+              },
+            );
+          },
         );
       },
     );
@@ -390,6 +519,7 @@ class _PlanCard extends StatelessWidget {
     required this.features,
     required this.featured,
     required this.buttonLabel,
+    required this.onSelect,
   });
 
   final BlockNode node;
@@ -400,6 +530,7 @@ class _PlanCard extends StatelessWidget {
   final List<String> features;
   final bool featured;
   final String buttonLabel;
+  final VoidCallback? onSelect;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -415,11 +546,16 @@ class _PlanCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (featured)
-            Chip(
-              label: const Text('Nổi bật'),
+            const Chip(
+              label: Text('Nổi bật'),
               visualDensity: VisualDensity.compact,
             ),
-          Text(name, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           if (price.isNotEmpty)
             Text(
               price,
@@ -436,8 +572,8 @@ class _PlanCard extends StatelessWidget {
           Expanded(
             child: features.isEmpty
                 ? const EmptyStateView(
-                    title: 'Chưa cấu hình quyền lợi',
-                    icon: Icons.list_alt_outlined,
+                    title: 'Gói tiêu chuẩn',
+                    icon: Icons.verified_outlined,
                   )
                 : ListView(
                     children: features
@@ -459,7 +595,12 @@ class _PlanCard extends StatelessWidget {
           if (buttonLabel.isNotEmpty)
             SizedBox(
               width: double.infinity,
-              child: OutlinedButton(onPressed: null, child: Text(buttonLabel)),
+              child: featured
+                  ? FilledButton(onPressed: onSelect, child: Text(buttonLabel))
+                  : OutlinedButton(
+                      onPressed: onSelect,
+                      child: Text(buttonLabel),
+                    ),
             ),
         ],
       ),
