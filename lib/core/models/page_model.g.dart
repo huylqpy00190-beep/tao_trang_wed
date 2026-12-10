@@ -7,32 +7,33 @@ part of 'page_model.dart';
 // **************************************************************************
 
 _PageModel _$PageModelFromJson(Map<String, dynamic> json) => _PageModel(
-      id: json['id'] as String,
-      tenantId: json['tenantId'] as String,
-      siteId: json['siteId'] as String,
-      title: json['title'] as String,
-      slug: json['slug'] as String,
-      status: json['status'] as String? ?? 'draft',
-      isHome: json['isHome'] as bool? ?? false,
-      sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,
-      schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
-      sections: (json['sections'] as List<dynamic>?)
-              ?.map((e) => SectionModel.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const <SectionModel>[],
-      seo: json['seo'] == null
-          ? const PageSeo()
-          : PageSeo.fromJson(json['seo'] as Map<String, dynamic>),
-      settings: json['settings'] == null
-          ? const PageSettings()
-          : PageSettings.fromJson(json['settings'] as Map<String, dynamic>),
-      createdAt: json['createdAt'] == null
-          ? null
-          : DateTime.parse(json['createdAt'] as String),
-      updatedAt: json['updatedAt'] == null
-          ? null
-          : DateTime.parse(json['updatedAt'] as String),
-    );
+  id: json['id'] as String,
+  tenantId: json['tenantId'] as String,
+  siteId: json['siteId'] as String,
+  title: json['title'] as String,
+  slug: json['slug'] as String,
+  status: json['status'] as String? ?? 'draft',
+  isHome: json['isHome'] as bool? ?? false,
+  sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,
+  schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
+  sections:
+      (json['sections'] as List<dynamic>?)
+          ?.map((e) => SectionModel.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <SectionModel>[],
+  seo: json['seo'] == null
+      ? const PageSeo()
+      : PageSeo.fromJson(json['seo'] as Map<String, dynamic>),
+  settings: json['settings'] == null
+      ? const PageSettings()
+      : PageSettings.fromJson(json['settings'] as Map<String, dynamic>),
+  createdAt: json['createdAt'] == null
+      ? null
+      : DateTime.parse(json['createdAt'] as String),
+  updatedAt: json['updatedAt'] == null
+      ? null
+      : DateTime.parse(json['updatedAt'] as String),
+);
 
 Map<String, dynamic> _$PageModelToJson(_PageModel instance) =>
     <String, dynamic>{
@@ -56,14 +57,16 @@ _SectionModel _$SectionModelFromJson(Map<String, dynamic> json) =>
     _SectionModel(
       id: json['id'] as String,
       visible: json['visible'] as bool? ?? true,
-      children: (json['children'] as List<dynamic>?)
+      children:
+          (json['children'] as List<dynamic>?)
               ?.map((e) => BlockNode.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const <BlockNode>[],
       responsive: json['responsive'] == null
           ? null
           : ResponsiveStyle.fromJson(
-              json['responsive'] as Map<String, dynamic>),
+              json['responsive'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$SectionModelToJson(_SectionModel instance) =>
@@ -75,25 +78,24 @@ Map<String, dynamic> _$SectionModelToJson(_SectionModel instance) =>
     };
 
 _PageSeo _$PageSeoFromJson(Map<String, dynamic> json) => _PageSeo(
-      title: json['title'] as String?,
-      description: json['description'] as String?,
-      canonicalUrl: json['canonicalUrl'] as String?,
-      ogImage: json['ogImage'] as String?,
-      keywords: (json['keywords'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          const <String>[],
-      noIndex: json['noIndex'] as bool? ?? false,
-    );
+  title: json['title'] as String?,
+  description: json['description'] as String?,
+  canonicalUrl: json['canonicalUrl'] as String?,
+  ogImage: json['ogImage'] as String?,
+  keywords:
+      (json['keywords'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  noIndex: json['noIndex'] as bool? ?? false,
+);
 
 Map<String, dynamic> _$PageSeoToJson(_PageSeo instance) => <String, dynamic>{
-      'title': instance.title,
-      'description': instance.description,
-      'canonicalUrl': instance.canonicalUrl,
-      'ogImage': instance.ogImage,
-      'keywords': instance.keywords,
-      'noIndex': instance.noIndex,
-    };
+  'title': instance.title,
+  'description': instance.description,
+  'canonicalUrl': instance.canonicalUrl,
+  'ogImage': instance.ogImage,
+  'keywords': instance.keywords,
+  'noIndex': instance.noIndex,
+};
 
 _PageSettings _$PageSettingsFromJson(Map<String, dynamic> json) =>
     _PageSettings(

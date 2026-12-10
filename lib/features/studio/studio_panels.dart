@@ -1,0 +1,381 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/models/block_style.dart';
+import '../../shared/widgets/app_components.dart';
+import 'block_registry.dart';
+import 'editor_provider.dart';
+import 'property_panel.dart';
+
+final hiddenBlockTypesProvider = StateProvider<Set<String>>((ref) => <String>{});
+
+enum StudioPanel { blocks, columns, components, layers, settings }
+
+class StudioLeftPanel extends ConsumerWidget {
+  const StudioLeftPanel({
+    required this.pageId,
+    required this.panel,
+    required this.onPanelChanged,
+    required this.onDragStart,
+    required this.onAddBlock,
+    super.key,
+  });
+
+  final String pageId;
+  final StudioPanel panel;
+  final ValueChanged<StudioPanel> onPanelChanged;
+  final ValueChanged<String> onDragStart;
+  final ValueChanged<String> onAddBlock;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Row(
+    children: [
+      NavigationRail(
+        selectedIndex: panel.index,
+        onDestinationSelected: (index) =>
+            onPanelChanged(StudioPanel.values[index]),
+        labelType: NavigationRailLabelType.all,
+        minWidth: 64,
+        destinations: const [
+          NavigationRailDestination(
+            icon: Icon(Icons.widgets_outlined),
+            label: Text('Khối'),
+          ),
+          NavigationRailDestination(
+            icon: Icon(Icons.view_column_outlined),
+            label: Text('Chia cột'),
+          ),
+          NavigationRailDestination(
+            icon: Icon(Icons.extension_outlined),
+            label: Text('Thành phần'),
+          ),
+          NavigationRailDestination(
+            icon: Icon(Icons.layers_outlined),
+            label: Text('Layers'),
+          ),
+          NavigationRailDestination(
+            icon: Icon(Icons.tune_outlined),
+            label: Text('Cài đặt'),
+          ),
+        ],
+      ),
+      const VerticalDivider(width: 1),
+      Expanded(
+        child: _PanelBody(
+          pageId: pageId,
+          panel: panel,
+          onDragStart: onDragStart,
+          onAddBlock: onAddBlock,
+        ),
+      ),
+    ],
+  );
+}
+
+class _PanelBody extends ConsumerWidget {
+  const _PanelBody({
+    required this.pageId,
+    required this.panel,
+    required this.onDragStart,
+    required this.onAddBlock,
+  });
+
+  final String pageId;
+  final StudioPanel panel;
+  final ValueChanged<String> onDragStart;
+  final ValueChanged<String> onAddBlock;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Padding(
+    padding: const EdgeInsets.all(14),
+    child: switch (panel) {
+      StudioPanel.blocks => _BlockLibrary(
+        onDragStart: onDragStart,
+        onAddBlock: onAddBlock,
+      ),
+      StudioPanel.components => _BlockLibrary(
+        onDragStart: onDragStart,
+        onAddBlock: onAddBlock,
+      ),
+      StudioPanel.columns => const _ColumnsPanel(),
+      StudioPanel.layers => _LayersPanel(pageId: pageId),
+      StudioPanel.settings => const _SettingsPanel(),
+    },
+  );
+}
+
+class _BlockLibrary extends ConsumerStatefulWidget {
+  const _BlockLibrary({required this.onDragStart, required this.onAddBlock});
+
+  final ValueChanged<String> onDragStart;
+  final ValueChanged<String> onAddBlock;
+
+  @override
+  ConsumerState<_BlockLibrary> createState() => _BlockLibraryState();
+}
+
+class _BlockLibraryState extends ConsumerState<_BlockLibrary> {
+  static const _allCategories = 'Tất cả nhóm';
+  String _query = '';
+  String _category = _allCategories;
+
+  @override
+  Widget build(BuildContext context) {
+    final hidden = ref.watch(hiddenBlockTypesProvider);
+    final all = BlockRegistry.all;
+    final categories = all.map((item) => item.category).toSet().toList()..sort();
+    final query = _query.trim().toLowerCase();
+    final visible = all.where((definition) {
+      final matchesQuery = query.isEmpty ||
+          definition.label.toLowerCase().contains(query) ||
+          definition.category.toLowerCase().contains(query) ||
+          definition.type.toLowerCase().contains(query);
+      final matchesCategory = _category == _allCategories ||
+          definition.category == _category;
+      return !hidden.contains(definition.type) && matchesQuery && matchesCategory;
+    }).toList(growable: false);
+    final hiddenDefinitions = all.where((definition) {
+      final matchesQuery = query.isEmpty ||
+          definition.label.toLowerCase().contains(query) ||
+          definition.category.toLowerCase().contains(query) ||
+          definition.type.toLowerCase().contains(query);
+      return hidden.contains(definition.type) && matchesQuery;
+    }).toList(growable: false);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Thư viện khối', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 5),
+        const Text('Kéo khối vào trang hoặc nhấn để thêm.'),
+        const SizedBox(height: 12),
+        TextField(
+          onChanged: (value) => setState(() => _query = value),
+          decoration: const InputDecoration(
+            isDense: true,
+            hintText: 'Tìm khối theo tên hoặc nhóm',
+            prefixIcon: Icon(Icons.search, size: 18),
+          ),
+        ),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<String>(
+          value: categories.contains(_category) ? _category : _allCategories,
+          decoration: const InputDecoration(isDense: true, labelText: 'Nhóm'),
+          items: [
+            const DropdownMenuItem(
+              value: _allCategories,
+              child: Text(_allCategories),
+            ),
+            ...categories.map((category) => DropdownMenuItem(
+                  value: category,
+                  child: Text(category, overflow: TextOverflow.ellipsis),
+                )),
+          ],
+          onChanged: (value) => setState(() => _category = value ?? _allCategories),
+        ),
+        const SizedBox(height: 8),
+        Expanded(
+          child: ListView(
+            children: [
+              if (visible.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 22),
+                  child: EmptyStateView(
+                    title: 'Không tìm thấy khối',
+                    description: 'Thử từ khóa khác hoặc khôi phục khối đã ẩn.',
+                    icon: Icons.search_off_outlined,
+                  ),
+                ),
+              for (final definition in visible)
+                _buildBlockTile(context, definition),
+              if (hiddenDefinitions.isNotEmpty)
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text('Khối đã ẩn (${hiddenDefinitions.length})'),
+                  children: [
+                    for (final definition in hiddenDefinitions)
+                      ListTile(
+                        dense: true,
+                        leading: Icon(definition.icon),
+                        title: Text(definition.label),
+                        trailing: IconButton(
+                          tooltip: 'Khôi phục khối',
+                          icon: const Icon(Icons.restore),
+                          onPressed: () => _setHidden(definition.type, false),
+                        ),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBlockTile(BuildContext context, BlockDefinition definition) {
+    final tile = Card(
+      child: ListTile(
+        dense: true,
+        leading: Icon(definition.icon),
+        title: Text(definition.label),
+        subtitle: Text(definition.category),
+        trailing: IconButton(
+          tooltip: 'Ẩn khối khỏi thư viện',
+          icon: const Icon(Icons.visibility_off_outlined, size: 18),
+          onPressed: () => _setHidden(definition.type, true),
+        ),
+        onTap: () => widget.onAddBlock(definition.type),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 7),
+      child: Draggable<String>(
+        data: 'new:${definition.type}',
+        onDragStarted: () => widget.onDragStart(definition.type),
+        feedback: Material(
+          color: Colors.transparent,
+          child: SizedBox(width: 220, child: tile),
+        ),
+        childWhenDragging: Opacity(opacity: .35, child: tile),
+        child: tile,
+      ),
+    );
+  }
+
+  void _setHidden(String type, bool isHidden) {
+    final controller = ref.read(hiddenBlockTypesProvider.notifier);
+    final next = {...controller.state};
+    if (isHidden) {
+      next.add(type);
+    } else {
+      next.remove(type);
+    }
+    controller.state = next;
+  }
+}
+
+class _ColumnsPanel extends StatelessWidget {
+  const _ColumnsPanel();
+
+  @override
+  Widget build(BuildContext context) => const EmptyStateView(
+    title: 'Bố cục cơ bản',
+    description:
+        'Bản dựng đầu hỗ trợ section một cột. Có thể thêm Heading, Text và Hero Banner vào Canvas.',
+    icon: Icons.view_column_outlined,
+  );
+}
+
+class _SettingsPanel extends StatelessWidget {
+  const _SettingsPanel();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text('Cài đặt trang', style: Theme.of(context).textTheme.titleMedium),
+      const SizedBox(height: 14),
+      const ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(Icons.cloud_done_outlined),
+        title: Text('Lưu nháp tự động'),
+        subtitle: Text('Mỗi thay đổi được lưu sau khi bạn dừng chỉnh sửa.'),
+      ),
+      const Divider(),
+      const Text('Thiết bị xem trước được chọn ở thanh trên.'),
+    ],
+  );
+}
+
+class _LayersPanel extends ConsumerWidget {
+  const _LayersPanel({required this.pageId});
+  final String pageId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final order = ref.watch(blockOrderProvider(pageId));
+    if (order.isEmpty) {
+      return const EmptyStateView(
+        title: 'Chưa có lớp',
+        description: 'Thêm một khối để lớp xuất hiện tại đây.',
+        icon: Icons.layers_outlined,
+      );
+    }
+    final selected = ref.watch(selectedBlockProvider(pageId));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Lớp / Layers', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 12),
+        Expanded(
+          child: ReorderableListView.builder(
+            itemCount: order.length,
+            onReorder: (oldIndex, newIndex) {
+              if (newIndex > oldIndex) newIndex--;
+              ref
+                  .read(pageEditorProvider(pageId).notifier)
+                  .moveBlock(order[oldIndex], newIndex);
+            },
+            itemBuilder: (context, index) {
+              final id = order[index];
+              final node = ref.watch(
+                blockProvider((pageId: pageId, blockId: id)),
+              );
+              if (node == null) return const SizedBox.shrink();
+              return ListTile(
+                key: ValueKey(id),
+                dense: true,
+                selected: selected == id,
+                leading: Icon(
+                  BlockRegistry.get(node.type)?.icon ?? Icons.widgets_outlined,
+                  size: 18,
+                ),
+                title: Text(BlockRegistry.get(node.type)?.label ?? node.type),
+                onTap: () =>
+                    ref.read(selectedBlockProvider(pageId).notifier).state = id,
+                trailing: IconButton(
+                  tooltip: node.visibility == BlockVisibility.visible
+                      ? 'Ẩn'
+                      : 'Hiện',
+                  icon: Icon(
+                    node.visibility == BlockVisibility.visible
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                    size: 18,
+                  ),
+                  onPressed: () => ref
+                      .read(pageEditorProvider(pageId).notifier)
+                      .setVisibility(
+                        id,
+                        node.visibility != BlockVisibility.visible,
+                      ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class StudioPropertyPanel extends StatelessWidget {
+  const StudioPropertyPanel({
+    required this.pageId,
+    required this.search,
+    required this.onSearchChanged,
+    super.key,
+  });
+
+  final String pageId;
+  final String search;
+  final ValueChanged<String> onSearchChanged;
+
+  @override
+  Widget build(BuildContext context) => PropertyPanel(
+    pageId: pageId,
+    search: search,
+    onSearchChanged: onSearchChanged,
+  );
+}

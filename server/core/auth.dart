@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:bcrypt/bcrypt.dart';
@@ -20,7 +21,8 @@ class AuthService {
     }
     return AuthService(
       secret,
-      int.tryParse(Platform.environment['ACCESS_TOKEN_TTL_MINUTES'] ?? '') ?? 15,
+      int.tryParse(Platform.environment['ACCESS_TOKEN_TTL_MINUTES'] ?? '') ??
+          15,
       int.tryParse(Platform.environment['REFRESH_TOKEN_TTL_DAYS'] ?? '') ?? 30,
     );
   }
@@ -30,7 +32,8 @@ class AuthService {
   final int refreshDays;
   static const _uuid = Uuid();
 
-  String hashPassword(String password) => BCrypt.hashpw(password, BCrypt.gensalt());
+  String hashPassword(String password) =>
+      BCrypt.hashpw(password, BCrypt.gensalt());
 
   bool verifyPassword(String password, String hash) {
     try {
@@ -60,12 +63,12 @@ class AuthService {
       'roles': roles,
       'permissions': permissions,
       'jti': _uuid.v4(),
+      'iss': 'studio-sandbox',
+      'aud': 'studio-sandbox-api',
     });
     return jwt.sign(
       SecretKey(secret),
       expiresIn: Duration(minutes: accessMinutes),
-      issuer: 'studio-sandbox',
-      audience: Audience(['studio-sandbox-api']),
     );
   }
 
@@ -81,6 +84,7 @@ class AuthService {
                COALESCE(array_agg(DISTINCT p.key) FILTER (WHERE p.key IS NOT NULL), '{}') AS permissions
         FROM tenant_members tm
         JOIN tenants t ON t.id=tm.tenant_id
+        JOIN users u ON u.id=tm.user_id AND u.status='active'
         LEFT JOIN member_roles mr ON mr.tenant_id=tm.tenant_id AND mr.user_id=tm.user_id
         LEFT JOIN roles r ON r.id=mr.role_id AND r.tenant_id=tm.tenant_id
         LEFT JOIN role_permissions rp ON rp.role_id=r.id AND rp.tenant_id=tm.tenant_id
@@ -88,7 +92,10 @@ class AuthService {
         WHERE tm.tenant_id=@tenant AND tm.user_id=@user
         GROUP BY t.status,tm.status
       '''),
-      parameters: {'tenant': UuidValue(tenantId), 'user': UuidValue(userId)},
+      parameters: {
+        'tenant': UuidValue.fromString(tenantId),
+        'user': UuidValue.fromString(userId),
+      },
     );
     if (membership.isEmpty ||
         membership.first.toColumnMap()['tenant_status'] != 'active' ||
@@ -106,8 +113,8 @@ class AuthService {
         VALUES(@user,@tenant,@hash,@expires)
       '''),
       parameters: {
-        'user': UuidValue(userId),
-        'tenant': UuidValue(tenantId),
+        'user': UuidValue.fromString(userId),
+        'tenant': UuidValue.fromString(tenantId),
         'hash': _digest(refreshToken),
         'expires': expires,
       },
@@ -129,28 +136,25 @@ class AuthService {
 
   Map<String, dynamic>? verifyAccessToken(String token) {
     try {
-      final jwt = JWT.verify(
-        token,
-        SecretKey(secret),
-        issuer: 'studio-sandbox',
-        audience: Audience(['studio-sandbox-api']),
-      );
-      return Map<String, dynamic>.from(jwt.payload as Map);
+      final jwt = JWT.verify(token, SecretKey(secret));
+      final claims = Map<String, dynamic>.from(jwt.payload as Map);
+      if (claims['iss'] != 'studio-sandbox' ||
+          claims['aud'] != 'studio-sandbox-api') return null;
+      return claims;
     } on Object {
       return null;
     }
   }
 }
 
-Future<HttpResponse?> requireAuth(RequestContext context) async {
+Future<Response?> requireAuth(RequestContext context) async {
   final token = bearerToken(context);
-  if (token == null) return errorResponse('unauthorized', 'Bearer token required', 401);
-  final auth = context.read<AuthService>();
-  final claims = auth.verifyAccessToken(token);
-  if (claims == null ||
-      claims['sub'] is! String ||
-      claims['tid'] is! String) {
-    return errorResponse('unauthorized', 'Invalid or expired access token', 401);
+  if (token == null)
+    return errorResponse('unauthorized', 'Bearer token required', 401);
+  final claims = context.read<AuthService>().verifyAccessToken(token);
+  if (claims == null || claims['sub'] is! String || claims['tid'] is! String) {
+    return errorResponse(
+        'unauthorized', 'Invalid or expired access token', 401);
   }
   return null;
 }
@@ -159,7 +163,6 @@ Map<String, dynamic>? authClaims(RequestContext context) =>
     context.read<AuthService>().verifyAccessToken(bearerToken(context) ?? '');
 
 bool hasPermission(RequestContext context, String permission) {
-  final claims = authClaims(context);
-  final permissions = claims?['permissions'];
+  final permissions = authClaims(context)?['permissions'];
   return permissions is List && permissions.contains(permission);
 }

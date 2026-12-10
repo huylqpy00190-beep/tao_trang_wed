@@ -15,7 +15,8 @@ Future<Response> onRequest(RequestContext context) async {
   if (token != null) {
     final hash = sha256.convert(utf8.encode(token)).toString();
     await context.read<Connection>().execute(
-      Sql.named('UPDATE refresh_sessions SET revoked_at=now() WHERE token_hash=@hash AND revoked_at IS NULL'),
+      Sql.named(
+          'UPDATE refresh_sessions SET revoked_at=now() WHERE token_hash=@hash AND revoked_at IS NULL'),
       parameters: {'hash': hash},
     );
   }

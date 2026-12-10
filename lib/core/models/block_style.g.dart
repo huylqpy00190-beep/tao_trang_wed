@@ -7,33 +7,40 @@ part of 'block_style.dart';
 // **************************************************************************
 
 _BlockStyle _$BlockStyleFromJson(Map<String, dynamic> json) => _BlockStyle(
-      backgroundColor: json['backgroundColor'] as String?,
-      foregroundColor: json['foregroundColor'] as String?,
-      borderColor: json['borderColor'] as String?,
-      borderWidth: (json['borderWidth'] as num?)?.toDouble(),
-      borderRadius: (json['borderRadius'] as num?)?.toDouble(),
-      opacity: (json['opacity'] as num?)?.toDouble(),
-      width: (json['width'] as num?)?.toDouble(),
-      height: (json['height'] as num?)?.toDouble(),
-      padding: json['padding'] == null
-          ? null
-          : BlockSpacing.fromJson(json['padding'] as Map<String, dynamic>),
-      margin: json['margin'] == null
-          ? null
-          : BlockSpacing.fromJson(json['margin'] as Map<String, dynamic>),
-      alignment:
-          $enumDecodeNullable(_$BlockAlignmentEnumMap, json['alignment']),
-      breakpoints: (json['breakpoints'] as Map<String, dynamic>?)?.map(
-        (k, e) => MapEntry(k, (e as num).toDouble()),
-      ),
-      extra: json['extra'] as Map<String, dynamic>?,
-    );
+  backgroundColor: json['backgroundColor'] as String?,
+  foregroundColor: json['foregroundColor'] as String?,
+  borderColor: json['borderColor'] as String?,
+  fontFamily: json['fontFamily'] as String?,
+  fontSize: (json['fontSize'] as num?)?.toDouble(),
+  lineHeight: (json['lineHeight'] as num?)?.toDouble(),
+  letterSpacing: (json['letterSpacing'] as num?)?.toDouble(),
+  borderWidth: (json['borderWidth'] as num?)?.toDouble(),
+  borderRadius: (json['borderRadius'] as num?)?.toDouble(),
+  opacity: (json['opacity'] as num?)?.toDouble(),
+  width: (json['width'] as num?)?.toDouble(),
+  height: (json['height'] as num?)?.toDouble(),
+  padding: json['padding'] == null
+      ? null
+      : BlockSpacing.fromJson(json['padding'] as Map<String, dynamic>),
+  margin: json['margin'] == null
+      ? null
+      : BlockSpacing.fromJson(json['margin'] as Map<String, dynamic>),
+  alignment: $enumDecodeNullable(_$BlockAlignmentEnumMap, json['alignment']),
+  breakpoints: (json['breakpoints'] as Map<String, dynamic>?)?.map(
+    (k, e) => MapEntry(k, (e as num).toDouble()),
+  ),
+  extra: json['extra'] as Map<String, dynamic>?,
+);
 
 Map<String, dynamic> _$BlockStyleToJson(_BlockStyle instance) =>
     <String, dynamic>{
       'backgroundColor': instance.backgroundColor,
       'foregroundColor': instance.foregroundColor,
       'borderColor': instance.borderColor,
+      'fontFamily': instance.fontFamily,
+      'fontSize': instance.fontSize,
+      'lineHeight': instance.lineHeight,
+      'letterSpacing': instance.letterSpacing,
       'borderWidth': instance.borderWidth,
       'borderRadius': instance.borderRadius,
       'opacity': instance.opacity,

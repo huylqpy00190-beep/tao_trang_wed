@@ -1,0 +1,21 @@
+{
+  "@@locale": "vi",
+  "appTitle": "Studio Sandbox",
+  "signIn": "Đăng nhập",
+  "signUp": "Tạo tài khoản",
+  "email": "Email",
+  "password": "Mật khẩu",
+  "workspace": "Không gian làm việc",
+  "businessProfile": "Hồ sơ doanh nghiệp",
+  "mediaLibrary": "Thư viện Media",
+  "save": "Lưu thay đổi",
+  "loading": "Đang tải…",
+  "empty": "Chưa có dữ liệu",
+  "home": "Tổng quan",
+  "logout": "Đăng xuất",
+  "industry": "Ngành nghề",
+  "businessName": "Tên doanh nghiệp",
+  "search": "Tìm kiếm",
+  "upload": "Tải media",
+  "createFolder": "Thư mục mới"
+}

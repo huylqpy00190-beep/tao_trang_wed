@@ -17,6 +17,10 @@ mixin _$BlockStyle {
   String? get backgroundColor;
   String? get foregroundColor;
   String? get borderColor;
+  String? get fontFamily;
+  double? get fontSize;
+  double? get lineHeight;
+  double? get letterSpacing;
   double? get borderWidth;
   double? get borderRadius;
   double? get opacity;
@@ -49,6 +53,14 @@ mixin _$BlockStyle {
                 other.foregroundColor == foregroundColor) &&
             (identical(other.borderColor, borderColor) ||
                 other.borderColor == borderColor) &&
+            (identical(other.fontFamily, fontFamily) ||
+                other.fontFamily == fontFamily) &&
+            (identical(other.fontSize, fontSize) ||
+                other.fontSize == fontSize) &&
+            (identical(other.lineHeight, lineHeight) ||
+                other.lineHeight == lineHeight) &&
+            (identical(other.letterSpacing, letterSpacing) ||
+                other.letterSpacing == letterSpacing) &&
             (identical(other.borderWidth, borderWidth) ||
                 other.borderWidth == borderWidth) &&
             (identical(other.borderRadius, borderRadius) ||
@@ -72,6 +84,10 @@ mixin _$BlockStyle {
       backgroundColor,
       foregroundColor,
       borderColor,
+      fontFamily,
+      fontSize,
+      lineHeight,
+      letterSpacing,
       borderWidth,
       borderRadius,
       opacity,
@@ -85,7 +101,7 @@ mixin _$BlockStyle {
 
   @override
   String toString() {
-    return 'BlockStyle(backgroundColor: $backgroundColor, foregroundColor: $foregroundColor, borderColor: $borderColor, borderWidth: $borderWidth, borderRadius: $borderRadius, opacity: $opacity, width: $width, height: $height, padding: $padding, margin: $margin, alignment: $alignment, breakpoints: $breakpoints, extra: $extra)';
+    return 'BlockStyle(backgroundColor: $backgroundColor, foregroundColor: $foregroundColor, borderColor: $borderColor, fontFamily: $fontFamily, fontSize: $fontSize, lineHeight: $lineHeight, letterSpacing: $letterSpacing, borderWidth: $borderWidth, borderRadius: $borderRadius, opacity: $opacity, width: $width, height: $height, padding: $padding, margin: $margin, alignment: $alignment, breakpoints: $breakpoints, extra: $extra)';
   }
 }
 
@@ -99,6 +115,10 @@ abstract mixin class $BlockStyleCopyWith<$Res> {
       {String? backgroundColor,
       String? foregroundColor,
       String? borderColor,
+      String? fontFamily,
+      double? fontSize,
+      double? lineHeight,
+      double? letterSpacing,
       double? borderWidth,
       double? borderRadius,
       double? opacity,
@@ -129,6 +149,10 @@ class _$BlockStyleCopyWithImpl<$Res> implements $BlockStyleCopyWith<$Res> {
     Object? backgroundColor = freezed,
     Object? foregroundColor = freezed,
     Object? borderColor = freezed,
+    Object? fontFamily = freezed,
+    Object? fontSize = freezed,
+    Object? lineHeight = freezed,
+    Object? letterSpacing = freezed,
     Object? borderWidth = freezed,
     Object? borderRadius = freezed,
     Object? opacity = freezed,
@@ -153,6 +177,22 @@ class _$BlockStyleCopyWithImpl<$Res> implements $BlockStyleCopyWith<$Res> {
           ? _self.borderColor
           : borderColor // ignore: cast_nullable_to_non_nullable
               as String?,
+      fontFamily: freezed == fontFamily
+          ? _self.fontFamily
+          : fontFamily // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fontSize: freezed == fontSize
+          ? _self.fontSize
+          : fontSize // ignore: cast_nullable_to_non_nullable
+              as double?,
+      lineHeight: freezed == lineHeight
+          ? _self.lineHeight
+          : lineHeight // ignore: cast_nullable_to_non_nullable
+              as double?,
+      letterSpacing: freezed == letterSpacing
+          ? _self.letterSpacing
+          : letterSpacing // ignore: cast_nullable_to_non_nullable
+              as double?,
       borderWidth: freezed == borderWidth
           ? _self.borderWidth
           : borderWidth // ignore: cast_nullable_to_non_nullable
@@ -322,6 +362,10 @@ extension BlockStylePatterns on BlockStyle {
             String? backgroundColor,
             String? foregroundColor,
             String? borderColor,
+            String? fontFamily,
+            double? fontSize,
+            double? lineHeight,
+            double? letterSpacing,
             double? borderWidth,
             double? borderRadius,
             double? opacity,
@@ -342,6 +386,10 @@ extension BlockStylePatterns on BlockStyle {
             _that.backgroundColor,
             _that.foregroundColor,
             _that.borderColor,
+            _that.fontFamily,
+            _that.fontSize,
+            _that.lineHeight,
+            _that.letterSpacing,
             _that.borderWidth,
             _that.borderRadius,
             _that.opacity,
@@ -376,6 +424,10 @@ extension BlockStylePatterns on BlockStyle {
             String? backgroundColor,
             String? foregroundColor,
             String? borderColor,
+            String? fontFamily,
+            double? fontSize,
+            double? lineHeight,
+            double? letterSpacing,
             double? borderWidth,
             double? borderRadius,
             double? opacity,
@@ -395,6 +447,10 @@ extension BlockStylePatterns on BlockStyle {
             _that.backgroundColor,
             _that.foregroundColor,
             _that.borderColor,
+            _that.fontFamily,
+            _that.fontSize,
+            _that.lineHeight,
+            _that.letterSpacing,
             _that.borderWidth,
             _that.borderRadius,
             _that.opacity,
@@ -428,6 +484,10 @@ extension BlockStylePatterns on BlockStyle {
             String? backgroundColor,
             String? foregroundColor,
             String? borderColor,
+            String? fontFamily,
+            double? fontSize,
+            double? lineHeight,
+            double? letterSpacing,
             double? borderWidth,
             double? borderRadius,
             double? opacity,
@@ -447,6 +507,10 @@ extension BlockStylePatterns on BlockStyle {
             _that.backgroundColor,
             _that.foregroundColor,
             _that.borderColor,
+            _that.fontFamily,
+            _that.fontSize,
+            _that.lineHeight,
+            _that.letterSpacing,
             _that.borderWidth,
             _that.borderRadius,
             _that.opacity,
@@ -470,6 +534,10 @@ class _BlockStyle implements BlockStyle {
       {this.backgroundColor,
       this.foregroundColor,
       this.borderColor,
+      this.fontFamily,
+      this.fontSize,
+      this.lineHeight,
+      this.letterSpacing,
       this.borderWidth,
       this.borderRadius,
       this.opacity,
@@ -491,6 +559,14 @@ class _BlockStyle implements BlockStyle {
   final String? foregroundColor;
   @override
   final String? borderColor;
+  @override
+  final String? fontFamily;
+  @override
+  final double? fontSize;
+  @override
+  final double? lineHeight;
+  @override
+  final double? letterSpacing;
   @override
   final double? borderWidth;
   @override
@@ -553,6 +629,14 @@ class _BlockStyle implements BlockStyle {
                 other.foregroundColor == foregroundColor) &&
             (identical(other.borderColor, borderColor) ||
                 other.borderColor == borderColor) &&
+            (identical(other.fontFamily, fontFamily) ||
+                other.fontFamily == fontFamily) &&
+            (identical(other.fontSize, fontSize) ||
+                other.fontSize == fontSize) &&
+            (identical(other.lineHeight, lineHeight) ||
+                other.lineHeight == lineHeight) &&
+            (identical(other.letterSpacing, letterSpacing) ||
+                other.letterSpacing == letterSpacing) &&
             (identical(other.borderWidth, borderWidth) ||
                 other.borderWidth == borderWidth) &&
             (identical(other.borderRadius, borderRadius) ||
@@ -576,6 +660,10 @@ class _BlockStyle implements BlockStyle {
       backgroundColor,
       foregroundColor,
       borderColor,
+      fontFamily,
+      fontSize,
+      lineHeight,
+      letterSpacing,
       borderWidth,
       borderRadius,
       opacity,
@@ -589,7 +677,7 @@ class _BlockStyle implements BlockStyle {
 
   @override
   String toString() {
-    return 'BlockStyle(backgroundColor: $backgroundColor, foregroundColor: $foregroundColor, borderColor: $borderColor, borderWidth: $borderWidth, borderRadius: $borderRadius, opacity: $opacity, width: $width, height: $height, padding: $padding, margin: $margin, alignment: $alignment, breakpoints: $breakpoints, extra: $extra)';
+    return 'BlockStyle(backgroundColor: $backgroundColor, foregroundColor: $foregroundColor, borderColor: $borderColor, fontFamily: $fontFamily, fontSize: $fontSize, lineHeight: $lineHeight, letterSpacing: $letterSpacing, borderWidth: $borderWidth, borderRadius: $borderRadius, opacity: $opacity, width: $width, height: $height, padding: $padding, margin: $margin, alignment: $alignment, breakpoints: $breakpoints, extra: $extra)';
   }
 }
 
@@ -605,6 +693,10 @@ abstract mixin class _$BlockStyleCopyWith<$Res>
       {String? backgroundColor,
       String? foregroundColor,
       String? borderColor,
+      String? fontFamily,
+      double? fontSize,
+      double? lineHeight,
+      double? letterSpacing,
       double? borderWidth,
       double? borderRadius,
       double? opacity,
@@ -637,6 +729,10 @@ class __$BlockStyleCopyWithImpl<$Res> implements _$BlockStyleCopyWith<$Res> {
     Object? backgroundColor = freezed,
     Object? foregroundColor = freezed,
     Object? borderColor = freezed,
+    Object? fontFamily = freezed,
+    Object? fontSize = freezed,
+    Object? lineHeight = freezed,
+    Object? letterSpacing = freezed,
     Object? borderWidth = freezed,
     Object? borderRadius = freezed,
     Object? opacity = freezed,
@@ -661,6 +757,22 @@ class __$BlockStyleCopyWithImpl<$Res> implements _$BlockStyleCopyWith<$Res> {
           ? _self.borderColor
           : borderColor // ignore: cast_nullable_to_non_nullable
               as String?,
+      fontFamily: freezed == fontFamily
+          ? _self.fontFamily
+          : fontFamily // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fontSize: freezed == fontSize
+          ? _self.fontSize
+          : fontSize // ignore: cast_nullable_to_non_nullable
+              as double?,
+      lineHeight: freezed == lineHeight
+          ? _self.lineHeight
+          : lineHeight // ignore: cast_nullable_to_non_nullable
+              as double?,
+      letterSpacing: freezed == letterSpacing
+          ? _self.letterSpacing
+          : letterSpacing // ignore: cast_nullable_to_non_nullable
+              as double?,
       borderWidth: freezed == borderWidth
           ? _self.borderWidth
           : borderWidth // ignore: cast_nullable_to_non_nullable

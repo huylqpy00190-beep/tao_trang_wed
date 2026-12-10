@@ -13,7 +13,8 @@ Future<Response> onRequest(RequestContext context) async {
   final password = stringValue(body?['password']);
   final tenantId = stringValue(body?['tenantId']);
   if (email == null || password == null) {
-    return errorResponse('invalid_input', 'Email and password are required', 400);
+    return errorResponse(
+        'invalid_input', 'Email and password are required', 400);
   }
   final db = context.read<Connection>();
   final rows = await db.execute(
@@ -28,13 +29,15 @@ Future<Response> onRequest(RequestContext context) async {
     '''),
     parameters: {'email': email, 'tenant': tenantId},
   );
-  if (rows.isEmpty || rows.length != 1 && tenantId == null) {
-    return errorResponse('invalid_credentials', 'Email, password or workspace is invalid', 401);
+  if (rows.isEmpty) {
+    return errorResponse(
+        'invalid_credentials', 'Email, password or workspace is invalid', 401);
   }
   final row = rows.first.toColumnMap();
   final auth = context.read<AuthService>();
   if (!auth.verifyPassword(password, row['password_hash'] as String? ?? '')) {
-    return errorResponse('invalid_credentials', 'Email, password or workspace is invalid', 401);
+    return errorResponse(
+        'invalid_credentials', 'Email, password or workspace is invalid', 401);
   }
   final session = await auth.issueSession(
     db,

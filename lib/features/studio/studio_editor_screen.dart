@@ -1,0 +1,684 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/auth/auth_provider.dart';
+import '../../core/network/api_client.dart';
+import '../../shared/widgets/app_components.dart';
+import 'editor_provider.dart';
+import 'studio_canvas.dart';
+import 'studio_data_provider.dart';
+import 'studio_panels.dart';
+
+class StudioEditorScreen extends ConsumerStatefulWidget {
+  const StudioEditorScreen({required this.pageId, super.key});
+  final String pageId;
+
+  @override
+  ConsumerState<StudioEditorScreen> createState() => _StudioEditorScreenState();
+}
+
+class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
+  final _transform = TransformationController();
+  StudioPanel _panel = StudioPanel.blocks;
+  StudioViewport _viewport = StudioViewport.desktop;
+  String _propertySearch = '';
+  bool _showLeft = true;
+  bool _showProperties = true;
+  bool _preview = false;
+
+  @override
+  void dispose() {
+    _transform.dispose();
+    super.dispose();
+  }
+
+  Future<void> _leave() => _navigateTo('/app/studio');
+
+  Future<void> _navigateTo(String location) async {
+    final status = ref.read(draftSaveStatusProvider(widget.pageId));
+    if (status == DraftSaveStatus.saved) {
+      if (mounted) context.go(location);
+      return;
+    }
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Có thay đổi chưa lưu'),
+        content: const Text('Lưu bản nháp trước khi rời Studio?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, 'stay'),
+            child: const Text('Ở lại'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, 'discard'),
+            child: const Text('Bỏ thay đổi'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, 'save'),
+            child: const Text('Lưu và rời'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || choice == null || choice == 'stay') return;
+    if (choice == 'save') {
+      await ref.read(pageEditorProvider(widget.pageId).notifier).saveNow();
+      if (!mounted ||
+          ref.read(draftSaveStatusProvider(widget.pageId)) !=
+              DraftSaveStatus.saved) {
+        if (mounted)
+          AppToast.show(
+            context,
+            'Không thể lưu bản nháp. Hãy thử lại.',
+            error: true,
+          );
+        return;
+      }
+    }
+    if (mounted) context.go(location);
+  }
+
+  Future<void> _showVersions() async {
+    await showDialog<void>(
+      context: context,
+      builder: (context) => _VersionsDialog(pageId: widget.pageId),
+    );
+  }
+
+  Future<void> _createPage(String siteId) async {
+    final title = TextEditingController();
+    final slug = TextEditingController();
+    final result = await showDialog<(String, String)>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Tạo trang mới'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: title,
+              decoration: const InputDecoration(labelText: 'Tên trang'),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: slug,
+              decoration: const InputDecoration(
+                labelText: 'Slug (trang trống dùng /)',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Hủy'),
+          ),
+          FilledButton(
+            onPressed: () =>
+                Navigator.pop(context, (title.text.trim(), slug.text.trim())),
+            child: const Text('Tạo trang'),
+          ),
+        ],
+      ),
+    );
+    final pageTitle = title.text.trim();
+    final pageSlug = slug.text.trim();
+    title.dispose();
+    slug.dispose();
+    if (result == null || pageTitle.isEmpty || !mounted) return;
+    try {
+      final pageId = await ref
+          .read(studioDataControllerProvider)
+          .createPage(siteId, pageTitle, pageSlug);
+      if (mounted) context.go('/app/studio/page/$pageId');
+    } catch (error) {
+      if (mounted) AppToast.show(context, apiErrorMessage(error), error: true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pageValue = ref.watch(pageEditorProvider(widget.pageId));
+    final saveStatus = ref.watch(draftSaveStatusProvider(widget.pageId));
+    final width = MediaQuery.sizeOf(context).width;
+    final compact = width < 1000;
+
+    return PopScope<Object?>(
+      canPop: saveStatus == DraftSaveStatus.saved,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) _leave();
+      },
+      child: Scaffold(
+        body: pageValue.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, _) => EmptyStateView(
+            title: 'Không mở được trang',
+            description: apiErrorMessage(error),
+            action: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppButton(
+                  label: 'Về Studio',
+                  onPressed: () => context.go('/app/studio'),
+                ),
+                const SizedBox(width: 10),
+                AppButton(
+                  label: 'Thử lại',
+                  secondary: true,
+                  onPressed: () =>
+                      ref.invalidate(pageEditorProvider(widget.pageId)),
+                ),
+              ],
+            ),
+          ),
+          data: (document) => Column(
+            children: [
+              _StudioTopbar(
+                pageTitle: document.title,
+                saveStatus: saveStatus,
+                canUndo: ref
+                    .read(pageEditorProvider(widget.pageId).notifier)
+                    .canUndo,
+                canRedo: ref
+                    .read(pageEditorProvider(widget.pageId).notifier)
+                    .canRedo,
+                preview: _preview,
+                viewport: _viewport,
+                onBack: _leave,
+                onUndo: () =>
+                    ref.read(pageEditorProvider(widget.pageId).notifier).undo(),
+                onRedo: () =>
+                    ref.read(pageEditorProvider(widget.pageId).notifier).redo(),
+                onSave: () => ref
+                    .read(pageEditorProvider(widget.pageId).notifier)
+                    .saveNow(),
+                onVersions: _showVersions,
+                onViewport: (value) => setState(() => _viewport = value),
+                onTogglePreview: () => setState(() => _preview = !_preview),
+                onToggleLeft: () => setState(() => _showLeft = !_showLeft),
+                onToggleProperties: () =>
+                    setState(() => _showProperties = !_showProperties),
+              ),
+              Expanded(
+                child: Row(
+                  children: [
+                    _StudioAdminRail(onBack: _leave),
+                    if (_showLeft && !compact)
+                      SizedBox(
+                        width: 310,
+                        child: StudioLeftPanel(
+                          pageId: widget.pageId,
+                          panel: _panel,
+                          onPanelChanged: (panel) =>
+                              setState(() => _panel = panel),
+                          onDragStart: (_) {},
+                          onAddBlock: (type) => ref
+                              .read(pageEditorProvider(widget.pageId).notifier)
+                              .addBlock(type),
+                        ),
+                      ),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          if (compact && _showLeft)
+                            _CompactStudioTools(
+                              onAddHeading: () => ref
+                                  .read(
+                                    pageEditorProvider(widget.pageId).notifier,
+                                  )
+                                  .addBlock('heading'),
+                              onAddText: () => ref
+                                  .read(
+                                    pageEditorProvider(widget.pageId).notifier,
+                                  )
+                                  .addBlock('text'),
+                              onAddHero: () => ref
+                                  .read(
+                                    pageEditorProvider(widget.pageId).notifier,
+                                  )
+                                  .addBlock('hero_banner'),
+                            ),
+                          Expanded(
+                            child: StudioCanvas(
+                              pageId: widget.pageId,
+                              viewport: _viewport,
+                              transformationController: _transform,
+                              previewMode: _preview,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (_showProperties && !compact)
+                      SizedBox(
+                        width: 310,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            border: Border(
+                              left: BorderSide(
+                                color: Theme.of(context).dividerColor,
+                              ),
+                            ),
+                          ),
+                          padding: const EdgeInsets.all(16),
+                          child: StudioPropertyPanel(
+                            pageId: widget.pageId,
+                            search: _propertySearch,
+                            onSearchChanged: (value) =>
+                                setState(() => _propertySearch = value),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              _PageBottomBar(
+                pageId: widget.pageId,
+                siteId: document.siteId,
+                onSelect: (id) => _navigateTo('/app/studio/page/$id'),
+                onCreate: () => _createPage(document.siteId),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StudioTopbar extends StatelessWidget {
+  const _StudioTopbar({
+    required this.pageTitle,
+    required this.saveStatus,
+    required this.canUndo,
+    required this.canRedo,
+    required this.preview,
+    required this.viewport,
+    required this.onBack,
+    required this.onUndo,
+    required this.onRedo,
+    required this.onSave,
+    required this.onVersions,
+    required this.onViewport,
+    required this.onTogglePreview,
+    required this.onToggleLeft,
+    required this.onToggleProperties,
+  });
+
+  final String pageTitle;
+  final DraftSaveStatus saveStatus;
+  final bool canUndo;
+  final bool canRedo;
+  final bool preview;
+  final StudioViewport viewport;
+  final VoidCallback onBack;
+  final VoidCallback onUndo;
+  final VoidCallback onRedo;
+  final VoidCallback onSave;
+  final VoidCallback onVersions;
+  final ValueChanged<StudioViewport> onViewport;
+  final VoidCallback onTogglePreview;
+  final VoidCallback onToggleLeft;
+  final VoidCallback onToggleProperties;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 62,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Row(
+        children: [
+          IconButton(
+            onPressed: onBack,
+            tooltip: 'Về danh sách trang',
+            icon: const Icon(Icons.arrow_back),
+          ),
+          const Icon(Icons.waves_rounded, color: Color(0xFF43D9C3)),
+          const SizedBox(width: 8),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 150),
+            child: Text(
+              pageTitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ),
+          const SizedBox(width: 8),
+          _SaveIndicator(status: saveStatus),
+          const VerticalDivider(indent: 14, endIndent: 14),
+          IconButton(
+            onPressed: canUndo ? onUndo : null,
+            tooltip: 'Undo',
+            icon: const Icon(Icons.undo),
+          ),
+          IconButton(
+            onPressed: canRedo ? onRedo : null,
+            tooltip: 'Redo',
+            icon: const Icon(Icons.redo),
+          ),
+          const Spacer(),
+          IconButton(
+            onPressed: onToggleLeft,
+            tooltip: 'Thu gọn panel trái',
+            icon: const Icon(Icons.chevron_left),
+          ),
+          PopupMenuButton<StudioViewport>(
+            tooltip: 'Khung nhìn',
+            initialValue: viewport,
+            onSelected: onViewport,
+            itemBuilder: (context) => StudioViewport.values
+                .map(
+                  (value) => PopupMenuItem(
+                    value: value,
+                    child: Row(
+                      children: [
+                        Icon(value.icon, size: 18),
+                        const SizedBox(width: 9),
+                        Text(value.label),
+                      ],
+                    ),
+                  ),
+                )
+                .toList(),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                children: [
+                  Icon(viewport.icon, size: 18),
+                  const SizedBox(width: 6),
+                  Text(viewport.label),
+                ],
+              ),
+            ),
+          ),
+          IconButton(
+            onPressed: onToggleProperties,
+            tooltip: 'Thu gọn thuộc tính',
+            icon: const Icon(Icons.chevron_right),
+          ),
+          TextButton.icon(
+            onPressed: onVersions,
+            icon: const Icon(Icons.history, size: 18),
+            label: const Text('Phiên bản'),
+          ),
+          const SizedBox(width: 6),
+          OutlinedButton.icon(
+            onPressed: onTogglePreview,
+            icon: Icon(
+              preview ? Icons.edit_outlined : Icons.visibility_outlined,
+              size: 18,
+            ),
+            label: Text(preview ? 'Chỉnh sửa' : 'Xem trước'),
+          ),
+          const SizedBox(width: 8),
+          FilledButton.icon(
+            onPressed: saveStatus == DraftSaveStatus.saving ? null : onSave,
+            icon: const Icon(Icons.save_outlined, size: 18),
+            label: const Text('Lưu nháp'),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _SaveIndicator extends StatelessWidget {
+  const _SaveIndicator({required this.status});
+  final DraftSaveStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final (label, icon, color) = switch (status) {
+      DraftSaveStatus.saved => (
+        'Đã lưu',
+        Icons.cloud_done_outlined,
+        Colors.green,
+      ),
+      DraftSaveStatus.unsaved => (
+        'Chưa lưu',
+        Icons.cloud_upload_outlined,
+        Colors.orange,
+      ),
+      DraftSaveStatus.saving => (
+        'Đang lưu',
+        Icons.sync,
+        Theme.of(context).colorScheme.primary,
+      ),
+      DraftSaveStatus.error => (
+        'Lỗi lưu',
+        Icons.cloud_off_outlined,
+        Theme.of(context).colorScheme.error,
+      ),
+    };
+    return Tooltip(
+      message: label,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: color),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: color),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StudioAdminRail extends StatelessWidget {
+  const _StudioAdminRail({required this.onBack});
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 54,
+    decoration: BoxDecoration(
+      color: Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xFF091722)
+          : Theme.of(context).colorScheme.surface,
+      border: Border(right: BorderSide(color: Theme.of(context).dividerColor)),
+    ),
+    child: Column(
+      children: [
+        const SizedBox(height: 10),
+        IconButton(
+          onPressed: onBack,
+          tooltip: 'Workspace',
+          icon: const Icon(Icons.grid_view_outlined),
+        ),
+        const Divider(),
+        const Icon(Icons.web_asset_outlined, color: Color(0xFF43D9C3)),
+      ],
+    ),
+  );
+}
+
+class _CompactStudioTools extends StatelessWidget {
+  const _CompactStudioTools({
+    required this.onAddHeading,
+    required this.onAddText,
+    required this.onAddHero,
+  });
+
+  final VoidCallback onAddHeading;
+  final VoidCallback onAddText;
+  final VoidCallback onAddHero;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Row(
+      children: [
+        TextButton.icon(
+          onPressed: onAddHeading,
+          icon: const Icon(Icons.title),
+          label: const Text('Heading'),
+        ),
+        TextButton.icon(
+          onPressed: onAddText,
+          icon: const Icon(Icons.notes),
+          label: const Text('Text'),
+        ),
+        TextButton.icon(
+          onPressed: onAddHero,
+          icon: const Icon(Icons.photo),
+          label: const Text('Hero'),
+        ),
+      ],
+    ),
+  );
+}
+
+class _PageBottomBar extends ConsumerWidget {
+  const _PageBottomBar({
+    required this.pageId,
+    required this.siteId,
+    required this.onSelect,
+    required this.onCreate,
+  });
+
+  final String pageId;
+  final String siteId;
+  final ValueChanged<String> onSelect;
+  final VoidCallback onCreate;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final pages = ref.watch(sitePagesProvider(siteId));
+    return Container(
+      height: 48,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surface,
+        border: Border(top: BorderSide(color: Theme.of(context).dividerColor)),
+      ),
+      child: Row(
+        children: [
+          const SizedBox(width: 12),
+          const Icon(Icons.description_outlined, size: 17),
+          const SizedBox(width: 8),
+          pages.when(
+            loading: () =>
+                const SizedBox(width: 140, child: LinearProgressIndicator()),
+            error: (error, _) => const Text('Trang không khả dụng'),
+            data: (items) => DropdownButton<String>(
+              value: items.any((page) => page['id'] == pageId) ? pageId : null,
+              underline: const SizedBox.shrink(),
+              items: items
+                  .map(
+                    (page) => DropdownMenuItem(
+                      value: page['id'].toString(),
+                      child: Text(
+                        page['title']?.toString() ?? page['slug'].toString(),
+                      ),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (id) {
+                if (id != null) onSelect(id);
+              },
+            ),
+          ),
+          IconButton(
+            onPressed: onCreate,
+            tooltip: 'Thêm trang',
+            icon: const Icon(Icons.add, size: 19),
+          ),
+          const Spacer(),
+          Text(
+            'Canvas ${StudioViewport.desktop.width.toInt()} × 820',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(width: 14),
+        ],
+      ),
+    );
+  }
+}
+
+class _VersionsDialog extends ConsumerStatefulWidget {
+  const _VersionsDialog({required this.pageId});
+  final String pageId;
+
+  @override
+  ConsumerState<_VersionsDialog> createState() => _VersionsDialogState();
+}
+
+class _VersionsDialogState extends ConsumerState<_VersionsDialog> {
+  late Future<List<Map<String, dynamic>>> _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = _load();
+  }
+
+  Future<List<Map<String, dynamic>>> _load() async {
+    final response = await ref
+        .read(apiClientProvider)
+        .dio
+        .get<Map<String, dynamic>>('/pages/${widget.pageId}/versions');
+    return (response.data?['versions'] as List<dynamic>? ?? const [])
+        .map((value) => Map<String, dynamic>.from(value as Map))
+        .toList();
+  }
+
+  Future<void> _restore(String versionId) async {
+    try {
+      await ref
+          .read(pageEditorProvider(widget.pageId).notifier)
+          .restoreVersion(versionId);
+      if (mounted) Navigator.pop(context);
+    } catch (error) {
+      if (mounted) AppToast.show(context, apiErrorMessage(error), error: true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Phiên bản bản nháp'),
+    content: SizedBox(
+      width: 520,
+      height: 420,
+      child: FutureBuilder<List<Map<String, dynamic>>>(
+        future: _future,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) return Text(apiErrorMessage(snapshot.error!));
+          if (!snapshot.hasData)
+            return const Center(child: CircularProgressIndicator());
+          final versions = snapshot.data!;
+          if (versions.isEmpty)
+            return const EmptyStateView(title: 'Chưa có phiên bản');
+          return ListView.builder(
+            itemCount: versions.length,
+            itemBuilder: (context, index) {
+              final version = versions[index];
+              return ListTile(
+                leading: const Icon(Icons.history),
+                title: Text('Bản nháp #${version['version_number']}'),
+                subtitle: Text(version['created_at'].toString()),
+                trailing: IconButton(
+                  tooltip: 'Khôi phục',
+                  onPressed: () => _restore(version['id'].toString()),
+                  icon: const Icon(Icons.restore),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Đóng'),
+      ),
+    ],
+  );
+}

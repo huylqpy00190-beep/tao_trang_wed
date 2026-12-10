@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "appTitle": "Studio Sandbox",
+  "signIn": "Sign in",
+  "signUp": "Create account",
+  "email": "Email",
+  "password": "Password",
+  "workspace": "Workspace",
+  "businessProfile": "Business profile",
+  "mediaLibrary": "Media library",
+  "save": "Save changes",
+  "loading": "Loading…",
+  "empty": "Nothing here yet",
+  "home": "Overview",
+  "logout": "Sign out",
+  "industry": "Industry",
+  "businessName": "Business name",
+  "search": "Search",
+  "upload": "Upload media",
+  "createFolder": "New folder"
+}

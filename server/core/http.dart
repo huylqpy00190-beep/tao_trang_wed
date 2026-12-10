@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:dart_frog/dart_frog.dart';
 
-HttpResponse jsonResponse(
+Response jsonResponse(
   Object? body, {
   int statusCode = 200,
   Map<String, String> headers = const {},
@@ -13,16 +13,17 @@ HttpResponse jsonResponse(
       headers: {'cache-control': 'no-store', ...headers},
     );
 
-HttpResponse errorResponse(String code, String message, int statusCode) =>
+Response errorResponse(String code, String message, int statusCode) =>
     jsonResponse(
-      {'error': {'code': code, 'message': message}},
+      {
+        'error': {'code': code, 'message': message}
+      },
       statusCode: statusCode,
     );
 
 Future<Map<String, dynamic>?> readJson(RequestContext context) async {
   try {
-    final body = jsonDecode(await context.request.body()) as Map<String, dynamic>;
-    return body;
+    return jsonDecode(await context.request.body()) as Map<String, dynamic>;
   } on Object {
     return null;
   }
