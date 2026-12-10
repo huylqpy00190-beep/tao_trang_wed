@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/block_style.dart';
+import '../../core/models/site_settings_model.dart';
 import '../../shared/widgets/app_components.dart';
 import 'block_registry.dart';
 import 'editor_provider.dart';
+import 'site_chrome_widgets.dart';
+import 'site_settings_provider.dart';
 
 enum StudioViewport {
   desktop('Desktop', Icons.desktop_windows_outlined, 1200),
@@ -18,7 +21,7 @@ enum StudioViewport {
   final double width;
 }
 
-class StudioCanvas extends ConsumerWidget {
+class StudioCanvas extends ConsumerStatefulWidget {
   const StudioCanvas({
     required this.pageId,
     required this.viewport,
@@ -33,20 +36,46 @@ class StudioCanvas extends ConsumerWidget {
   final bool previewMode;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final order = ref.watch(blockOrderProvider(pageId));
-    final background = Theme.of(context).brightness == Brightness.dark
+  ConsumerState<StudioCanvas> createState() => _StudioCanvasState();
+}
+
+class _StudioCanvasState extends ConsumerState<StudioCanvas> {
+  bool _testingPopupOnCanvas = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final order = ref.watch(blockOrderProvider(widget.pageId));
+    final page = ref.watch(pageEditorProvider(widget.pageId)).valueOrNull;
+    final siteId = page?.siteId;
+    final siteSettings = siteId == null
+        ? const SiteSettingsModel()
+        : (ref.watch(siteSettingsProvider(siteId)).valueOrNull ??
+              const SiteSettingsModel());
+    final siteTheme = siteSettings.theme;
+    final siteThemeData = siteTheme.toThemeData();
+
+    final outerBackground = Theme.of(context).brightness == Brightness.dark
         ? const Color(0xFF101A22)
         : const Color(0xFFE7EDF1);
 
+    final isMobile = widget.viewport == StudioViewport.mobile;
+    final leftSideWidth = siteSettings.layout.leftMenuWidth.clamp(
+      180.0,
+      widget.viewport.width * 0.28,
+    );
+    final rightSideWidth = siteSettings.layout.rightMenuWidth.clamp(
+      180.0,
+      widget.viewport.width * 0.28,
+    );
+
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width = viewport.width;
+        final width = widget.viewport.width;
         const height = 820.0;
         return ColoredBox(
-          color: background,
+          color: outerBackground,
           child: InteractiveViewer(
-            transformationController: transformationController,
+            transformationController: widget.transformationController,
             constrained: false,
             minScale: .45,
             maxScale: 1.65,
@@ -70,74 +99,176 @@ class StudioCanvas extends ConsumerWidget {
                   height: height,
                   child: DragTarget<String>(
                     onWillAcceptWithDetails: (details) =>
-                        !previewMode && order.isEmpty,
+                        !widget.previewMode && order.isEmpty,
                     onAcceptWithDetails: (details) {
                       final data = details.data;
                       if (data.startsWith('new:')) {
                         ref
-                            .read(pageEditorProvider(pageId).notifier)
+                            .read(pageEditorProvider(widget.pageId).notifier)
                             .addBlock(data.substring(4));
-                      } else if (!previewMode) {
+                      } else if (!widget.previewMode) {
                         ref
-                            .read(pageEditorProvider(pageId).notifier)
+                            .read(pageEditorProvider(widget.pageId).notifier)
                             .moveBlock(data, order.length);
                       }
                     },
-                    builder: (context, candidates, rejected) => AnimatedContainer(
-                      duration: const Duration(milliseconds: 120),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.surface,
-                        border: Border.all(
-                          color: candidates.isNotEmpty
-                              ? Theme.of(context).colorScheme.primary
-                              : Theme.of(context).dividerColor,
-                          width: candidates.isNotEmpty ? 2 : 1,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: .12),
-                            blurRadius: 24,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      clipBehavior: Clip.hardEdge,
-                      child: order.isEmpty
-                          ? EmptyStateView(
-                              title: 'Trang đang trống',
-                              description:
-                                  'Kéo Heading, Text hoặc Hero Banner từ panel trái vào đây.',
-                              icon: Icons.add_box_outlined,
-                              action: AppButton(
-                                label: 'Thêm Hero Banner',
-                                icon: Icons.add,
-                                onPressed: previewMode
-                                    ? null
-                                    : () => ref
-                                          .read(
-                                            pageEditorProvider(pageId).notifier,
-                                          )
-                                          .addBlock('hero_banner'),
-                              ),
-                            )
-                          : ListView.builder(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 28,
-                                horizontal: 22,
-                              ),
-                              itemCount: order.length,
-                              itemBuilder: (context, index) {
-                                final blockId = order[index];
-                                return _BlockCanvasTile(
-                                  key: ValueKey(blockId),
-                                  pageId: pageId,
-                                  blockId: blockId,
-                                  index: index,
-                                  count: order.length,
-                                  previewMode: previewMode,
-                                );
-                              },
+                    builder: (context, candidates, rejected) => Theme(
+                      data: siteThemeData,
+                      child: DefaultTextStyle.merge(
+                        style: TextStyle(color: siteTheme.text),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 120),
+                          decoration: BoxDecoration(
+                            color: siteTheme.background,
+                            border: Border.all(
+                              color: candidates.isNotEmpty
+                                  ? siteTheme.primary
+                                  : siteTheme.text.withValues(alpha: 0.16),
+                              width: candidates.isNotEmpty ? 2 : 1,
                             ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: .16),
+                                blurRadius: 24,
+                                offset: const Offset(0, 8),
+                              ),
+                            ],
+                          ),
+                          clipBehavior: Clip.hardEdge,
+                          child: Stack(
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  if (siteId != null)
+                                    SiteChromeHeader(
+                                      siteId: siteId,
+                                      compact: isMobile,
+                                    ),
+                                  if (siteSettings.popup.enabled &&
+                                      !widget.previewMode)
+                                    _CanvasPopupIndicatorBar(
+                                      popup: siteSettings.popup,
+                                      theme: siteTheme,
+                                      onTestPopup: () => setState(
+                                        () => _testingPopupOnCanvas = true,
+                                      ),
+                                    ),
+                                  Expanded(
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        if (siteId != null &&
+                                            siteSettings
+                                                .layout
+                                                .leftMenuEnabled &&
+                                            !isMobile)
+                                          SingleChildScrollView(
+                                            child: SiteSideMenuPanel(
+                                              siteId: siteId,
+                                              width: leftSideWidth,
+                                              isLeft: true,
+                                            ),
+                                          ),
+                                        Expanded(
+                                          child: ListView(
+                                            padding: EdgeInsets.zero,
+                                            children: [
+                                              if (order.isEmpty)
+                                                SizedBox(
+                                                  height: 460,
+                                                  child: EmptyStateView(
+                                                    title: 'Trang đang trống',
+                                                    description:
+                                                        'Kéo Heading, Text hoặc Hero Banner từ panel trái vào đây.',
+                                                    icon: Icons.add_box_outlined,
+                                                    action: AppButton(
+                                                      label: 'Thêm Hero Banner',
+                                                      icon: Icons.add,
+                                                      onPressed:
+                                                          widget.previewMode
+                                                          ? null
+                                                          : () => ref
+                                                                .read(
+                                                                  pageEditorProvider(
+                                                                    widget
+                                                                        .pageId,
+                                                                  ).notifier,
+                                                                )
+                                                                .addBlock(
+                                                                  'hero_banner',
+                                                                ),
+                                                    ),
+                                                  ),
+                                                )
+                                              else
+                                                Padding(
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        vertical: 24,
+                                                        horizontal: 22,
+                                                      ),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .stretch,
+                                                    children: [
+                                                      for (
+                                                        var i = 0;
+                                                        i < order.length;
+                                                        i++
+                                                      )
+                                                        _BlockCanvasTile(
+                                                          key: ValueKey(
+                                                            order[i],
+                                                          ),
+                                                          pageId: widget.pageId,
+                                                          blockId: order[i],
+                                                          index: i,
+                                                          count: order.length,
+                                                          previewMode:
+                                                              widget.previewMode,
+                                                        ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              if (siteId != null)
+                                                SiteChromeFooter(
+                                                  siteId: siteId,
+                                                ),
+                                            ],
+                                          ),
+                                        ),
+                                        if (siteId != null &&
+                                            siteSettings
+                                                .layout
+                                                .rightMenuEnabled &&
+                                            !isMobile)
+                                          SingleChildScrollView(
+                                            child: SiteSideMenuPanel(
+                                              siteId: siteId,
+                                              width: rightSideWidth,
+                                              isLeft: false,
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              if (_testingPopupOnCanvas)
+                                SitePopupModal(
+                                  popup: siteSettings.popup,
+                                  theme: siteTheme,
+                                  onClose: () => setState(
+                                    () => _testingPopupOnCanvas = false,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -148,6 +279,53 @@ class StudioCanvas extends ConsumerWidget {
       },
     );
   }
+}
+
+class _CanvasPopupIndicatorBar extends StatelessWidget {
+  const _CanvasPopupIndicatorBar({
+    required this.popup,
+    required this.theme,
+    required this.onTestPopup,
+  });
+
+  final SitePopupConfig popup;
+  final SiteThemeConfig theme;
+  final VoidCallback onTestPopup;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    color: theme.primary.withValues(alpha: 0.14),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+    child: Row(
+      children: [
+        Icon(Icons.campaign_outlined, size: 16, color: theme.primary),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            'Popup đang bật: "${popup.title}" · ${popup.triggerLabel}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: theme.text,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        TextButton(
+          onPressed: onTestPopup,
+          child: Text(
+            'Xem thử Popup',
+            style: TextStyle(
+              color: theme.primary,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _BlockCanvasTile extends ConsumerWidget {

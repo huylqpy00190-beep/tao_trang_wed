@@ -7,6 +7,8 @@ import '../../core/localization/generated/app_localizations.dart';
 import '../../core/theme/theme_provider.dart';
 import '../../features/business_profile/profile_provider.dart';
 import '../../features/media/media_provider.dart';
+import '../../features/studio/site_settings_provider.dart';
+import '../../features/studio/studio_data_provider.dart';
 import '../../features/workspace/workspace_provider.dart';
 import '../../shared/widgets/app_components.dart';
 
@@ -24,11 +26,13 @@ class AppShell extends ConsumerWidget {
     final industry = profile?['industry'] ?? 'business';
     final items = _navigation(context, industry.toString());
     final selected = location.contains('/media')
+        ? 4
+        : location.contains('/templates')
         ? 3
         : location.contains('/studio')
         ? 2
         : 0;
-    final scaffold = Scaffold(
+    return Scaffold(
       drawer: compact
           ? Drawer(
               child: _Sidebar(items: items, selected: selected),
@@ -55,7 +59,6 @@ class AppShell extends ConsumerWidget {
         ),
       ),
     );
-    return scaffold;
   }
 
   List<_NavItem> _navigation(BuildContext context, String industry) {
@@ -79,6 +82,11 @@ class AppShell extends ConsumerWidget {
         'Webbuilder Studio',
         Icons.design_services_outlined,
         '/app/studio',
+      ),
+      const _NavItem(
+        'Kho mẫu giao diện',
+        Icons.style_outlined,
+        '/app/templates',
       ),
       _NavItem(
         strings.mediaLibrary,
@@ -191,6 +199,8 @@ class _Sidebar extends ConsumerWidget {
       ref.invalidate(businessProfileProvider);
       ref.invalidate(mediaProvider);
       ref.invalidate(mediaFoldersProvider);
+      ref.invalidate(sitesProvider);
+      ref.invalidate(templatesProvider);
       ref.invalidate(workspacesProvider);
     } catch (error) {
       if (context.mounted)
@@ -328,6 +338,8 @@ class _Breadcrumb extends StatelessWidget {
   Widget build(BuildContext context) {
     final label = location.contains('media')
         ? 'Thư viện Media'
+        : location.contains('templates')
+        ? 'Kho mẫu giao diện'
         : 'Hồ sơ doanh nghiệp';
     return Container(
       height: 42,

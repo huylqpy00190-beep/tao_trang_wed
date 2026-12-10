@@ -309,6 +309,26 @@ class PageEditorController extends FamilyAsyncNotifier<PageModel, String> {
     }
   }
 
+  Future<void> importPageDocument(PageModel imported) async {
+    final current = state.valueOrNull;
+    if (current == null) return;
+    final normalized = imported.copyWith(
+      id: current.id,
+      tenantId: current.tenantId,
+      siteId: current.siteId,
+      title: current.title,
+      slug: current.slug,
+      status: current.status,
+      isHome: current.isHome,
+      sortOrder: current.sortOrder,
+    );
+    _commit(current, (_) => normalized);
+    ref.read(selectedBlockProvider(pageId).notifier).state = null;
+    ref.read(selectedSectionProvider(pageId).notifier).state =
+        normalized.sections.isEmpty ? null : normalized.sections.first.id;
+    await saveNow();
+  }
+
   void _updateBlock(String id, BlockNode Function(BlockNode) update) {
     final page = state.valueOrNull;
     if (page == null) return;

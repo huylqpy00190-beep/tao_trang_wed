@@ -21,9 +21,18 @@ class StudioHomeScreen extends ConsumerWidget {
         ),
         actions: [
           Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: AppButton(
+              label: 'Kho mẫu',
+              icon: Icons.style_outlined,
+              secondary: true,
+              onPressed: () => context.go('/app/studio/templates'),
+            ),
+          ),
+          Padding(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
             child: AppButton(
-              label: 'Tạo website',
+              label: 'Tạo website trống',
               icon: Icons.add,
               onPressed: () => _createSite(context, ref),
             ),
@@ -44,12 +53,24 @@ class StudioHomeScreen extends ConsumerWidget {
             ? EmptyStateView(
                 title: 'Chưa có website',
                 description:
-                    'Tạo website từ workspace thật để bắt đầu dựng trang.',
+                    'Khởi tạo nhanh từ Kho mẫu đa ngành nghề hoặc tạo website trống.',
                 icon: Icons.web_asset_outlined,
-                action: AppButton(
-                  label: 'Tạo website',
-                  icon: Icons.add,
-                  onPressed: () => _createSite(context, ref),
+                action: Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    AppButton(
+                      label: 'Chọn từ Kho mẫu',
+                      icon: Icons.style_outlined,
+                      onPressed: () => context.go('/app/studio/templates'),
+                    ),
+                    AppButton(
+                      label: 'Tạo website trống',
+                      icon: Icons.add,
+                      secondary: true,
+                      onPressed: () => _createSite(context, ref),
+                    ),
+                  ],
                 ),
               )
             : ListView.separated(
@@ -63,63 +84,79 @@ class StudioHomeScreen extends ConsumerWidget {
   }
 
   Future<void> _createSite(BuildContext context, WidgetRef ref) async {
-    final name = TextEditingController();
-    final slug = TextEditingController();
     final result = await showDialog<(String, String)>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Tạo website'),
-        content: SizedBox(
-          width: 420,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: name,
-                decoration: const InputDecoration(labelText: 'Tên website'),
-              ),
-              const SizedBox(height: 14),
-              TextField(
-                controller: slug,
-                decoration: const InputDecoration(
-                  labelText: 'Đường dẫn (slug)',
-                ),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Hủy'),
-          ),
-          FilledButton(
-            onPressed: () =>
-                Navigator.pop(context, (name.text.trim(), slug.text.trim())),
-            child: const Text('Tạo'),
-          ),
-        ],
-      ),
+      builder: (_) => const _CreateBlankSiteDialog(),
     );
-    final siteName = name.text.trim();
-    final siteSlug = slug.text.trim();
-    name.dispose();
-    slug.dispose();
-    if (result == null ||
-        siteName.isEmpty ||
-        siteSlug.isEmpty ||
-        !context.mounted)
-      return;
+    if (result == null || !context.mounted) return;
     try {
       final pageId = await ref
           .read(studioDataControllerProvider)
-          .createSite(siteName, siteSlug);
+          .createSite(result.$1, result.$2);
       if (context.mounted) context.go('/app/studio/page/$pageId');
     } catch (error) {
       if (context.mounted)
         AppToast.show(context, apiErrorMessage(error), error: true);
     }
   }
+}
+
+class _CreateBlankSiteDialog extends StatefulWidget {
+  const _CreateBlankSiteDialog();
+
+  @override
+  State<_CreateBlankSiteDialog> createState() => _CreateBlankSiteDialogState();
+}
+
+class _CreateBlankSiteDialogState extends State<_CreateBlankSiteDialog> {
+  final _name = TextEditingController();
+  final _slug = TextEditingController();
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _slug.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Tạo website trống'),
+    content: SizedBox(
+      width: 420,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _name,
+            decoration: const InputDecoration(labelText: 'Tên website'),
+          ),
+          const SizedBox(height: 14),
+          TextField(
+            controller: _slug,
+            decoration: const InputDecoration(
+              labelText: 'Đường dẫn (slug)',
+            ),
+          ),
+        ],
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Hủy'),
+      ),
+      FilledButton(
+        onPressed: () {
+          final n = _name.text.trim();
+          final s = _slug.text.trim();
+          if (n.isEmpty || s.isEmpty) return;
+          Navigator.pop(context, (n, s));
+        },
+        child: const Text('Tạo'),
+      ),
+    ],
+  );
 }
 
 class _SiteCard extends ConsumerWidget {
@@ -136,11 +173,14 @@ class _SiteCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
+            Wrap(
+              spacing: 12,
+              runSpacing: 10,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 const Icon(Icons.language_outlined),
-                const SizedBox(width: 12),
-                Expanded(
+                SizedBox(
+                  width: 280,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -154,6 +194,18 @@ class _SiteCard extends ConsumerWidget {
                       ),
                     ],
                   ),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      context.go('/app/studio/site/$id/settings'),
+                  icon: const Icon(Icons.palette_outlined, size: 17),
+                  label: const Text('Theme & Cài đặt'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      context.go('/app/studio/site/$id/settings?tab=1'),
+                  icon: const Icon(Icons.account_tree_outlined, size: 17),
+                  label: const Text('Menu đa cấp'),
                 ),
                 const Chip(label: Text('Draft')),
               ],

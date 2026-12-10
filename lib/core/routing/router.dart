@@ -7,9 +7,11 @@ import '../../features/business_profile/business_profile_screen.dart';
 import '../../features/media/media_screen.dart';
 import '../../features/presentation/app_shell.dart';
 import '../../features/presentation/loading_screen.dart';
+import '../../features/studio/site_settings_screen.dart';
 import '../../features/studio/studio_editor_screen.dart';
 import '../../features/studio/studio_home_screen.dart';
 import '../../features/studio/studio_preview_screen.dart';
+import '../../features/studio/templates_gallery_screen.dart';
 import '../auth/auth_provider.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -44,6 +46,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, __) => const StudioHomeScreen(),
       ),
       GoRoute(
+        path: '/app/studio/templates',
+        builder: (_, __) => const TemplatesGalleryScreen(standalone: true),
+      ),
+      GoRoute(
+        path: '/app/studio/site/:siteId/settings',
+        builder: (_, state) => SiteSettingsScreen(
+          siteId: state.pathParameters['siteId']!,
+          returnPageId: state.uri.queryParameters['returnPageId'],
+          initialTab:
+              int.tryParse(state.uri.queryParameters['tab'] ?? '0') ?? 0,
+        ),
+      ),
+      GoRoute(
         path: '/app/studio/page/:pageId',
         builder: (_, state) =>
             StudioEditorScreen(pageId: state.pathParameters['pageId']!),
@@ -60,6 +75,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/app/business',
             builder: (_, __) => const BusinessProfileScreen(),
+          ),
+          GoRoute(
+            path: '/app/templates',
+            builder: (_, __) => const TemplatesGalleryScreen(),
           ),
           GoRoute(path: '/app/media', builder: (_, __) => const MediaScreen()),
         ],

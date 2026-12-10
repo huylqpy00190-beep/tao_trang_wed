@@ -1,13 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/auth/auth_provider.dart';
 import '../../core/models/page_model.dart';
-import '../../features/business_profile/profile_provider.dart';
+import '../../core/models/site_settings_model.dart';
 import '../../shared/widgets/app_components.dart';
 import 'block_registry.dart';
 import 'editor_provider.dart';
+import 'site_chrome_widgets.dart';
+import 'site_settings_provider.dart';
 import 'studio_canvas.dart';
 import 'studio_data_provider.dart';
 
@@ -35,20 +39,126 @@ class StudioPreviewScreen extends ConsumerStatefulWidget {
 }
 
 class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
+  final ScrollController _scrollController = ScrollController();
+  Timer? _popupTimer;
+
   String? _selectedPageId;
+  String? _evaluatedPopupKey;
   StudioViewport _viewport = StudioViewport.desktop;
   bool _showIntro = false;
   bool _showPopup = false;
+  bool _shownOnceInSession = false;
+  bool _scrollTriggeredForPage = false;
 
   @override
   void initState() {
     super.initState();
     _selectedPageId = widget.pageId;
+    _scrollController.addListener(_handleScroll);
+  }
+
+  @override
+  void dispose() {
+    _popupTimer?.cancel();
+    _scrollController
+      ..removeListener(_handleScroll)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _handleScroll() {
+    if (_scrollTriggeredForPage || !_scrollController.hasClients) return;
+    final currentId = _selectedPageId ?? widget.pageId;
+    final page = _watchOrReadPage(currentId);
+    if (page == null) return;
+    final settings = ref.read(siteSettingsProvider(page.siteId)).valueOrNull;
+    final popup = settings?.popup;
+    if (popup == null ||
+        !popup.enabled ||
+        popup.triggerCondition != 'on_scroll') {
+      return;
+    }
+    if (popup.targetPages == 'home_only' && !page.isHome) return;
+
+    final maxExtent = _scrollController.position.maxScrollExtent;
+    if (maxExtent <= 0) return;
+    final ratio = _scrollController.offset / maxExtent;
+    if (ratio >= 0.30) {
+      _scrollTriggeredForPage = true;
+      setState(() => _showPopup = true);
+    }
+  }
+
+  PageModel? _watchOrReadPage(String id) {
+    if (id == widget.pageId) {
+      return ref.read(pageEditorProvider(id)).valueOrNull;
+    }
+    return ref.read(previewPageProvider(id)).valueOrNull;
   }
 
   AsyncValue<PageModel> _watchPage(String id) {
     if (id == widget.pageId) return ref.watch(pageEditorProvider(id));
     return ref.watch(previewPageProvider(id));
+  }
+
+  void _switchToPage(String targetPageId) {
+    if (targetPageId == _selectedPageId) return;
+    _popupTimer?.cancel();
+    setState(() {
+      _selectedPageId = targetPageId;
+      _evaluatedPopupKey = null;
+      _scrollTriggeredForPage = false;
+      _showIntro = false;
+      _showPopup = false;
+    });
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
+  }
+
+  void _schedulePopupEvaluation(PageModel page, SiteSettingsModel settings) {
+    final popup = settings.popup;
+    final evalKey =
+        '${page.id}:${popup.enabled}:${popup.triggerCondition}:${popup.delaySeconds}:${popup.targetPages}';
+    if (_evaluatedPopupKey == evalKey) return;
+    _evaluatedPopupKey = evalKey;
+    _popupTimer?.cancel();
+
+    final extra = page.settings.extra ?? const <String, dynamic>{};
+    final legacyPagePopup =
+        (extra['popupMessage']?.toString().isNotEmpty ?? false) &&
+        extra['showPopup'] == true;
+
+    if (!popup.enabled) {
+      if (legacyPagePopup) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _showPopup = true);
+        });
+      }
+      return;
+    }
+
+    if (popup.targetPages == 'home_only' && !page.isHome) return;
+
+    switch (popup.triggerCondition) {
+      case 'immediate':
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _showPopup = true);
+        });
+      case 'after_delay':
+        _popupTimer = Timer(Duration(seconds: popup.delaySeconds), () {
+          if (mounted) setState(() => _showPopup = true);
+        });
+      case 'once_per_session':
+        if (_shownOnceInSession) return;
+        _popupTimer = Timer(Duration(seconds: popup.delaySeconds), () {
+          if (!mounted) return;
+          _shownOnceInSession = true;
+          setState(() => _showPopup = true);
+        });
+      case 'on_scroll':
+        break;
+    }
   }
 
   @override
@@ -58,7 +168,7 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
     final currentPage = ref
         .watch(pageEditorProvider(widget.pageId))
         .valueOrNull;
-    final siteId = currentPage?.siteId;
+    final siteId = currentPage?.siteId ?? pageValue.valueOrNull?.siteId;
     final pages = siteId == null ? null : ref.watch(sitePagesProvider(siteId));
 
     return Scaffold(
@@ -71,6 +181,15 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
           icon: const Icon(Icons.arrow_back),
         ),
         actions: [
+          if (siteId != null)
+            TextButton.icon(
+              onPressed: () => context.go(
+                '/app/studio/site/$siteId/settings?returnPageId=${widget.pageId}',
+              ),
+              icon: const Icon(Icons.palette_outlined, size: 18),
+              label: const Text('Theme & Cài đặt'),
+            ),
+          const SizedBox(width: 8),
           DropdownButtonHideUnderline(
             child: DropdownButton<StudioViewport>(
               value: _viewport,
@@ -100,7 +219,7 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
             icon: const Icon(Icons.auto_awesome_outlined),
           ),
           IconButton(
-            tooltip: 'Xem popup',
+            tooltip: 'Mở thử Popup ngay',
             onPressed: () => setState(() => _showPopup = true),
             icon: const Icon(Icons.notifications_active_outlined),
           ),
@@ -108,7 +227,7 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
       ),
       body: pageValue.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => EmptyStateView(
+        error: (error, _) => EmptyStateView(
           title: 'Không tải được bản nháp',
           description: error.toString(),
           action: TextButton.icon(
@@ -118,13 +237,40 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
           ),
         ),
         data: (page) {
+          final siteSettings =
+              ref.watch(siteSettingsProvider(page.siteId)).valueOrNull ??
+              const SiteSettingsModel();
+          _schedulePopupEvaluation(page, siteSettings);
+
+          final siteTheme = siteSettings.theme;
+          final siteThemeData = siteTheme.toThemeData();
+          final isMobile = _viewport == StudioViewport.mobile;
+          final leftMenuWidth = siteSettings.layout.leftMenuWidth.clamp(
+            180.0,
+            _viewport.width * 0.28,
+          );
+          final rightMenuWidth = siteSettings.layout.rightMenuWidth.clamp(
+            180.0,
+            _viewport.width * 0.28,
+          );
+
           final extra = page.settings.extra ?? const <String, dynamic>{};
           final type = extra['pageType']?.toString() ?? 'blank';
-          final popupText = extra['popupMessage']?.toString() ?? '';
+          final legacyPopupText = extra['popupMessage']?.toString() ?? '';
           final transition = page.settings.transition;
           final duration = Duration(
             milliseconds: page.settings.transitionDurationMs.clamp(0, 5000),
           );
+
+          final effectivePopup = siteSettings.popup.enabled
+              ? siteSettings.popup
+              : SitePopupConfig(
+                  enabled: true,
+                  title: 'Thông báo',
+                  message: legacyPopupText,
+                  ctaLabel: 'Đóng',
+                );
+
           return Stack(
             children: [
               Positioned.fill(
@@ -133,7 +279,7 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
                     if (pages != null)
                       pages.when(
                         loading: () => const LinearProgressIndicator(),
-                        error: (error, stackTrace) => Padding(
+                        error: (error, _) => Padding(
                           padding: const EdgeInsets.all(8),
                           child: Text('Không tải được danh sách trang: $error'),
                         ),
@@ -141,6 +287,7 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
                           height: 46,
                           child: ListView(
                             scrollDirection: Axis.horizontal,
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
                             children: [
                               for (final item in items)
                                 Padding(
@@ -152,11 +299,8 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
                                       item['title']?.toString() ?? '',
                                     ),
                                     selected: item['id'] == selectedId,
-                                    onSelected: (_) => setState(() {
-                                      _selectedPageId = item['id'].toString();
-                                      _showIntro = false;
-                                      _showPopup = false;
-                                    }),
+                                    onSelected: (_) =>
+                                        _switchToPage(item['id'].toString()),
                                   ),
                                 ),
                             ],
@@ -166,62 +310,110 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
                     Expanded(
                       child: Center(
                         child: SingleChildScrollView(
+                          controller: _scrollController,
                           padding: const EdgeInsets.all(24),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 180),
-                            width: _viewport.width,
-                            constraints: const BoxConstraints(maxWidth: 1440),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Color(0x66000000),
-                                  blurRadius: 35,
-                                  offset: Offset(0, 14),
+                          child: Theme(
+                            data: siteThemeData,
+                            child: DefaultTextStyle.merge(
+                              style: TextStyle(color: siteTheme.text),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 180),
+                                width: _viewport.width,
+                                constraints: const BoxConstraints(
+                                  maxWidth: 1440,
                                 ),
-                              ],
-                            ),
-                            clipBehavior: Clip.antiAlias,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                _SharedSiteHeader(siteId: page.siteId),
-                                AnimatedSwitcher(
-                                  duration: duration,
-                                  transitionBuilder: (child, animation) {
-                                    if (transition == 'slide') {
-                                      return SlideTransition(
-                                        position: Tween<Offset>(
-                                          begin: const Offset(.06, 0),
-                                          end: Offset.zero,
-                                        ).animate(animation),
-                                        child: FadeTransition(
-                                          opacity: animation,
-                                          child: child,
-                                        ),
-                                      );
-                                    }
-                                    return FadeTransition(
-                                      opacity: animation,
-                                      child: child,
-                                    );
-                                  },
-                                  child: _RenderedPage(
-                                    key: ValueKey(page.id),
-                                    page: page,
-                                  ),
+                                decoration: BoxDecoration(
+                                  color: siteTheme.background,
+                                  borderRadius: BorderRadius.circular(12),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0x66000000),
+                                      blurRadius: 35,
+                                      offset: Offset(0, 14),
+                                    ),
+                                  ],
                                 ),
-                                _SharedSiteFooter(siteId: page.siteId),
-                              ],
+                                clipBehavior: Clip.antiAlias,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    SiteChromeHeader(
+                                      siteId: page.siteId,
+                                      compact: isMobile,
+                                      onSelectPage: _switchToPage,
+                                    ),
+                                    IntrinsicHeight(
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: [
+                                          if (siteSettings
+                                                  .layout
+                                                  .leftMenuEnabled &&
+                                              !isMobile)
+                                            SiteSideMenuPanel(
+                                              siteId: page.siteId,
+                                              width: leftMenuWidth,
+                                              isLeft: true,
+                                              onSelectPage: _switchToPage,
+                                            ),
+                                          Expanded(
+                                            child: AnimatedSwitcher(
+                                              duration: duration,
+                                              transitionBuilder:
+                                                  (child, animation) {
+                                                    if (transition == 'slide') {
+                                                      return SlideTransition(
+                                                        position: Tween<Offset>(
+                                                          begin: const Offset(
+                                                            .06,
+                                                            0,
+                                                          ),
+                                                          end: Offset.zero,
+                                                        ).animate(animation),
+                                                        child: FadeTransition(
+                                                          opacity: animation,
+                                                          child: child,
+                                                        ),
+                                                      );
+                                                    }
+                                                    return FadeTransition(
+                                                      opacity: animation,
+                                                      child: child,
+                                                    );
+                                                  },
+                                              child: _RenderedPage(
+                                                key: ValueKey(page.id),
+                                                page: page,
+                                              ),
+                                            ),
+                                          ),
+                                          if (siteSettings
+                                                  .layout
+                                                  .rightMenuEnabled &&
+                                              !isMobile)
+                                            SiteSideMenuPanel(
+                                              siteId: page.siteId,
+                                              width: rightMenuWidth,
+                                              isLeft: false,
+                                              onSelectPage: _switchToPage,
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                    SiteChromeFooter(siteId: page.siteId),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
                     if (type == 'intro')
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
+                      const Padding(
+                        padding: EdgeInsets.only(bottom: 12),
                         child: Text(
                           'Đây là trang Intro · hiệu ứng Logo FX có thể xem bằng nút ✨.',
                         ),
@@ -233,10 +425,10 @@ class _StudioPreviewScreenState extends ConsumerState<StudioPreviewScreen> {
                 _IntroFxOverlay(
                   onFinished: () => setState(() => _showIntro = false),
                 ),
-              if (_showPopup ||
-                  popupText.isNotEmpty && extra['showPopup'] == true)
-                _PreviewPopup(
-                  message: popupText,
+              if (_showPopup)
+                SitePopupModal(
+                  popup: effectivePopup,
+                  theme: siteTheme,
                   onClose: () => setState(() => _showPopup = false),
                 ),
             ],
@@ -303,101 +495,6 @@ class _RenderedPage extends StatelessWidget {
   }
 }
 
-class _SharedSiteHeader extends ConsumerWidget {
-  const _SharedSiteHeader({required this.siteId});
-
-  final String siteId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final pages = ref.watch(sitePagesProvider(siteId));
-    final profile = ref.watch(businessProfileProvider);
-    final title = profile.valueOrNull?['display_name']?.toString() ?? 'Website';
-    return Material(
-      color: const Color(0xFF0D2030),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-        child: Row(
-          children: [
-            const Icon(Icons.waves_rounded, color: Color(0xFF43D9C3)),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            if (pages.hasValue)
-              for (final page in pages.value!.where(
-                (item) => item['slug'] != '',
-              ))
-                TextButton(
-                  onPressed: null,
-                  child: Text(
-                    page['title']?.toString() ?? '',
-                    style: const TextStyle(color: Colors.white70),
-                  ),
-                ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SharedSiteFooter extends ConsumerWidget {
-  const _SharedSiteFooter({required this.siteId});
-
-  final String siteId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(businessProfileProvider);
-    return Container(
-      width: double.infinity,
-      color: const Color(0xFF091722),
-      padding: const EdgeInsets.all(24),
-      child: profile.when(
-        loading: () => const LinearProgressIndicator(),
-        error: (error, stackTrace) => Text(
-          'Không tải được thông tin footer: $error',
-          style: const TextStyle(color: Colors.white70),
-        ),
-        data: (value) {
-          if (value == null)
-            return const Text(
-              'Chưa cấu hình footer trong hồ sơ doanh nghiệp.',
-              style: TextStyle(color: Colors.white70),
-            );
-          final name = value['display_name']?.toString() ?? '';
-          final phone = value['phone']?.toString() ?? '';
-          final email = value['email']?.toString() ?? '';
-          return Wrap(
-            spacing: 24,
-            runSpacing: 12,
-            children: [
-              Text(
-                name,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (phone.isNotEmpty)
-                Text(phone, style: const TextStyle(color: Colors.white70)),
-              if (email.isNotEmpty)
-                Text(email, style: const TextStyle(color: Colors.white70)),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
 class _IntroFxOverlay extends StatefulWidget {
   const _IntroFxOverlay({required this.onFinished});
 
@@ -437,9 +534,9 @@ class _IntroFxOverlayState extends State<_IntroFxOverlay>
         child: Center(
           child: ScaleTransition(
             scale: _scale,
-            child: Column(
+            child: const Column(
               mainAxisSize: MainAxisSize.min,
-              children: const [
+              children: [
                 Icon(Icons.waves_rounded, size: 76, color: Color(0xFF43D9C3)),
                 SizedBox(height: 12),
                 Text(
@@ -458,31 +555,6 @@ class _IntroFxOverlayState extends State<_IntroFxOverlay>
               ],
             ),
           ),
-        ),
-      ),
-    ),
-  );
-}
-
-class _PreviewPopup extends StatelessWidget {
-  const _PreviewPopup({required this.message, required this.onClose});
-
-  final String message;
-  final VoidCallback onClose;
-
-  @override
-  Widget build(BuildContext context) => Positioned.fill(
-    child: Material(
-      color: Colors.black54,
-      child: Center(
-        child: AlertDialog(
-          title: const Text('Thông báo'),
-          content: Text(
-            message.isEmpty
-                ? 'Popup đang được xem trước trong bản nháp.'
-                : message,
-          ),
-          actions: [TextButton(onPressed: onClose, child: const Text('Đóng'))],
         ),
       ),
     ),

@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/models/block_style.dart';
+import '../../core/models/site_settings_model.dart';
+import '../../core/models/template_model.dart';
+import '../../core/network/api_client.dart';
 import '../../shared/widgets/app_components.dart';
 import 'block_registry.dart';
 import 'editor_provider.dart';
-import 'property_panel.dart';
 import 'modular_components.dart';
+import 'property_panel.dart';
+import 'save_template_and_json_dialogs.dart';
+import 'site_settings_provider.dart';
 
 final hiddenBlockTypesProvider = StateProvider<Set<String>>(
   (ref) => <String>{},
@@ -101,18 +107,16 @@ class _PanelBody extends ConsumerWidget {
         onDragStart: onDragStart,
         onAddBlock: onAddBlock,
       ),
-      StudioPanel.components => studioMode == 'modular'
-          ? ModularComponentLibrary(
-              pageId: pageId,
-              onAddComponent: onAddBlock,
-            )
-          : _BlockLibrary(
-              onDragStart: onDragStart,
-              onAddBlock: onAddBlock,
-            ),
+      StudioPanel.components =>
+        studioMode == 'modular'
+            ? ModularComponentLibrary(
+                pageId: pageId,
+                onAddComponent: onAddBlock,
+              )
+            : _BlockLibrary(onDragStart: onDragStart, onAddBlock: onAddBlock),
       StudioPanel.columns => const _ColumnsPanel(),
       StudioPanel.layers => _LayersPanel(pageId: pageId),
-      StudioPanel.settings => const _SettingsPanel(),
+      StudioPanel.settings => _SettingsPanel(pageId: pageId),
     },
   );
 }
@@ -287,30 +291,136 @@ class _ColumnsPanel extends StatelessWidget {
   Widget build(BuildContext context) => const EmptyStateView(
     title: 'Bố cục cơ bản',
     description:
-        'Bản dựng đầu hỗ trợ section một cột. Có thể thêm Heading, Text và Hero Banner vào Canvas.',
+        'Bản dựng hỗ trợ thêm khối nhanh vào Section hiện tại trên Canvas.',
     icon: Icons.view_column_outlined,
   );
 }
 
-class _SettingsPanel extends StatelessWidget {
-  const _SettingsPanel();
+class _SettingsPanel extends ConsumerWidget {
+  const _SettingsPanel({required this.pageId});
+  final String pageId;
+
+  Future<void> _toggleQuickTheme(
+    BuildContext context,
+    WidgetRef ref,
+    String siteId,
+    SiteSettingsModel current,
+  ) async {
+    final nextDark = !current.theme.isDark;
+    final preset = SiteThemeConfig.defaults(dark: nextDark);
+    final updated = current.copyWith(
+      theme: current.theme.copyWith(
+        mode: nextDark ? 'dark' : 'light',
+        backgroundColor: preset.backgroundColor,
+        textColor: preset.textColor,
+      ),
+    );
+    try {
+      await ref.read(siteSettingsProvider(siteId).notifier).save(updated);
+      if (context.mounted) {
+        AppToast.show(
+          context,
+          'Đã chuyển Website sang ${nextDark ? "Dark Mode" : "Light Mode"}.',
+        );
+      }
+    } catch (error) {
+      if (context.mounted) {
+        AppToast.show(context, apiErrorMessage(error), error: true);
+      }
+    }
+  }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Text('Cài đặt trang', style: Theme.of(context).textTheme.titleMedium),
-      const SizedBox(height: 14),
-      const ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: Icon(Icons.cloud_done_outlined),
-        title: Text('Lưu nháp tự động'),
-        subtitle: Text('Mỗi thay đổi được lưu sau khi bạn dừng chỉnh sửa.'),
-      ),
-      const Divider(),
-      const Text('Thiết bị xem trước được chọn ở thanh trên.'),
-    ],
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final page = ref.watch(pageEditorProvider(pageId)).valueOrNull;
+    final siteId = page?.siteId;
+    final settings = siteId == null
+        ? null
+        : ref.watch(siteSettingsProvider(siteId)).valueOrNull;
+
+    return ListView(
+      children: [
+        Text(
+          'Website, Theme & Mẫu',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 12),
+        if (siteId != null && settings != null) ...[
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Giao diện Website Tông tối'),
+            subtitle: Text(
+              'Màu chính: ${settings.theme.primaryColor} · Nền: ${settings.theme.backgroundColor}',
+            ),
+            value: settings.theme.isDark,
+            onChanged: (_) =>
+                _toggleQuickTheme(context, ref, siteId, settings),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => context.go(
+              '/app/studio/site/$siteId/settings?returnPageId=$pageId',
+            ),
+            icon: const Icon(Icons.palette_outlined, size: 18),
+            label: const Text('Bảng màu, Popup & Footer'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => context.go(
+              '/app/studio/site/$siteId/settings?returnPageId=$pageId&tab=1',
+            ),
+            icon: const Icon(Icons.account_tree_outlined, size: 18),
+            label: const Text('Menu điều hướng đa cấp'),
+          ),
+          const Divider(height: 24),
+        ],
+        if (page != null) ...[
+          OutlinedButton.icon(
+            onPressed: () async {
+              final saved = await showDialog<WebsiteTemplateModel>(
+                context: context,
+                builder: (_) => SavePageAsTemplateDialog(
+                  pageId: pageId,
+                  siteId: page.siteId,
+                  defaultTitle: page.title,
+                ),
+              );
+              if (saved != null && context.mounted) {
+                AppToast.show(
+                  context,
+                  'Đã lưu mẫu "${saved.name}" vào Kho mẫu.',
+                );
+              }
+            },
+            icon: const Icon(Icons.bookmark_add_outlined, size: 18),
+            label: const Text('Lưu trang này làm mẫu'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (_) => PageJsonImportExportDialog(pageId: pageId),
+            ),
+            icon: const Icon(Icons.data_object, size: 18),
+            label: const Text('Import / Export JSON trang'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => context.go('/app/studio/templates'),
+            icon: const Icon(Icons.style_outlined, size: 18),
+            label: const Text('Mở Kho mẫu Website'),
+          ),
+          const Divider(height: 24),
+        ],
+        const ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: Icon(Icons.cloud_done_outlined),
+          title: Text('Lưu nháp tự động'),
+          subtitle: Text('Mỗi thay đổi được lưu sau khi bạn dừng chỉnh sửa.'),
+        ),
+      ],
+    );
+  }
 }
 
 class _LayersPanel extends ConsumerWidget {
