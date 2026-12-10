@@ -10,7 +10,7 @@ COPY pubspec.* ./
 RUN dart pub get
 
 COPY . .
-RUN /root/.pub-cache/bin/dart_frog build
+RUN /root/.pub-cache/bin/dart_frog build && mkdir -p /app/build/public
 
 WORKDIR /app/build
 RUN dart pub get --offline || dart pub get
