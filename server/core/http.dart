@@ -1,16 +1,38 @@
 import 'dart:convert';
 
 import 'package:dart_frog/dart_frog.dart';
+import 'package:postgres/postgres.dart';
 
 Response jsonResponse(
   Object? body, {
   int statusCode = 200,
   Map<String, String> headers = const {},
 }) =>
-    Response.json(
+    Response(
       statusCode: statusCode,
-      body: body,
-      headers: {'cache-control': 'no-store', ...headers},
+      body: jsonEncode(
+        body,
+        toEncodable: (Object? nonEncodable) {
+          if (nonEncodable is DateTime) {
+            return nonEncodable.toUtc().toIso8601String();
+          }
+          if (nonEncodable is Time) {
+            final hh = nonEncodable.hour.toString().padLeft(2, '0');
+            final mm = nonEncodable.minute.toString().padLeft(2, '0');
+            final ss = nonEncodable.second.toString().padLeft(2, '0');
+            return '$hh:$mm:$ss';
+          }
+          if (nonEncodable is UndecodedBytes) {
+            return nonEncodable.asString;
+          }
+          return nonEncodable.toString();
+        },
+      ),
+      headers: {
+        'content-type': 'application/json',
+        'cache-control': 'no-store',
+        ...headers,
+      },
     );
 
 Response errorResponse(String code, String message, int statusCode) =>

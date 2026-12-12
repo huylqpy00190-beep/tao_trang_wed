@@ -110,7 +110,7 @@ Future<Response> onRequest(RequestContext context) async {
         }
         await tx.execute(
           Sql.named(
-              'INSERT INTO opening_hours(tenant_id,weekday,opens_at,closes_at,is_closed) VALUES(@tenant,@day,@opens,@closes,@closed)'),
+              'INSERT INTO opening_hours(tenant_id,weekday,opens_at,closes_at,is_closed) VALUES(@tenant,@day,@opens::time,@closes::time,@closed)'),
           parameters: {
             'tenant': UuidValue.fromString(tenantId),
             'day': item['weekday'],

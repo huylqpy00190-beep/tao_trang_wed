@@ -129,14 +129,12 @@ class _Sidebar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context)!;
     final session = ref.watch(authProvider).valueOrNull;
-    return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).brightness == Brightness.dark
-            ? const Color(0xFF091722)
-            : Colors.white,
-        border: Border(
-          right: BorderSide(color: Theme.of(context).dividerColor),
-        ),
+    return Material(
+      color: Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xFF091722)
+          : Colors.white,
+      shape: Border(
+        right: BorderSide(color: Theme.of(context).dividerColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

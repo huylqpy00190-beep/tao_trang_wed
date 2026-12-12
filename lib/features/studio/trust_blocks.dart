@@ -216,28 +216,31 @@ class TrustBlock extends ConsumerWidget {
             width: node.style.borderWidth ?? 1,
           ),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (title.isNotEmpty)
-              Text(
-                title,
-                style: TextStyle(
-                  color: blockColor(
-                    node.style.foregroundColor,
-                    Theme.of(context).colorScheme.onSurface,
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (title.isNotEmpty)
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: blockColor(
+                      node.style.foregroundColor,
+                      Theme.of(context).colorScheme.onSurface,
+                    ),
+                    fontSize: node.style.fontSize ?? 25,
+                    fontWeight: FontWeight.w700,
                   ),
-                  fontSize: node.style.fontSize ?? 25,
-                  fontWeight: FontWeight.w700,
                 ),
-              ),
-            if ((node.props['description']?.toString() ?? '').isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(node.props['description'].toString()),
+              if ((node.props['description']?.toString() ?? '').isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(node.props['description'].toString()),
+              ],
+              if (title.isNotEmpty) const SizedBox(height: 16),
+              child,
             ],
-            if (title.isNotEmpty) const SizedBox(height: 16),
-            child,
-          ],
+          ),
         ),
       );
     },

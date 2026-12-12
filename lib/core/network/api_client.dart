@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 import '../auth/token_store.dart';
 
 class ApiClient {
-  ApiClient(this.tokens) {
+  ApiClient(this.tokens, {this.onUnauthorized}) {
     dio = Dio(
       BaseOptions(
         baseUrl: const String.fromEnvironment(
@@ -14,22 +15,26 @@ class ApiClient {
         ),
         connectTimeout: const Duration(seconds: 15),
         receiveTimeout: const Duration(seconds: 30),
-        sendTimeout: const Duration(seconds: 60),
+        sendTimeout: kIsWeb ? null : const Duration(seconds: 60),
         headers: {'accept': 'application/json'},
       ),
     );
-    dio.interceptors.add(_AuthInterceptor(dio, tokens));
+    dio.interceptors.add(
+      _AuthInterceptor(dio, tokens, onUnauthorized: onUnauthorized),
+    );
   }
 
   final TokenStore tokens;
+  final VoidCallback? onUnauthorized;
   late final Dio dio;
 }
 
 class _AuthInterceptor extends Interceptor {
-  _AuthInterceptor(this._dio, this._tokens);
+  _AuthInterceptor(this._dio, this._tokens, {this.onUnauthorized});
 
   final Dio _dio;
   final TokenStore _tokens;
+  final VoidCallback? onUnauthorized;
   Completer<String?>? _refreshing;
 
   @override
@@ -37,9 +42,13 @@ class _AuthInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = await _tokens.accessToken;
-    if (token != null && token.isNotEmpty) {
-      options.headers['authorization'] = 'Bearer $token';
+    try {
+      final token = await _tokens.accessToken;
+      if (token != null && token.isNotEmpty) {
+        options.headers['authorization'] = 'Bearer $token';
+      }
+    } on Object {
+      // Proceed without token so backend returns a clean 401 if auth is needed.
     }
     handler.next(options);
   }
@@ -53,7 +62,8 @@ class _AuthInterceptor extends Interceptor {
     final isAuthRequest =
         request.path.contains('/auth/login') ||
         request.path.contains('/auth/register') ||
-        request.path.contains('/auth/refresh');
+        request.path.contains('/auth/refresh') ||
+        request.path.contains('/public/');
     if (err.response?.statusCode != 401 ||
         request.extra['retried'] == true ||
         isAuthRequest) {
@@ -64,6 +74,7 @@ class _AuthInterceptor extends Interceptor {
     final token = await _refreshAccessToken();
     if (token == null) {
       await _tokens.clear();
+      onUnauthorized?.call();
       handler.next(err);
       return;
     }
@@ -129,7 +140,16 @@ String apiErrorMessage(Object error) {
         return detail['message'] as String;
       }
     }
-    return error.message ?? 'Không thể kết nối máy chủ.';
+    if (error.response?.statusCode == 401) {
+      return 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';
+    }
+    if (error.message != null && error.message!.isNotEmpty) {
+      return error.message!;
+    }
+    if (error.error != null) {
+      return 'Lỗi xử lý yêu cầu: ${error.error}';
+    }
+    return 'Không thể kết nối máy chủ.';
   }
   return error.toString();
 }

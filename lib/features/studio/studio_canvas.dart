@@ -545,9 +545,12 @@ class _BlockCanvasTile extends ConsumerWidget {
               width: 2,
             ),
           ),
-          child:
-              definition?.builder(node, context) ??
-              Text('Unsupported block: ${node.type}'),
+          child: Material(
+            type: MaterialType.transparency,
+            child:
+                definition?.builder(node, context) ??
+                Text('Unsupported block: ${node.type}'),
+          ),
         ),
       ),
     );
@@ -588,7 +591,7 @@ class _BlockCanvasTile extends ConsumerWidget {
             decoration: BoxDecoration(
               color: highlighted
                   ? Theme.of(context).colorScheme.primary.withValues(alpha: .08)
-                  : Colors.transparent,
+                  : null,
             ),
             child: Stack(
               clipBehavior: Clip.none,

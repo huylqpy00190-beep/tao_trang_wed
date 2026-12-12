@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:postgres/postgres.dart';
+import 'package:uuid/uuid.dart';
 
 class Database {
   Database._();
@@ -70,6 +71,20 @@ class Database {
         sslMode: Platform.environment['DATABASE_SSL'] == 'true'
             ? SslMode.require
             : SslMode.disable,
+        typeRegistry: TypeRegistry(
+          encoders: [
+            (TypedValue input, CodecContext context) {
+              final value = input.value;
+              if (value is UuidValue) {
+                return EncodedValue.binary(
+                  value.toBytes(),
+                  typeOid: Type.uuid.oid,
+                );
+              }
+              return null;
+            },
+          ],
+        ),
       ),
     );
     _pool[slot] = opened;

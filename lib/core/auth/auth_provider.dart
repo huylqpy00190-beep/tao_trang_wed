@@ -6,7 +6,10 @@ import '../auth/token_store.dart';
 
 final tokenStoreProvider = Provider<TokenStore>((ref) => TokenStore());
 final apiClientProvider = Provider<ApiClient>(
-  (ref) => ApiClient(ref.watch(tokenStoreProvider)),
+  (ref) => ApiClient(
+    ref.watch(tokenStoreProvider),
+    onUnauthorized: () => ref.invalidate(authProvider),
+  ),
 );
 final authProvider = AsyncNotifierProvider<AuthController, AuthSession?>(
   AuthController.new,
@@ -30,7 +33,10 @@ class AuthController extends AsyncNotifier<AuthSession?> {
     final store = ref.read(tokenStoreProvider);
     final token = await store.accessToken;
     final tenant = await store.tenantId;
-    if (token == null || tenant == null) return null;
+    if (token == null || tenant == null) {
+      await store.clear();
+      return null;
+    }
     return AuthSession(userId: '', tenantId: tenant, roles: const []);
   }
 

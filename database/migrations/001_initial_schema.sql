@@ -319,6 +319,7 @@ CREATE TABLE orders (
   updated_at timestamptz NOT NULL DEFAULT now(),
   FOREIGN KEY(tenant_id,site_id) REFERENCES sites(tenant_id,id) ON DELETE CASCADE,
   FOREIGN KEY(tenant_id,site_id,customer_id) REFERENCES customers(tenant_id,site_id,id) ON DELETE RESTRICT,
+  UNIQUE(tenant_id,site_id,id),
   UNIQUE(tenant_id,site_id,order_number)
 );
 CREATE INDEX idx_orders_tenant_id ON orders(tenant_id);

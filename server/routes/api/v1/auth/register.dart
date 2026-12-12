@@ -115,12 +115,15 @@ Future<Response> onRequest(RequestContext context) async {
       {'userId': userId, 'tenantId': tenantId, 'session': session},
       statusCode: 201,
     );
-  } on Object {
-    return errorResponse(
-      'registration_failed',
-      'Unable to create account. Email may already be registered.',
-      409,
-    );
+  } on ServerException catch (error) {
+    if (error.code == '23505') {
+      return errorResponse(
+        'registration_failed',
+        'Unable to create account. Email may already be registered.',
+        409,
+      );
+    }
+    rethrow;
   }
 }
 

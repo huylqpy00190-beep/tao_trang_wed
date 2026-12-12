@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM dart:3.8 AS build
+FROM dart:stable AS build
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ RUN dart pub get --offline || dart pub get
 RUN dart compile exe bin/server.dart -o bin/server
 
 # Runtime stage
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \

@@ -643,25 +643,28 @@ class _ShopShell extends StatelessWidget {
         width: node.style.borderWidth ?? 1,
       ),
     ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (title.isNotEmpty) ...[
-          Text(
-            title,
-            style: TextStyle(
-              color: blockColor(
-                node.style.foregroundColor,
-                Theme.of(context).colorScheme.onSurface,
+    child: Material(
+      type: MaterialType.transparency,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (title.isNotEmpty) ...[
+            Text(
+              title,
+              style: TextStyle(
+                color: blockColor(
+                  node.style.foregroundColor,
+                  Theme.of(context).colorScheme.onSurface,
+                ),
+                fontSize: node.style.fontSize ?? 24,
+                fontWeight: FontWeight.w700,
               ),
-              fontSize: node.style.fontSize ?? 24,
-              fontWeight: FontWeight.w700,
             ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
+          ],
+          child,
         ],
-        child,
-      ],
+      ),
     ),
   );
 }

@@ -65,18 +65,35 @@ Handler middleware(Handler handler) {
       );
     }
 
-    final connection = await Database.instance.connection;
-    final auth = AuthService.fromEnvironment();
-    final scoped = context
-        .provide<Connection>(() => connection)
-        .provide<AuthService>(() => auth);
-    final response = await handler(scoped);
-    return response.copyWith(
-      headers: {
-        ...securityHeaders,
-        ...response.headers,
-        if (allowed) ...corsHeaders,
-      },
-    );
+    try {
+      final connection = await Database.instance.connection;
+      final auth = AuthService.fromEnvironment();
+      final scoped = context
+          .provide<Connection>(() => connection)
+          .provide<AuthService>(() => auth);
+      final response = await handler(scoped);
+      return response.copyWith(
+        headers: {
+          ...securityHeaders,
+          ...response.headers,
+          if (allowed) ...corsHeaders,
+        },
+      );
+    } on Object catch (error, stackTrace) {
+      stderr.writeln('Unhandled API error on ${context.request.method.value} ${context.request.uri}: $error\n$stackTrace');
+      return Response.json(
+        statusCode: 500,
+        headers: {
+          ...securityHeaders,
+          if (allowed) ...corsHeaders,
+        },
+        body: {
+          'error': {
+            'code': 'internal_error',
+            'message': 'Internal server error',
+          },
+        },
+      );
+    }
   };
 }

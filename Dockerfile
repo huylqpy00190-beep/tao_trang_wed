@@ -1,27 +1,18 @@
 # syntax=docker/dockerfile:1
-FROM ghcr.io/cirruslabs/flutter:3.32.0 AS flutter-build
-
-WORKDIR /workspace
-
-COPY pubspec.yaml pubspec.lock* l10n.yaml* ./
-RUN flutter pub get
-
-COPY . .
+# Production Nginx runtime stage using Flutter Web release bundle in build/web.
+# Rebuild web bundle on host before rebuilding image when Dart UI changes:
+#   flutter build web --release --no-wasm-dry-run \
+#     --dart-define=API_BASE_URL=/api/v1 \
+#     --dart-define=STUDIO_ADMIN_HOST=studio.studiosandbox.site
+FROM nginx:1.27-alpine
 
 ARG API_BASE_URL=/api/v1
 ARG STUDIO_ADMIN_HOST=studio.studiosandbox.site
 
-RUN flutter build web --release --no-wasm-dry-run \
-    --dart-define=API_BASE_URL=${API_BASE_URL} \
-    --dart-define=STUDIO_ADMIN_HOST=${STUDIO_ADMIN_HOST}
-
-# Production Nginx runtime stage
-FROM nginx:1.27-alpine
-
 RUN apk add --no-cache curl
 
 COPY deploy/nginx/default.conf /etc/nginx/conf.d/default.conf
-COPY --from=flutter-build /workspace/build/web /usr/share/nginx/html
+COPY build/web /usr/share/nginx/html
 
 EXPOSE 80
 
