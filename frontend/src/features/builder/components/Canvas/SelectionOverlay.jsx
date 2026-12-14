@@ -92,22 +92,22 @@ const SelectionOverlay = memo(function SelectionOverlay({
       {isSelected && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="pointer-events-none absolute top-1.5 right-1.5 left-1.5 z-30 flex items-center justify-between"
+          className="pointer-events-none absolute top-1.5 right-1.5 left-1.5 z-30 flex items-center justify-between gap-1.5"
         >
-          <div className="pointer-events-auto inline-flex items-center gap-1 rounded-md bg-blue-600 px-2 py-1 text-[11px] font-semibold text-white shadow-md">
+          <div className="pointer-events-auto inline-flex min-w-0 items-center gap-1 rounded-md bg-blue-600 px-2 py-1 text-[11px] font-semibold text-white shadow-md">
             <button
               type="button"
               title="Giữ để kéo đổi vị trí khối"
               {...attributes}
               {...listeners}
-              className="flex items-center rounded p-0.5 text-blue-100 hover:bg-blue-700 hover:text-white cursor-grab active:cursor-grabbing"
+              className="flex shrink-0 items-center rounded p-0.5 text-blue-100 hover:bg-blue-700 hover:text-white cursor-grab active:cursor-grabbing"
             >
               <GripVertical className="h-3.5 w-3.5" />
             </button>
-            <span>{label}</span>
+            <span className="truncate">{label}</span>
           </div>
 
-          <div className="pointer-events-auto flex items-center gap-0.5 rounded-md border border-slate-700 bg-slate-900/95 p-1 text-slate-100 shadow-lg">
+          <div className="pointer-events-auto flex shrink-0 items-center gap-0.5 rounded-md border border-slate-700 bg-slate-900/95 p-1 text-slate-100 shadow-lg">
             <button
               type="button"
               title="Di chuyển lên"

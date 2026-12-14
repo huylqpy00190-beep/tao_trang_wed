@@ -565,6 +565,7 @@ export default function TemplatesGallery() {
             className="flex flex-1 justify-center overflow-y-auto bg-slate-900 p-4 sm:p-6"
           >
             <div
+              data-bp-lock={previewViewport === 'mobile' ? 'mobile' : undefined}
               style={{
                 width: previewViewport === 'mobile' ? '390px' : '100%',
                 maxWidth: previewViewport === 'mobile' ? '390px' : '1360px',

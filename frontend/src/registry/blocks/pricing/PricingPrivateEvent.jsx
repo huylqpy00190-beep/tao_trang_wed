@@ -45,33 +45,33 @@ export default function PricingPrivateEvent({
   ];
 
   return (
-    <section className="w-full px-6 py-16 text-white" style={{ backgroundColor }}>
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 rounded-3xl border border-white/10 bg-white/5 p-8 lg:grid-cols-2 lg:p-12">
-        <div className="space-y-5">
+    <section className="w-full px-4 py-12 text-white sm:px-6 sm:py-16" style={{ backgroundColor }}>
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-7 rounded-3xl border border-white/10 bg-white/5 p-5 sm:gap-10 sm:p-8 lg:grid-cols-2 lg:p-12">
+        <div className="space-y-4 sm:space-y-5">
           <div className="text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
             PRIVATE DINING & EVENTS
           </div>
-          <h2 className="text-2xl font-extrabold leading-tight sm:text-4xl">{heading}</h2>
-          <p className="text-sm leading-relaxed text-slate-300">{description}</p>
+          <h2 className="text-balance text-2xl font-extrabold leading-tight sm:text-4xl">{heading}</h2>
+          <p className="text-pretty text-sm leading-relaxed text-slate-300">{description}</p>
 
-          <div className="rounded-xl bg-white/10 px-4 py-3 text-lg font-black" style={{ color: accentColor }}>
+          <div className="rounded-xl bg-white/10 px-4 py-3 text-base font-black sm:text-lg" style={{ color: accentColor }}>
             {startingPrice}
           </div>
 
           <div className="space-y-2.5 pt-1">
             {perks.map(({ icon: Icon, text }, i) => (
-              <div key={i} className="flex items-center gap-3 text-xs text-slate-200 sm:text-sm">
-                <Icon className="h-4 w-4 shrink-0" style={{ color: accentColor }} />
+              <div key={i} className="flex items-start gap-3 text-xs text-slate-200 sm:items-center sm:text-sm">
+                <Icon className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0" style={{ color: accentColor }} />
                 <span>{text}</span>
               </div>
             ))}
           </div>
 
-          <div className="pt-3">
+          <div className="pt-2 sm:pt-3">
             <a
               href="#booking"
               style={{ backgroundColor: accentColor }}
-              className="inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg hover:opacity-95 no-underline"
+              className="inline-flex w-full items-center justify-center rounded-xl px-5 py-3.5 text-center text-sm font-bold text-slate-950 shadow-lg hover:opacity-95 no-underline sm:w-auto sm:px-6"
             >
               {ctaLabel}
             </a>
@@ -79,7 +79,7 @@ export default function PricingPrivateEvent({
         </div>
 
         <div className="overflow-hidden rounded-2xl shadow-2xl">
-          <img src={eventImage} alt={heading} className="h-[380px] w-full object-cover" />
+          <img src={eventImage} alt={heading} className="h-56 w-full object-cover sm:h-[380px]" />
         </div>
       </div>
     </section>

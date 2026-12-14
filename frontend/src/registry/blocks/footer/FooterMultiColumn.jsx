@@ -3,10 +3,10 @@ import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 export const FooterMultiColumnConfig = {
   type: 'FooterMultiColumn',
-  category: '09_footer',
-  variantCode: '02 · Footer 4 Cột',
+  category: '10_footer',
+  variantCode: '01 · Footer 4 Cột',
   iconName: 'LayoutPanelTop',
-  label: '02 · Footer Nhà Hàng Đa Cột Chuyên Nghiệp',
+  label: '01 · Footer Nhà Hàng Đa Cột Chuyên Nghiệp',
   isContainer: false,
   defaultProps: {
     brandName: '{{business.name}}',

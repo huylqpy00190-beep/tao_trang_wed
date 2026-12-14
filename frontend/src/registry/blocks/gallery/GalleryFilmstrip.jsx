@@ -46,18 +46,18 @@ export default function GalleryFilmstrip({
   ];
 
   return (
-    <section id="gallery" className="w-full px-6 py-16" style={{ backgroundColor }}>
+    <section id="gallery" className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
       <div className="mx-auto max-w-6xl">
         {heading && (
-          <h2 className="mb-12 text-center font-serif text-2xl font-bold text-slate-900 sm:text-4xl">
+          <h2 className="mb-8 text-balance text-center font-serif text-2xl font-bold text-slate-900 sm:mb-12 sm:text-4xl">
             {heading}
           </h2>
         )}
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
           {frames.map((frame, i) => (
             <figure key={i} className="m-0 flex flex-col items-center text-center">
-              <div className="h-96 w-full overflow-hidden rounded-t-full rounded-b-2xl border-4 border-white shadow-lg">
+              <div className="h-72 w-full overflow-hidden rounded-t-full rounded-b-2xl border-4 border-white shadow-lg sm:h-96">
                 <img
                   src={frame.url}
                   alt={frame.cap}

@@ -33,7 +33,7 @@ const TEMPLATE_GALLERY_ITEMS = [
   {
     id: 'preset_bistro_classic',
     title: 'Nhà hàng Bistro & Steakhouse',
-    category: 'Nhà hàng · 12 Khối (01→09)',
+    category: 'Nhà hàng · 12 Khối (01→10)',
     thumbnail:
       'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80',
     blocks: RESTAURANT_FULL_PRESETS[0].blocks,
@@ -41,7 +41,7 @@ const TEMPLATE_GALLERY_ITEMS = [
   {
     id: 'preset_fine_dining',
     title: 'Fine Dining & Wine Bar Luxury',
-    category: 'Fine Dining · 10 Khối',
+    category: 'Fine Dining · 11 Khối (01→10)',
     thumbnail:
       'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80',
     blocks: RESTAURANT_FULL_PRESETS[1].blocks,

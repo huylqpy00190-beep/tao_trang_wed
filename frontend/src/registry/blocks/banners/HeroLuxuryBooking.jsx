@@ -36,29 +36,29 @@ export default function HeroLuxuryBooking({
 }) {
   return (
     <section
-      className="relative w-full bg-slate-950 bg-cover bg-center px-6 pt-24 pb-16 text-white"
+      className="relative w-full overflow-hidden bg-slate-950 bg-cover bg-center px-4 pt-14 pb-12 text-white sm:px-6 sm:pt-24 sm:pb-16"
       style={{ backgroundImage: backgroundImage ? `url("${backgroundImage}")` : undefined }}
     >
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/70 to-slate-950/95" />
 
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
         <span
-          className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
+          className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] sm:mb-4 sm:text-xs sm:tracking-[0.3em]"
           style={{ color: goldAccent }}
         >
           {eyebrow}
         </span>
 
-        <h1 className="max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-5xl">
+        <h1 className="w-full max-w-4xl break-words text-balance font-serif text-[1.7rem] font-bold leading-snug sm:text-5xl sm:leading-tight">
           {title}
         </h1>
 
-        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        <p className="mt-4 w-full max-w-2xl break-words text-pretty text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-base">
           {subtitle}
         </p>
 
         {/* Thanh đặt bàn nhanh ngay dưới chân Hero */}
-        <div className="mt-12 grid w-full max-w-4xl grid-cols-1 gap-3 rounded-2xl border border-white/15 bg-slate-900/90 p-4 backdrop-blur-md sm:grid-cols-4">
+        <div className="mt-8 grid w-full max-w-4xl grid-cols-1 gap-2.5 rounded-2xl border border-white/15 bg-slate-900/90 p-3.5 backdrop-blur-md sm:mt-12 sm:grid-cols-4 sm:gap-3 sm:p-4">
           <div className="flex items-center gap-2.5 rounded-xl bg-slate-950/80 px-3.5 py-2.5 text-left">
             <Calendar className="h-4 w-4 shrink-0" style={{ color: goldAccent }} />
             <div>

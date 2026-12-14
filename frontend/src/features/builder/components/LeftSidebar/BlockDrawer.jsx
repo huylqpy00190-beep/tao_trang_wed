@@ -28,6 +28,7 @@ import {
   MapPin,
   PhoneForwarded,
   Newspaper,
+  Mail,
   LayoutPanelTop,
   PanelBottom,
   Square,
@@ -63,6 +64,7 @@ const ICON_MAP = {
   MapPin,
   PhoneForwarded,
   Newspaper,
+  Mail,
   LayoutPanelTop,
   PanelBottom,
   Square,
@@ -142,8 +144,17 @@ export default function BlockDrawer({ mode = 'sections' }) {
     }
   };
 
+  const totalSectionSamples = getCategorizedBlocks('', 'sections').reduce(
+    (sum, g) => sum + g.blocks.length,
+    0
+  );
+
   const drawerTitle =
-    mode === 'columns' ? 'Chia cột & Khung' : mode === 'primitives' ? 'Thành phần cơ bản' : 'Khối sẵn (27 Mẫu)';
+    mode === 'columns'
+      ? 'Chia cột & Khung'
+      : mode === 'primitives'
+        ? 'Thành phần cơ bản'
+        : `Khối sẵn (${totalSectionSamples} Mẫu)`;
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden bg-[#0e1726]">

@@ -41,13 +41,13 @@ export function buildPageAstFromBlockTypes(blockTypes = []) {
 }
 
 /**
- * 3 Bộ Mẫu Trang Web Nhà Hàng Hoàn Chỉnh từ Header (01) đến Footer (09)
- * Giúp người dùng xem ngay sự kết hợp của cả 27 khối giao diện!
+ * 3 Bộ Mẫu Trang Web Nhà Hàng Hoàn Chỉnh từ Header (01) đến Footer (10)
+ * Giúp người dùng xem ngay sự kết hợp của cả 30 khối giao diện!
  */
 export const RESTAURANT_FULL_PRESETS = [
   {
     id: 'preset_bistro_classic',
-    name: 'Mẫu 1 · Bistro & Steakhouse (Đầy đủ 01→09)',
+    name: 'Mẫu 1 · Bistro & Steakhouse (Đầy đủ 01→10)',
     blocks: [
       'NavDoubleBar',        // 01 · Điều hướng (Mẫu 2 Tầng)
       'HeroSplit',           // 02 · Banner đầu (Mẫu Chia đôi 50/50)
@@ -59,8 +59,8 @@ export const RESTAURANT_FULL_PRESETS = [
       'TrustFaqAccordion',   // 07 · Uy tín & FAQ (Mẫu Hỏi đáp đặt bàn)
       'BookingTableForm',    // 08 · Đặt lịch & Map (Mẫu Form đặt bàn)
       'BookingSplitMap',     // 08 · Đặt lịch & Map (Mẫu Giờ mở cửa & Map)
-      'NewsEvents3',         // 09 · Tin tức & Footer (Mẫu Sự kiện đêm nhạc)
-      'FooterMultiColumn',   // 09 · Tin tức & Footer (Mẫu Footer 4 cột)
+      'NewsEvents3',         // 09 · Tin tức & Sự kiện (Mẫu Lưới 3 tin)
+      'FooterMultiColumn',   // 10 · Footer (Mẫu Footer 4 cột)
     ],
   },
   {
@@ -76,7 +76,8 @@ export const RESTAURANT_FULL_PRESETS = [
       'GalleryFilmstrip',     // 06 · Ảnh & Video (Mẫu 3 Khung vòm kiến trúc)
       'TrustAwardsPress',     // 07 · Uy tín & FAQ (Mẫu Giải thưởng Michelin)
       'BookingVipBanner',     // 08 · Đặt lịch & Map (Mẫu Hotline ưu đãi VIP)
-      'FooterDefault',        // 09 · Tin tức & Footer (Mẫu Tối giản sang trọng)
+      'NewsEventSchedule',    // 09 · Tin tức & Sự kiện (Mẫu Lịch sự kiện đêm nhạc)
+      'FooterDefault',        // 10 · Footer (Mẫu Tối giản sang trọng)
     ],
   },
   {
@@ -91,8 +92,8 @@ export const RESTAURANT_FULL_PRESETS = [
       'VideoEmbed',           // 06 · Ảnh & Video (Mẫu Video không gian bếp)
       'TrustTestimonials',    // 07 · Uy tín & FAQ (Mẫu Đánh giá thực khách)
       'BookingTableForm',     // 08 · Đặt lịch & Map (Mẫu Form đặt bàn)
-      'NewsEvents3',          // 09 · Tin tức & Footer (Mẫu Tin tức mùa mới)
-      'FooterMultiColumn',    // 09 · Tin tức & Footer (Mẫu Footer 4 cột)
+      'NewsFeaturedSplit',    // 09 · Tin tức & Sự kiện (Mẫu Tin tiêu điểm)
+      'FooterNewsletter',     // 10 · Footer (Mẫu Bản tin & MXH)
     ],
   },
 ];

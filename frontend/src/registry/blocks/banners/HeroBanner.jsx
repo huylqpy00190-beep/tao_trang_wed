@@ -23,16 +23,18 @@ export default function HeroBanner({
   const displayCta = ctaText ?? buttonLabel ?? '';
   const alignClass = ALIGNMENT_CLASSES[align] || ALIGNMENT_CLASSES.center;
   const clampedOverlay = Math.min(95, Math.max(0, Number(overlayOpacity) || 0)) / 100;
+  const responsivePy = `clamp(52px, 9vw, ${Number(paddingY) || 96}px)`;
+  const responsivePx = `clamp(16px, 4vw, ${Number(paddingX) || 32}px)`;
 
   return (
     <section
       className="relative w-full overflow-hidden bg-slate-900 bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: backgroundImage ? `url("${backgroundImage}")` : undefined,
-        paddingTop: `${Number(paddingY) || 96}px`,
-        paddingBottom: `${Number(paddingY) || 96}px`,
-        paddingLeft: `${Number(paddingX) || 32}px`,
-        paddingRight: `${Number(paddingX) || 32}px`,
+        paddingTop: responsivePy,
+        paddingBottom: responsivePy,
+        paddingLeft: responsivePx,
+        paddingRight: responsivePx,
       }}
     >
       {/* Lớp phủ tối giúp nổi bật chữ trên nền ảnh */}
@@ -41,9 +43,9 @@ export default function HeroBanner({
         style={{ backgroundColor: `rgba(15, 23, 42, ${clampedOverlay})` }}
       />
 
-      <div className={`relative z-10 mx-auto flex max-w-4xl flex-col gap-5 ${alignClass}`}>
+      <div className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-5 ${alignClass}`}>
         <h1
-          className="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl"
+          className="w-full max-w-4xl break-words text-balance text-[1.75rem] font-extrabold leading-[1.22] tracking-tight sm:text-5xl sm:leading-tight"
           style={{ color: textColor }}
         >
           {title}
@@ -51,7 +53,7 @@ export default function HeroBanner({
 
         {subtitle && (
           <p
-            className="max-w-2xl text-base leading-relaxed opacity-90 sm:text-lg"
+            className="w-full max-w-2xl break-words text-pretty text-sm leading-relaxed opacity-90 sm:text-lg"
             style={{ color: textColor }}
           >
             {subtitle}
@@ -59,10 +61,10 @@ export default function HeroBanner({
         )}
 
         {displayCta && (
-          <div className="pt-2">
+          <div className="w-full pt-1 sm:w-auto sm:pt-2">
             <a
               href={ctaUrl}
-              className="inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-base font-semibold text-white shadow-lg transition-transform hover:scale-[1.03] no-underline"
+              className="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-xl px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.03] no-underline sm:w-auto sm:text-base"
               style={{ backgroundColor: ctaColor }}
             >
               {displayCta}

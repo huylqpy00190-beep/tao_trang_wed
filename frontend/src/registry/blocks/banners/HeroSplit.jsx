@@ -49,44 +49,48 @@ export default function HeroSplit({
   accentColor = '#d97706',
   paddingY = 72,
 }) {
+  const responsivePy = `clamp(36px, 6vw, ${Number(paddingY) || 72}px)`;
+
   return (
     <section
-      className="w-full px-6"
-      style={{ backgroundColor, paddingTop: `${paddingY}px`, paddingBottom: `${paddingY}px` }}
+      className="w-full overflow-hidden px-4 sm:px-6"
+      style={{ backgroundColor, paddingTop: responsivePy, paddingBottom: responsivePy }}
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
-        {/* Cột nội dung */}
-        <div className="space-y-6">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Cột nội dung bên trái */}
+        <div className="min-w-0 max-w-2xl space-y-4 sm:space-y-6 lg:col-span-7">
           {badgeText && (
             <div
-              className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wider text-white"
+              className="inline-flex max-w-full items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-wider text-white sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs"
               style={{ backgroundColor: accentColor }}
             >
-              <Award className="h-3.5 w-3.5" />
-              <span>{badgeText}</span>
+              <Award className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{badgeText}</span>
             </div>
           )}
 
-          <h1 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="max-w-full break-words text-balance text-[1.65rem] font-black leading-[1.24] tracking-tight text-slate-900 sm:text-4xl sm:leading-[1.18] xl:text-[2.85rem]">
             {title}
           </h1>
 
-          <p className="text-base leading-relaxed text-slate-600 sm:text-lg">{subtitle}</p>
+          <p className="w-full max-w-xl break-words text-pretty text-sm leading-relaxed text-slate-600 sm:text-lg">
+            {subtitle}
+          </p>
 
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+          <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5 sm:pt-2">
             <a
               href="#booking"
-              className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-transform hover:scale-[1.02] no-underline"
+              className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-transform hover:scale-[1.02] no-underline"
               style={{ backgroundColor: accentColor }}
             >
               <span>{primaryCta}</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </a>
 
             {secondaryCta && (
               <a
                 href="#menu"
-                className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 no-underline"
+                className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 no-underline"
               >
                 {secondaryCta}
               </a>
@@ -94,26 +98,28 @@ export default function HeroSplit({
           </div>
         </div>
 
-        {/* Cột hình ảnh + Thẻ nổi */}
-        <div className="relative">
-          <div className="overflow-hidden rounded-3xl shadow-2xl">
+        {/* Cột hình ảnh bên phải + Thẻ đánh giá nổi */}
+        <div className="relative pb-4 sm:pb-0 lg:col-span-5">
+          <div className="overflow-hidden rounded-2xl shadow-xl sm:rounded-3xl sm:shadow-2xl">
             <img
               src={featureImage}
               alt={title}
-              className="h-[420px] w-full object-cover"
+              className="h-60 w-full object-cover sm:h-[420px]"
             />
           </div>
 
-          <div className="absolute -bottom-5 left-6 flex items-center gap-3.5 rounded-2xl border border-slate-100 bg-white px-5 py-3.5 shadow-xl">
+          <div className="absolute -bottom-1 left-3 right-3 flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-xl sm:-bottom-5 sm:left-6 sm:right-auto sm:gap-3.5 sm:px-5 sm:py-3.5">
             <div
-              className="flex h-11 w-11 items-center justify-center rounded-xl text-white"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white sm:h-11 sm:w-11"
               style={{ backgroundColor: accentColor }}
             >
-              <Star className="h-5 w-5 fill-current" />
+              <Star className="h-4 w-4 fill-current sm:h-5 sm:w-5" />
             </div>
-            <div>
-              <div className="text-base font-extrabold text-slate-900">{ratingScore}</div>
-              <div className="text-xs text-slate-500">{ratingCaption}</div>
+            <div className="min-w-0">
+              <div className="whitespace-nowrap text-sm font-extrabold text-slate-900 sm:text-base">
+                {ratingScore}
+              </div>
+              <div className="truncate text-xs text-slate-500">{ratingCaption}</div>
             </div>
           </div>
         </div>

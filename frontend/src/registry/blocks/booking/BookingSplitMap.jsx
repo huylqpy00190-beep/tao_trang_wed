@@ -44,17 +44,17 @@ export default function BookingSplitMap({
   backgroundColor = '#ffffff',
 }) {
   return (
-    <section id="contact" className="w-full px-6 py-16" style={{ backgroundColor }}>
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="flex flex-col justify-center space-y-5 rounded-3xl border border-slate-200 bg-slate-50 p-8 lg:col-span-5">
-          <h2 className="text-2xl font-extrabold text-slate-900">{heading}</h2>
+    <section id="contact" className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
+        <div className="flex flex-col justify-center space-y-5 rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-8 lg:col-span-5">
+          <h2 className="text-balance text-2xl font-extrabold text-slate-900">{heading}</h2>
 
           <div className="space-y-4 text-sm text-slate-700">
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
               <div>
                 <div className="font-bold text-slate-900">Địa chỉ</div>
-                <div>{address}</div>
+                <div className="text-pretty">{address}</div>
               </div>
             </div>
 
@@ -69,9 +69,9 @@ export default function BookingSplitMap({
             {email && (
               <div className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
-                <div>
+                <div className="min-w-0">
                   <div className="font-bold text-slate-900">Email</div>
-                  <div>{email}</div>
+                  <div className="break-all">{email}</div>
                 </div>
               </div>
             )}
@@ -87,12 +87,12 @@ export default function BookingSplitMap({
           </div>
         </div>
 
-        <div className="min-h-[360px] overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 shadow-md lg:col-span-7">
+        <div className="min-h-[260px] overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 shadow-md sm:min-h-[360px] lg:col-span-7">
           {mapEmbedUrl ? (
             <iframe
               src={mapEmbedUrl}
               title="Bản đồ nhà hàng"
-              className="h-full min-h-[360px] w-full border-0"
+              className="h-full min-h-[260px] w-full border-0 sm:min-h-[360px]"
               loading="lazy"
             />
           ) : (

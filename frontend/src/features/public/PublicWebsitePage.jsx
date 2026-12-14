@@ -173,7 +173,7 @@ export default function PublicWebsitePage() {
   return (
     <div
       onClick={handleInternalLinkIntercept}
-      className="min-h-screen w-full bg-white text-slate-900"
+      className="min-h-screen w-full overflow-x-hidden bg-white text-slate-900"
       style={{
         fontFamily: globalConfig.fontFamily
           ? `${globalConfig.fontFamily}, Inter, sans-serif`

@@ -35,28 +35,28 @@ export default function BookingVipBanner({
   accentColor = '#f59e0b',
 }) {
   return (
-    <section className="w-full px-6 py-14 text-white" style={{ backgroundColor }}>
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 rounded-3xl border border-white/15 bg-slate-950/60 p-8 text-center lg:flex-row lg:text-left">
+    <section className="w-full px-4 py-10 text-white sm:px-6 sm:py-14" style={{ backgroundColor }}>
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-3xl border border-white/15 bg-slate-950/60 p-6 text-center sm:gap-6 sm:p-8 lg:flex-row lg:text-left">
         <div className="space-y-2">
           {promoTag && (
             <span
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
+              className="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider sm:text-xs lg:justify-start"
               style={{ color: accentColor }}
             >
-              <Sparkles className="h-3.5 w-3.5" />
-              {promoTag}
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span>{promoTag}</span>
             </span>
           )}
-          <h2 className="text-2xl font-extrabold sm:text-3xl">{heading}</h2>
-          {subtext && <p className="text-sm text-slate-300">{subtext}</p>}
+          <h2 className="text-balance text-xl font-extrabold sm:text-3xl">{heading}</h2>
+          {subtext && <p className="text-pretty text-xs text-slate-300 sm:text-sm">{subtext}</p>}
         </div>
 
         <a
           href="#booking"
           style={{ backgroundColor: accentColor }}
-          className="inline-flex shrink-0 items-center gap-2.5 rounded-2xl px-7 py-4 text-base font-black text-slate-950 shadow-xl transition-transform hover:scale-105 no-underline"
+          className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl px-6 py-3.5 text-sm font-black text-slate-950 shadow-xl transition-transform hover:scale-105 no-underline sm:w-auto sm:px-7 sm:py-4 sm:text-base"
         >
-          <PhoneCall className="h-5 w-5" />
+          <PhoneCall className="h-5 w-5 shrink-0" />
           <span>Gọi {phoneText}</span>
         </a>
       </div>

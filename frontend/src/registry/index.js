@@ -42,9 +42,14 @@ import BookingTableForm, { BookingTableFormConfig } from './blocks/booking/Booki
 import BookingSplitMap, { BookingSplitMapConfig } from './blocks/booking/BookingSplitMap.jsx';
 import BookingVipBanner, { BookingVipBannerConfig } from './blocks/booking/BookingVipBanner.jsx';
 
-// 09 · Tin tức & Footer
+// 09 · Tin tức & Sự kiện
 import NewsEvents3, { NewsEvents3Config } from './blocks/footer/NewsEvents3.jsx';
+import NewsFeaturedSplit, { NewsFeaturedSplitConfig } from './blocks/news/NewsFeaturedSplit.jsx';
+import NewsEventSchedule, { NewsEventScheduleConfig } from './blocks/news/NewsEventSchedule.jsx';
+
+// 10 · Footer
 import FooterMultiColumn, { FooterMultiColumnConfig } from './blocks/footer/FooterMultiColumn.jsx';
+import FooterNewsletter, { FooterNewsletterConfig } from './blocks/footer/FooterNewsletter.jsx';
 import FooterDefault from './blocks/footer/FooterDefault.jsx';
 import { FooterDefaultConfig } from './blocks/footer/FooterDefault.config.js';
 
@@ -56,7 +61,7 @@ import Button, { ButtonConfig } from './primitives/Button.jsx';
 import Image, { ImageConfig } from './primitives/Image.jsx';
 
 /**
- * 9 Danh mục Section chuẩn từ Header (01) đến Footer (09) cho trang web Nhà hàng
+ * 10 Danh mục Section chuẩn từ Header (01) đến Footer (10) cho trang web Nhà hàng
  */
 export const SECTION_CATEGORIES = [
   { id: '01_navigation', label: '01 · Điều hướng' },
@@ -67,7 +72,8 @@ export const SECTION_CATEGORIES = [
   { id: '06_media', label: '06 · Ảnh & Video' },
   { id: '07_trust', label: '07 · Uy tín & FAQ' },
   { id: '08_booking', label: '08 · Đặt lịch & Map' },
-  { id: '09_footer', label: '09 · Tin tức & Footer' },
+  { id: '09_news', label: '09 · Tin tức & Sự kiện' },
+  { id: '10_footer', label: '10 · Footer' },
 ];
 
 export const PRIMITIVE_CATEGORIES = [
@@ -216,16 +222,29 @@ export const COMPONENT_REGISTRY = {
   }),
 
   // =========================================================================
-  // 09 · TIN TỨC & FOOTER (3 MẪU)
+  // 09 · TIN TỨC & SỰ KIỆN (3 MẪU)
   // =========================================================================
   NewsEvents3: createRegistryItem(NewsEvents3Config, NewsEvents3, {
-    category: '09_footer',
+    category: '09_news',
   }),
+  NewsFeaturedSplit: createRegistryItem(NewsFeaturedSplitConfig, NewsFeaturedSplit, {
+    category: '09_news',
+  }),
+  NewsEventSchedule: createRegistryItem(NewsEventScheduleConfig, NewsEventSchedule, {
+    category: '09_news',
+  }),
+
+  // =========================================================================
+  // 10 · FOOTER (3 MẪU)
+  // =========================================================================
   FooterMultiColumn: createRegistryItem(FooterMultiColumnConfig, FooterMultiColumn, {
-    category: '09_footer',
+    category: '10_footer',
+  }),
+  FooterNewsletter: createRegistryItem(FooterNewsletterConfig, FooterNewsletter, {
+    category: '10_footer',
   }),
   FooterDefault: createRegistryItem(FooterDefaultConfig, FooterDefault, {
-    category: '09_footer',
+    category: '10_footer',
     variantCode: '03 · Tối giản',
     iconName: 'PanelBottom',
     label: '03 · Footer Tối Giản Sang Trọng',

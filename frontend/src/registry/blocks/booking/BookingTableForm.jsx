@@ -34,17 +34,17 @@ export default function BookingTableForm({
   const [submitted, setSubmitted] = useState(false);
 
   return (
-    <section id="booking" className="w-full px-6 py-16" style={{ backgroundColor }}>
-      <div className="mx-auto max-w-3xl rounded-3xl border border-amber-200/80 bg-white p-8 shadow-xl sm:p-10">
-        <div className="mb-8 text-center">
+    <section id="booking" className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
+      <div className="mx-auto max-w-3xl rounded-3xl border border-amber-200/80 bg-white p-5 shadow-xl sm:p-10">
+        <div className="mb-6 text-center sm:mb-8">
           <div
             className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-white"
             style={{ backgroundColor: accentColor }}
           >
             <CalendarCheck2 className="h-6 w-6" />
           </div>
-          <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">{heading}</h2>
-          {subheading && <p className="mt-2 text-xs text-slate-600 sm:text-sm">{subheading}</p>}
+          <h2 className="text-balance text-2xl font-extrabold text-slate-900 sm:text-3xl">{heading}</h2>
+          {subheading && <p className="mt-2 text-pretty text-xs text-slate-600 sm:text-sm">{subheading}</p>}
         </div>
 
         {submitted ? (

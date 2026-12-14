@@ -48,24 +48,24 @@ export default function MenuClassicList({
   accentColor = '#b45309',
 }) {
   const renderColumn = (groupTitle, items) => (
-    <div className="rounded-2xl border border-stone-200 bg-white p-7 shadow-sm">
+    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
       <h3
-        className="mb-6 border-b pb-3 font-serif text-xl font-bold"
+        className="mb-5 border-b pb-3 font-serif text-lg font-bold sm:mb-6 sm:text-xl"
         style={{ color: accentColor, borderColor: `${accentColor}33` }}
       >
         {groupTitle}
       </h3>
-      <div className="space-y-5">
+      <div className="space-y-4 sm:space-y-5">
         {items.map((item, idx) => (
           <div key={idx}>
-            <div className="flex items-baseline gap-2">
+            <div className="flex items-baseline justify-between gap-2">
               <span className="font-bold text-slate-900">{item.name}</span>
-              <span className="flex-1 border-b border-dotted border-slate-300" />
-              <span className="font-extrabold" style={{ color: accentColor }}>
+              <span className="hidden flex-1 border-b border-dotted border-slate-300 sm:block" />
+              <span className="shrink-0 whitespace-nowrap font-extrabold" style={{ color: accentColor }}>
                 {item.price}
               </span>
             </div>
-            <p className="mt-1 text-xs text-slate-500">{item.detail}</p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">{item.detail}</p>
           </div>
         ))}
       </div>
@@ -73,11 +73,11 @@ export default function MenuClassicList({
   );
 
   return (
-    <section className="w-full px-6 py-16" style={{ backgroundColor }}>
+    <section className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 text-center">
-          <h2 className="font-serif text-3xl font-bold text-slate-900 sm:text-4xl">{heading}</h2>
-          {subheading && <p className="mx-auto mt-2 max-w-xl text-xs text-slate-500">{subheading}</p>}
+        <div className="mb-8 text-center sm:mb-10">
+          <h2 className="text-balance font-serif text-2xl font-bold text-slate-900 sm:text-4xl">{heading}</h2>
+          {subheading && <p className="mx-auto mt-2 max-w-xl text-pretty text-xs text-slate-500">{subheading}</p>}
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">

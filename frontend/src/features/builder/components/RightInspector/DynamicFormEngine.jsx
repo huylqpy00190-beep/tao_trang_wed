@@ -198,7 +198,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, onChange }
         // 5. Image URL + Nút "Chọn từ Thư viện" + Binding Preview
         if (field.type === 'image') {
           const rawUrl = String(currentVal ?? '');
-          const previewUrl = resolveBindingString(rawUrl, bindingContext);
+          const previewUrl = resolveBindingString(rawUrl, bindingContext, { raw: true });
           const hasPreview = Boolean(previewUrl && !previewUrl.includes('{{'));
 
           return (

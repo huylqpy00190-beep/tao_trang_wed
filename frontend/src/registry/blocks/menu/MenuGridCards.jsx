@@ -80,19 +80,19 @@ export default function MenuGridCards({
   const list = Array.isArray(dishes) && dishes.length > 0 ? dishes : DEFAULT_DISHES;
 
   return (
-    <section id="menu" className="w-full px-6 py-16" style={{ backgroundColor }}>
+    <section id="menu" className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
           {eyebrow && (
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
               {eyebrow}
             </span>
           )}
-          <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">{heading}</h2>
-          {subheading && <p className="mt-3 text-sm text-slate-600 sm:text-base">{subheading}</p>}
+          <h2 className="mt-2 text-balance text-2xl font-extrabold text-slate-900 sm:text-4xl">{heading}</h2>
+          {subheading && <p className="mt-3 text-pretty text-sm text-slate-600 sm:text-base">{subheading}</p>}
         </div>
 
-        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
           {list.map((dish, idx) => (
             <article
               key={idx}

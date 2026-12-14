@@ -62,14 +62,14 @@ export default function PricingSetMenu3({
   ];
 
   return (
-    <section id="pricing" className="w-full px-6 py-16" style={{ backgroundColor }}>
+    <section id="pricing" className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="text-2xl font-extrabold text-slate-900 sm:text-4xl">{heading}</h2>
-          {subheading && <p className="mt-2 text-sm text-slate-600 sm:text-base">{subheading}</p>}
+        <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
+          <h2 className="text-balance text-2xl font-extrabold text-slate-900 sm:text-4xl">{heading}</h2>
+          {subheading && <p className="mt-2 text-pretty text-sm text-slate-600 sm:text-base">{subheading}</p>}
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-stretch gap-6 sm:gap-7 lg:grid-cols-3">
           {tiers.map((tier, idx) => {
             const perks = String(tier.items || '')
               .split('|')
@@ -79,7 +79,7 @@ export default function PricingSetMenu3({
             return (
               <div
                 key={idx}
-                className={`relative flex flex-col justify-between rounded-3xl p-8 transition-transform ${
+                className={`relative flex flex-col justify-between rounded-3xl p-6 transition-transform sm:p-8 ${
                   tier.featured
                     ? 'bg-slate-900 text-white shadow-2xl lg:-translate-y-2'
                     : 'border border-slate-200 bg-white text-slate-900 shadow-sm'
@@ -87,7 +87,7 @@ export default function PricingSetMenu3({
               >
                 {tier.featured && (
                   <span
-                    className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow"
+                    className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow"
                     style={{ backgroundColor: accentColor }}
                   >
                     Được Đặt Nhiều Nhất

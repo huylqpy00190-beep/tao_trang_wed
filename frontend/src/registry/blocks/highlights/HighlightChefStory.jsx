@@ -41,22 +41,22 @@ export default function HighlightChefStory({
   backgroundColor = '#ffffff',
 }) {
   return (
-    <section id="story" className="w-full px-6 py-16" style={{ backgroundColor }}>
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+    <section id="story" className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="overflow-hidden rounded-3xl shadow-xl">
-            <img src={chefImage} alt={chefName} className="h-[440px] w-full object-cover" />
+            <img src={chefImage} alt={chefName} className="h-72 w-full object-cover sm:h-[440px]" />
           </div>
         </div>
 
-        <div className="space-y-5 lg:col-span-7">
+        <div className="space-y-4 sm:space-y-5 lg:col-span-7">
           {eyebrow && (
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
               {eyebrow}
             </span>
           )}
-          <h2 className="font-serif text-3xl font-bold leading-snug text-slate-900 sm:text-4xl">{heading}</h2>
-          <p className="text-base leading-relaxed text-slate-600">{story}</p>
+          <h2 className="text-balance font-serif text-2xl font-bold leading-snug text-slate-900 sm:text-4xl">{heading}</h2>
+          <p className="text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">{story}</p>
 
           {quote && (
             <blockquote

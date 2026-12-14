@@ -32,7 +32,7 @@ export default function Text({ content = '', fontSize = 16, color = '#0f172a', a
   return (
     <div className="px-6 py-3">
       <p
-        className="mx-auto max-w-7xl leading-relaxed"
+        className="mx-auto max-w-7xl break-words text-pretty leading-relaxed"
         style={{ fontSize: `${Number(fontSize) || 16}px`, color, textAlign: align }}
       >
         {content}
