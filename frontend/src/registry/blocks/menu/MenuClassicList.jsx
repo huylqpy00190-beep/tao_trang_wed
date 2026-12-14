@@ -1,4 +1,9 @@
 import React from 'react';
+import {
+  useCanvasCardList,
+  CanvasCardDeleteButton,
+  CanvasAddCardBar,
+} from '../../../renderer/BlockEditContext.jsx';
 
 const LEFT_COL = [
   { name: 'Gan Ngỗng Pháp Áp Chảo', price: '420.000đ', detail: 'Sốt táo xanh caramel, bánh mì Brioche nướng bơ' },
@@ -14,6 +19,12 @@ const RIGHT_COL = [
   { name: 'Cá Tuyết Đen Hấp Xì Dầu Thượng Hạng', price: '580.000đ', detail: 'Cá tuyết Bắc Cực, gừng sợi, hành lá và nước tương ủ lâu năm' },
 ];
 
+const NEW_MENU_ROW = {
+  name: 'Món Mới Tuyển Chọn',
+  price: '290.000đ',
+  detail: 'Chế biến theo phong cách Âu tinh tế từ nguyên liệu tươi trong ngày',
+};
+
 export const MenuClassicListConfig = {
   type: 'MenuClassicList',
   category: '03_menu',
@@ -25,7 +36,9 @@ export const MenuClassicListConfig = {
     heading: 'Thực Đơn À La Carte — {{business.name}}',
     subheading: 'Giá chưa bao gồm VAT. Vui lòng báo trước với nhân viên nếu quý khách có dị ứng thực phẩm.',
     leftGroupTitle: 'Khai Vị & Súp Nóng',
+    leftItems: LEFT_COL,
     rightGroupTitle: 'Món Chính Đặc Sắc',
+    rightItems: RIGHT_COL,
     backgroundColor: '#fafaf9',
     accentColor: '#b45309',
   },
@@ -33,21 +46,69 @@ export const MenuClassicListConfig = {
     { key: 'heading', label: 'Tiêu đề Thực đơn', type: 'text' },
     { key: 'subheading', label: 'Ghi chú thực đơn', type: 'textarea' },
     { key: 'leftGroupTitle', label: 'Tiêu đề cột trái', type: 'text' },
+    {
+      key: 'leftItems',
+      label: 'Món ăn Cột trái',
+      type: 'cardList',
+      itemLabel: 'Món',
+      addLabel: 'Thêm món',
+      titleKey: 'name',
+      subtitleKey: 'price',
+      defaultItems: LEFT_COL,
+      defaultItem: NEW_MENU_ROW,
+      fields: [
+        { key: 'name', label: 'Tên món', type: 'text' },
+        { key: 'price', label: 'Giá bán', type: 'text' },
+        { key: 'detail', label: 'Mô tả thành phần', type: 'textarea' },
+      ],
+    },
     { key: 'rightGroupTitle', label: 'Tiêu đề cột phải', type: 'text' },
+    {
+      key: 'rightItems',
+      label: 'Món ăn Cột phải',
+      type: 'cardList',
+      itemLabel: 'Món',
+      addLabel: 'Thêm món',
+      titleKey: 'name',
+      subtitleKey: 'price',
+      defaultItems: RIGHT_COL,
+      defaultItem: NEW_MENU_ROW,
+      fields: [
+        { key: 'name', label: 'Tên món', type: 'text' },
+        { key: 'price', label: 'Giá bán', type: 'text' },
+        { key: 'detail', label: 'Mô tả thành phần', type: 'textarea' },
+      ],
+    },
     { key: 'accentColor', label: 'Màu điểm nhấn', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền giấy thực đơn', type: 'color' },
   ],
 };
 
-export default function MenuClassicList({
-  heading = 'Thực Đơn À La Carte',
-  subheading = '',
-  leftGroupTitle = 'Khai Vị & Súp Nóng',
-  rightGroupTitle = 'Món Chính Đặc Sắc',
-  backgroundColor = '#fafaf9',
-  accentColor = '#b45309',
-}) {
-  const renderColumn = (groupTitle, items) => (
+export default function MenuClassicList(props) {
+  const {
+    heading = 'Thực Đơn À La Carte',
+    subheading = '',
+    leftGroupTitle = 'Khai Vị & Súp Nóng',
+    rightGroupTitle = 'Món Chính Đặc Sắc',
+    backgroundColor = '#fafaf9',
+    accentColor = '#b45309',
+  } = props;
+
+  const leftList = useCanvasCardList({
+    propKey: 'leftItems',
+    resolvedProps: props,
+    defaultItems: LEFT_COL,
+    newItemTemplate: NEW_MENU_ROW,
+  });
+
+  const rightList = useCanvasCardList({
+    propKey: 'rightItems',
+    resolvedProps: props,
+    defaultItems: RIGHT_COL,
+    newItemTemplate: NEW_MENU_ROW,
+  });
+
+  const renderColumn = (groupTitle, cardCtrl) => (
     <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
       <h3
         className="mb-5 border-b pb-3 font-serif text-lg font-bold sm:mb-6 sm:text-xl"
@@ -56,8 +117,13 @@ export default function MenuClassicList({
         {groupTitle}
       </h3>
       <div className="space-y-4 sm:space-y-5">
-        {items.map((item, idx) => (
-          <div key={idx}>
+        {cardCtrl.items.map((item, idx) => (
+          <div key={idx} className="relative pr-7 sm:pr-8">
+            <CanvasCardDeleteButton
+              title={`Xoá "${item.name || idx + 1}"`}
+              className="top-0 right-0"
+              onClick={() => cardCtrl.removeCard(idx)}
+            />
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-bold text-slate-900">{item.name}</span>
               <span className="hidden flex-1 border-b border-dotted border-slate-300 sm:block" />
@@ -65,10 +131,16 @@ export default function MenuClassicList({
                 {item.price}
               </span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500">{item.detail}</p>
+            {item.detail && <p className="mt-1 text-xs leading-relaxed text-slate-500">{item.detail}</p>}
           </div>
         ))}
       </div>
+
+      <CanvasAddCardBar
+        label="Thêm món vào cột này"
+        isEmpty={cardCtrl.items.length === 0}
+        onClick={() => cardCtrl.addCard()}
+      />
     </div>
   );
 
@@ -81,8 +153,8 @@ export default function MenuClassicList({
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {renderColumn(leftGroupTitle, LEFT_COL)}
-          {renderColumn(rightGroupTitle, RIGHT_COL)}
+          {renderColumn(leftGroupTitle, leftList)}
+          {renderColumn(rightGroupTitle, rightList)}
         </div>
       </div>
     </section>

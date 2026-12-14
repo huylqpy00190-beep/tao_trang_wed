@@ -48,9 +48,8 @@ export const Mosaic5Config = {
     },
     {
       key: 'images',
-      label: 'Danh sách 5 ảnh Mosaik',
+      label: 'Danh sách Thẻ ảnh Mosaik',
       type: 'imageList',
-      maxItems: 5,
     },
     {
       key: 'gap',

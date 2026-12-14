@@ -3,6 +3,7 @@ import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { getBlockDefinition } from '../registry/index.js';
 import { bindPropsWithData, buildDataBindingContext } from './DataBinder.js';
+import { BlockEditContext } from './BlockEditContext.jsx';
 import { useBuilderStore } from '../features/builder/store/useBuilderStore.js';
 import SelectionOverlay from '../features/builder/components/Canvas/SelectionOverlay.jsx';
 
@@ -60,6 +61,7 @@ const NodeRenderer = memo(function NodeRenderer({
   const moveNodeStep = useBuilderStore((s) => s.moveNodeStep);
   const duplicateNode = useBuilderStore((s) => s.duplicateNode);
   const deleteNode = useBuilderStore((s) => s.deleteNode);
+  const updateNodeProps = useBuilderStore((s) => s.updateNodeProps);
 
   const node = externalNodes ? externalNodes[nodeId] : storeNode;
   const rootNodeId = externalRootId || storeRootId;
@@ -72,9 +74,30 @@ const NodeRenderer = memo(function NodeRenderer({
     [node?.props, bindingContext]
   );
 
+  const definition = node ? getBlockDefinition(node.type) : null;
+
+  const handleUpdateBlockProps = useCallback(
+    (partialProps) => {
+      if (!isEditMode || externalNodes) return;
+      updateNodeProps(nodeId, partialProps);
+    },
+    [isEditMode, externalNodes, updateNodeProps, nodeId]
+  );
+
+  const editContextValue = useMemo(
+    () => ({
+      isEditMode: Boolean(isEditMode && !externalNodes),
+      isSelected: Boolean(isSelected),
+      nodeId,
+      rawProps: node?.props || {},
+      defaultProps: definition?.defaultProps || {},
+      updateProps: isEditMode && !externalNodes ? handleUpdateBlockProps : null,
+    }),
+    [isEditMode, externalNodes, isSelected, nodeId, node?.props, definition?.defaultProps, handleUpdateBlockProps]
+  );
+
   if (!node) return null;
 
-  const definition = getBlockDefinition(node.type);
   if (!definition) {
     if (!isEditMode) return null;
     return (
@@ -115,7 +138,11 @@ const NodeRenderer = memo(function NodeRenderer({
     renderedChildren = <EmptyContainerDropSlot containerId={node.id} label={label || node.type} />;
   }
 
-  const renderedElement = <Component {...resolvedProps}>{renderedChildren}</Component>;
+  const renderedElement = (
+    <BlockEditContext.Provider value={editContextValue}>
+      <Component {...resolvedProps}>{renderedChildren}</Component>
+    </BlockEditContext.Provider>
+  );
 
   if (!isEditMode || nodeId === rootNodeId) {
     return renderedElement;

@@ -27,7 +27,23 @@ export default function RightInspector() {
       const label = (field.label || '').toLowerCase();
       const key = (field.key || field.name || '').toLowerCase();
       const type = (field.type || '').toLowerCase();
-      return label.includes(keyword) || key.includes(keyword) || type.includes(keyword);
+      const itemLabel = (field.itemLabel || '').toLowerCase();
+      const addLabel = (field.addLabel || '').toLowerCase();
+      const subMatch = Array.isArray(field.fields)
+        ? field.fields.some(
+            (sf) =>
+              (sf.label || '').toLowerCase().includes(keyword) ||
+              (sf.key || '').toLowerCase().includes(keyword)
+          )
+        : false;
+      return (
+        label.includes(keyword) ||
+        key.includes(keyword) ||
+        type.includes(keyword) ||
+        itemLabel.includes(keyword) ||
+        addLabel.includes(keyword) ||
+        subMatch
+      );
     });
   }, [definition, propSearch]);
 
@@ -117,7 +133,7 @@ export default function RightInspector() {
                 type="text"
                 value={propSearch}
                 onChange={(e) => setPropSearch(e.target.value)}
-                placeholder="Tìm nhanh thuộc tính (vd: màu, padding, ảnh)..."
+                placeholder="Tìm nhanh thuộc tính (vd: thẻ, màu, ảnh)..."
                 className="w-full rounded-lg border border-slate-800 bg-slate-950 py-1.5 pl-8 pr-7 text-xs text-slate-100 placeholder-slate-500 transition-colors focus:border-blue-500 focus:outline-none"
               />
               {propSearch && (
@@ -135,8 +151,10 @@ export default function RightInspector() {
           {/* Form động sinh từ inspectorSchema */}
           <div className="flex-1 overflow-y-auto p-3.5">
             <DynamicFormEngine
+              key={selectedNodeId}
               schema={filteredSchema}
               values={node.props || {}}
+              defaultProps={definition?.defaultProps || {}}
               onChange={(partialProps) => updateNodeProps(selectedNodeId, partialProps)}
             />
           </div>

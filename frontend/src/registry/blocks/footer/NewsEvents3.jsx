@@ -1,5 +1,10 @@
 import React from 'react';
 import { Calendar } from 'lucide-react';
+import {
+  useCanvasCardList,
+  CanvasCardDeleteButton,
+  CanvasAddCardBar,
+} from '../../../renderer/BlockEditContext.jsx';
 
 const DEFAULT_POSTS = [
   {
@@ -22,6 +27,39 @@ const DEFAULT_POSTS = [
   },
 ];
 
+const NEW_POST_CARD = {
+  date: 'Sự Kiện Mới',
+  title: 'Đêm Tiệc Ẩm Thực & Ưu Đãi Đặc Biệt Cuối Tuần',
+  excerpt: 'Trải nghiệm không gian sang trọng và các món ăn mới nhất dành riêng cho thực khách đặt bàn trước.',
+  img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80',
+};
+
+function resolveLegacyPosts(p = {}) {
+  if (p.post1Title !== undefined || p.post2Title !== undefined || p.post3Title !== undefined) {
+    return [
+      {
+        date: p.post1Date ?? DEFAULT_POSTS[0].date,
+        title: p.post1Title ?? DEFAULT_POSTS[0].title,
+        excerpt: p.post1Excerpt ?? DEFAULT_POSTS[0].excerpt,
+        img: p.post1Img ?? DEFAULT_POSTS[0].img,
+      },
+      {
+        date: p.post2Date ?? DEFAULT_POSTS[1].date,
+        title: p.post2Title ?? DEFAULT_POSTS[1].title,
+        excerpt: p.post2Excerpt ?? DEFAULT_POSTS[1].excerpt,
+        img: p.post2Img ?? DEFAULT_POSTS[1].img,
+      },
+      {
+        date: p.post3Date ?? DEFAULT_POSTS[2].date,
+        title: p.post3Title ?? DEFAULT_POSTS[2].title,
+        excerpt: p.post3Excerpt ?? DEFAULT_POSTS[2].excerpt,
+        img: p.post3Img ?? DEFAULT_POSTS[2].img,
+      },
+    ].filter((post) => post.title);
+  }
+  return null;
+}
+
 export const NewsEvents3Config = {
   type: 'NewsEvents3',
   category: '09_news',
@@ -31,91 +69,99 @@ export const NewsEvents3Config = {
   isContainer: false,
   defaultProps: {
     heading: 'Sự Kiện & Bản Tin Ẩm Thực Tại {{business.name}}',
-    post1Date: DEFAULT_POSTS[0].date,
-    post1Title: DEFAULT_POSTS[0].title,
-    post1Excerpt: DEFAULT_POSTS[0].excerpt,
-    post1Img: DEFAULT_POSTS[0].img,
-    post2Date: DEFAULT_POSTS[1].date,
-    post2Title: DEFAULT_POSTS[1].title,
-    post2Excerpt: DEFAULT_POSTS[1].excerpt,
-    post2Img: DEFAULT_POSTS[1].img,
-    post3Date: DEFAULT_POSTS[2].date,
-    post3Title: DEFAULT_POSTS[2].title,
-    post3Excerpt: DEFAULT_POSTS[2].excerpt,
-    post3Img: DEFAULT_POSTS[2].img,
+    posts: DEFAULT_POSTS,
     accentColor: '#d97706',
     backgroundColor: '#f8fafc',
   },
   inspectorSchema: [
     { key: 'heading', label: 'Tiêu đề Tin tức & Sự kiện', type: 'text' },
-    { key: 'post1Date', label: 'Bài 1 · Nhãn thời gian', type: 'text' },
-    { key: 'post1Title', label: 'Bài 1 · Tiêu đề', type: 'text' },
-    { key: 'post1Excerpt', label: 'Bài 1 · Mô tả ngắn', type: 'textarea' },
-    { key: 'post1Img', label: 'Bài 1 · Hình ảnh', type: 'image' },
-    { key: 'post2Date', label: 'Bài 2 · Nhãn thời gian', type: 'text' },
-    { key: 'post2Title', label: 'Bài 2 · Tiêu đề', type: 'text' },
-    { key: 'post2Excerpt', label: 'Bài 2 · Mô tả ngắn', type: 'textarea' },
-    { key: 'post2Img', label: 'Bài 2 · Hình ảnh', type: 'image' },
-    { key: 'post3Date', label: 'Bài 3 · Nhãn thời gian', type: 'text' },
-    { key: 'post3Title', label: 'Bài 3 · Tiêu đề', type: 'text' },
-    { key: 'post3Excerpt', label: 'Bài 3 · Mô tả ngắn', type: 'textarea' },
-    { key: 'post3Img', label: 'Bài 3 · Hình ảnh', type: 'image' },
+    {
+      key: 'posts',
+      label: 'Danh sách Thẻ bài viết',
+      type: 'cardList',
+      itemLabel: 'Thẻ tin tức',
+      addLabel: 'Thêm thẻ',
+      titleKey: 'title',
+      subtitleKey: 'date',
+      imageKey: 'img',
+      defaultItems: DEFAULT_POSTS,
+      defaultItem: NEW_POST_CARD,
+      resolveInitial: resolveLegacyPosts,
+      fields: [
+        { key: 'date', label: 'Nhãn thời gian / Chuyên mục', type: 'text' },
+        { key: 'title', label: 'Tiêu đề bài viết', type: 'text' },
+        { key: 'excerpt', label: 'Mô tả ngắn', type: 'textarea' },
+        { key: 'img', label: 'Ảnh đại diện', type: 'image' },
+      ],
+    },
     { key: 'accentColor', label: 'Màu nhãn thời gian', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền', type: 'color' },
   ],
 };
 
-export default function NewsEvents3({
-  heading = '',
-  post1Date = DEFAULT_POSTS[0].date,
-  post1Title = DEFAULT_POSTS[0].title,
-  post1Excerpt = DEFAULT_POSTS[0].excerpt,
-  post1Img = DEFAULT_POSTS[0].img,
-  post2Date = DEFAULT_POSTS[1].date,
-  post2Title = DEFAULT_POSTS[1].title,
-  post2Excerpt = DEFAULT_POSTS[1].excerpt,
-  post2Img = DEFAULT_POSTS[1].img,
-  post3Date = DEFAULT_POSTS[2].date,
-  post3Title = DEFAULT_POSTS[2].title,
-  post3Excerpt = DEFAULT_POSTS[2].excerpt,
-  post3Img = DEFAULT_POSTS[2].img,
-  accentColor = '#d97706',
-  backgroundColor = '#f8fafc',
-}) {
-  const posts = [
-    { date: post1Date, title: post1Title, excerpt: post1Excerpt, img: post1Img },
-    { date: post2Date, title: post2Title, excerpt: post2Excerpt, img: post2Img },
-    { date: post3Date, title: post3Title, excerpt: post3Excerpt, img: post3Img },
-  ];
+export default function NewsEvents3(props) {
+  const {
+    heading = '',
+    accentColor = '#d97706',
+    backgroundColor = '#f8fafc',
+  } = props;
+
+  const { items: posts, addCard, removeCard } = useCanvasCardList({
+    propKey: 'posts',
+    resolvedProps: props,
+    legacyBuilder: resolveLegacyPosts,
+    defaultItems: DEFAULT_POSTS,
+    newItemTemplate: NEW_POST_CARD,
+  });
 
   return (
-    <section className="w-full px-6 py-16" style={{ backgroundColor }}>
+    <section className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
       <div className="mx-auto max-w-7xl">
-        <h2 className="mb-10 text-center text-2xl font-extrabold text-slate-900 sm:text-4xl">{heading}</h2>
+        <h2 className="mb-8 text-balance text-center text-2xl font-extrabold text-slate-900 sm:mb-10 sm:text-4xl">
+          {heading}
+        </h2>
 
-        <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
-          {posts.map((post, i) => (
-            <article
-              key={i}
-              className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg"
-            >
-              {post.img && (
-                <img src={post.img} alt={post.title} className="h-48 w-full object-cover" />
-              )}
-              <div className="p-5">
-                <div
-                  className="inline-flex items-center gap-1.5 text-xs font-bold"
-                  style={{ color: accentColor }}
-                >
-                  <Calendar className="h-3.5 w-3.5" />
-                  <span>{post.date}</span>
+        {posts.length > 0 && (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
+            {posts.map((post, i) => (
+              <article
+                key={i}
+                className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg"
+              >
+                <CanvasCardDeleteButton
+                  title={`Xoá bài "${post.title || i + 1}"`}
+                  onClick={() => removeCard(i)}
+                />
+                {post.img && (
+                  <img src={post.img} alt={post.title} className="h-48 w-full object-cover" />
+                )}
+                <div className="p-5">
+                  {post.date && (
+                    <div
+                      className="inline-flex items-center gap-1.5 text-xs font-bold"
+                      style={{ color: accentColor }}
+                    >
+                      <Calendar className="h-3.5 w-3.5" />
+                      <span>{post.date}</span>
+                    </div>
+                  )}
+                  <h3 className="mt-2 text-base font-bold leading-snug text-slate-900">{post.title}</h3>
+                  {post.excerpt && (
+                    <p className="mt-2 text-pretty text-xs leading-relaxed text-slate-600">
+                      {post.excerpt}
+                    </p>
+                  )}
                 </div>
-                <h3 className="mt-2 text-base font-bold leading-snug text-slate-900">{post.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{post.excerpt}</p>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+        <CanvasAddCardBar
+          label="Thêm thẻ tin tức"
+          isEmpty={posts.length === 0}
+          onClick={() => addCard()}
+        />
       </div>
     </section>
   );

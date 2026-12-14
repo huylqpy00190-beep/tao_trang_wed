@@ -1,7 +1,19 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, Image as ImageIcon, Braces, FolderOpen } from 'lucide-react';
+import {
+  Plus,
+  Trash2,
+  Image as ImageIcon,
+  Braces,
+  FolderOpen,
+  ChevronDown,
+  ChevronRight,
+  ArrowUp,
+  ArrowDown,
+  Copy,
+} from 'lucide-react';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
 import { resolveBindingString, buildDataBindingContext } from '../../../../renderer/DataBinder.js';
+import { resolveCardArray } from '../../../../renderer/BlockEditContext.jsx';
 import MediaPickerModal from '../../../dashboard/MediaLibrary/MediaPickerModal.jsx';
 
 const PRESET_SWATCHES = ['#ffffff', '#f8fafc', '#0f172a', '#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444'];
@@ -19,13 +31,16 @@ const DATA_TOKENS = [
  * - Color Picker (bảng chọn màu + mã Hex + dải màu gợi ý)
  * - Range Slider (thanh trượt + ô nhập số trực tiếp + đơn vị px/%)
  * - Image URL (ô nhập URL + biến {{business.logo_url}} + khung xem trước ảnh trực tiếp)
- * - Select, Boolean Switch, Menu List, Image List
+ * - Select, Boolean Switch, Menu List, Image List, Card List (Thêm / Xoá / Nhân bản / Sắp xếp thẻ)
  */
-export default function DynamicFormEngine({ schema = [], values = {}, onChange }) {
+export default function DynamicFormEngine({ schema = [], values = {}, defaultProps = {}, onChange }) {
   const business = useBuilderStore((s) => s.business);
   const bindingContext = buildDataBindingContext(business);
 
-  // Quản lý callback khi mở MediaPickerModal cho bất kỳ trường image hoặc phần tử imageList nào
+  // Quản lý thẻ đang mở rộng trong các danh sách cardList theo khoá `${propKey}:${idx}`
+  const [expandedCards, setExpandedCards] = useState({});
+
+  // Quản lý callback khi mở MediaPickerModal cho bất kỳ trường image, imageList hoặc cardList nào
   const [pickerState, setPickerState] = useState({
     open: false,
     title: 'Chọn ảnh từ Thư viện Media',
@@ -40,6 +55,11 @@ export default function DynamicFormEngine({ schema = [], values = {}, onChange }
     });
   };
 
+  const toggleCardExpand = (propKey, idx) => {
+    const mapKey = `${propKey}:${idx}`;
+    setExpandedCards((prev) => ({ ...prev, [mapKey]: !prev[mapKey] }));
+  };
+
   if (!schema.length) {
     return (
       <div className="rounded-xl border border-dashed border-slate-800 p-5 text-center text-xs text-slate-500">
@@ -52,7 +72,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, onChange }
     <div className="flex flex-col gap-4">
       {schema.map((field) => {
         const propKey = field.key || field.name;
-        const currentVal = values[propKey];
+        const currentVal = values[propKey] !== undefined ? values[propKey] : defaultProps[propKey];
 
         // 1. Boolean Pill Switch
         if (field.type === 'boolean') {
@@ -254,7 +274,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, onChange }
           );
         }
 
-        // 6. Menu List Editor (NavClassic)
+        // 6. Menu List Editor (NavClassic, NavDoubleBar, NavFloatingPill)
         if (field.type === 'menuList') {
           const list = Array.isArray(currentVal) ? currentVal : [];
           const updateItem = (idx, patch) => {
@@ -275,7 +295,9 @@ export default function DynamicFormEngine({ schema = [], values = {}, onChange }
               className="flex flex-col gap-2 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-xs"
             >
               <div className="flex items-center justify-between">
-                <span className="font-medium text-slate-200">{field.label}</span>
+                <span className="font-medium text-slate-200">
+                  {field.label} <span className="text-slate-500">({list.length})</span>
+                </span>
                 <button
                   type="button"
                   onClick={addItem}
@@ -307,6 +329,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, onChange }
                     />
                     <button
                       type="button"
+                      title="Xoá mục"
                       onClick={() => removeItem(idx)}
                       className="rounded p-1 text-slate-500 hover:bg-red-500/15 hover:text-red-400 cursor-pointer"
                     >
@@ -319,7 +342,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, onChange }
           );
         }
 
-        // 7. Image List Editor (Mosaic5)
+        // 7. Image List Editor (Mosaic5 — hỗ trợ Thêm ảnh & Xoá ảnh)
         if (field.type === 'imageList') {
           const list = Array.isArray(currentVal) ? currentVal : [];
           const updateImage = (idx, patch) => {
@@ -327,45 +350,89 @@ export default function DynamicFormEngine({ schema = [], values = {}, onChange }
               [propKey]: list.map((img, i) => (i === idx ? { ...img, ...patch } : img)),
             });
           };
+          const addImage = () => {
+            onChange({
+              [propKey]: [
+                ...list,
+                {
+                  url: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+                  caption: `Ảnh #${list.length + 1}`,
+                },
+              ],
+            });
+          };
+          const removeImage = (idx) => {
+            onChange({ [propKey]: list.filter((_, i) => i !== idx) });
+          };
 
           return (
             <div
               key={propKey}
               className="flex flex-col gap-2.5 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-xs"
             >
-              <span className="font-medium text-slate-200">{field.label}</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-medium text-slate-200">
+                  {field.label} <span className="text-slate-500">({list.length})</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={addImage}
+                  className="inline-flex items-center gap-1 rounded-md border border-teal-500/40 bg-teal-500/15 px-2 py-1 text-[11px] font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
+                >
+                  <Plus className="h-3 w-3" />
+                  <span>Thêm thẻ ảnh</span>
+                </button>
+              </div>
+
+              {list.length === 0 && (
+                <div className="rounded-lg border border-dashed border-slate-800 p-3 text-center text-[11px] text-slate-500">
+                  Chưa có ảnh nào. Nhấn &ldquo;Thêm thẻ ảnh&rdquo; để tạo mới.
+                </div>
+              )}
+
               {list.map((img, idx) => (
                 <div
                   key={idx}
                   className="flex flex-col gap-1.5 rounded-lg border border-slate-800 bg-slate-950/80 p-2"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <div className="flex min-w-0 items-center gap-2">
                       <img
                         src={img.url}
                         alt={img.caption || `Ảnh ${idx + 1}`}
-                        className="h-9 w-12 shrink-0 rounded object-cover bg-slate-800"
+                        className="h-9 w-12 shrink-0 rounded bg-slate-800 object-cover"
                       />
                       <span className="truncate text-[11px] font-semibold text-slate-300">
-                        Ảnh #{idx + 1} {idx === 0 && <span className="text-sky-400">(2×2)</span>}
+                        Ảnh #{idx + 1} {idx === 0 && list.length >= 5 && <span className="text-sky-400">(2×2)</span>}
                       </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openMediaPicker(`Chọn Ảnh #${idx + 1}`, (pickedUrl, item) => {
-                          updateImage(idx, {
-                            url: pickedUrl,
-                            ...(item?.title && !img.caption ? { caption: item.title } : {}),
-                          });
-                        })
-                      }
-                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-teal-500/40 bg-teal-500/15 px-2 py-1 text-[10px] font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
-                    >
-                      <FolderOpen className="h-3 w-3" />
-                      <span>Thư viện</span>
-                    </button>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openMediaPicker(`Chọn Ảnh #${idx + 1}`, (pickedUrl, item) => {
+                            updateImage(idx, {
+                              url: pickedUrl,
+                              ...(item?.title && !img.caption ? { caption: item.title } : {}),
+                            });
+                          })
+                        }
+                        className="inline-flex items-center gap-1 rounded-md border border-teal-500/40 bg-teal-500/15 px-2 py-1 text-[10px] font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
+                      >
+                        <FolderOpen className="h-3 w-3" />
+                        <span>Thư viện</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        title="Xoá thẻ ảnh này"
+                        onClick={() => removeImage(idx)}
+                        className="rounded-md border border-red-900/50 bg-red-950/40 p-1 text-red-400 transition-colors hover:bg-red-600 hover:text-white cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
                   <input
                     type="text"
@@ -387,7 +454,318 @@ export default function DynamicFormEngine({ schema = [], values = {}, onChange }
           );
         }
 
-        // 8. Textarea & Default Text Input (kèm chip chèn biến Data-Binding nhanh)
+        // 8. Card List Editor (Thêm thẻ, Xoá thẻ, Nhân bản, Đổi thứ tự & Chỉnh sửa chi tiết từng thẻ)
+        if (field.type === 'cardList') {
+          const fallbackItems = field.defaultItems || defaultProps[propKey] || [];
+          const list = resolveCardArray(values, propKey, field.resolveInitial, fallbackItems);
+          const itemLabel = field.itemLabel || 'Thẻ';
+          const addLabel = field.addLabel || 'Thêm thẻ';
+          const subFields = Array.isArray(field.fields) ? field.fields : [];
+
+          const commitList = (nextList) => {
+            onChange({ [propKey]: nextList });
+          };
+
+          const handleAddCard = () => {
+            const nextIdx = list.length;
+            const template = field.defaultItem
+              ? JSON.parse(JSON.stringify(field.defaultItem))
+              : {};
+            commitList([...list, template]);
+            setExpandedCards((prev) => ({ ...prev, [`${propKey}:${nextIdx}`]: true }));
+          };
+
+          const handleRemoveCard = (idx) => {
+            commitList(list.filter((_, i) => i !== idx));
+          };
+
+          const handleDuplicateCard = (idx) => {
+            const cloned = JSON.parse(JSON.stringify(list[idx] || {}));
+            const next = [...list];
+            next.splice(idx + 1, 0, cloned);
+            commitList(next);
+            setExpandedCards((prev) => ({ ...prev, [`${propKey}:${idx + 1}`]: true }));
+          };
+
+          const handleMoveCard = (idx, dir) => {
+            const targetIdx = dir === 'up' ? idx - 1 : idx + 1;
+            if (targetIdx < 0 || targetIdx >= list.length) return;
+            const next = [...list];
+            const [moved] = next.splice(idx, 1);
+            next.splice(targetIdx, 0, moved);
+            commitList(next);
+          };
+
+          const handleUpdateCardField = (idx, subKey, subVal) => {
+            commitList(
+              list.map((card, i) => (i === idx ? { ...card, [subKey]: subVal } : card))
+            );
+          };
+
+          return (
+            <div
+              key={propKey}
+              className="flex flex-col gap-2.5 rounded-xl border border-teal-500/30 bg-slate-900/60 p-3 text-xs"
+            >
+              {/* Header Danh sách thẻ + Nút Thêm thẻ */}
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-slate-100">
+                  {field.label}{' '}
+                  <span className="rounded-full bg-teal-500/20 px-1.5 py-0.5 text-[10px] text-teal-300">
+                    {list.length}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={handleAddCard}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-teal-500/50 bg-teal-500/20 px-2.5 py-1 text-[11px] font-bold text-teal-300 transition-colors hover:bg-teal-500/30 cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>{addLabel}</span>
+                </button>
+              </div>
+
+              {list.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/60 p-4 text-center text-[11px] text-slate-500">
+                  Chưa có {itemLabel.toLowerCase()} nào. Nhấn &ldquo;{addLabel}&rdquo; để tạo mới.
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {list.map((card, idx) => {
+                    const isOpen = Boolean(expandedCards[`${propKey}:${idx}`]);
+                    const rawTitle = field.titleKey ? card?.[field.titleKey] : '';
+                    const displayTitle = rawTitle
+                      ? resolveBindingString(String(rawTitle), bindingContext)
+                      : `${itemLabel} #${idx + 1}`;
+                    const rawSubtitle = field.subtitleKey ? card?.[field.subtitleKey] : '';
+                    const thumbUrl = field.imageKey
+                      ? resolveBindingString(String(card?.[field.imageKey] || ''), bindingContext, { raw: true })
+                      : '';
+                    const hasThumb = Boolean(thumbUrl && !thumbUrl.includes('{{'));
+
+                    return (
+                      <div
+                        key={idx}
+                        className={`overflow-hidden rounded-xl border transition-colors ${
+                          isOpen
+                            ? 'border-teal-500/50 bg-slate-950/95'
+                            : 'border-slate-800 bg-slate-950/70 hover:border-slate-700'
+                        }`}
+                      >
+                        {/* Thanh tiêu đề từng thẻ + Nút Sắp xếp / Nhân bản / Xoá */}
+                        <div className="flex items-center justify-between gap-1.5 px-2 py-2">
+                          <button
+                            type="button"
+                            onClick={() => toggleCardExpand(propKey, idx)}
+                            className="flex min-w-0 flex-1 items-center gap-2 text-left cursor-pointer"
+                          >
+                            {isOpen ? (
+                              <ChevronDown className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                            ) : (
+                              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                            )}
+
+                            {hasThumb && (
+                              <img
+                                src={thumbUrl}
+                                alt={displayTitle}
+                                className="h-7 w-9 shrink-0 rounded bg-slate-800 object-cover"
+                              />
+                            )}
+
+                            <div className="min-w-0 flex-1">
+                              <div className="truncate text-[11px] font-bold text-slate-200">
+                                {displayTitle}
+                              </div>
+                              {rawSubtitle && (
+                                <div className="truncate text-[10px] font-medium text-amber-400">
+                                  {rawSubtitle}
+                                </div>
+                              )}
+                            </div>
+                          </button>
+
+                          <div className="flex shrink-0 items-center gap-0.5">
+                            <button
+                              type="button"
+                              title="Đưa lên"
+                              disabled={idx === 0}
+                              onClick={() => handleMoveCard(idx, 'up')}
+                              className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-25 cursor-pointer"
+                            >
+                              <ArrowUp className="h-3 w-3" />
+                            </button>
+                            <button
+                              type="button"
+                              title="Đưa xuống"
+                              disabled={idx === list.length - 1}
+                              onClick={() => handleMoveCard(idx, 'down')}
+                              className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-25 cursor-pointer"
+                            >
+                              <ArrowDown className="h-3 w-3" />
+                            </button>
+                            <button
+                              type="button"
+                              title="Nhân bản thẻ"
+                              onClick={() => handleDuplicateCard(idx)}
+                              className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-sky-300 cursor-pointer"
+                            >
+                              <Copy className="h-3 w-3" />
+                            </button>
+                            <button
+                              type="button"
+                              title={`Xoá ${itemLabel.toLowerCase()} này`}
+                              onClick={() => handleRemoveCard(idx)}
+                              className="rounded p-1 text-red-400 hover:bg-red-600 hover:text-white cursor-pointer"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Nội dung chi tiết các trường bên trong thẻ */}
+                        {isOpen && (
+                          <div className="space-y-2.5 border-t border-slate-800/90 bg-slate-900/50 p-2.5">
+                            {subFields.map((sf) => {
+                              const sfVal = card?.[sf.key];
+
+                              if (sf.type === 'boolean') {
+                                const checked = Boolean(sfVal);
+                                return (
+                                  <div
+                                    key={sf.key}
+                                    className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-2.5 py-2"
+                                  >
+                                    <span className="text-[11px] font-medium text-slate-300">
+                                      {sf.label}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      role="switch"
+                                      aria-checked={checked}
+                                      onClick={() => handleUpdateCardField(idx, sf.key, !checked)}
+                                      className={`relative inline-flex h-4.5 w-8 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                                        checked ? 'bg-teal-500' : 'bg-slate-700'
+                                      }`}
+                                    >
+                                      <span
+                                        className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                                          checked ? 'translate-x-4' : 'translate-x-1'
+                                        }`}
+                                      />
+                                    </button>
+                                  </div>
+                                );
+                              }
+
+                              if (sf.type === 'image') {
+                                const rawImg = String(sfVal ?? '');
+                                const resolvedImg = resolveBindingString(rawImg, bindingContext, {
+                                  raw: true,
+                                });
+                                const showImg = Boolean(resolvedImg && !resolvedImg.includes('{{'));
+
+                                return (
+                                  <div key={sf.key} className="space-y-1.5">
+                                    <div className="flex items-center justify-between">
+                                      <span className="text-[11px] font-medium text-slate-300">
+                                        {sf.label}
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          openMediaPicker(
+                                            `Chọn ảnh: ${displayTitle}`,
+                                            (pickedUrl) => {
+                                              handleUpdateCardField(idx, sf.key, pickedUrl);
+                                            }
+                                          )
+                                        }
+                                        className="inline-flex items-center gap-1 rounded border border-teal-500/40 bg-teal-500/15 px-2 py-0.5 text-[10px] font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
+                                      >
+                                        <FolderOpen className="h-3 w-3" />
+                                        <span>Thư viện</span>
+                                      </button>
+                                    </div>
+                                    <input
+                                      type="text"
+                                      value={rawImg}
+                                      placeholder="https://..."
+                                      onChange={(e) =>
+                                        handleUpdateCardField(idx, sf.key, e.target.value)
+                                      }
+                                      className="w-full rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-100 focus:border-teal-400 focus:outline-none"
+                                    />
+                                    {showImg && (
+                                      <img
+                                        src={resolvedImg}
+                                        alt={displayTitle}
+                                        className="h-20 w-full rounded-lg border border-slate-800 object-cover"
+                                      />
+                                    )}
+                                  </div>
+                                );
+                              }
+
+                              const sfStr = String(sfVal ?? '');
+                              const appendSubToken = (token) => {
+                                const sep = sfStr && !sfStr.endsWith(' ') ? ' ' : '';
+                                handleUpdateCardField(idx, sf.key, `${sfStr}${sep}${token}`);
+                              };
+
+                              return (
+                                <div key={sf.key} className="space-y-1">
+                                  <span className="text-[11px] font-medium text-slate-300">
+                                    {sf.label}
+                                  </span>
+                                  {sf.type === 'textarea' ? (
+                                    <textarea
+                                      rows={2}
+                                      value={sfStr}
+                                      placeholder={sf.placeholder || ''}
+                                      onChange={(e) =>
+                                        handleUpdateCardField(idx, sf.key, e.target.value)
+                                      }
+                                      className="w-full rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-100 focus:border-teal-400 focus:outline-none"
+                                    />
+                                  ) : (
+                                    <input
+                                      type="text"
+                                      value={sfStr}
+                                      placeholder={sf.placeholder || ''}
+                                      onChange={(e) =>
+                                        handleUpdateCardField(idx, sf.key, e.target.value)
+                                      }
+                                      className="w-full rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-100 focus:border-teal-400 focus:outline-none"
+                                    />
+                                  )}
+                                  <div className="flex flex-wrap items-center gap-1">
+                                    {DATA_TOKENS.map((t) => (
+                                      <button
+                                        key={t.token}
+                                        type="button"
+                                        onClick={() => appendSubToken(t.token)}
+                                        className="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] text-slate-400 hover:bg-slate-700 hover:text-sky-300 cursor-pointer"
+                                      >
+                                        +{t.label}
+                                      </button>
+                                    ))}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        }
+
+        // 9. Textarea & Default Text Input (kèm chip chèn biến Data-Binding nhanh)
         const strValue = String(currentVal ?? '');
         const appendToken = (token) => {
           const separator = strValue && !strValue.endsWith(' ') ? ' ' : '';

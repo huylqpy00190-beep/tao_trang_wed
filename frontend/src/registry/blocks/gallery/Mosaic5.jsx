@@ -1,54 +1,63 @@
 import React from 'react';
+import {
+  useCanvasCardList,
+  CanvasCardDeleteButton,
+  CanvasAddCardBar,
+} from '../../../renderer/BlockEditContext.jsx';
 
 const FALLBACK_IMAGES = [
   {
     url: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80',
-    caption: 'Hình nổi bật #1',
+    caption: 'Bít tết sườn nướng than hoa',
   },
   {
     url: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80',
-    caption: 'Hình #2',
+    caption: 'Quầy Bar & Rượu vang tuyển chọn',
   },
   {
     url: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80',
-    caption: 'Hình #3',
+    caption: 'Cocktail thủ công đặc biệt',
   },
   {
     url: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
-    caption: 'Hình #4',
+    caption: 'Món Âu chuẩn vị bếp trưởng',
   },
   {
     url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80',
-    caption: 'Hình #5',
+    caption: 'Không gian tiệc tối lãng mạn',
   },
 ];
 
-export default function Mosaic5({
-  heading = 'Bộ sưu tập nổi bật',
-  subheading = '',
-  images = FALLBACK_IMAGES,
-  gap = 16,
-  borderRadius = 16,
-  rowHeight = 210,
-  backgroundColor = '#ffffff',
-}) {
-  // Đảm bảo luôn đủ 5 phần tử để giữ bố cục Mosaik 1 lớn + 4 nhỏ cân đối
-  const normalizedImages = Array.from({ length: 5 }, (_, idx) => {
-    const raw = Array.isArray(images) ? images[idx] : null;
-    if (typeof raw === 'string') {
-      return { url: raw, caption: `Ảnh #${idx + 1}` };
-    }
-    if (raw && raw.url) {
-      return raw;
-    }
-    return FALLBACK_IMAGES[idx];
+const NEW_MOSAIC_IMAGE = {
+  url: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+  caption: 'Góc không gian mới',
+};
+
+export default function Mosaic5(props) {
+  const {
+    heading = 'Bộ sưu tập nổi bật',
+    subheading = '',
+    gap = 16,
+    borderRadius = 16,
+    rowHeight = 210,
+    backgroundColor = '#ffffff',
+  } = props;
+
+  const { items: rawList, addCard, removeCard } = useCanvasCardList({
+    propKey: 'images',
+    resolvedProps: props,
+    defaultItems: FALLBACK_IMAGES,
+    newItemTemplate: NEW_MOSAIC_IMAGE,
   });
+
+  const normalizedImages = rawList.map((raw, idx) =>
+    typeof raw === 'string' ? { url: raw, caption: `Ảnh #${idx + 1}` } : raw || FALLBACK_IMAGES[0]
+  );
 
   const numericGap = Number(gap) ?? 16;
   const numericRadius = Number(borderRadius) ?? 16;
   const numericRowHeight = Number(rowHeight) || 210;
 
-  // Tự động nhận diện nền tối (vd: #0f172a, #1e293b, #000000) để chuyển chữ tiêu đề sang màu sáng rõ nét
   const bgLower = String(backgroundColor || '#ffffff').trim().toLowerCase();
   const isDarkBg =
     bgLower.startsWith('#0') ||
@@ -56,14 +65,26 @@ export default function Mosaic5({
     bgLower.startsWith('#2') ||
     bgLower.includes('slate-9');
 
+  const count = normalizedImages.length;
+  const gridColsClass =
+    count === 1
+      ? 'grid-cols-1'
+      : count === 2
+        ? 'grid-cols-1 md:grid-cols-2'
+        : count === 3
+          ? 'grid-cols-1 md:grid-cols-3'
+          : count === 4
+            ? 'grid-cols-1 sm:grid-cols-2'
+            : 'grid-cols-1 md:grid-cols-4';
+
   return (
-    <section className="w-full py-14 px-6" style={{ backgroundColor }}>
+    <section className="w-full px-4 py-12 sm:px-6 sm:py-14" style={{ backgroundColor }}>
       <div className="mx-auto max-w-7xl">
         {(heading || subheading) && (
           <div className="mb-8 max-w-2xl">
             {heading && (
               <h2
-                className={`text-2xl font-bold tracking-tight sm:text-3xl ${
+                className={`text-balance text-2xl font-bold tracking-tight sm:text-3xl ${
                   isDarkBg ? 'text-white' : 'text-slate-900'
                 }`}
               >
@@ -71,46 +92,61 @@ export default function Mosaic5({
               </h2>
             )}
             {subheading && (
-              <p className={`mt-2 text-sm sm:text-base ${isDarkBg ? 'text-slate-300' : 'text-slate-600'}`}>
+              <p className={`mt-2 text-pretty text-sm sm:text-base ${isDarkBg ? 'text-slate-300' : 'text-slate-600'}`}>
                 {subheading}
               </p>
             )}
           </div>
         )}
 
-        <div
-          className="grid grid-cols-1 md:grid-cols-4"
-          style={{
-            gap: `${numericGap}px`,
-            gridAutoRows: `${numericRowHeight}px`,
-          }}
-        >
-          {normalizedImages.map((item, idx) => {
-            const isHeroTile = idx === 0;
+        {count > 0 && (
+          <div
+            className={`grid ${gridColsClass}`}
+            style={{
+              gap: `${numericGap}px`,
+              gridAutoRows: `${numericRowHeight}px`,
+            }}
+          >
+            {normalizedImages.map((item, idx) => {
+              const isHeroTile = idx === 0 && count >= 5;
 
-            return (
-              <figure
-                key={`${item.url}-${idx}`}
-                className={`group relative m-0 overflow-hidden bg-slate-200 shadow-sm ${
-                  isHeroTile ? 'md:col-span-2 md:row-span-2' : 'md:col-span-1 md:row-span-1'
-                }`}
-                style={{ borderRadius: `${numericRadius}px` }}
-              >
-                <img
-                  src={item.url}
-                  alt={item.caption || `Mosaic ${idx + 1}`}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-                {item.caption && (
-                  <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent px-4 py-3 text-xs font-medium text-white sm:text-sm">
-                    {item.caption}
-                  </figcaption>
-                )}
-              </figure>
-            );
-          })}
-        </div>
+              return (
+                <figure
+                  key={`${item.url}-${idx}`}
+                  className={`group relative m-0 overflow-hidden bg-slate-200 shadow-sm ${
+                    isHeroTile ? 'md:col-span-2 md:row-span-2' : 'md:col-span-1 md:row-span-1'
+                  }`}
+                  style={{ borderRadius: `${numericRadius}px` }}
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá ảnh #${idx + 1}`}
+                    onClick={() => removeCard(idx)}
+                  />
+                  {item.url && (
+                    <img
+                      src={item.url}
+                      alt={item.caption || `Mosaic ${idx + 1}`}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  )}
+                  {item.caption && (
+                    <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent px-4 py-3 text-xs font-medium text-white sm:text-sm">
+                      {item.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            })}
+          </div>
+        )}
+
+        <CanvasAddCardBar
+          dark={isDarkBg}
+          label="Thêm thẻ ảnh"
+          isEmpty={count === 0}
+          onClick={() => addCard()}
+        />
       </div>
     </section>
   );

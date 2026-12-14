@@ -1,5 +1,46 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import {
+  useCanvasCardList,
+  CanvasCardDeleteButton,
+  CanvasAddCardBar,
+} from '../../../renderer/BlockEditContext.jsx';
+
+const DEFAULT_FAQS = [
+  {
+    q: 'Nhà hàng có cần đặt bàn trước không?',
+    a: 'Vào khung giờ tối (18:30 – 21:00) và cuối tuần, quý khách nên đặt trước qua {{business.phone}} tối thiểu 2 giờ để chúng tôi chuẩn bị vị trí ngồi ưng ý nhất.',
+  },
+  {
+    q: 'Nhà hàng có phòng VIP riêng tư và bãi đỗ ô tô không?',
+    a: 'Chúng tôi có hệ thống 04 phòng VIP cách âm từ 6 – 40 khách cùng khu vực đỗ ô tô miễn phí ngay phía trước {{business.address}}.',
+  },
+  {
+    q: 'Có phục vụ thực đơn chay hoặc điều chỉnh cho người dị ứng không?',
+    a: 'Bếp trưởng {{business.name}} luôn sẵn sàng phục vụ các món Chay Âu tinh tế và điều chỉnh gia vị riêng theo yêu cầu sức khỏe của thực khách.',
+  },
+  {
+    q: 'Phí mang rượu vang từ bên ngoài (Corkage Fee) tính như thế nào?',
+    a: 'Phí phục vụ ly pha lê & Decanter tiêu chuẩn là 300.000đ/chai, và miễn phí hoàn toàn khi quý khách đặt từ 02 Set Menu trở lên.',
+  },
+];
+
+const NEW_FAQ_CARD = {
+  q: 'Câu hỏi thường gặp mới?',
+  a: 'Câu trả lời chi tiết từ đội ngũ chăm sóc khách hàng của {{business.name}}.',
+};
+
+function resolveLegacyFaqs(p = {}) {
+  if (p.q1 !== undefined || p.q2 !== undefined || p.q3 !== undefined || p.q4 !== undefined) {
+    return [
+      { q: p.q1 ?? DEFAULT_FAQS[0].q, a: p.a1 ?? DEFAULT_FAQS[0].a },
+      { q: p.q2 ?? DEFAULT_FAQS[1].q, a: p.a2 ?? DEFAULT_FAQS[1].a },
+      { q: p.q3 ?? DEFAULT_FAQS[2].q, a: p.a3 ?? DEFAULT_FAQS[2].a },
+      { q: p.q4 ?? DEFAULT_FAQS[3].q, a: p.a4 ?? DEFAULT_FAQS[3].a },
+    ].filter((f) => f.q || f.a);
+  }
+  return null;
+}
 
 export const TrustFaqAccordionConfig = {
   type: 'TrustFaqAccordion',
@@ -10,86 +51,97 @@ export const TrustFaqAccordionConfig = {
   isContainer: false,
   defaultProps: {
     heading: 'Câu Hỏi Thường Gặp Tại {{business.name}}',
-    q1: 'Nhà hàng có cần đặt bàn trước không?',
-    a1: 'Vào khung giờ tối (18:30 – 21:00) và cuối tuần, quý khách nên đặt trước qua {{business.phone}} tối thiểu 2 giờ để chúng tôi chuẩn bị vị trí ngồi ưng ý nhất.',
-    q2: 'Nhà hàng có phòng VIP riêng tư và bãi đỗ ô tô không?',
-    a2: 'Chúng tôi có hệ thống 04 phòng VIP cách âm từ 6 – 40 khách cùng khu vực đỗ ô tô miễn phí ngay phía trước {{business.address}}.',
-    q3: 'Có phục vụ thực đơn chay hoặc điều chỉnh cho người dị ứng không?',
-    a3: 'Bếp trưởng {{business.name}} luôn sẵn sàng phục vụ các món Chay Âu tinh tế và điều chỉnh gia vị riêng theo yêu cầu sức khỏe của thực khách.',
-    q4: 'Phí mang rượu vang từ bên ngoài (Corkage Fee) tính như thế nào?',
-    a4: 'Phí phục vụ ly pha lê & Decanter tiêu chuẩn là 300.000đ/chai, và miễn phí hoàn toàn khi quý khách đặt từ 02 Set Menu trở lên.',
+    faqs: DEFAULT_FAQS,
     accentColor: '#d97706',
     backgroundColor: '#f8fafc',
   },
   inspectorSchema: [
     { key: 'heading', label: 'Tiêu đề khu vực FAQ', type: 'text' },
-    { key: 'q1', label: 'Câu hỏi 1', type: 'text' },
-    { key: 'a1', label: 'Trả lời 1', type: 'textarea' },
-    { key: 'q2', label: 'Câu hỏi 2', type: 'text' },
-    { key: 'a2', label: 'Trả lời 2', type: 'textarea' },
-    { key: 'q3', label: 'Câu hỏi 3', type: 'text' },
-    { key: 'a3', label: 'Trả lời 3', type: 'textarea' },
-    { key: 'q4', label: 'Câu hỏi 4', type: 'text' },
-    { key: 'a4', label: 'Trả lời 4', type: 'textarea' },
+    {
+      key: 'faqs',
+      label: 'Danh sách Thẻ hỏi đáp',
+      type: 'cardList',
+      itemLabel: 'Câu hỏi',
+      addLabel: 'Thêm thẻ',
+      titleKey: 'q',
+      defaultItems: DEFAULT_FAQS,
+      defaultItem: NEW_FAQ_CARD,
+      resolveInitial: resolveLegacyFaqs,
+      fields: [
+        { key: 'q', label: 'Câu hỏi', type: 'text' },
+        { key: 'a', label: 'Câu trả lời', type: 'textarea' },
+      ],
+    },
     { key: 'accentColor', label: 'Màu nhấn', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền', type: 'color' },
   ],
 };
 
-export default function TrustFaqAccordion({
-  heading = '',
-  q1 = '',
-  a1 = '',
-  q2 = '',
-  a2 = '',
-  q3 = '',
-  a3 = '',
-  q4 = '',
-  a4 = '',
-  accentColor = '#d97706',
-  backgroundColor = '#f8fafc',
-}) {
+export default function TrustFaqAccordion(props) {
+  const {
+    heading = '',
+    accentColor = '#d97706',
+    backgroundColor = '#f8fafc',
+  } = props;
+
   const [openIdx, setOpenIdx] = useState(0);
-  const faqs = [
-    { q: q1, a: a1 },
-    { q: q2, a: a2 },
-    { q: q3, a: a3 },
-    { q: q4, a: a4 },
-  ];
+
+  const { items: faqs, addCard, removeCard } = useCanvasCardList({
+    propKey: 'faqs',
+    resolvedProps: props,
+    legacyBuilder: resolveLegacyFaqs,
+    defaultItems: DEFAULT_FAQS,
+    newItemTemplate: NEW_FAQ_CARD,
+  });
 
   return (
-    <section className="w-full px-6 py-16" style={{ backgroundColor }}>
+    <section className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
       <div className="mx-auto max-w-3xl">
-        <h2 className="mb-10 text-center text-2xl font-extrabold text-slate-900 sm:text-3xl">{heading}</h2>
+        <h2 className="mb-8 text-balance text-center text-2xl font-extrabold text-slate-900 sm:mb-10 sm:text-3xl">
+          {heading}
+        </h2>
 
-        <div className="space-y-3">
-          {faqs.map((item, idx) => {
-            const isOpen = openIdx === idx;
-            return (
-              <div
-                key={idx}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-sm font-bold text-slate-900 cursor-pointer"
+        {faqs.length > 0 && (
+          <div className="space-y-3">
+            {faqs.map((item, idx) => {
+              const isOpen = openIdx === idx;
+              return (
+                <div
+                  key={idx}
+                  className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
                 >
-                  <span>{item.q}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                    style={{ color: accentColor }}
+                  <CanvasCardDeleteButton
+                    title={`Xoá câu hỏi #${idx + 1}`}
+                    className="top-3 right-11"
+                    onClick={() => removeCard(idx)}
                   />
-                </button>
-                {isOpen && (
-                  <div className="border-t border-slate-100 px-6 py-4 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                  <button
+                    type="button"
+                    onClick={() => setOpenIdx(isOpen ? -1 : idx)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-slate-900 cursor-pointer sm:px-6"
+                  >
+                    <span className="pr-8">{item.q}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                      style={{ color: accentColor }}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="border-t border-slate-100 px-5 py-4 text-pretty text-xs leading-relaxed text-slate-600 sm:px-6 sm:text-sm">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <CanvasAddCardBar
+          label="Thêm thẻ câu hỏi"
+          isEmpty={faqs.length === 0}
+          onClick={() => addCard()}
+        />
       </div>
     </section>
   );
