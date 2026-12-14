@@ -1,0 +1,245 @@
+import React, { useState } from 'react';
+import { useDraggable } from '@dnd-kit/core';
+import {
+  Search,
+  X,
+  ChevronDown,
+  ChevronRight,
+  Menu,
+  PhoneCall,
+  Sparkles,
+  Columns2,
+  Crown,
+  Utensils,
+  BookOpen,
+  LayoutList,
+  ChefHat,
+  BarChart3,
+  CreditCard,
+  Ticket,
+  PartyPopper,
+  LayoutGrid,
+  PlayCircle,
+  GalleryHorizontal,
+  MessageSquareQuote,
+  HelpCircle,
+  Award,
+  CalendarDays,
+  MapPin,
+  PhoneForwarded,
+  Newspaper,
+  LayoutPanelTop,
+  PanelBottom,
+  Square,
+  Type,
+  MousePointerClick,
+  Image as ImageIcon,
+  Box,
+} from 'lucide-react';
+import { getCategorizedBlocks } from '../../../../registry/index.js';
+import { useBuilderStore } from '../../store/useBuilderStore.js';
+
+const ICON_MAP = {
+  Menu,
+  PhoneCall,
+  Sparkles,
+  Columns2,
+  Crown,
+  Utensils,
+  BookOpen,
+  LayoutList,
+  ChefHat,
+  BarChart3,
+  CreditCard,
+  Ticket,
+  PartyPopper,
+  LayoutGrid,
+  PlayCircle,
+  GalleryHorizontal,
+  MessageSquareQuote,
+  HelpCircle,
+  Award,
+  CalendarDays,
+  MapPin,
+  PhoneForwarded,
+  Newspaper,
+  LayoutPanelTop,
+  PanelBottom,
+  Square,
+  Type,
+  MousePointerClick,
+  Image: ImageIcon,
+  Box,
+};
+
+/**
+ * Thẻ khối dạng lưới 2 cột trực quan (Icon tròn xanh ngọc + Mã mẫu `01 · Cổ điển`)
+ * Hỗ trợ cả Kéo-thả (@dnd-kit/core) lẫn Click để chèn nhanh vào trang
+ */
+function VisualBlockTile({ block, onInsert }) {
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
+    id: `palette:${block.type}`,
+    data: {
+      source: 'palette',
+      blockType: block.type,
+      label: block.label,
+      categoryLabel: block.categoryLabel,
+    },
+  });
+
+  const IconComp = ICON_MAP[block.iconName] || Box;
+
+  return (
+    <button
+      ref={setNodeRef}
+      type="button"
+      title={`${block.label} — Nhấn để thêm hoặc giữ chuột kéo vào Canvas`}
+      onClick={() => onInsert(block.type)}
+      {...listeners}
+      {...attributes}
+      className={`group relative flex flex-col items-center justify-center rounded-xl border p-3 text-center transition-all select-none cursor-grab active:cursor-grabbing ${
+        isDragging
+          ? 'border-teal-400 bg-teal-950/40 opacity-50 ring-2 ring-teal-400/40'
+          : 'border-slate-200/90 bg-white text-slate-800 shadow-sm hover:-translate-y-0.5 hover:border-teal-500 hover:shadow-md'
+      }`}
+    >
+      <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-sky-600 transition-colors group-hover:border-teal-400 group-hover:bg-teal-50 group-hover:text-teal-600">
+        <IconComp className="h-4 w-4" />
+      </div>
+
+      <span className="line-clamp-1 text-[11px] font-bold text-slate-800 group-hover:text-teal-700">
+        {block.variantCode || block.label}
+      </span>
+    </button>
+  );
+}
+
+export default function BlockDrawer({ mode = 'sections' }) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [expandedId, setExpandedId] = useState('01_navigation');
+
+  const addNode = useBuilderStore((s) => s.addNode);
+  const selectedNodeId = useBuilderStore((s) => s.selectedNodeId);
+  const nodes = useBuilderStore((s) => s.nodes);
+  const rootNodeId = useBuilderStore((s) => s.rootNodeId);
+
+  const categorizedGroups = getCategorizedBlocks(searchQuery, mode);
+
+  const handleToggleAccordion = (groupId) => {
+    setExpandedId((prev) => (prev === groupId ? null : groupId));
+  };
+
+  const handleInsertBlock = (blockType) => {
+    const selected = selectedNodeId ? nodes[selectedNodeId] : null;
+    if (selected && (selected.type === 'Container' || selected.type === 'Columns')) {
+      addNode(blockType, selected.id);
+    } else if (selected && selected.parentId && nodes[selected.parentId]) {
+      const siblings = nodes[selected.parentId].childrenIds || [];
+      const idx = siblings.indexOf(selected.id);
+      addNode(blockType, selected.parentId, idx >= 0 ? idx + 1 : -1);
+    } else {
+      addNode(blockType, rootNodeId);
+    }
+  };
+
+  const drawerTitle =
+    mode === 'columns' ? 'Chia cột & Khung' : mode === 'primitives' ? 'Thành phần cơ bản' : 'Khối sẵn (27 Mẫu)';
+
+  return (
+    <div className="flex flex-1 flex-col overflow-hidden bg-[#0e1726]">
+      {/* Header & Ô tìm kiếm */}
+      <div className="border-b border-slate-800/80 px-3.5 pt-3.5 pb-3">
+        <div className="mb-2.5 flex items-center justify-between">
+          <span className="text-xs font-bold tracking-wide text-slate-100">{drawerTitle}</span>
+          <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-300">
+            Header → Footer
+          </span>
+        </div>
+
+        <div className="relative flex items-center">
+          <Search className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-slate-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Tìm khối sẵn..."
+            className="w-full rounded-xl border border-slate-700/80 bg-white py-2 pl-8 pr-8 text-xs font-medium text-slate-900 placeholder-slate-400 focus:border-teal-400 focus:outline-none"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="absolute right-2.5 rounded p-0.5 text-slate-400 hover:text-slate-700 cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Danh sách 9 Nhóm Section Accordion (Mỗi nhóm 3 mẫu lưới 2 cột) */}
+      <div className="flex-1 overflow-y-auto p-2.5 space-y-2">
+        {categorizedGroups.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-500">
+            Không tìm thấy khối nào khớp với &ldquo;{searchQuery}&rdquo;.
+          </div>
+        ) : (
+          categorizedGroups.map((group) => {
+            const isOpen =
+              mode !== 'sections' ||
+              Boolean(searchQuery.trim()) ||
+              expandedId === group.id;
+
+            return (
+              <div
+                key={group.id}
+                className={`overflow-hidden rounded-2xl border transition-colors ${
+                  isOpen
+                    ? 'border-teal-500/60 bg-teal-950/20 shadow-lg'
+                    : 'border-slate-800/90 bg-slate-900/60 hover:border-slate-700'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => handleToggleAccordion(group.id)}
+                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 text-slate-100">
+                    {isOpen ? (
+                      <ChevronDown className="h-3.5 w-3.5 text-teal-400" />
+                    ) : (
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-500" />
+                    )}
+                    <span className={isOpen ? 'text-teal-300' : 'text-slate-200'}>{group.label}</span>
+                  </span>
+
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      isOpen
+                        ? 'bg-teal-500 text-slate-950'
+                        : 'bg-slate-800 text-slate-400'
+                    }`}
+                  >
+                    {group.blocks.length}
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div className="grid grid-cols-2 gap-2.5 border-t border-teal-500/20 bg-slate-100/95 p-2.5">
+                    {group.blocks.map((block) => (
+                      <VisualBlockTile
+                        key={block.type}
+                        block={block}
+                        onInsert={handleInsertBlock}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
+}

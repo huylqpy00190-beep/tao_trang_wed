@@ -1,0 +1,81 @@
+services:
+  # 1. Database MySQL 8.0
+  mysql_db:
+    image: mysql:8.0
+    container_name: webbuilder_mysql
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_secret_password}
+      MYSQL_DATABASE: ${DB_NAME:-webbuilder_db}
+      MYSQL_USER: ${DB_USER:-builder_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-builder_password}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - builder_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-root_secret_password}"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 15s
+
+  # 2. Backend API (Node.js + Express + mysql2/promise)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: webbuilder_backend
+    restart: unless-stopped
+    depends_on:
+      mysql_db:
+        condition: service_healthy
+    environment:
+      PORT: 4000
+      NODE_ENV: development
+      DB_HOST: mysql_db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-webbuilder_db}
+      DB_USER: ${DB_USER:-builder_user}
+      DB_PASSWORD: ${DB_PASSWORD:-builder_password}
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-jwt-key-replace-in-production-32chars}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      BASE_DOMAIN: ${BASE_DOMAIN:-webbuilder.local}
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - ./backend/uploads:/app/uploads
+    networks:
+      - builder_network
+
+  # 3. Frontend (React 18 + Vite Web Builder Studio)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: webbuilder_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      VITE_API_URL: http://localhost:4000/api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - builder_network
+
+volumes:
+  mysql_data:
+
+networks:
+  builder_network:
+    driver: bridge

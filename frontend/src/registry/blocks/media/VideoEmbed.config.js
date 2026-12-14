@@ -1,0 +1,51 @@
+export const VideoEmbedConfig = {
+  type: 'VideoEmbed',
+  category: 'media',
+  label: 'Khối Video Nhúng (YouTube / MP4)',
+  isContainer: false,
+  defaultProps: {
+    heading: 'Khám phá không gian {{business.name}}',
+    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    borderRadius: 16,
+    aspectRatio: '16/9',
+    backgroundColor: '#ffffff',
+  },
+  inspectorSchema: [
+    {
+      key: 'heading',
+      label: 'Tiêu đề Video',
+      type: 'text',
+      placeholder: 'Video giới thiệu {{business.name}}',
+    },
+    {
+      key: 'videoUrl',
+      label: 'Đường dẫn Video (YouTube Embed / MP4)',
+      type: 'text',
+      placeholder: 'https://www.youtube.com/embed/...',
+    },
+    {
+      key: 'aspectRatio',
+      label: 'Tỷ lệ khung hình',
+      type: 'select',
+      options: [
+        { label: 'Màn ảnh rộng (16:9)', value: '16/9' },
+        { label: 'Tiêu chuẩn (4:3)', value: '4/3' },
+        { label: 'Vuông (1:1)', value: '1/1' },
+      ],
+    },
+    {
+      key: 'borderRadius',
+      label: 'Độ bo góc khung Video',
+      type: 'slider',
+      min: 0,
+      max: 32,
+      step: 2,
+      unit: 'px',
+    },
+    {
+      key: 'backgroundColor',
+      label: 'Màu nền khu vực',
+      type: 'color',
+    },
+  ],
+};

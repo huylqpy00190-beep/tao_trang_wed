@@ -1,0 +1,145 @@
+import React, { memo, useCallback, useMemo } from 'react';
+import { useDroppable } from '@dnd-kit/core';
+import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { getBlockDefinition } from '../registry/index.js';
+import { bindPropsWithData, buildDataBindingContext } from './DataBinder.js';
+import { useBuilderStore } from '../features/builder/store/useBuilderStore.js';
+import SelectionOverlay from '../features/builder/components/Canvas/SelectionOverlay.jsx';
+
+/**
+ * Ô thả chuyên biệt cho Container / Columns đang rỗng khi ở chế độ chỉnh sửa
+ */
+function EmptyContainerDropSlot({ containerId, label }) {
+  const { isOver, setNodeRef } = useDroppable({
+    id: `container:${containerId}`,
+    data: {
+      targetType: 'container',
+      parentId: containerId,
+    },
+  });
+
+  return (
+    <div
+      ref={setNodeRef}
+      className={`mx-4 my-4 flex min-h-[120px] flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center text-xs transition-colors ${
+        isOver
+          ? 'border-blue-500 bg-blue-50 text-blue-700'
+          : 'border-slate-300 bg-slate-50/80 text-slate-500'
+      }`}
+    >
+      <p className="font-semibold">{isOver ? 'Thả khối vào khung chứa này' : `${label} đang trống`}</p>
+      <p className="mt-1 text-[11px] opacity-80">Kéo khối từ thanh bên trái thả vào đây</p>
+    </div>
+  );
+}
+
+/**
+ * Recursive NodeRenderer:
+ * - Tối ưu hóa bằng React.memo + Zustand atomic selector theo từng `nodeId`
+ * - Bọc SortableContext cho các node con khi isEditMode = true
+ */
+const NodeRenderer = memo(function NodeRenderer({
+  nodeId,
+  isEditMode = true,
+  externalNodes = null,
+  externalRootId = null,
+  externalBusiness = null,
+}) {
+  const storeNode = useBuilderStore(useCallback((s) => s.nodes[nodeId], [nodeId]));
+  const storeRootId = useBuilderStore((s) => s.rootNodeId);
+  const storeBusiness = useBuilderStore((s) => s.business);
+  const isSelected = useBuilderStore(
+    useCallback((s) => isEditMode && s.selectedNodeId === nodeId, [isEditMode, nodeId])
+  );
+  const isHovered = useBuilderStore(
+    useCallback((s) => isEditMode && s.hoveredNodeId === nodeId, [isEditMode, nodeId])
+  );
+
+  const selectNode = useBuilderStore((s) => s.selectNode);
+  const setHoveredNode = useBuilderStore((s) => s.setHoveredNode);
+  const moveNodeStep = useBuilderStore((s) => s.moveNodeStep);
+  const duplicateNode = useBuilderStore((s) => s.duplicateNode);
+  const deleteNode = useBuilderStore((s) => s.deleteNode);
+
+  const node = externalNodes ? externalNodes[nodeId] : storeNode;
+  const rootNodeId = externalRootId || storeRootId;
+  const businessData = externalBusiness || storeBusiness;
+
+  const bindingContext = useMemo(() => buildDataBindingContext(businessData), [businessData]);
+
+  const resolvedProps = useMemo(
+    () => bindPropsWithData(node?.props || {}, bindingContext),
+    [node?.props, bindingContext]
+  );
+
+  if (!node) return null;
+
+  const definition = getBlockDefinition(node.type);
+  if (!definition) {
+    if (!isEditMode) return null;
+    return (
+      <div className="m-2 rounded-lg border border-red-300 bg-red-50 p-3 text-xs text-red-700">
+        Khối không xác định trong Registry: <strong>{node.type}</strong> (id: <code>{node.id}</code>)
+      </div>
+    );
+  }
+
+  const { Component, isContainer, label } = definition;
+  const childrenIds = Array.isArray(node.childrenIds)
+    ? node.childrenIds
+    : Array.isArray(node.children)
+      ? node.children
+      : [];
+
+  let renderedChildren = null;
+  if (childrenIds.length > 0) {
+    const childElements = childrenIds.map((childId) => (
+      <NodeRenderer
+        key={childId}
+        nodeId={childId}
+        isEditMode={isEditMode}
+        externalNodes={externalNodes}
+        externalRootId={externalRootId}
+        externalBusiness={externalBusiness}
+      />
+    ));
+
+    renderedChildren = isEditMode ? (
+      <SortableContext items={childrenIds} strategy={verticalListSortingStrategy}>
+        {childElements}
+      </SortableContext>
+    ) : (
+      childElements
+    );
+  } else if (isContainer && isEditMode) {
+    renderedChildren = <EmptyContainerDropSlot containerId={node.id} label={label || node.type} />;
+  }
+
+  const renderedElement = <Component {...resolvedProps}>{renderedChildren}</Component>;
+
+  if (!isEditMode || nodeId === rootNodeId) {
+    return renderedElement;
+  }
+
+  return (
+    <SelectionOverlay
+      nodeId={node.id}
+      parentId={node.parentId || rootNodeId}
+      isContainer={isContainer}
+      label={label || node.type}
+      isSelected={isSelected}
+      isHovered={isHovered}
+      onSelect={() => selectNode(nodeId)}
+      onHoverEnter={() => setHoveredNode(nodeId)}
+      onHoverLeave={() => setHoveredNode(null)}
+      onMoveUp={() => moveNodeStep(nodeId, 'up')}
+      onMoveDown={() => moveNodeStep(nodeId, 'down')}
+      onDuplicate={() => duplicateNode(nodeId)}
+      onDelete={() => deleteNode(nodeId)}
+    >
+      {renderedElement}
+    </SelectionOverlay>
+  );
+});
+
+export default NodeRenderer;
