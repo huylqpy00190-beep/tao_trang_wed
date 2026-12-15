@@ -10,7 +10,7 @@ export const NavClassicConfig = {
       { label: 'Trang chủ', href: '#' },
       { label: 'Thực đơn', href: '#menu' },
       { label: 'Không gian', href: '#gallery' },
-      { label: 'Liên hệ', href: '#contact' },
+      { label: 'Liên hệ', href: '#booking' },
     ],
     ctaLabel: 'Đặt bàn: {{business.phone}}',
     ctaHref: '#booking',
@@ -69,5 +69,8 @@ export const NavClassicConfig = {
       label: 'Ghim cố định đầu trang (Sticky)',
       type: 'boolean',
     },
+  
+    { key: 'buttonBgColor', label: 'Nền nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'buttonTextColor', label: 'Chữ nút bấm chính', type: 'color', group: 'featuredButton' },
   ],
 };

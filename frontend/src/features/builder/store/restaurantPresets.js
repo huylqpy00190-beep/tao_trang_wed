@@ -51,16 +51,16 @@ export const RESTAURANT_FULL_PRESETS = [
     blocks: [
       'NavDoubleBar',        // 01 · Điều hướng (Mẫu 2 Tầng)
       'HeroSplit',           // 02 · Banner đầu (Mẫu Chia đôi 50/50)
-      'MenuGridCards',       // 03 · Thực đơn (Mẫu Lưới thẻ món ăn)
-      'HighlightFeatures3',  // 04 · Điểm nhấn (Mẫu 3 Giá trị cốt lõi)
-      'PricingSetMenu3',     // 05 · Bảng giá (Mẫu 3 Gói Set Menu)
-      'Mosaic5',             // 06 · Ảnh & Video (Mẫu Lưới 5 ảnh Mosaik)
-      'TrustTestimonials',   // 07 · Uy tín & FAQ (Mẫu Cảm nhận 5 sao)
-      'TrustFaqAccordion',   // 07 · Uy tín & FAQ (Mẫu Hỏi đáp đặt bàn)
-      'BookingTableForm',    // 08 · Đặt lịch & Map (Mẫu Form đặt bàn)
-      'BookingSplitMap',     // 08 · Đặt lịch & Map (Mẫu Giờ mở cửa & Map)
-      'NewsEvents3',         // 09 · Tin tức & Sự kiện (Mẫu Lưới 3 tin)
-      'FooterMultiColumn',   // 10 · Footer (Mẫu Footer 4 cột)
+      'MenuGridCards',       // 04 · Thực đơn (Mẫu Lưới thẻ món ăn)
+      'HighlightFeatures3',  // 05 · Điểm nhấn (Mẫu 3 Giá trị cốt lõi)
+      'PricingSetMenu3',     // 06 · Bảng giá (Mẫu 3 Gói Set Menu)
+      'Mosaic5',             // 07 · Ảnh & Video (Mẫu Lưới 5 ảnh Mosaik)
+      'TrustTestimonials',   // 08 · Uy tín & FAQ (Mẫu Cảm nhận 5 sao)
+      'TrustFaqAccordion',   // 08 · Uy tín & FAQ (Mẫu Hỏi đáp đặt bàn)
+      'BookingTableForm',    // 09 · Đặt lịch & Map (Mẫu Form đặt bàn)
+      'BookingSplitMap',     // 09 · Đặt lịch & Map (Mẫu Giờ mở cửa & Map)
+      'NewsEvents3',         // 10 · Tin tức & Sự kiện (Mẫu Lưới 3 tin)
+      'FooterMultiColumn',   // 11 · Footer (Mẫu Footer 4 cột)
     ],
   },
   {
@@ -69,15 +69,15 @@ export const RESTAURANT_FULL_PRESETS = [
     blocks: [
       'NavFloatingPill',      // 01 · Điều hướng (Mẫu Viên nổi Luxury)
       'HeroLuxuryBooking',    // 02 · Banner đầu (Mẫu Fine Dining + Thanh đặt bàn)
-      'MenuCategoryTabs',     // 03 · Thực đơn (Mẫu Phân nhóm theo Tab)
-      'HighlightChefStory',   // 04 · Điểm nhấn (Mẫu Câu chuyện Bếp trưởng)
-      'HighlightStatsCounter',// 04 · Điểm nhấn (Mẫu Dải con số ấn tượng)
-      'PricingPrivateEvent',  // 05 · Bảng giá (Mẫu Gói tiệc VIP & Sự kiện)
-      'GalleryFilmstrip',     // 06 · Ảnh & Video (Mẫu 3 Khung vòm kiến trúc)
-      'TrustAwardsPress',     // 07 · Uy tín & FAQ (Mẫu Giải thưởng Michelin)
-      'BookingVipBanner',     // 08 · Đặt lịch & Map (Mẫu Hotline ưu đãi VIP)
-      'NewsEventSchedule',    // 09 · Tin tức & Sự kiện (Mẫu Lịch sự kiện đêm nhạc)
-      'FooterDefault',        // 10 · Footer (Mẫu Tối giản sang trọng)
+      'MenuCategoryTabs',     // 04 · Thực đơn (Mẫu Phân nhóm theo Tab)
+      'HighlightChefStory',   // 05 · Điểm nhấn (Mẫu Câu chuyện Bếp trưởng)
+      'HighlightStatsCounter',// 05 · Điểm nhấn (Mẫu Dải con số ấn tượng)
+      'PricingPrivateEvent',  // 06 · Bảng giá (Mẫu Gói tiệc VIP & Sự kiện)
+      'GalleryFilmstrip',     // 07 · Ảnh & Video (Mẫu 3 Khung vòm kiến trúc)
+      'TrustAwardsPress',     // 08 · Uy tín & FAQ (Mẫu Giải thưởng Michelin)
+      'BookingVipBanner',     // 09 · Đặt lịch & Map (Mẫu Hotline ưu đãi VIP)
+      'NewsEventSchedule',    // 10 · Tin tức & Sự kiện (Mẫu Lịch sự kiện đêm nhạc)
+      'FooterDefault',        // 11 · Footer (Mẫu Tối giản sang trọng)
     ],
   },
   {
@@ -86,14 +86,14 @@ export const RESTAURANT_FULL_PRESETS = [
     blocks: [
       'NavClassic',           // 01 · Điều hướng (Mẫu Cổ điển Sticky)
       'HeroBanner',           // 02 · Banner đầu (Mẫu Toàn cảnh Fullscreen)
-      'MenuClassicList',      // 03 · Thực đơn (Mẫu Âu 2 cột chấm dòng)
-      'HighlightFeatures3',   // 04 · Điểm nhấn (Mẫu 3 Giá trị cốt lõi)
-      'PricingBuffetTiers',   // 05 · Bảng giá (Mẫu Vé Buffet ngang so sánh)
-      'VideoEmbed',           // 06 · Ảnh & Video (Mẫu Video không gian bếp)
-      'TrustTestimonials',    // 07 · Uy tín & FAQ (Mẫu Đánh giá thực khách)
-      'BookingTableForm',     // 08 · Đặt lịch & Map (Mẫu Form đặt bàn)
-      'NewsFeaturedSplit',    // 09 · Tin tức & Sự kiện (Mẫu Tin tiêu điểm)
-      'FooterNewsletter',     // 10 · Footer (Mẫu Bản tin & MXH)
+      'MenuClassicList',      // 04 · Thực đơn (Mẫu Âu 2 cột chấm dòng)
+      'HighlightFeatures3',   // 05 · Điểm nhấn (Mẫu 3 Giá trị cốt lõi)
+      'PricingBuffetTiers',   // 06 · Bảng giá (Mẫu Vé Buffet ngang so sánh)
+      'VideoEmbed',           // 07 · Ảnh & Video (Mẫu Video không gian bếp)
+      'TrustTestimonials',    // 08 · Uy tín & FAQ (Mẫu Đánh giá thực khách)
+      'BookingTableForm',     // 09 · Đặt lịch & Map (Mẫu Form đặt bàn)
+      'NewsFeaturedSplit',    // 10 · Tin tức & Sự kiện (Mẫu Tin tiêu điểm)
+      'FooterNewsletter',     // 11 · Footer (Mẫu Bản tin & MXH)
     ],
   },
 ];

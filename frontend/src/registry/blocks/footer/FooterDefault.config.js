@@ -4,6 +4,7 @@ export const FooterDefaultConfig = {
   label: 'Chân Trang Mặc Định',
   isContainer: false,
   defaultProps: {
+    sectionId: 'footer',
     copyright: '© 2026 {{business.name}} — Địa chỉ: {{business.address}} | Hotline: {{business.phone}}',
     backgroundColor: '#0f172a',
     textColor: '#cbd5e1',
@@ -25,5 +26,7 @@ export const FooterDefaultConfig = {
       label: 'Màu chữ Footer',
       type: 'color',
     },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
   ],
 };

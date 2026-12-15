@@ -5,6 +5,8 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 const DEFAULT_TIERS = [
   {
@@ -69,17 +71,19 @@ function resolveLegacyTiers(p = {}) {
 
 export const PricingSetMenu3Config = {
   type: 'PricingSetMenu3',
-  category: '05_pricing',
+  category: '06_pricing',
   variantCode: '01 · 3 Set Menu',
   iconName: 'CreditCard',
   label: '01 · Bảng Giá 3 Gói Set Menu Độc Quyền',
   isContainer: false,
   defaultProps: {
+    sectionId: 'pricing',
     heading: 'Thực Đơn Set Menu Trọn Gói Tại {{business.name}}',
     subheading: 'Tiết kiệm tới 20% khi đặt trước Set Menu thiết kế cân bằng dinh dưỡng & hương vị.',
     tiers: DEFAULT_TIERS,
     accentColor: '#d97706',
     backgroundColor: '#f8fafc',
+    textColor: '#0f172a',
   },
   inspectorSchema: [
     { key: 'heading', label: 'Tiêu đề Set Menu', type: 'text' },
@@ -105,16 +109,95 @@ export const PricingSetMenu3Config = {
     },
     { key: 'accentColor', label: 'Màu chủ đạo', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền', type: 'color' },
+    { key: 'textColor', label: 'Màu chữ', type: 'color' },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
+    { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
+    { key: 'badgeBgColor', label: 'Nền nhãn nhỏ (Badge)', type: 'color', group: 'header' },
+    { key: 'badgeTextColor', label: 'Chữ nhãn nhỏ (Badge)', type: 'color', group: 'header' },
+    { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
+    { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
+    { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
+    { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
+    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
+    { key: 'featuredCardBgColor', label: 'Nền thẻ nổi bật', type: 'color', group: 'featuredButton' },
+    { key: 'featuredCardTitleColor', label: 'Tiêu đề thẻ nổi bật', type: 'color', group: 'featuredButton' },
+    { key: 'featuredCardTextColor', label: 'Nội dung thẻ nổi bật', type: 'color', group: 'featuredButton' },
+    { key: 'featuredPriceColor', label: 'Màu giá thẻ nổi bật', type: 'color', group: 'featuredButton' },
+    { key: 'buttonBgColor', label: 'Nền nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'buttonTextColor', label: 'Chữ nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'secondaryButtonBgColor', label: 'Nền nút phụ', type: 'color', group: 'featuredButton' },
+    { key: 'secondaryButtonTextColor', label: 'Chữ nút phụ', type: 'color', group: 'featuredButton' },
   ],
 };
 
 export default function PricingSetMenu3(props) {
-  const {
+  let {
     heading = '',
     subheading = '',
-    accentColor = '#d97706',
-    backgroundColor = '#f8fafc',
+    accentColor,
+    backgroundColor,
+    textColor,
+    sectionId,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
   } = props;
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#d97706', backgroundColor: '#f8fafc', textColor: '#0f172a' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'pricing');
+
 
   const { items: tiers, addCard, removeCard } = useCanvasCardList({
     propKey: 'tiers',
@@ -125,11 +208,11 @@ export default function PricingSetMenu3(props) {
   });
 
   return (
-    <section id="pricing" className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
-          <h2 className="text-balance text-2xl font-extrabold text-slate-900 sm:text-4xl">{heading}</h2>
-          {subheading && <p className="mt-2 text-pretty text-sm text-slate-600 sm:text-base">{subheading}</p>}
+          <h2 className="text-balance text-2xl font-extrabold sm:text-4xl" style={{ color: titleColor }}>{heading}</h2>
+          {subheading && <p className="mt-2 text-pretty text-sm opacity-75 sm:text-base" style={{ color: subtitleColor }}>{subheading}</p>}
         </div>
 
         {tiers.length > 0 && (
@@ -143,10 +226,11 @@ export default function PricingSetMenu3(props) {
               return (
                 <div
                   key={idx}
+                  style={tier.featured ? { backgroundColor: featuredCardBgColor, color: featuredCardTitleColor, borderColor: featuredPriceColor } : { backgroundColor: cardBgColor, color: cardTitleColor, borderColor: cardBorderColor }}
                   className={`relative flex flex-col justify-between rounded-3xl p-6 transition-transform sm:p-8 ${
                     tier.featured
-                      ? 'bg-slate-900 text-white shadow-2xl lg:-translate-y-2'
-                      : 'border border-slate-200 bg-white text-slate-900 shadow-sm'
+                      ? 'shadow-2xl lg:-translate-y-2'
+                      : 'border shadow-sm'
                   }`}
                 >
                   <CanvasCardDeleteButton
@@ -156,24 +240,24 @@ export default function PricingSetMenu3(props) {
 
                   {tier.featured && (
                     <span
-                      className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow"
-                      style={{ backgroundColor: accentColor }}
+                      className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-wider shadow"
+                      style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
                     >
                       Được Đặt Nhiều Nhất
                     </span>
                   )}
 
                   <div>
-                    <h3 className="text-lg font-bold">{tier.name}</h3>
+                    <h3 className="text-lg font-bold" style={{ color: tier.featured ? featuredCardTitleColor : cardTitleColor }}>{tier.name}</h3>
                     <div className="mt-4 flex items-baseline gap-1.5">
                       <span
                         className="text-3xl font-black"
-                        style={{ color: tier.featured ? '#fbbf24' : accentColor }}
+                        style={{ color: tier.featured ? featuredPriceColor : priceColor }}
                       >
                         {tier.price}
                       </span>
                       {tier.unit && (
-                        <span className={`text-xs ${tier.featured ? 'text-slate-400' : 'text-slate-500'}`}>
+                        <span className="text-xs" style={{ color: tier.featured ? featuredCardTextColor : cardTextColor }}>
                           {tier.unit}
                         </span>
                       )}
@@ -184,9 +268,9 @@ export default function PricingSetMenu3(props) {
                         <li key={pIdx} className="flex items-start gap-2.5 text-sm">
                           <Check
                             className="mt-0.5 h-4 w-4 shrink-0"
-                            style={{ color: tier.featured ? '#fbbf24' : accentColor }}
+                            style={{ color: tier.featured ? featuredPriceColor : priceColor }}
                           />
-                          <span className={tier.featured ? 'text-slate-200' : 'text-slate-600'}>
+                          <span style={{ color: tier.featured ? featuredCardTextColor : cardTextColor }}>
                             {perk}
                           </span>
                         </li>
@@ -197,11 +281,12 @@ export default function PricingSetMenu3(props) {
                   <a
                     href="#booking"
                     style={{
-                      backgroundColor: tier.featured ? accentColor : 'transparent',
-                      borderColor: tier.featured ? accentColor : '#cbd5e1',
+                      backgroundColor: tier.featured ? buttonBgColor : secondaryButtonBgColor,
+                      borderColor: tier.featured ? buttonBgColor : cardBorderColor,
+                      color: tier.featured ? buttonTextColor : secondaryButtonTextColor,
                     }}
                     className={`mt-8 block w-full rounded-xl border py-3 text-center text-sm font-bold transition-opacity hover:opacity-90 no-underline ${
-                      tier.featured ? 'text-white' : 'text-slate-900 hover:bg-slate-50'
+                      tier.featured ? 'text-white' : 'hover:bg-slate-50'
                     }`}
                   >
                     Đặt Set Này Ngay

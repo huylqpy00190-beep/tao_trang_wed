@@ -4,6 +4,8 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 const LEFT_COL = [
   { name: 'Gan Ngỗng Pháp Áp Chảo', price: '420.000đ', detail: 'Sốt táo xanh caramel, bánh mì Brioche nướng bơ' },
@@ -27,18 +29,20 @@ const NEW_MENU_ROW = {
 
 export const MenuClassicListConfig = {
   type: 'MenuClassicList',
-  category: '03_menu',
+  category: '04_menu',
   variantCode: '02 · Cổ điển',
   iconName: 'BookOpen',
   label: '02 · Thực Đơn Âu 2 Cột Chấm Dòng',
   isContainer: false,
   defaultProps: {
+    sectionId: 'menu',
     heading: 'Thực Đơn À La Carte — {{business.name}}',
     subheading: 'Giá chưa bao gồm VAT. Vui lòng báo trước với nhân viên nếu quý khách có dị ứng thực phẩm.',
     leftGroupTitle: 'Khai Vị & Súp Nóng',
     leftItems: LEFT_COL,
     rightGroupTitle: 'Món Chính Đặc Sắc',
     rightItems: RIGHT_COL,
+    textColor: '#0f172a',
     backgroundColor: '#fafaf9',
     accentColor: '#b45309',
   },
@@ -79,20 +83,89 @@ export const MenuClassicListConfig = {
         { key: 'detail', label: 'Mô tả thành phần', type: 'textarea' },
       ],
     },
+    { key: 'textColor', label: 'Màu chữ', type: 'color' },
     { key: 'accentColor', label: 'Màu điểm nhấn', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền giấy thực đơn', type: 'color' },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
+    { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
+    { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
+    { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
+    { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
+    { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
+    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
   ],
 };
 
 export default function MenuClassicList(props) {
-  const {
+  let {
     heading = 'Thực Đơn À La Carte',
     subheading = '',
     leftGroupTitle = 'Khai Vị & Súp Nóng',
     rightGroupTitle = 'Món Chính Đặc Sắc',
-    backgroundColor = '#fafaf9',
-    accentColor = '#b45309',
+    textColor,
+    backgroundColor,
+    accentColor,
+    sectionId,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
   } = props;
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#b45309', backgroundColor: '#fafaf9', textColor: '#0f172a' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'menu');
+
 
   const leftList = useCanvasCardList({
     propKey: 'leftItems',
@@ -109,7 +182,7 @@ export default function MenuClassicList(props) {
   });
 
   const renderColumn = (groupTitle, cardCtrl) => (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
+    <div className="rounded-2xl border p-5 shadow-sm sm:p-7" style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
       <h3
         className="mb-5 border-b pb-3 font-serif text-lg font-bold sm:mb-6 sm:text-xl"
         style={{ color: accentColor, borderColor: `${accentColor}33` }}
@@ -125,13 +198,19 @@ export default function MenuClassicList(props) {
               onClick={() => cardCtrl.removeCard(idx)}
             />
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-bold text-slate-900">{item.name}</span>
+              <span className="font-bold" style={{ color: cardTitleColor }}>
+                {item.name}
+              </span>
               <span className="hidden flex-1 border-b border-dotted border-slate-300 sm:block" />
-              <span className="shrink-0 whitespace-nowrap font-extrabold" style={{ color: accentColor }}>
+              <span className="shrink-0 whitespace-nowrap font-extrabold" style={{ color: priceColor }}>
                 {item.price}
               </span>
             </div>
-            {item.detail && <p className="mt-1 text-xs leading-relaxed text-slate-500">{item.detail}</p>}
+            {item.detail && (
+              <p className="mt-1 text-xs leading-relaxed opacity-70" style={{ color: cardTextColor }}>
+                {item.detail}
+              </p>
+            )}
           </div>
         ))}
       </div>
@@ -145,11 +224,17 @@ export default function MenuClassicList(props) {
   );
 
   return (
-    <section className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 text-center sm:mb-10">
-          <h2 className="text-balance font-serif text-2xl font-bold text-slate-900 sm:text-4xl">{heading}</h2>
-          {subheading && <p className="mx-auto mt-2 max-w-xl text-pretty text-xs text-slate-500">{subheading}</p>}
+          <h2 className="text-balance font-serif text-2xl font-bold sm:text-4xl" style={{ color: titleColor }}>
+            {heading}
+          </h2>
+          {subheading && (
+            <p className="mx-auto mt-2 max-w-xl text-pretty text-xs opacity-75" style={{ color: subtitleColor }}>
+              {subheading}
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">

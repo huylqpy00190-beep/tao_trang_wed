@@ -102,8 +102,9 @@ export const INITIAL_NODES = {
       menuItems: [
         { label: 'Trang chủ', href: '#' },
         { label: 'Thực đơn', href: '#menu' },
+        { label: 'Giới thiệu', href: '#about' },
         { label: 'Không gian', href: '#gallery' },
-        { label: 'Liên hệ', href: '#contact' },
+        { label: 'Liên hệ', href: '#booking' },
       ],
       ctaLabel: 'Đặt bàn: {{business.phone}}',
       ctaHref: '#booking',
@@ -376,6 +377,20 @@ export const useBuilderStore = create(
         }
         state.activePageSlug = slug;
         state.selectedNodeId = null;
+      }),
+
+    // Xoá 1 trang con khỏi danh sách (trang chủ "/" được bảo vệ, không xoá được).
+    // Nếu trang bị xoá đang mở thì tự chuyển về trang chủ để BuilderLayout nạp lại nội dung Home.
+    removePageBySlug: (slug) =>
+      set((state) => {
+        if (!slug || slug === '/') return;
+        state.pages = state.pages.filter((p) => p.slug !== slug);
+        if (state.activePageSlug === slug) {
+          const homePage = state.pages.find((p) => p.slug === '/') || state.pages[0];
+          state.activePageSlug = homePage ? homePage.slug : '/';
+        }
+        state.selectedNodeId = null;
+        state.hoveredNodeId = null;
       }),
 
     /**

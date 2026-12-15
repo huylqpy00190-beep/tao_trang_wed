@@ -2,6 +2,7 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { getBlockDefinition } from '../registry/index.js';
+import { DEFAULT_SECTION_ID_BY_TYPE, resolveSectionId } from '../shared/blockTheme.js';
 import { bindPropsWithData, buildDataBindingContext } from './DataBinder.js';
 import { BlockEditContext } from './BlockEditContext.jsx';
 import { useBuilderStore } from '../features/builder/store/useBuilderStore.js';
@@ -106,6 +107,13 @@ const NodeRenderer = memo(function NodeRenderer({
       </div>
     );
   }
+
+  // Chuẩn hóa Anchor: node cũ (DB/localStorage) chưa có sectionId vẫn nhận
+  // mặc định theo nhóm khối để menu #menu/#gallery/#booking cuộn tới được.
+  resolvedProps.sectionId = resolveSectionId(
+    resolvedProps.sectionId,
+    DEFAULT_SECTION_ID_BY_TYPE[node.type] || ''
+  );
 
   const { Component, isContainer, label } = definition;
   const childrenIds = Array.isArray(node.childrenIds)

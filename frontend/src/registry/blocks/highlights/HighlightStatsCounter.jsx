@@ -4,6 +4,8 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 const DEFAULT_STATS = [
   { num: '12+', label: 'Năm Phục Vụ Thực Khách' },
@@ -36,15 +38,17 @@ function resolveLegacyStats(p = {}) {
 
 export const HighlightStatsCounterConfig = {
   type: 'HighlightStatsCounter',
-  category: '04_highlights',
+  category: '05_highlights',
   variantCode: '03 · Con số',
   iconName: 'BarChart3',
   label: '03 · Dải Băng Con Số Ấn Tượng',
   isContainer: false,
   defaultProps: {
+    sectionId: 'highlights',
     stats: DEFAULT_STATS,
     backgroundColor: '#0f172a',
     accentColor: '#f59e0b',
+    textColor: '#ffffff',
   },
   inspectorSchema: [
     {
@@ -65,14 +69,76 @@ export const HighlightStatsCounterConfig = {
     },
     { key: 'accentColor', label: 'Màu con số', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền dải băng', type: 'color' },
+    { key: 'textColor', label: 'Màu chữ nhãn', type: 'color' },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
   ],
 };
 
 export default function HighlightStatsCounter(props) {
-  const {
-    backgroundColor = '#0f172a',
-    accentColor = '#f59e0b',
+  let {
+    backgroundColor,
+    accentColor,
+    textColor,
+    sectionId,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
   } = props;
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#f59e0b', backgroundColor: '#0f172a', textColor: '#ffffff' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'highlights');
+
 
   const { items: stats, addCard, removeCard } = useCanvasCardList({
     propKey: 'stats',
@@ -83,7 +149,7 @@ export default function HighlightStatsCounter(props) {
   });
 
   return (
-    <section className="w-full px-4 py-12 text-white sm:px-6 sm:py-14" style={{ backgroundColor }}>
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-14" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-6xl">
         {stats.length > 0 && (
           <div className="grid grid-cols-2 gap-6 text-center sm:gap-8 md:grid-cols-4">
@@ -97,7 +163,7 @@ export default function HighlightStatsCounter(props) {
                 <div className="text-3xl font-black tracking-tight sm:text-4xl" style={{ color: accentColor }}>
                   {item.num}
                 </div>
-                <div className="text-xs font-medium uppercase tracking-wider text-slate-300">
+                <div className="text-xs font-medium uppercase tracking-wider opacity-80" style={{ color: subtitleColor }}>
                   {item.label}
                 </div>
               </div>

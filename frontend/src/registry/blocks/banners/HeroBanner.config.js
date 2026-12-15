@@ -4,6 +4,7 @@ export const HeroBannerConfig = {
   label: 'Hero Banner Đầu Trang',
   isContainer: false,
   defaultProps: {
+    sectionId: 'hero',
     title: 'Trải nghiệm ẩm thực tinh tế tại {{business.name}}',
     subtitle: 'Không gian sang trọng và ấm cúng ngay trung tâm — {{business.address}}.',
     backgroundImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80',
@@ -57,11 +58,6 @@ export const HeroBannerConfig = {
       placeholder: '#booking',
     },
     {
-      key: 'ctaColor',
-      label: 'Màu nút CTA',
-      type: 'color',
-    },
-    {
       key: 'textColor',
       label: 'Màu chữ tiêu đề & mô tả',
       type: 'color',
@@ -94,5 +90,7 @@ export const HeroBannerConfig = {
       step: 8,
       unit: 'px',
     },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
   ],
 };

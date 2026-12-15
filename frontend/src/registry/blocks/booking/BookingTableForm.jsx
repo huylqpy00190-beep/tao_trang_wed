@@ -1,19 +1,23 @@
 import React, { useState } from 'react';
 import { CalendarCheck2, CheckCircle2 } from 'lucide-react';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 export const BookingTableFormConfig = {
   type: 'BookingTableForm',
-  category: '08_booking',
+  category: '09_booking',
   variantCode: '01 · Form Đặt bàn',
   iconName: 'CalendarDays',
   label: '01 · Biểu Mẫu Đặt Bàn Trực Tuyến',
   isContainer: false,
   defaultProps: {
+    sectionId: 'booking',
     heading: 'Đặt Bàn Giữ Chỗ Tại {{business.name}}',
     subheading: 'Điền thông tin bên dưới để lễ tân giữ vị trí bàn đẹp nhất cho bạn hoặc gọi trực tiếp {{business.phone}}.',
     submitLabel: 'Xác Nhận Đặt Bàn Ngay',
     accentColor: '#d97706',
     backgroundColor: '#fffbeb',
+    textColor: '#0f172a',
   },
   inspectorSchema: [
     { key: 'heading', label: 'Tiêu đề Form đặt bàn', type: 'text' },
@@ -21,21 +25,92 @@ export const BookingTableFormConfig = {
     { key: 'submitLabel', label: 'Nhãn nút Gửi yêu cầu', type: 'text' },
     { key: 'accentColor', label: 'Màu nút Đặt bàn', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền khu vực', type: 'color' },
+    { key: 'textColor', label: 'Màu chữ', type: 'color' },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
+    { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
+    { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
+    { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
+    { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
+    { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
+    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
+    { key: 'buttonBgColor', label: 'Nền nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'buttonTextColor', label: 'Chữ nút bấm chính', type: 'color', group: 'featuredButton' },
   ],
 };
 
 export default function BookingTableForm({
-  heading = '',
-  subheading = '',
-  submitLabel = 'Xác Nhận Đặt Bàn Ngay',
-  accentColor = '#d97706',
-  backgroundColor = '#fffbeb',
-}) {
+    heading = '',
+    subheading = '',
+    submitLabel = 'Xác Nhận Đặt Bàn Ngay',
+    accentColor,
+    backgroundColor,
+    textColor,
+    sectionId,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
+  }) {
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#d97706', backgroundColor: '#fffbeb', textColor: '#0f172a' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'booking');
+
   const [submitted, setSubmitted] = useState(false);
 
   return (
-    <section id="booking" className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
-      <div className="mx-auto max-w-3xl rounded-3xl border border-amber-200/80 bg-white p-5 shadow-xl sm:p-10">
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
+      <div className="mx-auto max-w-3xl rounded-3xl border p-5 shadow-xl sm:p-10" style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
         <div className="mb-6 text-center sm:mb-8">
           <div
             className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-white"
@@ -43,8 +118,8 @@ export default function BookingTableForm({
           >
             <CalendarCheck2 className="h-6 w-6" />
           </div>
-          <h2 className="text-balance text-2xl font-extrabold text-slate-900 sm:text-3xl">{heading}</h2>
-          {subheading && <p className="mt-2 text-pretty text-xs text-slate-600 sm:text-sm">{subheading}</p>}
+          <h2 className="text-balance text-2xl font-extrabold sm:text-3xl" style={{ color: cardTitleColor }}>{heading}</h2>
+          {subheading && <p className="mt-2 text-pretty text-xs opacity-75 sm:text-sm" style={{ color: cardTextColor }}>{subheading}</p>}
         </div>
 
         {submitted ? (
@@ -106,8 +181,8 @@ export default function BookingTableForm({
 
             <button
               type="submit"
-              style={{ backgroundColor: accentColor }}
-              className="mt-2 rounded-xl py-3.5 text-sm font-bold text-white shadow-lg transition-opacity hover:opacity-95 sm:col-span-2 cursor-pointer"
+              style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
+              className="mt-2 rounded-xl py-3.5 text-sm font-bold shadow-lg transition-opacity hover:opacity-95 sm:col-span-2 cursor-pointer"
             >
               {submitLabel}
             </button>

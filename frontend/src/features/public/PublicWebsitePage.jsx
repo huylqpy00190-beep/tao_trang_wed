@@ -3,6 +3,7 @@ import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom'
 import { Loader2, Globe, Wand2, Eye } from 'lucide-react';
 import { builderApi } from '../../api/builderApi.js';
 import NodeRenderer from '../../renderer/NodeRenderer.jsx';
+import { scrollToSectionId } from '../../shared/blockTheme.js';
 import { useBuilderStore } from '../builder/store/useBuilderStore.js';
 
 /**
@@ -82,13 +83,29 @@ export default function PublicWebsitePage() {
     }
   }, [sitePayload]);
 
+  // Cuộn tới khối đích khi vào trang kèm hash (#gallery, #menu, ...)
+  useEffect(() => {
+    if (!sitePayload || typeof window === 'undefined') return;
+    const hash = window.location.hash;
+    if (hash && hash.length > 1) {
+      const t = window.setTimeout(() => scrollToSectionId(hash.slice(1)), 350);
+      return () => window.clearTimeout(t);
+    }
+    return undefined;
+  }, [sitePayload]);
+
   // Điều hướng mượt các đường dẫn nội bộ (vd: /menu, /booking, /) trong phạm vi /site/:subdomain
   const handleInternalLinkIntercept = (e) => {
     const anchor = e.target.closest('a');
     if (!anchor) return;
     const rawHref = anchor.getAttribute('href');
     if (!rawHref || rawHref.startsWith('#') || /^https?:\/\//i.test(rawHref) || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
-      if (rawHref === '#') e.preventDefault();
+      if (rawHref && rawHref.startsWith('#') && rawHref.length > 1) {
+        e.preventDefault();
+        scrollToSectionId(rawHref.slice(1));
+      } else if (rawHref === '#') {
+        e.preventDefault();
+      }
       return;
     }
 

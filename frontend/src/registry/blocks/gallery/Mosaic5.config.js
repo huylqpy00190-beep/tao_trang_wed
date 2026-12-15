@@ -4,6 +4,7 @@ export const Mosaic5Config = {
   label: 'Thư Viện 5 Ảnh Mosaik',
   isContainer: false,
   defaultProps: {
+    sectionId: 'gallery',
     heading: 'Không gian & Món ăn đặc trưng của {{business.name}}',
     subheading: 'Sự kết hợp hài hòa giữa chất lượng dịch vụ và nghệ thuật bài trí hiện đại.',
     images: [
@@ -32,6 +33,7 @@ export const Mosaic5Config = {
     borderRadius: 16,
     rowHeight: 210,
     backgroundColor: '#ffffff',
+    textColor: '#0f172a',
   },
   inspectorSchema: [
     {
@@ -83,5 +85,12 @@ export const Mosaic5Config = {
       label: 'Màu nền khu vực',
       type: 'color',
     },
+    {
+      key: 'textColor',
+      label: 'Màu chữ',
+      type: 'color',
+    },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
   ],
 };

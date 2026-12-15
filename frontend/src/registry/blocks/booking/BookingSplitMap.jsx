@@ -1,14 +1,17 @@
 import React from 'react';
 import { MapPin, Phone, Clock, Mail } from 'lucide-react';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 export const BookingSplitMapConfig = {
   type: 'BookingSplitMap',
-  category: '08_booking',
+  category: '09_booking',
   variantCode: '02 · Giờ & Bản đồ',
   iconName: 'MapPin',
   label: '02 · Lịch Mở Cửa Chi Tiết & Bản Đồ Đường Đi',
   isContainer: false,
   defaultProps: {
+    sectionId: 'booking',
     heading: 'Ghé Thăm {{business.name}}',
     address: '{{business.address}}',
     phone: '{{business.phone}}',
@@ -18,6 +21,7 @@ export const BookingSplitMapConfig = {
     mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=106.698%2C10.771%2C106.708%2C10.778&layer=mapnik',
     accentColor: '#d97706',
     backgroundColor: '#ffffff',
+    textColor: '#0f172a',
   },
   inspectorSchema: [
     { key: 'heading', label: 'Tiêu đề khu vực', type: 'text' },
@@ -29,40 +33,108 @@ export const BookingSplitMapConfig = {
     { key: 'mapEmbedUrl', label: 'URL Bản đồ nhúng (Iframe)', type: 'text' },
     { key: 'accentColor', label: 'Màu biểu tượng', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền', type: 'color' },
+    { key: 'textColor', label: 'Màu chữ', type: 'color' },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
+    { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
+    { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
+    { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
+    { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
+    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
   ],
 };
 
 export default function BookingSplitMap({
-  heading = 'Ghé Thăm {{business.name}}',
-  address = '{{business.address}}',
-  phone = '{{business.phone}}',
-  email = '{{business.email}}',
-  weekdayHours = '',
-  weekendHours = '',
-  mapEmbedUrl = '',
-  accentColor = '#d97706',
-  backgroundColor = '#ffffff',
-}) {
-  return (
-    <section id="contact" className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
-        <div className="flex flex-col justify-center space-y-5 rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-8 lg:col-span-5">
-          <h2 className="text-balance text-2xl font-extrabold text-slate-900">{heading}</h2>
+    heading = 'Ghé Thăm {{business.name}}',
+    address = '{{business.address}}',
+    phone = '{{business.phone}}',
+    email = '{{business.email}}',
+    weekdayHours = '',
+    weekendHours = '',
+    mapEmbedUrl = '',
+    accentColor,
+    backgroundColor,
+    textColor,
+    sectionId,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
+  }) {
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#d97706', backgroundColor: '#ffffff', textColor: '#0f172a' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'booking');
 
-          <div className="space-y-4 text-sm text-slate-700">
+  return (
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
+        <div className="flex flex-col justify-center space-y-5 rounded-3xl border p-5 sm:p-8 lg:col-span-5" style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
+          <h2 className="text-balance text-2xl font-extrabold" style={{ color: cardTitleColor }}>{heading}</h2>
+
+          <div className="space-y-4 text-sm" style={{ color: cardTextColor }}>
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
               <div>
-                <div className="font-bold text-slate-900">Địa chỉ</div>
-                <div className="text-pretty">{address}</div>
+                <div className="font-bold">Địa chỉ</div>
+                <div className="text-pretty opacity-80">{address}</div>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
               <Phone className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
               <div>
-                <div className="font-bold text-slate-900">Hotline đặt bàn</div>
-                <div>{phone}</div>
+                <div className="font-bold">Hotline đặt bàn</div>
+                <div className="opacity-80">{phone}</div>
               </div>
             </div>
 
@@ -70,8 +142,8 @@ export default function BookingSplitMap({
               <div className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
                 <div className="min-w-0">
-                  <div className="font-bold text-slate-900">Email</div>
-                  <div className="break-all">{email}</div>
+                  <div className="font-bold">Email</div>
+                  <div className="break-all opacity-80">{email}</div>
                 </div>
               </div>
             )}
@@ -79,9 +151,9 @@ export default function BookingSplitMap({
             <div className="flex items-start gap-3">
               <Clock className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
               <div>
-                <div className="font-bold text-slate-900">Khung giờ phục vụ</div>
-                <div className="text-xs leading-relaxed text-slate-600">{weekdayHours}</div>
-                <div className="text-xs leading-relaxed text-slate-600">{weekendHours}</div>
+                <div className="font-bold">Khung giờ phục vụ</div>
+                <div className="text-xs leading-relaxed opacity-75">{weekdayHours}</div>
+                <div className="text-xs leading-relaxed opacity-75">{weekendHours}</div>
               </div>
             </div>
           </div>

@@ -4,6 +4,8 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 const DEFAULT_STARTERS = [
   {
@@ -66,12 +68,13 @@ const DISH_SUB_FIELDS = [
 
 export const MenuCategoryTabsConfig = {
   type: 'MenuCategoryTabs',
-  category: '03_menu',
+  category: '04_menu',
   variantCode: '03 · Tab nhóm',
   iconName: 'LayoutList',
   label: '03 · Thực Đơn Phân Nhóm Theo Tab',
   isContainer: false,
   defaultProps: {
+    sectionId: 'menu',
     heading: 'Khám Phá Thực Đơn Theo Nhóm Món',
     tab1Label: 'Khai Vị',
     startersItems: DEFAULT_STARTERS,
@@ -80,6 +83,7 @@ export const MenuCategoryTabsConfig = {
     tab3Label: 'Tráng Miệng & Rượu Vang',
     drinksItems: DEFAULT_DRINKS,
     ctaNote: 'Đặt bàn trước qua {{business.phone}} để được tư vấn ghép rượu vang phù hợp.',
+    textColor: '#ffffff',
     accentColor: '#f59e0b',
     backgroundColor: '#0f172a',
   },
@@ -128,21 +132,92 @@ export const MenuCategoryTabsConfig = {
       fields: DISH_SUB_FIELDS,
     },
     { key: 'ctaNote', label: 'Dòng chú thích chân thực đơn', type: 'text' },
+    { key: 'textColor', label: 'Màu chữ', type: 'color' },
     { key: 'accentColor', label: 'Màu Tab đang chọn', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền tối sang trọng', type: 'color' },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
+    { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
+    { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
+    { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
+    { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
+    { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
+    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
+    { key: 'buttonBgColor', label: 'Nền nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'buttonTextColor', label: 'Chữ nút bấm chính', type: 'color', group: 'featuredButton' },
   ],
 };
 
 export default function MenuCategoryTabs(props) {
-  const {
+  let {
     heading = 'Khám Phá Thực Đơn Theo Nhóm Món',
     tab1Label = 'Khai Vị',
     tab2Label = 'Món Chính',
     tab3Label = 'Tráng Miệng & Rượu Vang',
     ctaNote = '',
-    accentColor = '#f59e0b',
-    backgroundColor = '#0f172a',
+    textColor,
+    accentColor,
+    backgroundColor,
+    sectionId,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
   } = props;
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#f59e0b', backgroundColor: '#0f172a', textColor: '#ffffff', darkCardBgColor: '#1e293b' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'menu');
+
 
   const [activeTab, setActiveTab] = useState('mains');
 
@@ -176,9 +251,11 @@ export default function MenuCategoryTabs(props) {
   const currentTab = tabMap[activeTab] || tabMap.mains;
 
   return (
-    <section className="w-full px-4 py-12 text-white sm:px-6 sm:py-16" style={{ backgroundColor }}>
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-balance text-center text-2xl font-extrabold sm:text-4xl">{heading}</h2>
+        <h2 className="text-balance text-center text-2xl font-extrabold sm:text-4xl" style={{ color: titleColor }}>
+          {heading}
+        </h2>
 
         {/* Thanh chuyển Tab */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
@@ -193,9 +270,12 @@ export default function MenuCategoryTabs(props) {
                   e.stopPropagation();
                   setActiveTab(key);
                 }}
-                style={{ backgroundColor: active ? accentColor : 'rgba(255,255,255,0.08)' }}
+                style={{
+                  backgroundColor: active ? buttonBgColor : 'rgba(255,255,255,0.08)',
+                  color: active ? buttonTextColor : textColor,
+                }}
                 className={`rounded-full px-5 py-2 text-xs font-bold transition-all cursor-pointer ${
-                  active ? 'text-slate-950 shadow-lg' : 'text-slate-300 hover:bg-white/15'
+                  active ? 'shadow-lg' : 'opacity-85 hover:bg-white/15 hover:opacity-100'
                 }`}
               >
                 {group.label}
@@ -210,8 +290,8 @@ export default function MenuCategoryTabs(props) {
             {currentTab.ctrl.items.map((item, idx) => (
               <div
                 key={idx}
-                className="relative flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm"
-              >
+                className="relative flex items-center gap-4 rounded-2xl border p-4 backdrop-blur-sm"
+               style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
                 <CanvasCardDeleteButton
                   title={`Xoá thẻ "${item.name || idx + 1}"`}
                   onClick={() => currentTab.ctrl.removeCard(idx)}
@@ -225,12 +305,18 @@ export default function MenuCategoryTabs(props) {
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="font-bold text-white">{item.name}</h4>
-                    <span className="shrink-0 font-extrabold" style={{ color: accentColor }}>
+                    <h4 className="font-bold" style={{ color: cardTitleColor }}>
+                      {item.name}
+                    </h4>
+                    <span className="shrink-0 font-extrabold" style={{ color: priceColor }}>
                       {item.price}
                     </span>
                   </div>
-                  {item.desc && <p className="mt-1 text-xs leading-relaxed text-slate-300">{item.desc}</p>}
+                  {item.desc && (
+                    <p className="mt-1 text-xs leading-relaxed opacity-80" style={{ color: cardTextColor }}>
+                      {item.desc}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
@@ -244,7 +330,11 @@ export default function MenuCategoryTabs(props) {
           onClick={() => currentTab.ctrl.addCard()}
         />
 
-        {ctaNote && <p className="mt-8 text-pretty text-center text-xs text-slate-400">{ctaNote}</p>}
+        {ctaNote && (
+          <p className="mt-8 text-pretty text-center text-xs opacity-70" style={{ color: cardTextColor }}>
+            {ctaNote}
+          </p>
+        )}
       </div>
     </section>
   );

@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useDroppable } from '@dnd-kit/core';
 import { Globe, PlusCircle } from 'lucide-react';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
 import NodeRenderer from '../../../../renderer/NodeRenderer.jsx';
+import { getEffectiveSectionId } from '../../../../shared/blockTheme.js';
 
 const VIEWPORT_META = {
   desktop: { width: '100%', maxWidth: '1280px', badge: 'Desktop · 1280px', bpLock: undefined },
@@ -33,6 +34,19 @@ export default function CanvasWorkspace({ isDraggingFromPalette = false }) {
     },
   });
 
+  // Khi bấm link #anchor trên Điều hướng trong Canvas: chọn khối đích để kiểm tra ngay
+  useEffect(() => {
+    const handler = (e) => {
+      const sectionId = e.detail?.sectionId;
+      if (!sectionId) return;
+      const nodes = useBuilderStore.getState().nodes || {};
+      const hit = Object.entries(nodes).find(([, n]) => getEffectiveSectionId(n) === sectionId);
+      if (hit) selectNode(hit[0]);
+    };
+    window.addEventListener('builder:anchor-navigate', handler);
+    return () => window.removeEventListener('builder:anchor-navigate', handler);
+  }, [selectNode]);
+
   const currentViewport = VIEWPORT_META[viewport] || VIEWPORT_META.desktop;
   const domainPreview = `${(business?.name || 'website').toLowerCase().replace(/[^a-z0-9]/g, '')}.webbuilder.local${activePageSlug === '/' ? '' : activePageSlug}`;
 
@@ -53,7 +67,7 @@ export default function CanvasWorkspace({ isDraggingFromPalette = false }) {
       </div>
 
       {/* Vùng cuộn chứa khung trang web */}
-      <div className="flex flex-1 justify-center overflow-auto p-4 sm:p-8">
+      <div id="builder-canvas-scroll" data-canvas-scroll className="flex flex-1 justify-center overflow-auto p-4 sm:p-8">
         <div
           style={{
             width: currentViewport.width,

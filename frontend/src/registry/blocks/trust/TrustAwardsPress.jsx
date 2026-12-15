@@ -5,6 +5,8 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 const AWARD_ICONS = [Trophy, Award, Medal, ShieldCheck];
 
@@ -38,17 +40,19 @@ function resolveLegacyAwards(p = {}) {
 
 export const TrustAwardsPressConfig = {
   type: 'TrustAwardsPress',
-  category: '07_trust',
+  category: '08_trust',
   variantCode: '03 · Giải thưởng',
   iconName: 'Award',
   label: '03 · Giải Thưởng Ẩm Thực & Báo Chí Vinh Danh',
   isContainer: false,
   defaultProps: {
+    sectionId: 'reviews',
     eyebrow: 'CHỨNG NHẬN & VINH DANH',
     heading: '{{business.name}} Tự Hào Được Ghi Nhận Bởi Các Tổ Chức Ẩm Thực Uy Tín',
     awards: DEFAULT_AWARDS,
     accentColor: '#f59e0b',
     backgroundColor: '#0f172a',
+    textColor: '#ffffff',
   },
   inspectorSchema: [
     { key: 'eyebrow', label: 'Nhãn nhỏ', type: 'text' },
@@ -67,16 +71,84 @@ export const TrustAwardsPressConfig = {
     },
     { key: 'accentColor', label: 'Màu biểu tượng vàng', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền', type: 'color' },
+    { key: 'textColor', label: 'Màu chữ', type: 'color' },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
+    { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
+    { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
+    { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
+    { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
+    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
   ],
 };
 
 export default function TrustAwardsPress(props) {
-  const {
+  let {
     eyebrow = 'CHỨNG NHẬN & VINH DANH',
     heading = '',
-    accentColor = '#f59e0b',
-    backgroundColor = '#0f172a',
+    accentColor,
+    backgroundColor,
+    textColor,
+    sectionId,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
   } = props;
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#f59e0b', backgroundColor: '#0f172a', textColor: '#ffffff', darkCardBgColor: '#1e293b' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'reviews');
+
 
   const { items: badges, addCard, removeCard } = useCanvasCardList({
     propKey: 'awards',
@@ -87,14 +159,14 @@ export default function TrustAwardsPress(props) {
   });
 
   return (
-    <section className="w-full px-4 py-12 text-white sm:px-6 sm:py-14" style={{ backgroundColor }}>
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-14" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-6xl text-center">
         {eyebrow && (
           <div className="text-xs font-bold uppercase tracking-[0.25em]" style={{ color: accentColor }}>
             {eyebrow}
           </div>
         )}
-        <h2 className="mx-auto mt-2 max-w-2xl text-balance text-xl font-bold sm:text-3xl">{heading}</h2>
+        <h2 className="mx-auto mt-2 max-w-2xl text-balance text-xl font-bold sm:text-3xl" style={{ color: titleColor }}>{heading}</h2>
 
         {badges.length > 0 && (
           <div className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:gap-5 md:grid-cols-4">
@@ -103,14 +175,17 @@ export default function TrustAwardsPress(props) {
               return (
                 <div
                   key={i}
-                  className="relative flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6"
-                >
+                  className="relative flex flex-col items-center gap-3 rounded-2xl border p-5 sm:p-6"
+                 style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
                   <CanvasCardDeleteButton
                     title={`Xoá "${badge.title || i + 1}"`}
                     onClick={() => removeCard(i)}
                   />
                   <Icon className="h-8 w-8" style={{ color: accentColor }} />
-                  <span className="text-balance text-xs font-bold leading-snug text-slate-100 sm:text-sm">
+                  <span
+                    className="text-balance text-xs font-bold leading-snug opacity-95 sm:text-sm"
+                    style={{ color: cardTitleColor }}
+                  >
                     {badge.title}
                   </span>
                 </div>

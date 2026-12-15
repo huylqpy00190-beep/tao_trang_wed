@@ -14,4 +14,11 @@
   body {
     @apply bg-slate-950 text-slate-100 antialiased font-sans;
   }
+
+  /* Mục tiêu anchor của các khối: không bị header sticky che khi cuộn tới */
+  section[id],
+  footer[id],
+  header[id] {
+    scroll-margin-top: 88px;
+  }
 }

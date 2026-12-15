@@ -5,6 +5,8 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 const DEFAULT_DISHES = [
   {
@@ -61,16 +63,18 @@ const NEW_DISH_TEMPLATE = {
 
 export const MenuGridCardsConfig = {
   type: 'MenuGridCards',
-  category: '03_menu',
+  category: '04_menu',
   variantCode: '01 · Lưới thẻ',
   iconName: 'Utensils',
   label: '01 · Thực Đơn Lưới Thẻ Có Ảnh',
   isContainer: false,
   defaultProps: {
+    sectionId: 'menu',
     eyebrow: 'THỰC ĐƠN ĐẶC TRƯNG',
     heading: 'Món Ngon Tuyển Chọn Bởi Bếp Trưởng {{business.name}}',
     subheading: 'Chế biến tươi mới ngay khi gọi món với nguồn nguyên liệu chuẩn quốc tế.',
     dishes: DEFAULT_DISHES,
+    textColor: '#0f172a',
     accentColor: '#d97706',
     backgroundColor: '#ffffff',
   },
@@ -97,19 +101,90 @@ export const MenuGridCardsConfig = {
         { key: 'image', label: 'Hình ảnh món ăn', type: 'image' },
       ],
     },
+    { key: 'textColor', label: 'Màu chữ', type: 'color' },
     { key: 'accentColor', label: 'Màu giá & nhãn', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền khu vực', type: 'color' },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
+    { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
+    { key: 'badgeBgColor', label: 'Nền nhãn nhỏ (Badge)', type: 'color', group: 'header' },
+    { key: 'badgeTextColor', label: 'Chữ nhãn nhỏ (Badge)', type: 'color', group: 'header' },
+    { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
+    { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
+    { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
+    { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
+    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
   ],
 };
 
 export default function MenuGridCards(props) {
-  const {
+  let {
     eyebrow = 'THỰC ĐƠN ĐẶC TRƯNG',
     heading = '',
     subheading = '',
-    accentColor = '#d97706',
-    backgroundColor = '#ffffff',
+    textColor,
+    accentColor,
+    backgroundColor,
+    sectionId,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
   } = props;
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#d97706', backgroundColor: '#ffffff', textColor: '#0f172a' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'menu');
+
 
   const { items: list, addCard, removeCard } = useCanvasCardList({
     propKey: 'dishes',
@@ -119,7 +194,7 @@ export default function MenuGridCards(props) {
   });
 
   return (
-    <section id="menu" className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
           {eyebrow && (
@@ -127,8 +202,14 @@ export default function MenuGridCards(props) {
               {eyebrow}
             </span>
           )}
-          <h2 className="mt-2 text-balance text-2xl font-extrabold text-slate-900 sm:text-4xl">{heading}</h2>
-          {subheading && <p className="mt-3 text-pretty text-sm text-slate-600 sm:text-base">{subheading}</p>}
+          <h2 className="mt-2 text-balance text-2xl font-extrabold sm:text-4xl" style={{ color: titleColor }}>
+            {heading}
+          </h2>
+          {subheading && (
+            <p className="mt-3 text-pretty text-sm opacity-80 sm:text-base" style={{ color: subtitleColor }}>
+              {subheading}
+            </p>
+          )}
         </div>
 
         {list.length > 0 && (
@@ -136,8 +217,8 @@ export default function MenuGridCards(props) {
             {list.map((dish, idx) => (
               <article
                 key={idx}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
-              >
+                className="group relative overflow-hidden rounded-2xl border/80 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
+               style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
                 <CanvasCardDeleteButton
                   title={`Xoá thẻ "${dish.name || idx + 1}"`}
                   onClick={() => removeCard(idx)}
@@ -153,8 +234,8 @@ export default function MenuGridCards(props) {
                   )}
                   {dish.badge && (
                     <span
-                      className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold text-white shadow"
-                      style={{ backgroundColor: accentColor }}
+                      className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold shadow"
+                      style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
                     >
                       <Flame className="h-3 w-3" />
                       {dish.badge}
@@ -164,12 +245,18 @@ export default function MenuGridCards(props) {
 
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-base font-bold text-slate-900">{dish.name}</h3>
-                    <span className="shrink-0 text-base font-extrabold" style={{ color: accentColor }}>
+                    <h3 className="text-base font-bold" style={{ color: cardTitleColor }}>
+                      {dish.name}
+                    </h3>
+                    <span className="shrink-0 text-base font-extrabold" style={{ color: priceColor }}>
                       {dish.price}
                     </span>
                   </div>
-                  {dish.desc && <p className="mt-2 text-xs leading-relaxed text-slate-600">{dish.desc}</p>}
+                  {dish.desc && (
+                    <p className="mt-2 text-xs leading-relaxed opacity-75" style={{ color: cardTextColor }}>
+                      {dish.desc}
+                    </p>
+                  )}
                 </div>
               </article>
             ))}

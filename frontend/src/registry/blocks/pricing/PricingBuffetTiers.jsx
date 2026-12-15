@@ -5,6 +5,8 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 const DEFAULT_PLANS = [
   {
@@ -55,17 +57,19 @@ function resolveLegacyPlans(p = {}) {
 
 export const PricingBuffetTiersConfig = {
   type: 'PricingBuffetTiers',
-  category: '05_pricing',
+  category: '06_pricing',
   variantCode: '02 · Vé Buffet',
   iconName: 'Ticket',
   label: '02 · Bảng Giá Vé Buffet Ngang So Sánh',
   isContainer: false,
   defaultProps: {
+    sectionId: 'pricing',
     heading: 'Bảng Giá Buffet Nướng & Hải Sản Tươi Sống',
     note: 'Miễn phí cho trẻ em dưới 1m · Giảm 10% cho đoàn từ 10 khách đặt trước qua {{business.phone}}.',
     plans: DEFAULT_PLANS,
     accentColor: '#ea580c',
     backgroundColor: '#ffffff',
+    textColor: '#0f172a',
   },
   inspectorSchema: [
     { key: 'heading', label: 'Tiêu đề Buffet', type: 'text' },
@@ -91,16 +95,93 @@ export const PricingBuffetTiersConfig = {
     },
     { key: 'accentColor', label: 'Màu điểm nhấn', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền', type: 'color' },
+    { key: 'textColor', label: 'Màu chữ', type: 'color' },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
+    { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
+    { key: 'badgeBgColor', label: 'Nền nhãn nhỏ (Badge)', type: 'color', group: 'header' },
+    { key: 'badgeTextColor', label: 'Chữ nhãn nhỏ (Badge)', type: 'color', group: 'header' },
+    { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
+    { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
+    { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
+    { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
+    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
+    { key: 'featuredCardBgColor', label: 'Nền thẻ nổi bật', type: 'color', group: 'featuredButton' },
+    { key: 'featuredCardTitleColor', label: 'Tiêu đề thẻ nổi bật', type: 'color', group: 'featuredButton' },
+    { key: 'featuredCardTextColor', label: 'Nội dung thẻ nổi bật', type: 'color', group: 'featuredButton' },
+    { key: 'featuredPriceColor', label: 'Màu giá thẻ nổi bật', type: 'color', group: 'featuredButton' },
+    { key: 'buttonBgColor', label: 'Nền nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'buttonTextColor', label: 'Chữ nút bấm chính', type: 'color', group: 'featuredButton' },
   ],
 };
 
 export default function PricingBuffetTiers(props) {
-  const {
+  let {
     heading = '',
     note = '',
-    accentColor = '#ea580c',
-    backgroundColor = '#ffffff',
+    accentColor,
+    backgroundColor,
+    textColor,
+    sectionId,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
   } = props;
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#ea580c', backgroundColor: '#ffffff', textColor: '#0f172a' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'pricing');
+
 
   const { items: plans, addCard, removeCard } = useCanvasCardList({
     propKey: 'plans',
@@ -111,11 +192,11 @@ export default function PricingBuffetTiers(props) {
   });
 
   return (
-    <section className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 text-center sm:mb-10">
-          <h2 className="text-balance text-2xl font-extrabold text-slate-900 sm:text-4xl">{heading}</h2>
-          {note && <p className="mt-2 text-pretty text-xs text-slate-500 sm:text-sm">{note}</p>}
+          <h2 className="text-balance text-2xl font-extrabold sm:text-4xl" style={{ color: titleColor }}>{heading}</h2>
+          {note && <p className="mt-2 text-pretty text-xs opacity-70 sm:text-sm" style={{ color: subtitleColor }}>{note}</p>}
         </div>
 
         {plans.length > 0 && (
@@ -123,11 +204,7 @@ export default function PricingBuffetTiers(props) {
             {plans.map((plan, idx) => (
               <div
                 key={idx}
-                className={`relative flex flex-col items-start justify-between gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6 ${
-                  plan.vip
-                    ? 'border-orange-300 bg-orange-50/60 shadow-md'
-                    : 'border-slate-200 bg-slate-50/50'
-                }`}
+                className="relative flex flex-col items-start justify-between gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6 shadow-sm" style={{ backgroundColor: plan.vip ? featuredCardBgColor : cardBgColor, borderColor: plan.vip ? featuredPriceColor : cardBorderColor }}
               >
                 <CanvasCardDeleteButton
                   title={`Xoá "${plan.title || idx + 1}"`}
@@ -137,15 +214,15 @@ export default function PricingBuffetTiers(props) {
                 <div className="max-w-2xl space-y-1.5">
                   {plan.vip && (
                     <span
-                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase text-white"
-                      style={{ backgroundColor: accentColor }}
+                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase"
+                      style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
                     >
                       <Sparkles className="h-3 w-3" /> Best Value
                     </span>
                   )}
-                  <h3 className="text-base font-bold text-slate-900 sm:text-lg">{plan.title}</h3>
+                  <h3 className="text-base font-bold sm:text-lg" style={{ color: plan.vip ? featuredCardTitleColor : cardTitleColor }}>{plan.title}</h3>
                   {plan.desc && (
-                    <p className="text-pretty text-xs leading-relaxed text-slate-600 sm:text-sm">
+                    <p className="text-pretty text-xs leading-relaxed opacity-75 sm:text-sm" style={{ color: plan.vip ? featuredCardTextColor : cardTextColor }}>
                       {plan.desc}
                     </p>
                   )}
@@ -155,16 +232,16 @@ export default function PricingBuffetTiers(props) {
                   <div className="text-left sm:text-right">
                     <div
                       className="whitespace-nowrap text-xl font-black sm:text-2xl"
-                      style={{ color: accentColor }}
+                      style={{ color: plan.vip ? featuredPriceColor : priceColor }}
                     >
                       {plan.price}
                     </div>
-                    <div className="text-[11px] text-slate-500">{plan.unit || '/ người lớn'}</div>
+                    <div className="text-[11px] opacity-65" style={{ color: plan.vip ? featuredCardTextColor : cardTextColor }}>{plan.unit || '/ người lớn'}</div>
                   </div>
                   <a
                     href="#booking"
-                    style={{ backgroundColor: accentColor }}
-                    className="shrink-0 whitespace-nowrap rounded-xl px-5 py-2.5 text-xs font-bold text-white shadow hover:opacity-90 no-underline"
+                    style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
+                    className="shrink-0 whitespace-nowrap rounded-xl px-5 py-2.5 text-xs font-bold shadow hover:opacity-90 no-underline"
                   >
                     Giữ chỗ
                   </a>

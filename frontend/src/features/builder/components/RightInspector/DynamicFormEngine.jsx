@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Plus,
   Trash2,
@@ -15,14 +15,72 @@ import { useBuilderStore } from '../../store/useBuilderStore.js';
 import { resolveBindingString, buildDataBindingContext } from '../../../../renderer/DataBinder.js';
 import { resolveCardArray } from '../../../../renderer/BlockEditContext.jsx';
 import MediaPickerModal from '../../../dashboard/MediaLibrary/MediaPickerModal.jsx';
-
-const PRESET_SWATCHES = ['#ffffff', '#f8fafc', '#0f172a', '#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444'];
+import {
+  GLOBAL_COLOR_KEYS,
+  QUICK_COLORS,
+  GRANULAR_COLOR_KEYS,
+  normalizeHex,
+  parseHexColor,
+  resolveBlockColors,
+  slugifyAnchor,
+} from '../../../../shared/blockTheme.js';
 
 const DATA_TOKENS = [
   { label: 'Tên DN', token: '{{business.name}}' },
   { label: 'SĐT', token: '{{business.phone}}' },
   { label: 'Địa chỉ', token: '{{business.address}}' },
 ];
+
+function QuickColorSwatches({ current, onPick }) {
+  const active = current ? normalizeHex(current) : '';
+  return (
+    <div className="mt-1.5 flex flex-wrap items-center gap-1">
+      <span className="mr-0.5 text-[9px] font-semibold uppercase tracking-wider text-slate-500">Màu sẵn:</span>
+      {QUICK_COLORS.map((c) => (
+        <button
+          key={c.hex}
+          type="button"
+          title={`${c.name} ${c.hex}`}
+          onClick={() => onPick?.(c.hex)}
+          style={{ backgroundColor: c.hex }}
+          className={`h-[18px] w-[18px] rounded-full border transition-transform hover:scale-125 cursor-pointer ${
+            active === c.hex ? 'border-sky-400 ring-2 ring-sky-400/60' : 'border-slate-600'
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
+
+const GLOBAL_COLOR_ALIASES = [
+  ...GLOBAL_COLOR_KEYS,
+  'ctaColor',
+  'goldAccent',
+  'topBarBg',
+  'topBarTextColor',
+  'wrapperBg',
+  'pillBg',
+];
+
+function ColorAccordion({ title, subtitle, defaultOpen = false, children }) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/40">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left cursor-pointer"
+      >
+        <span className="min-w-0">
+          <span className="block truncate text-[11px] font-bold uppercase tracking-wider text-slate-200">{title}</span>
+          {subtitle && <span className="block truncate text-[10px] text-slate-500">{subtitle}</span>}
+        </span>
+        <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && <div className="space-y-2 border-t border-slate-800/80 px-3 py-3">{children}</div>}
+    </div>
+  );
+}
 
 /**
  * DynamicFormEngine:
@@ -60,6 +118,78 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
     setExpandedCards((prev) => ({ ...prev, [mapKey]: !prev[mapKey] }));
   };
 
+  const theme = useMemo(() => resolveBlockColors(values || {}, defaultProps || {}), [values, defaultProps]);
+
+  const groupedColors = { global: [], header: [], card: [], featuredButton: [] };
+  const restSchema = [];
+  for (const field of schema) {
+    if (field.type === 'color') {
+      const group = field.group || (GLOBAL_COLOR_ALIASES.includes(field.key) ? 'global' : null);
+      if (group && groupedColors[group]) {
+        groupedColors[group].push(field);
+        continue;
+      }
+    }
+    restSchema.push(field);
+  }
+
+  const resetAllColors = () => {
+    if (!onChange) return;
+    const cleared = {};
+    for (const key of [...GLOBAL_COLOR_ALIASES, ...GRANULAR_COLOR_KEYS]) cleared[key] = '';
+    onChange(cleared);
+  };
+
+  const renderColorControl = (field, granular = false) => {
+    const rawValue = values?.[field.key];
+    const autoValue = theme?.[field.key] || '';
+    const displayValue = granular
+      ? rawValue || autoValue
+      : rawValue || defaultProps?.[field.key] || '';
+    const inputValue = parseHexColor(displayValue) ? normalizeHex(displayValue) : '#000000';
+    const isAuto = granular && !rawValue;
+    return (
+      <div key={field.key}>
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="truncate text-[11px] font-medium text-slate-300">{field.label}</div>
+          {isAuto && (
+            <div className="truncate text-[10px] text-slate-500">
+              Tự động{autoValue ? `: ${autoValue}` : ''}
+            </div>
+          )}
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <input
+            type="color"
+            value={inputValue}
+            onChange={(e) => onChange?.({ [field.key]: e.target.value })}
+            className="h-7 w-9 cursor-pointer rounded-md border border-slate-700 bg-slate-900 p-0.5"
+          />
+          <input
+            type="text"
+            value={displayValue}
+            spellCheck={false}
+            onChange={(e) => onChange?.({ [field.key]: e.target.value })}
+            className="w-[74px] rounded-md border border-slate-700 bg-slate-950 px-1.5 py-1 font-mono text-[10px] text-slate-200 focus:border-sky-500 focus:outline-none"
+          />
+          {granular && rawValue && (
+            <button
+              type="button"
+              title="Xóa ghi đè, quay về tự động"
+              onClick={() => onChange?.({ [field.key]: '' })}
+              className="flex h-6 w-6 items-center justify-center rounded-md border border-slate-700 bg-slate-900 text-xs text-slate-400 hover:border-slate-500 hover:text-white cursor-pointer"
+            >
+              ×
+            </button>
+          )}
+        </div>
+      </div>
+      <QuickColorSwatches current={displayValue} onPick={(hex) => onChange?.({ [field.key]: hex })} />
+      </div>
+    );
+  };
+
   if (!schema.length) {
     return (
       <div className="rounded-xl border border-dashed border-slate-800 p-5 text-center text-xs text-slate-500">
@@ -70,7 +200,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
 
   return (
     <div className="flex flex-col gap-4">
-      {schema.map((field) => {
+      {restSchema.map((field) => {
         const propKey = field.key || field.name;
         const currentVal = values[propKey] !== undefined ? values[propKey] : defaultProps[propKey];
 
@@ -148,6 +278,37 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
           );
         }
 
+        // 2b. Anchor ID (chuẩn hóa slug: bỏ dấu, khoảng trắng -> '-')
+        if (field.type === 'anchor') {
+          const slug = slugifyAnchor(values[propKey] || '');
+          const defaultSlug = slugifyAnchor(defaultProps?.[propKey] || '');
+          return (
+            <div key={propKey}>
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                {field.label}
+              </label>
+              <div className="flex items-center overflow-hidden rounded-lg border border-slate-700 bg-slate-900 focus-within:border-sky-500">
+                <span className="shrink-0 border-r border-slate-700 bg-slate-800/70 px-2.5 py-2 font-mono text-xs text-slate-400">#</span>
+                <input
+                  type="text"
+                  value={values[propKey] ?? ''}
+                  spellCheck={false}
+                  placeholder={defaultSlug || 'gallery'}
+                  onChange={(e) => onChange?.({ [propKey]: slugifyAnchor(e.target.value) })}
+                  className="w-full bg-transparent px-2.5 py-2 font-mono text-xs text-slate-100 placeholder-slate-600 focus:outline-none"
+                />
+              </div>
+              <p className="mt-1 font-mono text-[10px] text-slate-500">
+                {slug
+                  ? `Khối này đang gắn với #${slug}`
+                  : defaultSlug
+                    ? `Mặc định: #${defaultSlug}`
+                    : 'Để trống để dùng mặc định theo nhóm khối'}
+              </p>
+            </div>
+          );
+        }
+
         // 3. Color Picker + Hex Input + Preset Swatches
         if (field.type === 'color') {
           const colorVal = String(currentVal || '#000000');
@@ -174,20 +335,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                {PRESET_SWATCHES.map((swatch) => (
-                  <button
-                    key={swatch}
-                    type="button"
-                    title={swatch}
-                    onClick={() => onChange({ [propKey]: swatch })}
-                    style={{ backgroundColor: swatch }}
-                    className={`h-4 w-4 rounded-full border transition-transform hover:scale-110 cursor-pointer ${
-                      colorVal.toLowerCase() === swatch ? 'border-sky-400 ring-2 ring-sky-400/50' : 'border-slate-600'
-                    }`}
-                  />
-                ))}
-              </div>
+              <QuickColorSwatches current={colorVal} onPick={(hex) => onChange({ [propKey]: hex })} />
             </div>
           );
         }
@@ -815,6 +963,39 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
           </div>
         );
       })}
+
+      {groupedColors.global.length > 0 && (
+        <ColorAccordion title="Màu tổng thể" subtitle="Chủ đạo · Nền khối · Chữ tổng" defaultOpen>
+          {groupedColors.global.map((field) => renderColorControl(field, false))}
+          <div className="mt-1 border-t border-slate-800/80 pt-2.5">
+            <button
+              type="button"
+              onClick={resetAllColors}
+              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 transition-colors hover:border-slate-500 hover:text-white cursor-pointer"
+            >
+              Đặt lại màu mặc định
+            </button>
+          </div>
+        </ColorAccordion>
+      )}
+
+      {groupedColors.header.length > 0 && (
+        <ColorAccordion title="Màu Tiêu đề & Mô tả khối" subtitle="Ghi đè từng phần, để trống để tự động">
+          {groupedColors.header.map((field) => renderColorControl(field, true))}
+        </ColorAccordion>
+      )}
+
+      {groupedColors.card.length > 0 && (
+        <ColorAccordion title="Màu Thẻ & Nội dung con" subtitle="Tự động theo nền thẻ, không phụ thuộc nền tối khối">
+          {groupedColors.card.map((field) => renderColorControl(field, true))}
+        </ColorAccordion>
+      )}
+
+      {groupedColors.featuredButton.length > 0 && (
+        <ColorAccordion title="Màu Thẻ nổi bật & Nút bấm" subtitle="Thẻ được nhấn mạnh và các nút CTA">
+          {groupedColors.featuredButton.map((field) => renderColorControl(field, true))}
+        </ColorAccordion>
+      )}
 
       {/* Modal chọn hoặc tải ảnh trực tiếp cho RightInspector */}
       <MediaPickerModal

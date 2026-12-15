@@ -1,0 +1,249 @@
+import React from 'react';
+import { ArrowRight, Phone } from 'lucide-react';
+import { useCanvasCardList, CanvasCardDeleteButton, CanvasAddCardBar } from '../../../renderer/BlockEditContext.jsx';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
+const DEFAULT_STATS = [
+  { value: '15+', label: 'Năm hoạt động' },
+  { value: '120+', label: 'Món trong thực đơn' },
+  { value: '50k+', label: 'Thực khách hài lòng' },
+];
+
+const NEW_STAT_TEMPLATE = { value: '0', label: 'Chỉ số mới' };
+
+export const AboutFullBleedStoryConfig = {
+  type: 'AboutFullBleedStory',
+  label: '03 · Giới thiệu Full-bleed Tuyên ngôn',
+  category: '03_about',
+  defaultProps: {
+    sectionId: 'about',
+    eyebrow: 'Tuyên ngôn ẩm thực',
+    heading: 'Ăn ngon – Sống trọn khoảnh khắc',
+    quote:
+      'Chúng tôi tin rằng một bữa ăn ngon không chỉ làm đầy chiếc bụng, mà còn làm ấm lòng người. Từ nguyên liệu sạch, bàn tay người bếp đến nụ cười khi phục vụ — tất cả đều là tình yêu gửi trọn trong từng món ăn.',
+    founderName: 'Chị Hương Trần',
+    founderRole: 'Chủ nhà hàng & Người viết thực đơn',
+    backgroundImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80',
+    primaryCtaLabel: 'Xem thực đơn',
+    primaryCtaHref: '#menu',
+    secondaryCtaLabel: 'Đặt bàn ngay',
+    secondaryCtaHref: '#booking',
+    stats: DEFAULT_STATS,
+    accentColor: '#f59e0b',
+    backgroundColor: '#0f172a',
+    textColor: '#f8fafc',
+  },
+  inspectorSchema: [
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'eyebrow', label: 'Nhãn nhỏ', type: 'text' },
+    { key: 'heading', label: 'Tiêu đề', type: 'text' },
+    { key: 'quote', label: 'Đoạn tuyên ngôn / câu chuyện', type: 'textarea' },
+    { key: 'founderName', label: 'Tên người sáng lập', type: 'text' },
+    { key: 'founderRole', label: 'Chức danh', type: 'text' },
+    { key: 'backgroundImage', label: 'Ảnh nền toàn khối', type: 'image' },
+    {
+      key: 'stats',
+      label: 'Danh sách chỉ số nổi bật',
+      type: 'cardList',
+      fields: [
+        { key: 'value', label: 'Con số', type: 'text' },
+        { key: 'label', label: 'Nhãn chỉ số', type: 'text' },
+      ],
+    },
+    { key: 'primaryCtaLabel', label: 'Nhãn nút chính', type: 'text' },
+    { key: 'primaryCtaHref', label: 'Liên kết nút chính', type: 'text' },
+    { key: 'secondaryCtaLabel', label: 'Nhãn nút phụ', type: 'text' },
+    { key: 'secondaryCtaHref', label: 'Liên kết nút phụ', type: 'text' },
+    { key: 'accentColor', label: 'Màu chủ đạo', type: 'color' },
+    { key: 'backgroundColor', label: 'Màu nền khu vực', type: 'color' },
+    { key: 'textColor', label: 'Màu chữ', type: 'color' },
+    { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
+    { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
+    { key: 'badgeBgColor', label: 'Nền nhãn nhỏ (Badge)', type: 'color', group: 'header' },
+    { key: 'badgeTextColor', label: 'Chữ nhãn nhỏ (Badge)', type: 'color', group: 'header' },
+    { key: 'buttonBgColor', label: 'Nền nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'buttonTextColor', label: 'Chữ nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'secondaryButtonBgColor', label: 'Nền nút phụ', type: 'color', group: 'featuredButton' },
+    { key: 'secondaryButtonTextColor', label: 'Chữ nút phụ', type: 'color', group: 'featuredButton' },
+  ],
+};
+
+export default function AboutFullBleedStory(props) {
+  let {
+    sectionId,
+    eyebrow = '',
+    heading = '',
+    quote = '',
+    founderName = '',
+    founderRole = '',
+    backgroundImage = '',
+    primaryCtaLabel = '',
+    primaryCtaHref = '#menu',
+    secondaryCtaLabel = '',
+    secondaryCtaHref = '#booking',
+    accentColor,
+    backgroundColor,
+    textColor,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
+  } = props;
+
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+    },
+    { accentColor: '#f59e0b', backgroundColor: '#0f172a', textColor: '#f8fafc' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.backgroundColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  const __sectionId = resolveSectionId(sectionId, 'about');
+
+  const { items: stats, addCard, removeCard } = useCanvasCardList({
+    propKey: 'stats',
+    resolvedProps: props,
+    defaultItems: DEFAULT_STATS,
+    newItemTemplate: NEW_STAT_TEMPLATE,
+  });
+
+  return (
+    <section
+      id={__sectionId}
+      className="relative w-full overflow-hidden bg-slate-950 bg-cover bg-center px-4 py-16 sm:px-6 sm:py-24"
+      style={{
+        scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,
+        backgroundColor,
+        backgroundImage: backgroundImage ? `url("${backgroundImage}")` : undefined,
+        color: textColor,
+      }}
+    >
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/70 to-slate-950/90" />
+
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
+        {eyebrow && (
+          <span
+            className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+            style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
+          >
+            {eyebrow}
+          </span>
+        )}
+        <h2 className="mt-5 text-balance text-3xl font-extrabold leading-tight sm:text-5xl" style={{ color: titleColor }}>
+          {heading}
+        </h2>
+        {quote && (
+          <p className="mt-5 max-w-3xl text-pretty text-base leading-relaxed opacity-90 sm:text-lg" style={{ color: subtitleColor }}>
+            {quote}
+          </p>
+        )}
+        {founderName && (
+          <div className="mt-6">
+            <div className="text-base font-bold" style={{ color: titleColor }}>
+              {founderName}
+            </div>
+            {founderRole && (
+              <div className="mt-0.5 text-sm opacity-80" style={{ color: subtitleColor }}>
+                {founderRole}
+              </div>
+            )}
+          </div>
+        )}
+
+        {(primaryCtaLabel || secondaryCtaLabel) && (
+          <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
+            {primaryCtaLabel && (
+              <a
+                href={primaryCtaHref}
+                style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
+                className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold shadow-lg transition-transform hover:scale-[1.02] no-underline"
+              >
+                {primaryCtaLabel}
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            )}
+            {secondaryCtaLabel && (
+              <a
+                href={secondaryCtaHref}
+                style={{
+                  backgroundColor: secondaryButtonBgColor,
+                  color: secondaryButtonTextColor,
+                  borderColor: secondaryButtonTextColor,
+                }}
+                className="inline-flex items-center gap-2 rounded-xl border px-7 py-3.5 text-sm font-bold backdrop-blur-sm transition-transform hover:scale-[1.02] no-underline"
+              >
+                <Phone className="h-4 w-4" />
+                {secondaryCtaLabel}
+              </a>
+            )}
+          </div>
+        )}
+
+        {stats.length > 0 && (
+          <div className="mt-14 grid w-full max-w-2xl grid-cols-3 gap-6 border-t border-white/15 pt-8">
+            {stats.map((stat, idx) => (
+              <div key={idx} className="relative text-center">
+                <CanvasCardDeleteButton
+                  title={`Xoá chỉ số "${stat.label || idx + 1}"`}
+                  onClick={() => removeCard(idx)}
+                />
+                <div className="text-3xl font-black sm:text-4xl" style={{ color: accentColor }}>
+                  {stat.value}
+                </div>
+                <div className="mt-1 text-xs font-medium uppercase tracking-wider opacity-85" style={{ color: subtitleColor }}>
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <CanvasAddCardBar
+          dark
+          label="Thêm chỉ số nổi bật"
+          isEmpty={stats.length === 0}
+          onClick={() => addCard()}
+        />
+      </div>
+    </section>
+  );
+}

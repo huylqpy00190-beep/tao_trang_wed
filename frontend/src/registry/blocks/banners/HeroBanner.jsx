@@ -1,4 +1,6 @@
 import React from 'react';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 const ALIGNMENT_CLASSES = {
   left: 'items-start text-left',
@@ -7,19 +9,77 @@ const ALIGNMENT_CLASSES = {
 };
 
 export default function HeroBanner({
-  title = 'Tiêu đề Hero Banner',
-  subtitle = '',
-  backgroundImage = '',
-  overlayOpacity = 55,
-  ctaText,
-  buttonLabel,
-  ctaUrl = '#',
-  ctaColor = '#2563eb',
-  textColor = '#ffffff',
-  align = 'center',
-  paddingY = 112,
-  paddingX = 32,
-}) {
+    title = 'Tiêu đề Hero Banner',
+    subtitle = '',
+    backgroundImage = '',
+    overlayOpacity = 55,
+    ctaText,
+    buttonLabel,
+    ctaUrl = '#',
+    ctaColor,
+    textColor,
+    align = 'center',
+    paddingY = 112,
+    paddingX = 32,
+    sectionId,
+    primaryColor,
+    accentColor,
+    backgroundColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
+  }) {
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#2563eb', textColor: '#ffffff', backgroundColor: '#0f172a' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'hero');
+
   const displayCta = ctaText ?? buttonLabel ?? '';
   const alignClass = ALIGNMENT_CLASSES[align] || ALIGNMENT_CLASSES.center;
   const clampedOverlay = Math.min(95, Math.max(0, Number(overlayOpacity) || 0)) / 100;
@@ -27,9 +87,9 @@ export default function HeroBanner({
   const responsivePx = `clamp(16px, 4vw, ${Number(paddingX) || 32}px)`;
 
   return (
-    <section
+    <section id={__sectionId}
       className="relative w-full overflow-hidden bg-slate-900 bg-cover bg-center bg-no-repeat"
-      style={{
+      style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP, 
         backgroundImage: backgroundImage ? `url("${backgroundImage}")` : undefined,
         paddingTop: responsivePy,
         paddingBottom: responsivePy,
@@ -46,7 +106,7 @@ export default function HeroBanner({
       <div className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-5 ${alignClass}`}>
         <h1
           className="w-full max-w-4xl break-words text-balance text-[1.75rem] font-extrabold leading-[1.22] tracking-tight sm:text-5xl sm:leading-tight"
-          style={{ color: textColor }}
+          style={{ color: titleColor }}
         >
           {title}
         </h1>
@@ -54,7 +114,7 @@ export default function HeroBanner({
         {subtitle && (
           <p
             className="w-full max-w-2xl break-words text-pretty text-sm leading-relaxed opacity-90 sm:text-lg"
-            style={{ color: textColor }}
+            style={{ color: subtitleColor }}
           >
             {subtitle}
           </p>
@@ -64,8 +124,8 @@ export default function HeroBanner({
           <div className="w-full pt-1 sm:w-auto sm:pt-2">
             <a
               href={ctaUrl}
-              className="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-xl px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.03] no-underline sm:w-auto sm:text-base"
-              style={{ backgroundColor: ctaColor }}
+              className="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-xl px-7 py-3.5 text-sm font-semibold shadow-lg transition-transform hover:scale-[1.03] no-underline sm:w-auto sm:text-base"
+              style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
             >
               {displayCta}
             </a>

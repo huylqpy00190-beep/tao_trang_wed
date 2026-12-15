@@ -4,6 +4,8 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 const FALLBACK_IMAGES = [
   {
@@ -34,14 +36,74 @@ const NEW_MOSAIC_IMAGE = {
 };
 
 export default function Mosaic5(props) {
-  const {
+  let {
     heading = 'Bộ sưu tập nổi bật',
     subheading = '',
     gap = 16,
     borderRadius = 16,
     rowHeight = 210,
-    backgroundColor = '#ffffff',
+    backgroundColor,
+    sectionId,
+    primaryColor,
+    accentColor,
+    bgColor,
+    textColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
   } = props;
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { backgroundColor: '#ffffff' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'gallery');
+
 
   const { items: rawList, addCard, removeCard } = useCanvasCardList({
     propKey: 'images',
@@ -58,12 +120,8 @@ export default function Mosaic5(props) {
   const numericRadius = Number(borderRadius) ?? 16;
   const numericRowHeight = Number(rowHeight) || 210;
 
-  const bgLower = String(backgroundColor || '#ffffff').trim().toLowerCase();
-  const isDarkBg =
-    bgLower.startsWith('#0') ||
-    bgLower.startsWith('#1') ||
-    bgLower.startsWith('#2') ||
-    bgLower.includes('slate-9');
+  const isDarkBg = __theme.isDarkBg;
+  const effectiveTextColor = __theme.titleColor;
 
   const count = normalizedImages.length;
   const gridColsClass =
@@ -78,21 +136,20 @@ export default function Mosaic5(props) {
             : 'grid-cols-1 md:grid-cols-4';
 
   return (
-    <section className="w-full px-4 py-12 sm:px-6 sm:py-14" style={{ backgroundColor }}>
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-14" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-7xl">
         {(heading || subheading) && (
           <div className="mb-8 max-w-2xl">
             {heading && (
               <h2
-                className={`text-balance text-2xl font-bold tracking-tight sm:text-3xl ${
-                  isDarkBg ? 'text-white' : 'text-slate-900'
-                }`}
+                className="text-balance text-2xl font-bold tracking-tight sm:text-3xl"
+                style={{ color: titleColor }}
               >
                 {heading}
               </h2>
             )}
             {subheading && (
-              <p className={`mt-2 text-pretty text-sm sm:text-base ${isDarkBg ? 'text-slate-300' : 'text-slate-600'}`}>
+              <p className="mt-2 text-pretty text-sm opacity-75 sm:text-base" style={{ color: subtitleColor }}>
                 {subheading}
               </p>
             )}

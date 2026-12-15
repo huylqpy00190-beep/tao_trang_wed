@@ -560,7 +560,7 @@ export default function MyWebsites() {
                               className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-red-400 hover:bg-red-950/50 cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
-                              <span>Xóa Website</span>
+                              <span>{isPublished ? 'Xóa Website' : 'Xóa bản nháp'}</span>
                             </button>
                           </div>
                         )}
@@ -622,6 +622,19 @@ export default function MyWebsites() {
                       <ExternalLink className="h-3.5 w-3.5 text-emerald-400" />
                       <span>Xem trang</span>
                     </Link>
+
+                    <button
+                      type="button"
+                      title={isPublished ? 'Xóa website đã xuất bản' : 'Xóa bản nháp này'}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setDeletingSite(site);
+                      }}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-semibold text-red-400 transition-colors hover:bg-red-500/20 hover:text-red-300 cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span>{isPublished ? 'Xóa Website' : 'Xóa bản nháp'}</span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -944,11 +957,14 @@ export default function MyWebsites() {
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/15">
                 <Trash2 className="h-5 w-5" />
               </div>
-              <h3 className="m-0 text-base font-bold text-white">Xóa vĩnh viễn Website?</h3>
+              <h3 className="m-0 text-base font-bold text-white">
+                {deletingSite.status === 'published' ? 'Xóa vĩnh viễn Website?' : 'Xóa bản nháp?'}
+              </h3>
             </div>
 
             <p className="mt-3 text-xs leading-relaxed text-slate-300">
-              Bạn có chắc chắn muốn xóa website <strong className="text-white">&ldquo;{deletingSite.name}&rdquo;</strong> (
+              {deletingSite.status === 'published' ? 'Bạn có chắc chắn muốn xóa website ' : 'Bạn có chắc chắn muốn xóa bản nháp '}
+              <strong className="text-white">&ldquo;{deletingSite.name}&rdquo;</strong> (
               <code className="text-sky-400">/site/{deletingSite.subdomain}</code>)? Toàn bộ{' '}
               <strong>{deletingSite.page_count ?? 1} trang</strong> thiết kế bên trong sẽ bị xóa hoàn toàn khỏi MySQL và không thể khôi phục.
             </p>

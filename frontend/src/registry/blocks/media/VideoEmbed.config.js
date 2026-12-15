@@ -4,11 +4,13 @@ export const VideoEmbedConfig = {
   label: 'Khối Video Nhúng (YouTube / MP4)',
   isContainer: false,
   defaultProps: {
+    sectionId: 'gallery',
     heading: 'Khám phá không gian {{business.name}}',
     videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     borderRadius: 16,
     aspectRatio: '16/9',
     backgroundColor: '#ffffff',
+    textColor: '#0f172a',
   },
   inspectorSchema: [
     {
@@ -47,5 +49,12 @@ export const VideoEmbedConfig = {
       label: 'Màu nền khu vực',
       type: 'color',
     },
+    {
+      key: 'textColor',
+      label: 'Màu chữ',
+      type: 'color',
+    },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
   ],
 };

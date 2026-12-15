@@ -5,6 +5,8 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+
 
 const DEFAULT_FAQS = [
   {
@@ -44,16 +46,18 @@ function resolveLegacyFaqs(p = {}) {
 
 export const TrustFaqAccordionConfig = {
   type: 'TrustFaqAccordion',
-  category: '07_trust',
+  category: '08_trust',
   variantCode: '02 · Hỏi đáp FAQ',
   iconName: 'HelpCircle',
   label: '02 · Câu Hỏi Thường Gặp Khi Đặt Bàn (FAQ)',
   isContainer: false,
   defaultProps: {
+    sectionId: 'reviews',
     heading: 'Câu Hỏi Thường Gặp Tại {{business.name}}',
     faqs: DEFAULT_FAQS,
     accentColor: '#d97706',
     backgroundColor: '#f8fafc',
+    textColor: '#0f172a',
   },
   inspectorSchema: [
     { key: 'heading', label: 'Tiêu đề khu vực FAQ', type: 'text' },
@@ -74,15 +78,83 @@ export const TrustFaqAccordionConfig = {
     },
     { key: 'accentColor', label: 'Màu nhấn', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền', type: 'color' },
+    { key: 'textColor', label: 'Màu chữ', type: 'color' },
+  
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
+    { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
+    { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
+    { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
+    { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
+    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
   ],
 };
 
 export default function TrustFaqAccordion(props) {
-  const {
+  let {
     heading = '',
-    accentColor = '#d97706',
-    backgroundColor = '#f8fafc',
+    accentColor,
+    backgroundColor,
+    textColor,
+    sectionId,
+    primaryColor,
+    bgColor,
+    titleColor,
+    subtitleColor,
+    badgeBgColor,
+    badgeTextColor,
+    cardBgColor,
+    cardBorderColor,
+    cardTitleColor,
+    cardTextColor,
+    priceColor,
+    featuredCardBgColor,
+    featuredCardTitleColor,
+    featuredCardTextColor,
+    featuredPriceColor,
+    buttonBgColor,
+    buttonTextColor,
+    secondaryButtonBgColor,
+    secondaryButtonTextColor,
   } = props;
+  const __theme = resolveBlockColors(
+    {
+      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
+      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
+      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
+      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
+    },
+    { accentColor: '#d97706', backgroundColor: '#f8fafc', textColor: '#0f172a' }
+  );
+  accentColor = __theme.accentColor;
+  primaryColor = __theme.primaryColor;
+  backgroundColor = __theme.backgroundColor;
+  bgColor = __theme.bgColor;
+  textColor = __theme.textColor;
+  titleColor = __theme.titleColor;
+  subtitleColor = __theme.subtitleColor;
+  badgeBgColor = __theme.badgeBgColor;
+  badgeTextColor = __theme.badgeTextColor;
+  cardBgColor = __theme.cardBgColor;
+  cardBorderColor = __theme.cardBorderColor;
+  cardTitleColor = __theme.cardTitleColor;
+  cardTextColor = __theme.cardTextColor;
+  priceColor = __theme.priceColor;
+  featuredCardBgColor = __theme.featuredCardBgColor;
+  featuredCardTitleColor = __theme.featuredCardTitleColor;
+  featuredCardTextColor = __theme.featuredCardTextColor;
+  featuredPriceColor = __theme.featuredPriceColor;
+  buttonBgColor = __theme.buttonBgColor;
+  buttonTextColor = __theme.buttonTextColor;
+  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
+  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
+  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
+  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
+  const __sectionId = resolveSectionId(sectionId, 'reviews');
+
 
   const [openIdx, setOpenIdx] = useState(0);
 
@@ -95,9 +167,12 @@ export default function TrustFaqAccordion(props) {
   });
 
   return (
-    <section className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ backgroundColor }}>
+    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-3xl">
-        <h2 className="mb-8 text-balance text-center text-2xl font-extrabold text-slate-900 sm:mb-10 sm:text-3xl">
+        <h2
+          className="mb-8 text-balance text-center text-2xl font-extrabold sm:mb-10 sm:text-3xl"
+          style={{ color: titleColor }}
+        >
           {heading}
         </h2>
 
@@ -108,8 +183,8 @@ export default function TrustFaqAccordion(props) {
               return (
                 <div
                   key={idx}
-                  className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-                >
+                  className="relative overflow-hidden rounded-2xl border shadow-sm"
+                 style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
                   <CanvasCardDeleteButton
                     title={`Xoá câu hỏi #${idx + 1}`}
                     className="top-3 right-11"
@@ -118,7 +193,8 @@ export default function TrustFaqAccordion(props) {
                   <button
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-slate-900 cursor-pointer sm:px-6"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold cursor-pointer sm:px-6"
+                    style={{ color: cardTitleColor }}
                   >
                     <span className="pr-8">{item.q}</span>
                     <ChevronDown
@@ -127,7 +203,10 @@ export default function TrustFaqAccordion(props) {
                     />
                   </button>
                   {isOpen && (
-                    <div className="border-t border-slate-100 px-5 py-4 text-pretty text-xs leading-relaxed text-slate-600 sm:px-6 sm:text-sm">
+                    <div
+                      className="border-t border-slate-100 px-5 py-4 text-pretty text-xs leading-relaxed opacity-80 sm:px-6 sm:text-sm"
+                      style={{ color: cardTextColor }}
+                    >
                       {item.a}
                     </div>
                   )}
