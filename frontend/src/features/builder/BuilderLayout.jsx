@@ -114,6 +114,23 @@ export default function BuilderLayout() {
     if (!effectiveWebsiteId) return;
     let active = true;
 
+    // Trang gợi ý theo ngành (BottomBar/IndustryConfig) chưa từng lưu DB: dựng khung rỗng
+    // cục bộ thay vì GET /pages/:websiteId/:slug không tồn tại (gây 404 trong console).
+    // Đọc getState() trực tiếp để việc đánh dấu "đã lưu" sau PUT không kích hoạt tải lại trang.
+    const { savedPageSlugs, syncedPagesWebsiteId } = useBuilderStore.getState();
+    if (
+      syncedPagesWebsiteId === effectiveWebsiteId &&
+      activePageSlug !== '/' &&
+      !savedPageSlugs.includes(activePageSlug)
+    ) {
+      loadPageTree({
+        nodes: buildPageAstFromBlockTypes([]),
+        rootNodeId: 'root',
+        slug: activePageSlug,
+      });
+      return;
+    }
+
     builderApi
       .getPageBySlug(effectiveWebsiteId, activePageSlug)
       .then((res) => {

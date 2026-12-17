@@ -92,5 +92,7 @@ export const HeroBannerConfig = {
     },
   
     { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'buttonBgColor', label: 'Nền nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'buttonTextColor', label: 'Chữ nút bấm chính', type: 'color', group: 'featuredButton' },
   ],
 };

@@ -16,7 +16,6 @@ export default function HeroBanner({
     ctaText,
     buttonLabel,
     ctaUrl = '#',
-    ctaColor,
     textColor,
     align = 'center',
     paddingY = 112,
@@ -50,6 +49,7 @@ export default function HeroBanner({
       titleColor, subtitleColor, badgeBgColor, badgeTextColor,
       cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
       featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
       goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
     },
     { accentColor: '#2563eb', textColor: '#ffffff', backgroundColor: '#0f172a' }
@@ -76,7 +76,6 @@ export default function HeroBanner({
   buttonTextColor = __theme.buttonTextColor;
   secondaryButtonBgColor = __theme.secondaryButtonBgColor;
   secondaryButtonTextColor = __theme.secondaryButtonTextColor;
-  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
   if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
   const __sectionId = resolveSectionId(sectionId, 'hero');
 

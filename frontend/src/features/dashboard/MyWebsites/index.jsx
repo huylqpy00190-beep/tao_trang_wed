@@ -590,25 +590,26 @@ export default function MyWebsites() {
                   </div>
 
                   {/* Nút Thao tác trực tiếp: Mở Builder Studio & Xem trang */}
-                  <div className="mt-5 flex items-center gap-2 border-t border-slate-800/80 pt-4">
+                  <div className="mt-5 flex items-stretch gap-2 border-t border-slate-800/80 pt-4">
                     <button
                       type="button"
                       disabled={isDuplicating}
+                      title="Mở Builder Studio"
                       onClick={() => {
                         setActiveWebsiteMeta?.(site);
                         navigate(`/builder/${site.id}`);
                       }}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-2.5 text-xs font-semibold text-white shadow transition-colors hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
+                      className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-semibold text-white shadow transition-colors hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
                     >
                       {isDuplicating ? (
                         <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          <span>Đang nhân bản...</span>
+                          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
+                          <span className="truncate">Đang nhân bản...</span>
                         </>
                       ) : (
                         <>
-                          <Wand2 className="h-3.5 w-3.5" />
-                          <span>Mở Builder Studio</span>
+                          <Wand2 className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">Mở Builder Studio</span>
                         </>
                       )}
                     </button>
@@ -617,23 +618,24 @@ export default function MyWebsites() {
                       to={liveHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white no-underline"
+                      title="Xem trang"
+                      className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white no-underline"
                     >
-                      <ExternalLink className="h-3.5 w-3.5 text-emerald-400" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                       <span>Xem trang</span>
                     </Link>
 
                     <button
                       type="button"
                       title={isPublished ? 'Xóa website đã xuất bản' : 'Xóa bản nháp này'}
+                      aria-label={isPublished ? 'Xóa website đã xuất bản' : 'Xóa bản nháp này'}
                       onClick={(e) => {
                         e.stopPropagation();
                         setDeletingSite(site);
                       }}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-semibold text-red-400 transition-colors hover:bg-red-500/20 hover:text-red-300 cursor-pointer"
+                      className="inline-flex shrink-0 items-center justify-center rounded-xl border border-red-500/40 bg-red-500/10 px-2.5 py-2.5 text-red-400 transition-colors hover:bg-red-500/20 hover:text-red-300 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
-                      <span>{isPublished ? 'Xóa Website' : 'Xóa bản nháp'}</span>
                     </button>
                   </div>
                 </div>

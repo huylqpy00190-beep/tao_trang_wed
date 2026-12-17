@@ -11,6 +11,7 @@ export default function BottomBar() {
   const setActivePageSlug = useBuilderStore((s) => s.setActivePageSlug);
   const ensurePageBySlug = useBuilderStore((s) => s.ensurePageBySlug);
   const removePageBySlug = useBuilderStore((s) => s.removePageBySlug);
+  const markPageSaved = useBuilderStore((s) => s.markPageSaved);
 
   const [adding, setAdding] = useState(false);
   const [newTitle, setNewTitle] = useState('');
@@ -52,6 +53,7 @@ export default function BottomBar() {
         nodes_json: buildPageAstFromBlockTypes([]),
         root_node_id: 'root',
       });
+      markPageSaved(nextSlug);
     } catch {
       // Giữ tạm trên Store nếu chạy offline
     }

@@ -223,6 +223,10 @@ export const useBuilderStore = create(
       { id: 'page-booking', name: 'Booking', slug: '/booking' },
     ],
     activePageSlug: '/',
+    // Danh sách slug đã tồn tại trong DB (đồng bộ từ getWebsite) để BuilderLayout
+    // không gọi tải những trang gợi ý cục bộ chưa từng lưu -> tránh 404 trong console.
+    savedPageSlugs: [],
+    syncedPagesWebsiteId: null,
 
     // 2. Normalized JSON Tree (AST) — Mặc định dựng sẵn đầy đủ 1 trang Nhà hàng từ Header (01) đến Footer (09)
     nodes: buildPageAstFromBlockTypes(RESTAURANT_FULL_PRESETS[0].blocks),
@@ -318,6 +322,8 @@ export const useBuilderStore = create(
             name: p.name,
             slug: p.slug,
           }));
+          state.savedPageSlugs = state.pages.map((p) => p.slug);
+          state.syncedPagesWebsiteId = site.id || state.websiteId;
           const hasCurrentSlug = state.pages.some((p) => p.slug === state.activePageSlug);
           if (!hasCurrentSlug) {
             const homePage = state.pages.find((p) => p.slug === '/') || state.pages[0];
@@ -391,6 +397,13 @@ export const useBuilderStore = create(
         }
         state.selectedNodeId = null;
         state.hoveredNodeId = null;
+      }),
+
+    markPageSaved: (slug) =>
+      set((state) => {
+        if (slug && !state.savedPageSlugs.includes(slug)) {
+          state.savedPageSlugs.push(slug);
+        }
       }),
 
     /**

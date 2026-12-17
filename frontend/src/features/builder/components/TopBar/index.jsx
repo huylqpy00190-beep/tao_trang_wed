@@ -51,6 +51,7 @@ export default function TopBar() {
   const futureCount = useBuilderStore((s) => s.history.future.length);
   const isDirty = useBuilderStore((s) => s.isDirty);
   const markSaved = useBuilderStore((s) => s.markSaved);
+  const markPageSaved = useBuilderStore((s) => s.markPageSaved);
   const applyRestaurantPreset = useBuilderStore((s) => s.applyRestaurantPreset);
 
   const [isSaving, setIsSaving] = useState(false);
@@ -79,6 +80,7 @@ export default function TopBar() {
         root_node_id: rootNodeId,
       });
       markSaved();
+      markPageSaved(activePageSlug);
       showToast('success', `Đã lưu trang "${currentPage.name}" thành công.`);
       return true;
     } catch (error) {
@@ -101,6 +103,7 @@ export default function TopBar() {
           root_node_id: rootNodeId,
         });
         markSaved();
+        markPageSaved(activePageSlug);
       }
 
       const res = await builderApi.publishWebsite(websiteId);

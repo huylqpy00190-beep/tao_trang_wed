@@ -44,6 +44,10 @@ export const HeroSplitConfig = {
     { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
     { key: 'badgeBgColor', label: 'Nền nhãn nhỏ (Badge)', type: 'color', group: 'header' },
     { key: 'badgeTextColor', label: 'Chữ nhãn nhỏ (Badge)', type: 'color', group: 'header' },
+    { key: 'buttonBgColor', label: 'Nền nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'buttonTextColor', label: 'Chữ nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'secondaryButtonBgColor', label: 'Nền nút phụ', type: 'color', group: 'featuredButton' },
+    { key: 'secondaryButtonTextColor', label: 'Chữ nút phụ', type: 'color', group: 'featuredButton' },
   ],
 };
 
@@ -87,6 +91,8 @@ export default function HeroSplit({
       titleColor, subtitleColor, badgeBgColor, badgeTextColor,
       cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
       featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
       goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
     },
     { accentColor: '#d97706', backgroundColor: '#fffbeb', textColor: '#0f172a' }

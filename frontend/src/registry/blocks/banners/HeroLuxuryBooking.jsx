@@ -32,6 +32,8 @@ export const HeroLuxuryBookingConfig = {
     { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
     { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
     { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
+    { key: 'buttonBgColor', label: 'Nền nút bấm chính', type: 'color', group: 'featuredButton' },
+    { key: 'buttonTextColor', label: 'Chữ nút bấm chính', type: 'color', group: 'featuredButton' },
   ],
 };
 
@@ -72,6 +74,8 @@ export default function HeroLuxuryBooking({
       titleColor, subtitleColor, badgeBgColor, badgeTextColor,
       cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
       featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
+      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
       goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
     },
     { accentColor: '#f59e0b', textColor: '#ffffff', backgroundColor: '#0f172a' }
