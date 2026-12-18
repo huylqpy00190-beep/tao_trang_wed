@@ -162,7 +162,7 @@ export default function NavDoubleBar({
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <a
             href="/"
-            className="flex min-w-0 items-center gap-2.5 whitespace-nowrap text-base font-extrabold tracking-tight no-underline sm:gap-3 sm:text-xl"
+            className="flex min-w-0 items-center gap-2.5 text-base font-extrabold tracking-tight no-underline sm:gap-3 sm:text-xl"
             style={{ color: textColor }}
           >
             {hasLogo && (
@@ -172,11 +172,13 @@ export default function NavDoubleBar({
                 className="h-8 w-auto max-w-[100px] shrink-0 rounded object-contain sm:h-9 sm:max-w-[140px]"
               />
             )}
-            <span className="truncate whitespace-nowrap">{brandName}</span>
+            <span className="min-w-0 break-words leading-tight [text-wrap:balance] lg:max-w-[260px] xl:max-w-none">
+              {brandName}
+            </span>
           </a>
 
           {/* Desktop Menu */}
-          <nav className="hidden items-center gap-6 text-sm font-medium lg:flex">
+          <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
             {menuItems.map((item, idx) => (
               <a
                 key={`${item.label}-${idx}`}

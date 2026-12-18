@@ -560,8 +560,12 @@ export const websiteController = {
         ...current.global_config,
         ...(globalConfigInput || {}),
         siteName: nextName,
-        ...(nextThumbnail ? { thumbnailUrl: nextThumbnail } : {}),
       };
+      if (nextThumbnail) {
+        mergedGlobalConfig.thumbnailUrl = nextThumbnail;
+      } else {
+        delete mergedGlobalConfig.thumbnailUrl;
+      }
 
       await pool.query(
         `UPDATE websites

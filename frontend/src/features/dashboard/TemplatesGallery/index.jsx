@@ -6,6 +6,7 @@ import {
   Eye,
   Wand2,
   Monitor,
+  Tablet,
   Smartphone,
   Moon,
   Sun,
@@ -27,6 +28,7 @@ import {
 import { builderApi } from '../../../api/builderApi.js';
 import { useBuilderStore } from '../../builder/store/useBuilderStore.js';
 import NodeRenderer from '../../../renderer/NodeRenderer.jsx';
+import WebsiteCoverPicker from '../components/WebsiteCoverPicker.jsx';
 
 function slugifySubdomain(input = '') {
   return input
@@ -73,6 +75,7 @@ export default function TemplatesGallery() {
   const [newSiteName, setNewSiteName] = useState('');
   const [newSubdomain, setNewSubdomain] = useState('');
   const [subTouched, setSubTouched] = useState(false);
+  const [applyThumbnailUrl, setApplyThumbnailUrl] = useState('');
   const [targetWebsiteId, setTargetWebsiteId] = useState(currentWebsiteId || 'web-default');
   const [isSubmittingApply, setIsSubmittingApply] = useState(false);
 
@@ -119,10 +122,22 @@ export default function TemplatesGallery() {
     }
   };
 
-  const customCount = useMemo(
-    () => templates.filter((t) => !t.is_system).length,
-    [templates]
-  );
+  const tabCounts = useMemo(() => {
+    const counts = {
+      all: templates.length,
+      restaurant: 0,
+      salon: 0,
+      business: 0,
+      custom: 0,
+    };
+    templates.forEach((t) => {
+      if (!t.is_system) counts.custom += 1;
+      if (t.industry && counts[t.industry] !== undefined) {
+        counts[t.industry] += 1;
+      }
+    });
+    return counts;
+  }, [templates]);
 
   const filteredTemplates = useMemo(() => {
     const tabConfig =
@@ -155,6 +170,7 @@ export default function TemplatesGallery() {
     setApplyMode('create_new');
     setNewSiteName(suggestedName);
     setNewSubdomain(`${slugifySubdomain(tpl.name)}-${randomSuffix}`);
+    setApplyThumbnailUrl(tpl.thumbnail_url || '');
     setSubTouched(false);
   };
 
@@ -179,6 +195,7 @@ export default function TemplatesGallery() {
               businessId,
               newSiteName: newSiteName.trim(),
               newSubdomain: slugifySubdomain(newSubdomain || newSiteName),
+              thumbnail_url: applyThumbnailUrl.trim() || null,
             }
           : {
               mode: 'overwrite',
@@ -225,14 +242,14 @@ export default function TemplatesGallery() {
     previewTemplate?.pages_json?.[previewPageIdx] || previewTemplate?.pages_json?.[0] || null;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl font-bold tracking-tight text-white">Kho Mẫu Website</h1>
             <span className="rounded-full bg-teal-500/15 px-2.5 py-0.5 text-xs font-bold text-teal-300">
-              {templates.length} mẫu
+              {templates.length} mẫu ({tabCounts.restaurant} mẫu Nhà hàng)
             </span>
           </div>
           <p className="mt-1 text-sm text-slate-400">
@@ -264,6 +281,7 @@ export default function TemplatesGallery() {
         <div className="flex flex-wrap items-center gap-1.5">
           {TEMPLATE_FILTER_TABS.map((tab) => {
             const active = activeTabId === tab.id;
+            const countVal = tabCounts[tab.id] ?? 0;
             return (
               <button
                 key={tab.id}
@@ -276,15 +294,13 @@ export default function TemplatesGallery() {
                 }`}
               >
                 <span>{tab.label}</span>
-                {tab.id === 'custom' && (
-                  <span
-                    className={`rounded-full px-1.5 py-0.2 text-[10px] ${
-                      active ? 'bg-white/20 text-white' : 'bg-slate-800 text-sky-400'
-                    }`}
-                  >
-                    {customCount}
-                  </span>
-                )}
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                    active ? 'bg-white/20 text-white' : 'bg-slate-800 text-sky-400'
+                  }`}
+                >
+                  {countVal}
+                </span>
               </button>
             );
           })}
@@ -332,11 +348,17 @@ export default function TemplatesGallery() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredTemplates.map((tpl) => {
             const industryBadge = INDUSTRY_BADGES[tpl.industry] || INDUSTRY_BADGES.restaurant;
             const isDarkTheme = tpl.theme_mode === 'dark';
             const isConfirmingDelete = confirmDeleteId === tpl.id;
+            const homeRootChildren =
+              tpl.pages_json?.[0]?.nodes_json?.[tpl.pages_json?.[0]?.root_node_id || 'root']
+                ?.childrenIds;
+            const blockCount = Array.isArray(homeRootChildren) ? homeRootChildren.length : 0;
+            const accentHex = tpl.global_config?.primaryColor || '#f59e0b';
+            const fontLabel = tpl.global_config?.fontFamily || 'Inter';
 
             return (
               <div
@@ -344,7 +366,7 @@ export default function TemplatesGallery() {
                 className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 shadow-sm transition-all hover:border-slate-700 hover:shadow-xl"
               >
                 {/* Ảnh Thumbnail + Nhãn Ngành nghề & Nhãn Tông tối / Tông sáng */}
-                <div className="relative h-56 w-full overflow-hidden bg-slate-800">
+                <div className="relative h-52 w-full overflow-hidden bg-slate-800">
                   {tpl.thumbnail_url ? (
                     <img
                       src={tpl.thumbnail_url}
@@ -358,7 +380,7 @@ export default function TemplatesGallery() {
                     </div>
                   )}
 
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-slate-950/35" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/15 to-slate-950/35" />
 
                   {/* Badges góc trên */}
                   <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
@@ -396,13 +418,29 @@ export default function TemplatesGallery() {
                       )}
                     </span>
                   </div>
+
+                  {/* Metadata chân ảnh: Số khối + Tông màu chủ đạo + Font */}
+                  <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between text-[11px]">
+                    {blockCount > 0 && (
+                      <span className="rounded-md border border-slate-700/80 bg-slate-950/80 px-2 py-0.5 font-semibold text-slate-200 backdrop-blur-md">
+                        {blockCount} Khối chuẩn UX
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-950/80 px-2 py-0.5 font-medium text-slate-300 backdrop-blur-md">
+                      <span
+                        className="h-2.5 w-2.5 rounded-full ring-1 ring-white/40"
+                        style={{ backgroundColor: accentHex }}
+                      />
+                      <span>{fontLabel}</span>
+                    </span>
+                  </div>
                 </div>
 
                 {/* Nội dung & Cụm Nút Hành Động */}
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-lg font-bold text-white">{tpl.name}</h3>
+                      <h3 className="text-base font-bold leading-snug text-white">{tpl.name}</h3>
 
                       {!tpl.is_system && !isConfirmingDelete && (
                         <button
@@ -476,21 +514,21 @@ export default function TemplatesGallery() {
       {previewTemplate && (
         <div className="fixed inset-0 z-50 flex flex-col bg-slate-950 text-slate-100">
           {/* Top Bar của Modal Xem trước */}
-          <div className="flex h-14 shrink-0 items-center justify-between border-b border-slate-800 bg-slate-950 px-5">
-            <div className="flex items-center gap-3">
-              <Sparkles className="h-4 w-4 text-teal-400" />
-              <div>
-                <div className="text-sm font-bold text-white">{previewTemplate.name}</div>
-                <div className="text-[11px] text-slate-400">
+          <div className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-2.5 border-b border-slate-800 bg-slate-950 px-3 py-2 sm:px-5">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <Sparkles className="h-4 w-4 shrink-0 text-teal-400" />
+              <div className="min-w-0">
+                <div className="truncate text-xs font-bold text-white sm:text-sm">{previewTemplate.name}</div>
+                <div className="hidden truncate text-[11px] text-slate-400 md:block">
                   Xem trước trực tiếp với dữ liệu thương hiệu: <strong>{business?.name}</strong>
                 </div>
               </div>
             </div>
 
-            {/* Bộ chuyển đổi Desktop / Mobile + Chọn Trang trong Mẫu */}
-            <div className="flex items-center gap-3">
+            {/* Bộ chuyển đổi Desktop / Tablet / Mobile + Chọn Trang trong Mẫu */}
+            <div className="flex items-center gap-2 sm:gap-3">
               {previewTemplate.pages_json?.length > 1 && (
-                <div className="hidden md:flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 p-1">
+                <div className="hidden lg:flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 p-1">
                   {previewTemplate.pages_json.map((p, idx) => (
                     <button
                       key={p.slug || idx}
@@ -512,36 +550,48 @@ export default function TemplatesGallery() {
                 <button
                   type="button"
                   onClick={() => setPreviewViewport('desktop')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 cursor-pointer ${
                     previewViewport === 'desktop'
                       ? 'bg-blue-600 text-white'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   <Monitor className="h-3.5 w-3.5" />
-                  <span>Desktop</span>
+                  <span className="hidden sm:inline">Desktop</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewViewport('tablet')}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 cursor-pointer ${
+                    previewViewport === 'tablet'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Tablet className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Tablet</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setPreviewViewport('mobile')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 cursor-pointer ${
                     previewViewport === 'mobile'
                       ? 'bg-blue-600 text-white'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   <Smartphone className="h-3.5 w-3.5" />
-                  <span>Mobile</span>
+                  <span className="hidden sm:inline">Mobile</span>
                 </button>
               </div>
             </div>
 
             {/* Nút Dùng mẫu ngay & Đóng */}
-            <div className="flex items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() => openApplyModal(previewTemplate)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500 px-4 py-2 text-xs font-bold text-slate-950 shadow hover:bg-teal-400 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500 px-3 py-2 text-xs font-bold text-slate-950 shadow hover:bg-teal-400 sm:px-4 cursor-pointer"
               >
                 <Wand2 className="h-3.5 w-3.5" />
                 <span>Dùng mẫu này</span>
@@ -562,20 +612,36 @@ export default function TemplatesGallery() {
             onClick={(e) => {
               if (e.target.closest('a')) e.preventDefault();
             }}
-            className="flex flex-1 justify-center overflow-y-auto bg-slate-900 p-4 sm:p-6"
+            className="flex flex-1 justify-center overflow-y-auto bg-slate-900 p-2.5 sm:p-6"
           >
             <div
-              data-bp-lock={previewViewport === 'mobile' ? 'mobile' : undefined}
+              data-bp-lock={
+                previewViewport === 'mobile'
+                  ? 'mobile'
+                  : previewViewport === 'tablet'
+                    ? 'tablet'
+                    : undefined
+              }
               style={{
-                width: previewViewport === 'mobile' ? '390px' : '100%',
-                maxWidth: previewViewport === 'mobile' ? '390px' : '1360px',
+                width:
+                  previewViewport === 'mobile'
+                    ? '390px'
+                    : previewViewport === 'tablet'
+                      ? '768px'
+                      : '100%',
+                maxWidth:
+                  previewViewport === 'mobile'
+                    ? '100%'
+                    : previewViewport === 'tablet'
+                      ? '100%'
+                      : '1360px',
                 fontFamily: previewTemplate.global_config?.fontFamily
                   ? `${previewTemplate.global_config.fontFamily}, Inter, sans-serif`
                   : undefined,
               }}
-              className={`overflow-x-hidden bg-white text-slate-900 shadow-2xl transition-all duration-300 ${
-                previewViewport === 'mobile'
-                  ? 'rounded-[28px] border-[6px] border-slate-800'
+              className={`overflow-x-clip-safe bg-white text-slate-900 shadow-2xl transition-all duration-300 ${
+                previewViewport === 'mobile' || previewViewport === 'tablet'
+                  ? 'rounded-[24px] border-4 border-slate-800 sm:rounded-[28px] sm:border-[6px]'
                   : 'rounded-xl'
               }`}
             >
@@ -608,7 +674,7 @@ export default function TemplatesGallery() {
           <form
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleConfirmApply}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl"
+            className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
               <div>
@@ -628,7 +694,7 @@ export default function TemplatesGallery() {
               </button>
             </div>
 
-            <div className="space-y-5 p-6">
+            <div className="flex-1 overflow-y-auto space-y-5 p-6">
               {/* Chọn chế độ: Tạo Website mới vs Áp dụng vào Website hiện tại */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <button
@@ -669,41 +735,50 @@ export default function TemplatesGallery() {
               </div>
 
               {applyMode === 'create_new' ? (
-                <div className="space-y-3.5">
-                  <label className="flex flex-col gap-1.5 text-xs">
-                    <span className="font-semibold text-slate-200">Tên Website mới *</span>
-                    <input
-                      type="text"
-                      required
-                      value={newSiteName}
-                      onChange={(e) => {
-                        setNewSiteName(e.target.value);
-                        if (!subTouched) {
-                          setNewSubdomain(slugifySubdomain(e.target.value));
-                        }
-                      }}
-                      placeholder="Ví dụ: La Maison Bistro — Chi nhánh Quận 1"
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-teal-400 focus:outline-none"
-                    />
-                  </label>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                    <label className="flex flex-col gap-1.5 text-xs">
+                      <span className="font-semibold text-slate-200">Tên Website mới *</span>
+                      <input
+                        type="text"
+                        required
+                        value={newSiteName}
+                        onChange={(e) => {
+                          setNewSiteName(e.target.value);
+                          if (!subTouched) {
+                            setNewSubdomain(slugifySubdomain(e.target.value));
+                          }
+                        }}
+                        placeholder="Ví dụ: La Maison Bistro — Chi nhánh Quận 1"
+                        className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-teal-400 focus:outline-none"
+                      />
+                    </label>
 
-                  <label className="flex flex-col gap-1.5 text-xs">
-                    <span className="font-semibold text-slate-200">Subdomain định danh *</span>
-                    <input
-                      type="text"
-                      required
-                      value={newSubdomain}
-                      onChange={(e) => {
-                        setSubTouched(true);
-                        setNewSubdomain(slugifySubdomain(e.target.value));
-                      }}
-                      placeholder="lamaison-q1"
-                      className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 font-mono text-sm text-sky-300 focus:border-teal-400 focus:outline-none"
-                    />
-                    <span className="text-[11px] text-slate-500">
-                      URL xuất bản: <code className="text-sky-400">/site/{newSubdomain || 'subdomain'}</code>
-                    </span>
-                  </label>
+                    <label className="flex flex-col gap-1.5 text-xs">
+                      <span className="font-semibold text-slate-200">Subdomain định danh *</span>
+                      <input
+                        type="text"
+                        required
+                        value={newSubdomain}
+                        onChange={(e) => {
+                          setSubTouched(true);
+                          setNewSubdomain(slugifySubdomain(e.target.value));
+                        }}
+                        placeholder="lamaison-q1"
+                        className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 font-mono text-sm text-sky-300 focus:border-teal-400 focus:outline-none"
+                      />
+                      <span className="text-[11px] text-slate-500">
+                        URL xuất bản: <code className="text-sky-400">/site/{newSubdomain || 'subdomain'}</code>
+                      </span>
+                    </label>
+                  </div>
+
+                  <WebsiteCoverPicker
+                    value={applyThumbnailUrl}
+                    onChange={setApplyThumbnailUrl}
+                    previewName={newSiteName}
+                    previewSubdomain={newSubdomain}
+                  />
                 </div>
               ) : (
                 <div className="space-y-3">

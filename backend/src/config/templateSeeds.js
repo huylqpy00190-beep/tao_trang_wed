@@ -1,672 +1,4694 @@
 /**
- * 4 Mẫu Giao Diện Hệ Thống Mặc Định (System Seed Templates)
- * Tất cả đều sử dụng Normalized JSON AST chuẩn (NavClassic, HeroBanner, Mosaic5, Footer...)
- * và tích hợp biến động {{business.name}}, {{business.phone}}, {{business.address}}, {{business.logo_url}}
+ * Hệ thống Mẫu Website Mặc định (is_system = true) nạp tự động vào MySQL khi khởi động Backend.
+ * Bao gồm 9 Mẫu Nhà Hàng Chuyên Nghiệp (Mẫu 01 -> Mẫu 09, mỗi mẫu 11 khối Header -> Footer)
+ * và 2 Mẫu Đa Ngành (Salon & Spa, Doanh nghiệp & Agency).
+ * Chỉ sử dụng các khối đã đăng ký trong COMPONENT_REGISTRY (không thêm khối mới).
  */
 export const SYSTEM_TEMPLATES_SEED = [
-  // =========================================================================
-  // 1. NHÀ HÀNG BISTRO (TÔNG TỐI) — restaurant / dark
-  // =========================================================================
   {
-    id: 'tpl-restaurant-bistro-dark',
-    name: 'Nhà hàng Bistro (Tông tối)',
-    description:
-      'Phong cách Fine Dining & Wine Bistro huyền bí với tông nền đen-xanh than kết hợp điểm nhấn vàng hổ phách sang trọng, tôn vinh nghệ thuật ẩm thực buổi tối.',
-    industry: 'restaurant',
-    theme_mode: 'dark',
-    thumbnail_url:
-      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80',
-    is_system: true,
-    global_config: {
-      primaryColor: '#f59e0b',
-      secondaryColor: '#0f172a',
-      fontFamily: 'Georgia',
-      themeMode: 'dark',
-      introEffect: 'fade-up',
+    "id": "preset_bistro_classic",
+    "name": "Mẫu 01 · Bistro Âu & Steakhouse Cổ Điển",
+    "description": "Phong cách Parisian Brasserie & Steakhouse cổ điển với nền ngà ấm luân phiên kem bơ và sắc đỏ rượu vang Bordeaux sang trọng, tôn vinh bò ủ khô Dry-Aged & hầm vang châu Âu.",
+    "industry": "restaurant",
+    "theme_mode": "light",
+    "thumbnail_url": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#9F1239",
+      "secondaryColor": "#1C1014",
+      "fontFamily": "Georgia",
+      "themeMode": "light",
+      "introEffect": "fade-up"
     },
-    pages_json: [
+    "pages_json": [
       {
-        name: 'Home',
-        slug: '/',
-        root_node_id: 'root',
-        nodes_json: {
-          root: {
-            id: 'root',
-            type: 'Container',
-            parentId: null,
-            props: { paddingY: 0, paddingX: 0, backgroundColor: '#0f172a', maxWidth: '100%' },
-            childrenIds: ['nav_1', 'hero_1', 'menu_1', 'mosaic_1', 'awards_1', 'footer_1'],
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#FFFDF9",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_navdoublebar_1",
+              "node_herosplit_2",
+              "node_aboutsplitstory_3",
+              "node_menugridcards_4",
+              "node_highlightfeatures3_5",
+              "node_pricingsetmenu3_6",
+              "node_mosaic5_7",
+              "node_trustfaqaccordion_8",
+              "node_bookingtableform_9",
+              "node_newsevents3_10",
+              "node_footermulticolumn_11"
+            ]
           },
-          nav_1: {
-            id: 'nav_1',
-            parentId: 'root',
-            type: 'NavClassic',
-            props: {
-              logoUrl: '{{business.logo_url}}',
-              brandName: '{{business.name}}',
-              menuItems: [
-                { label: 'Trang chủ', href: '/' },
-                { label: 'Thực đơn tối', href: '#menu' },
-                { label: 'Hầm rượu', href: '#gallery' },
-                { label: 'Đặt bàn VIP', href: '#booking' },
+          "node_navdoublebar_1": {
+            "id": "node_navdoublebar_1",
+            "type": "NavDoubleBar",
+            "parentId": "root",
+            "props": {
+              "openHours": "Phục vụ Trưa 11:00 – 14:30 · Tối 17:30 – 22:30 (T2 – CN)",
+              "addressText": "{{business.address}}",
+              "hotline": "{{business.phone}}",
+              "brandName": "{{business.name}}",
+              "logoUrl": "{{business.logo_url}}",
+              "menuItems": [
+                {
+                  "label": "Câu chuyện",
+                  "href": "#about"
+                },
+                {
+                  "label": "Steak & Món Âu",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Chuẩn Bếp",
+                  "href": "#highlights"
+                },
+                {
+                  "label": "Set Menu",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Không gian",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Sự kiện",
+                  "href": "#news"
+                }
               ],
-              ctaLabel: 'Đặt bàn: {{business.phone}}',
-              ctaHref: '#booking',
-              backgroundColor: '#0f172a',
-              textColor: '#f8fafc',
-              accentColor: '#f59e0b',
-              sticky: true,
+              "ctaLabel": "Đặt bàn Steakhouse",
+              "ctaHref": "#booking",
+              "topBarBg": "#1C1014",
+              "topBarTextColor": "#F5ECEB",
+              "backgroundColor": "#FFFDF9",
+              "textColor": "#1C1917",
+              "accentColor": "#9F1239"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          hero_1: {
-            id: 'hero_1',
-            parentId: 'root',
-            type: 'HeroBanner',
-            props: {
-              title: 'Đêm Tiệc Ánh Nến & Rượu Vang Tinh Tuyển Tại {{business.name}}',
-              subtitle:
-                'Thưởng thức thực đơn Âu đương đại dưới ánh đèn vàng ấm áp ngay trung tâm — {{business.address}}.',
-              backgroundImage:
-                'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80',
-              overlayOpacity: 65,
-              ctaText: 'Giữ bàn tối nay',
-              ctaUrl: '#booking',
-              ctaColor: '#f59e0b',
-              textColor: '#ffffff',
-              align: 'center',
-              paddingY: 128,
-              paddingX: 32,
+          "node_herosplit_2": {
+            "id": "node_herosplit_2",
+            "type": "HeroSplit",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "badgeText": "EUROPEAN BRASSERIE & DRY-AGED STEAKHOUSE",
+              "title": "Nghệ thuật Steak ủ khô & hương vị Bistro Pháp nguyên bản tại {{business.name}}",
+              "subtitle": "Thưởng thức thăn bò Black Angus ủ khô 35 ngày nướng lửa gỗ sồi thơm lừng cùng danh mục rượu vang Bordeaux tuyển chọn ngay tại {{business.address}}.",
+              "primaryCta": "Đặt bàn tối nay",
+              "secondaryCta": "Khám phá thực đơn Steak",
+              "featureImage": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
+              "ratingScore": "4.9 / 5.0",
+              "ratingCaption": "2.800+ thực khách sành Steak bình chọn",
+              "textColor": "#1C1917",
+              "backgroundColor": "#FAF3E8",
+              "accentColor": "#9F1239",
+              "paddingY": 76
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          menu_1: {
-            id: 'menu_1',
-            parentId: 'root',
-            type: 'MenuCategoryTabs',
-            props: {
-              heading: 'Thực Đơn Tasting & Rượu Vang Tại {{business.name}}',
-              ctaNote: 'Liên hệ Sommelier qua {{business.phone}} để đặt thực đơn ghép rượu riêng.',
-              accentColor: '#f59e0b',
-              backgroundColor: '#0f172a',
-            },
-            childrenIds: [],
-          },
-          mosaic_1: {
-            id: 'mosaic_1',
-            parentId: 'root',
-            type: 'Mosaic5',
-            props: {
-              heading: 'Không Gian Đêm Nhạc & Món Đặc Sản {{business.name}}',
-              subheading: 'Từng góc bàn được bài trí tinh tế cho những buổi hẹn hò và tiếp khách sang trọng.',
-              images: [
+          "node_aboutsplitstory_3": {
+            "id": "node_aboutsplitstory_3",
+            "type": "AboutSplitStory",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "DI SẢN BISTRO CHÂU ÂU",
+              "heading": "Hơn một thập kỷ giữ lửa nghệ thuật Brasserie & Tủ ủ thịt Dry-Aged",
+              "paragraph1": "Khởi nguồn từ niềm đam mê với những quán Bistro ấm cúng tại Lyon và Paris, {{business.name}} mang đến trải nghiệm ẩm thực Âu cổ điển chuẩn mực — nơi từng thớ thịt bò vân cẩm thạch được ủ khô cùng đá muối Himalaya suốt 35 ngày.",
+              "paragraph2": "Dưới ánh đèn đồng ấm áp và tiếng nhạc Chanson dịu nhẹ, mỗi bàn ăn được chăm chút từ chiếc khăn trải bàn trắng tinh, ly pha lê Riedel đến nước sốt Jus hầm xương bê suốt 36 giờ.",
+              "imageUrl": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80",
+              "badgeValue": "35 Ngày",
+              "badgeLabel": "Tủ ủ khô Dry-Aged",
+              "facts": [
                 {
-                  url: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80',
-                  caption: 'Thăn bò Wagyu nướng than gỗ sồi',
+                  "text": "100% Bò Black Angus & Wagyu nhập khẩu chính ngạch kiểm soát nhiệt độ 2°C"
                 },
                 {
-                  url: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Bộ sưu tập vang đỏ Bordeaux',
+                  "text": "Nướng trên than gỗ sồi & thảo mộc tươi Rosemary giữ trọn độ mọng Medium Rare"
                 },
                 {
-                  url: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Signature Smoked Cocktail',
-                },
-                {
-                  url: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Quầy Bar Lounge riêng tư',
-                },
-                {
-                  url: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Tomahawk Steak phục vụ tại bàn',
-                },
+                  "text": "Hầm rượu vang hơn 90 nhãn Pháp – Ý – Chile tư vấn ghép món tại bàn"
+                }
               ],
-              gap: 16,
-              borderRadius: 18,
-              rowHeight: 210,
-              backgroundColor: '#111827',
+              "ctaLabel": "Giữ bàn khu vực Bistro",
+              "ctaHref": "#booking",
+              "founderName": "Chef Laurent & Minh Tuấn",
+              "founderRole": "Đồng sáng lập & Bếp trưởng Điều hành",
+              "accentColor": "#9F1239",
+              "backgroundColor": "#FFFDF9",
+              "textColor": "#1C1917"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          awards_1: {
-            id: 'awards_1',
-            parentId: 'root',
-            type: 'BookingVipBanner',
-            props: {
-              promoTag: 'ƯU ĐÃI TẶNG RƯỢU VANG KHAI TIỆC CHO BÀN ĐẶT TRƯỚC',
-              heading: 'Đặt Phòng Tiệc Riêng Hoặc Bàn Đôi Lãng Mạn Tối Nay',
-              subtext: 'Đội ngũ lễ tân {{business.name}} luôn sẵn sàng phục vụ quý khách.',
-              phoneText: '{{business.phone}}',
-              backgroundColor: '#1e293b',
-              accentColor: '#f59e0b',
+          "node_menugridcards_4": {
+            "id": "node_menugridcards_4",
+            "type": "MenuGridCards",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "THỰC ĐƠN STEAK & BISTRO TRỨ DANH",
+              "heading": "Tuyệt Phẩm Lửa Gỗ Sồi Tại {{business.name}}",
+              "subheading": "Chế biến theo đúng cấp độ chín yêu cầu (Rare · Medium Rare · Medium) cùng 4 loại sốt nấu chậm thủ công.",
+              "dishes": [
+                {
+                  "name": "Ribeye Dry-Aged 35 Ngày (300g)",
+                  "price": "790.000đ",
+                  "badge": "Signature #1",
+                  "desc": "Thăn lưng bò Black Angus ủ khô đậm vị hạt dẻ, bơ tỏi đen & khoai tây nghiền nấm Truffle.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Tomahawk Steak Lửa Hồng (1.1kg)",
+                  "price": "1.890.000đ",
+                  "badge": "Dành cho 2–3 khách",
+                  "desc": "Cắt và đốt rượu Cognac trực tiếp tại bàn, kèm măng tây nướng, tỏi nguyên củ & 3 loại sốt.",
+                  "image": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Sườn Cừu Pháp Nướng Hương Thảo",
+                  "price": "650.000đ",
+                  "badge": "Chef Choice",
+                  "desc": "Sườn cừu non ướp lá Rosemary, dầu ô-liu ép lạnh và sốt vang đỏ Bordeaux cô đặc.",
+                  "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Cá Hồi Na Uy Áp Chảo Sốt Bơ Chanh",
+                  "price": "395.000đ",
+                  "badge": "Thanh vị",
+                  "desc": "Phi lê cá hồi giòn da dùng kèm đậu Hà Lan nghiền mịn, nụ bạch hoa và sốt Beurre Blanc.",
+                  "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Súp Hành Tây Pháp Đút Lò Phô Mai",
+                  "price": "175.000đ",
+                  "badge": "Khai vị cổ điển",
+                  "desc": "Hành tây caramel hầm nước dùng bò trong 12 giờ, phủ bánh mì giòn & phô mai Gruyère tan chảy.",
+                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Bánh Lava Sô-cô-la Bỉ 70% Tan Chảy",
+                  "price": "155.000đ",
+                  "badge": "Tráng miệng",
+                  "desc": "Nướng mới 12 phút ngay khi gọi, nhân chocolate ấm nóng hòa quyện kem Vanilla Madagascar.",
+                  "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "textColor": "#1C1917",
+              "accentColor": "#9F1239",
+              "backgroundColor": "#FAF3E8",
+              "cardBgColor": "#FFFFFF"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          footer_1: {
-            id: 'footer_1',
-            parentId: 'root',
-            type: 'FooterMultiColumn',
-            props: {
-              brandName: '{{business.name}}',
-              aboutText: 'Không gian Bistro & Wine Lounge sang trọng dành cho thực khách sành điệu.',
-              address: '{{business.address}}',
-              phone: '{{business.phone}}',
-              email: '{{business.email}}',
-              openHours: '17:00 – 23:30 (Tất cả các ngày trong tuần)',
-              copyright: '© 2026 {{business.name}}. Bảo lưu mọi quyền.',
-              backgroundColor: '#020617',
-              accentColor: '#f59e0b',
+          "node_highlightfeatures3_5": {
+            "id": "node_highlightfeatures3_5",
+            "type": "HighlightFeatures3",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "heading": "Ba Chuẩn Mực Tạo Nên Đẳng Cấp Bistro Tại {{business.name}}",
+              "cards": [
+                {
+                  "title": "Tủ Ủ Thịt Đá Muối Himalaya 2°C",
+                  "desc": "Quá trình Dry-Aging tự nhiên làm mềm sợi cơ và cô đọng vị ngọt umami đặc trưng mà thịt tươi thông thường không có được."
+                },
+                {
+                  "title": "Nước Sốt Nấu Chậm Chuẩn Pháp",
+                  "desc": "Từ sốt tiêu xanh Phú Quốc, sốt nấm Morilles đến sốt rượu vang đỏ Bordelaise đều được ninh thủ công hoàn toàn từ nguyên liệu thật."
+                },
+                {
+                  "title": "Ghép Rượu Vang Theo Từng Thớ Thịt",
+                  "desc": "Sommelier gợi ý dòng Cabernet Sauvignon, Syrah hay Pinot Noir theo đúng phần cắt và độ chín Steak quý khách lựa chọn."
+                }
+              ],
+              "accentColor": "#9F1239",
+              "backgroundColor": "#FFFDF9",
+              "textColor": "#1C1917",
+              "cardBgColor": "#FAF3E8"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-        },
-      },
-    ],
+          "node_pricingsetmenu3_6": {
+            "id": "node_pricingsetmenu3_6",
+            "type": "PricingSetMenu3",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "heading": "Thực Đơn Set Menu Trưa & Bàn Tiệc Đôi Tại {{business.name}}",
+              "subheading": "Thiết kế cân bằng từ khai vị, món chính Steak đến tráng miệng — tiết kiệm tới 20% so với gọi món lẻ.",
+              "tiers": [
+                {
+                  "name": "Parisian Business Lunch",
+                  "price": "365.000đ",
+                  "unit": "/ khách",
+                  "items": "Súp hành tây Pháp hoặc Salad Caesar | Striploin Steak 180g hoặc Cá hồi áp chảo | Panna Cotta & Espresso nóng",
+                  "featured": false
+                },
+                {
+                  "name": "Bordeaux Romantic Couple",
+                  "price": "1.390.000đ",
+                  "unit": "/ 2 khách",
+                  "items": "Gan ngỗng áp chảo & Salad Burrata | Ribeye Dry-Aged 300g + Sườn cừu Pháp | 02 Ly vang đỏ Bordeaux | Bánh Lava Chocolate & Nến hoa bàn tiệc",
+                  "featured": true
+                },
+                {
+                  "name": "Tomahawk Royal Feast",
+                  "price": "2.850.000đ",
+                  "unit": "/ 3–4 khách",
+                  "items": "Khay nguội Cold Cuts & Phô mai Âu | Nguyên tảng Tomahawk 1.1kg đốt rượu tại bàn | Mỳ Ý nấm Truffle | 01 Chai vang Pháp Grand Vin",
+                  "featured": false
+                }
+              ],
+              "accentColor": "#9F1239",
+              "backgroundColor": "#FAF3E8",
+              "textColor": "#1C1917",
+              "cardBgColor": "#FFFFFF",
+              "featuredCardBgColor": "#1C1014"
+            },
+            "childrenIds": []
+          },
+          "node_mosaic5_7": {
+            "id": "node_mosaic5_7",
+            "type": "Mosaic5",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "heading": "Không Gian Ánh Đèn Đồng & Bếp Lửa {{business.name}}",
+              "subheading": "Ấm cúng cho buổi hẹn hò kỷ niệm, lịch thiệp cho những bữa trưa tiếp đón đối tác.",
+              "images": [
+                {
+                  "url": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80",
+                  "caption": "Thăn lưng Ribeye nướng lửa gỗ sồi"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Hầm rượu vang Pháp – Ý 14°C"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Old Fashioned & Aperitif Cocktail"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Trình diễn cắt Tomahawk tại bàn"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Góc bàn đôi ánh nến riêng tư"
+                }
+              ],
+              "gap": 16,
+              "borderRadius": 18,
+              "rowHeight": 215,
+              "backgroundColor": "#FFFDF9",
+              "textColor": "#1C1917"
+            },
+            "childrenIds": []
+          },
+          "node_trustfaqaccordion_8": {
+            "id": "node_trustfaqaccordion_8",
+            "type": "TrustFaqAccordion",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "heading": "Giải Đáp Nhanh Trước Khi Đặt Bàn Tại {{business.name}}",
+              "faqs": [
+                {
+                  "q": "Nhà hàng gợi ý độ chín Steak nào ngon nhất cho thịt ủ khô Dry-Aged?",
+                  "a": "Bếp trưởng khuyến nghị độ chín Medium Rare (55–57°C) để lớp mỡ vân cẩm thạch vừa tan chảy, giữ trọn độ mềm mọng và hương bơ hạt dẻ tự nhiên."
+                },
+                {
+                  "q": "Đặt bàn kỷ niệm ngày cưới hoặc sinh nhật có được trang trí miễn phí không?",
+                  "a": "Khi đặt trước Set Couple hoặc ghi chú dịp kỷ niệm qua {{business.phone}}, nhà hàng miễn phí bài trí nến, cánh hoa hồng tươi và tặng thiệp viết tay trên bàn."
+                },
+                {
+                  "q": "Phí mang rượu vang cá nhân (Corkage Fee) được áp dụng thế nào?",
+                  "a": "Phí phục vụ Decanter & ly pha lê Riedel là 250.000đ/chai; miễn phí hoàn toàn khi quý khách gọi từ 01 chai vang bất kỳ trong hầm vang của {{business.name}}."
+                },
+                {
+                  "q": "Nhà hàng có phòng riêng tiếp khách và chỗ đỗ xe ô tô không?",
+                  "a": "Chúng tôi có 03 phòng Salon riêng (8–24 khách) và khu vực đỗ ô tô có nhân viên hướng dẫn ngay trước sảnh {{business.address}}."
+                }
+              ],
+              "accentColor": "#9F1239",
+              "backgroundColor": "#FAF3E8",
+              "textColor": "#1C1917",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_bookingtableform_9": {
+            "id": "node_bookingtableform_9",
+            "type": "BookingTableForm",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "heading": "Giữ Bàn Đẹp Tại {{business.name}}",
+              "subheading": "Điền thông tin để lễ tân chuẩn bị góc ngồi ưng ý & ghi chú độ chín Steak/dịp kỷ niệm của bạn — hoặc gọi {{business.phone}}.",
+              "submitLabel": "Xác Nhận Đặt Bàn Bistro",
+              "accentColor": "#9F1239",
+              "backgroundColor": "#FFFDF9",
+              "textColor": "#1C1917"
+            },
+            "childrenIds": []
+          },
+          "node_newsevents3_10": {
+            "id": "node_newsevents3_10",
+            "type": "NewsEvents3",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "BẢN TIN BISTRO & RƯỢU VANG",
+              "heading": "Đêm Nhạc & Sự Kiện Mùa Mới Tại {{business.name}}",
+              "subheading": "Những buổi tối Chanson Pháp, khui mẻ thịt Dry-Aged mới và ưu đãi rượu vang hàng tuần.",
+              "posts": [
+                {
+                  "category": "Đêm Nhạc Live",
+                  "date": "Thứ Sáu & Thứ Bảy · 19:30 – 22:00",
+                  "venue": "Sảnh Ánh Nến & Wine Bar",
+                  "title": "Đêm Nhạc Jazz Acoustic & Rượu Vang Không Giới Hạn",
+                  "excerpt": "Thưởng thức giai điệu Saxophone và Piano lãng mạn trực tiếp cùng danh mục vang Pháp tuyển chọn theo ly hoặc chai.",
+                  "perk": "Ưu đãi: Mua 1 tặng 1 vang Pháp nhập khẩu cho bàn đặt trước 18:00",
+                  "details": "Chương trình biểu diễn 2 set nhạc sống (19:30 & 20:45) không phụ thu vé vào cửa. Sommelier tư vấn pairing miễn phí cùng thực đơn đồ nguội Cold Cuts & Hải sản nướng.",
+                  "img": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "category": "Thực Đơn Mùa Mới",
+                  "date": "Phục vụ hàng ngày · Trưa & Tối",
+                  "venue": "Toàn bộ hệ thống nhà hàng",
+                  "title": "Ra Mắt Bộ Sưu Tập Hải Sản Nướng Thảo Mộc Địa Trung Hải",
+                  "excerpt": "Sự kết hợp tươi mát từ dầu ô-liu nguyên chất ép lạnh, chanh vàng Sorrento, hương thảo tươi và hải sản đánh bắt trong ngày.",
+                  "perk": "Đặc quyền: Giảm 15% khi gọi combo từ 3 món thuộc bộ sưu tập mùa mới",
+                  "details": "Bao gồm 08 món mới tiêu biểu: Bạch tuộc nướng than sồi sốt Pesto, Cá chẽm biển đút lò muối thảo mộc và Tôm hùm bông nướng bơ chanh tỏi đen.",
+                  "img": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "category": "Góc Bếp Trưởng",
+                  "date": "Chuyên đề Ẩm thực · Cuối tuần",
+                  "venue": "Quầy Bếp Mở Lửa Than",
+                  "title": "Bí Quyết Ủ Khô Dry-Aged & Chọn Độ Chín Steak Hoàn Hảo",
+                  "excerpt": "Khám phá sự khác biệt tinh tế giữa Rare, Medium Rare và Medium cho từng phần thăn bò Wagyu vân cẩm thạch.",
+                  "perk": "Trải nghiệm: Bếp trưởng trực tiếp cắt & đốt rượu Flambé tại bàn",
+                  "details": "Thịt bò được ủ khô 28–35 ngày trong tủ kiểm soát độ ẩm 80% và muối hồng Himalaya, sau đó nướng trên than trắng Binchotan khóa trọn vị ngọt mọng.",
+                  "img": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt bàn tham dự",
+              "ctaHref": "#booking",
+              "accentColor": "#9F1239",
+              "backgroundColor": "#FAF3E8",
+              "textColor": "#1C1917",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_footermulticolumn_11": {
+            "id": "node_footermulticolumn_11",
+            "type": "FooterMultiColumn",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "brandName": "{{business.name}}",
+              "aboutText": "European Bistro & Dry-Aged Steakhouse — Nơi nghệ thuật nướng lửa gỗ sồi gặp gỡ tinh hoa vang Pháp cổ điển.",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "openHours": "Trưa 11:00 – 14:30 | Tối 17:30 – 22:30 (Tất cả các ngày)",
+              "copyright": "© 2026 {{business.name}} Bistro & Steakhouse. Bảo lưu mọi quyền.",
+              "backgroundColor": "#1C1014",
+              "accentColor": "#F59E0B",
+              "textColor": "#F5ECEB"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
   },
-
-  // =========================================================================
-  // 2. NHÀ HÀNG ẨM THỰC (TÔNG SÁNG) — restaurant / light
-  // =========================================================================
   {
-    id: 'tpl-restaurant-culinary-light',
-    name: 'Nhà hàng Ẩm thực (Tông sáng)',
-    description:
-      'Giao diện tươi sáng, ấm áp với nền kem thanh lịch, làm nổi bật hình ảnh món ăn rực rỡ, thực đơn lưới trực quan và biểu mẫu đặt bàn gia đình.',
-    industry: 'restaurant',
-    theme_mode: 'light',
-    thumbnail_url:
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
-    is_system: true,
-    global_config: {
-      primaryColor: '#d97706',
-      secondaryColor: '#0f172a',
-      fontFamily: 'Inter',
-      themeMode: 'light',
-      introEffect: 'fade-up',
+    "id": "preset_fine_dining",
+    "name": "Mẫu 02 · Fine Dining & Wine Lounge Thượng Lưu",
+    "description": "Không gian đêm tiệc thượng lưu đồng bộ sắc đen Obsidian đa tầng và ánh kim Champagne Gold, tích hợp thanh kiểm tra bàn trống, thực đơn Tasting và giải thưởng Michelin.",
+    "industry": "restaurant",
+    "theme_mode": "dark",
+    "thumbnail_url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#F59E0B",
+      "secondaryColor": "#090D16",
+      "fontFamily": "Georgia",
+      "themeMode": "dark",
+      "introEffect": "fade-up"
     },
-    pages_json: [
+    "pages_json": [
       {
-        name: 'Home',
-        slug: '/',
-        root_node_id: 'root',
-        nodes_json: {
-          root: {
-            id: 'root',
-            type: 'Container',
-            parentId: null,
-            props: { paddingY: 0, paddingX: 0, backgroundColor: '#ffffff', maxWidth: '100%' },
-            childrenIds: ['nav_1', 'hero_1', 'menu_1', 'mosaic_1', 'booking_1', 'footer_1'],
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#090D16",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_navfloatingpill_1",
+              "node_heroluxurybooking_2",
+              "node_aboutfullbleedstory_3",
+              "node_menucategorytabs_4",
+              "node_highlightchefstory_5",
+              "node_pricingprivateevent_6",
+              "node_galleryfilmstrip_7",
+              "node_trustawardspress_8",
+              "node_bookingvipbanner_9",
+              "node_newseventschedule_10",
+              "node_footerluxurycentered_11"
+            ]
           },
-          nav_1: {
-            id: 'nav_1',
-            parentId: 'root',
-            type: 'NavClassic',
-            props: {
-              logoUrl: '{{business.logo_url}}',
-              brandName: '{{business.name}}',
-              menuItems: [
-                { label: 'Trang chủ', href: '/' },
-                { label: 'Món ngon', href: '#menu' },
-                { label: 'Không gian', href: '#gallery' },
-                { label: 'Đặt bàn', href: '#booking' },
+          "node_navfloatingpill_1": {
+            "id": "node_navfloatingpill_1",
+            "type": "NavFloatingPill",
+            "parentId": "root",
+            "props": {
+              "brandName": "{{business.name}}",
+              "tagline": "HAUTE CUISINE & GRAND CRU CELLAR",
+              "leftMenu": [
+                {
+                  "label": "Tuyên ngôn",
+                  "href": "#about"
+                },
+                {
+                  "label": "Thực đơn tối",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Bếp trưởng",
+                  "href": "#highlights"
+                }
               ],
-              ctaLabel: 'Gọi {{business.phone}}',
-              ctaHref: '#booking',
-              backgroundColor: '#ffffff',
-              textColor: '#0f172a',
-              accentColor: '#d97706',
-              sticky: true,
-            },
-            childrenIds: [],
-          },
-          hero_1: {
-            id: 'hero_1',
-            parentId: 'root',
-            type: 'HeroBanner',
-            props: {
-              title: 'Bữa Ngon Sum Họp Đậm Đà Hương Vị Tại {{business.name}}',
-              subtitle:
-                'Nguyên liệu tươi sạch tuyển chọn mỗi sớm mai, phục vụ tận tâm tại {{business.address}}.',
-              backgroundImage:
-                'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80',
-              overlayOpacity: 45,
-              ctaText: 'Xem thực đơn & Đặt bàn',
-              ctaUrl: '#menu',
-              ctaColor: '#d97706',
-              textColor: '#ffffff',
-              align: 'center',
-              paddingY: 112,
-              paddingX: 32,
-            },
-            childrenIds: [],
-          },
-          menu_1: {
-            id: 'menu_1',
-            parentId: 'root',
-            type: 'MenuGridCards',
-            props: {
-              eyebrow: 'MÓN NGON BẾP TRƯỞNG GỢI Ý',
-              heading: 'Thực Đơn Yêu Thích Nhất Tại {{business.name}}',
-              subheading: 'Hương vị cân bằng, trình bày tinh tế dành cho cả gia đình và bạn bè.',
-              accentColor: '#d97706',
-              backgroundColor: '#fffbeb',
-            },
-            childrenIds: [],
-          },
-          mosaic_1: {
-            id: 'mosaic_1',
-            parentId: 'root',
-            type: 'Mosaic5',
-            props: {
-              heading: 'Góc Sáng Xanh Mát & Bàn Tiệc Gia Đình {{business.name}}',
-              subheading: 'Không gian ngập tràn ánh sáng tự nhiên cùng cây xanh thư thái.',
-              images: [
+              "rightMenu": [
                 {
-                  url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80',
-                  caption: 'Sảnh chính thoáng đãng ngập nắng',
+                  "label": "Phòng tiệc VIP",
+                  "href": "#pricing"
                 },
                 {
-                  url: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Cá hồi nướng thảo mộc tươi',
+                  "label": "Kiến trúc",
+                  "href": "#gallery"
                 },
                 {
-                  url: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Bánh nướng lò củi truyền thống',
-                },
-                {
-                  url: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Súp kem bí đỏ hữu cơ',
-                },
-                {
-                  url: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Tráng miệng thủ công mỗi ngày',
-                },
+                  "label": "Đêm nhạc",
+                  "href": "#news"
+                }
               ],
-              gap: 16,
-              borderRadius: 16,
-              rowHeight: 210,
-              backgroundColor: '#ffffff',
+              "ctaLabel": "Giữ Bàn VIP",
+              "ctaHref": "#booking",
+              "textColor": "#F8FAFC",
+              "wrapperBg": "#090D16",
+              "pillBg": "#131B2E",
+              "accentColor": "#F59E0B"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          booking_1: {
-            id: 'booking_1',
-            parentId: 'root',
-            type: 'BookingTableForm',
-            props: {
-              heading: 'Đặt Bàn Trước Tại {{business.name}}',
-              subheading: 'Giữ chỗ nhanh chóng trong 30 giây hoặc gọi trực tiếp {{business.phone}}.',
-              submitLabel: 'Xác Nhận Đặt Bàn',
-              accentColor: '#d97706',
-              backgroundColor: '#fffbeb',
+          "node_heroluxurybooking_2": {
+            "id": "node_heroluxurybooking_2",
+            "type": "HeroLuxuryBooking",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "eyebrow": "MICHELIN SELECTED · HAUTE GASTRONOMY & WINE LOUNGE",
+              "title": "Đêm Tiệc Ánh Nến & Giao Hưởng Vị Giác Tại {{business.name}}",
+              "subtitle": "Trải nghiệm thực đơn Degustation 7 món chế tác thủ công bởi Bếp trưởng Điều hành cùng hơn 160 nhãn rượu vang Grand Cru tại {{business.address}}.",
+              "backgroundImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80",
+              "textColor": "#FFFFFF",
+              "goldAccent": "#F59E0B",
+              "quickCtaLabel": "Kiểm tra bàn trống tối nay"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          footer_1: {
-            id: 'footer_1',
-            parentId: 'root',
-            type: 'FooterDefault',
-            props: {
-              copyright: '© 2026 {{business.name}} — Địa chỉ: {{business.address}} | Hotline: {{business.phone}}',
-              backgroundColor: '#0f172a',
-              textColor: '#cbd5e1',
+          "node_aboutfullbleedstory_3": {
+            "id": "node_aboutfullbleedstory_3",
+            "type": "AboutFullBleedStory",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "TUYÊN NGÔN MỸ VỊ ĐƯƠNG ĐẠI",
+              "heading": "Mỗi đĩa thức ăn là một chương nghệ thuật chỉ diễn ra một lần trong đêm",
+              "quote": "Chúng tôi tôn trọng nhịp điệu của bốn mùa. Từng giọt sốt cô đặc, từng nhành thảo mộc vi lượng và độ thở chuẩn xác của ly vang lâu năm đều hướng tới khoảnh khắc thăng hoa trọn vẹn trên bàn tiệc của bạn.",
+              "founderName": "Chef Henri Vũ",
+              "founderRole": "Giám đốc Ẩm thực & Master Sommelier",
+              "backgroundImage": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1800&q=80",
+              "primaryCtaLabel": "Thưởng lãm thực đơn tối",
+              "primaryCtaHref": "#menu",
+              "secondaryCtaLabel": "Liên hệ Quản gia VIP",
+              "secondaryCtaHref": "#booking",
+              "stats": [
+                {
+                  "value": "160+",
+                  "label": "Nhãn Vang Grand Cru"
+                },
+                {
+                  "value": "07 Món",
+                  "label": "Hành Trình Degustation"
+                },
+                {
+                  "value": "18 Bàn",
+                  "label": "Giới Hạn Phục Vụ Mỗi Tối"
+                }
+              ],
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#0E1422",
+              "textColor": "#F8FAFC"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-        },
-      },
-    ],
+          "node_menucategorytabs_4": {
+            "id": "node_menucategorytabs_4",
+            "type": "MenuCategoryTabs",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "heading": "Thực Đơn Đêm Tiệc & Danh Mục Rượu Vang Tuyển Chọn",
+              "tab1Label": "Khai Vị Tinh Tuyển",
+              "startersItems": [
+                {
+                  "name": "Trứng Cá Tầm Caviar & Sò Điệp Hokkaido Tươi",
+                  "price": "590.000đ",
+                  "desc": "Sò điệp sống thái lát mỏng, bọt kem súp lơ trắng và Caviar Oscietra ướp lạnh.",
+                  "img": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80"
+                },
+                {
+                  "name": "Gan Ngỗng Pháp Áp Chảo & Sung Tươi Rượu Port",
+                  "price": "480.000đ",
+                  "desc": "Gan ngỗng Rougie béo mịn trên bánh Brioche nướng bơ Pháp và sốt rượu vang ngọt.",
+                  "img": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=300&q=80"
+                }
+              ],
+              "tab2Label": "Món Chính Thượng Hạng",
+              "mainsItems": [
+                {
+                  "name": "Thăn Nội Bò Wagyu A5 Kagoshima & Nấm Truffle Đen",
+                  "price": "1.650.000đ",
+                  "desc": "Nướng than Binchotan hồng đào, bào nấm Truffle tươi tại bàn cùng sốt Périgueux.",
+                  "img": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=300&q=80"
+                },
+                {
+                  "name": "Cá Tuyết Bắc Cực Nấu Chậm Bơ Nghệ Tây Saffron",
+                  "price": "920.000đ",
+                  "desc": "Thịt cá trắng ngần mềm tan quyện sốt Champagne Saffron và măng tây trắng châu Âu.",
+                  "img": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=300&q=80"
+                }
+              ],
+              "tab3Label": "Hầm Vang & Tráng Miệng",
+              "drinksItems": [
+                {
+                  "name": "Quả Cầu Vàng Valrhona 72% & Rượu Grand Marnier",
+                  "price": "290.000đ",
+                  "desc": "Rưới sốt chocolate nóng chảy mở lớp nhân mousse hạt phỉ và kem cam cháy.",
+                  "img": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=300&q=80"
+                },
+                {
+                  "name": "Wine Pairing 04 Ly Tuyển Chọn Bởi Sommelier",
+                  "price": "890.000đ",
+                  "desc": "Hành trình Champagne Brut, Chablis Premier Cru, Pauillac Bordeaux và Sauternes.",
+                  "img": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=300&q=80"
+                }
+              ],
+              "ctaNote": "Liên hệ Sommelier qua {{business.phone}} để mở trước (Decant) các chai vang niên vụ cổ trước giờ nhập tiệc 90 phút.",
+              "textColor": "#F8FAFC",
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#131B2E",
+              "cardBgColor": "#1A243B"
+            },
+            "childrenIds": []
+          },
+          "node_highlightchefstory_5": {
+            "id": "node_highlightchefstory_5",
+            "type": "HighlightChefStory",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "eyebrow": "NGƯỜI DẪN DẮT GIAN BẾP ĐÊM",
+              "heading": "Sự Chính Xác Của Kỹ Thuật Pháp Gặp Gỡ Cảm Hứng Bản Địa Đương Đại",
+              "story": "Sau 14 năm tu nghiệp tại các gian bếp đạt sao Michelin ở Lyon và Singapore, Bếp trưởng Điều hành kiến tạo nên căn bếp {{business.name}} với kỷ luật tuyệt đối về nhiệt độ và sự tinh giản đầy chất thơ trên từng chiếc đĩa sứ xương.",
+              "quote": "“Sự xa xỉ đích thực của Fine Dining nằm ở cảm giác riêng tư, nhịp lên món vừa vặn với cuộc trò chuyện và dư vị còn đọng mãi khi ánh nến đã tàn.”",
+              "chefName": "Chef Henri Vũ — Executive Chef & Culinary Director",
+              "chefImage": "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80",
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#090D16",
+              "textColor": "#F8FAFC",
+              "cardBgColor": "#131B2E"
+            },
+            "childrenIds": []
+          },
+          "node_pricingprivateevent_6": {
+            "id": "node_pricingprivateevent_6",
+            "type": "PricingPrivateEvent",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "heading": "Private Dining Salon — Phòng Tiệc Khép Kín & Tiệc Ký Kết Thượng Lưu",
+              "description": "Sở hữu không gian Private Salon cách âm tuyệt đối sức chứa 08 – 40 thượng khách tại {{business.name}}, có lối đi VIP riêng, Quản gia phục vụ 1:1 và thực đơn in tên khách mời.",
+              "startingPrice": "Từ 1.650.000đ / Thượng Khách (Trọn gói Set Âu & Vang khai tiệc)",
+              "ctaLabel": "Đặt lịch Private Salon: {{business.phone}}",
+              "eventImage": "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=80",
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#131B2E",
+              "textColor": "#F8FAFC"
+            },
+            "childrenIds": []
+          },
+          "node_galleryfilmstrip_7": {
+            "id": "node_galleryfilmstrip_7",
+            "type": "GalleryFilmstrip",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "heading": "Kiến Trúc Vòm Cổ Điển & Ánh Sáng Nghệ Thuật Tại {{business.name}}",
+              "frames": [
+                {
+                  "url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80",
+                  "cap": "Sảnh Fine Dining dưới ánh đèn chùm pha lê ấm"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80",
+                  "cap": "Hầm bảo quản rượu vang Grand Cru tiêu chuẩn 14°C"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80",
+                  "cap": "Quầy Bespoke Cocktail & Cigar Lounge riêng biệt"
+                }
+              ],
+              "backgroundColor": "#090D16",
+              "textColor": "#F8FAFC",
+              "accentColor": "#F59E0B",
+              "cardBorderColor": "rgba(245, 158, 11, 0.35)"
+            },
+            "childrenIds": []
+          },
+          "node_trustawardspress_8": {
+            "id": "node_trustawardspress_8",
+            "type": "TrustAwardsPress",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "eyebrow": "BẢO CHỨNG DANH GIÁ",
+              "heading": "{{business.name}} Trên Bản Đồ Ẩm Thực Cao Cấp Quốc Tế",
+              "awards": [
+                {
+                  "title": "Michelin Selected 2025 – 2026"
+                },
+                {
+                  "title": "Wine Spectator Award of Excellence"
+                },
+                {
+                  "title": "Tatler Best Fine Dining Tables"
+                },
+                {
+                  "title": "TripAdvisor Travelers’ Choice Best of the Best"
+                }
+              ],
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#131B2E",
+              "textColor": "#F8FAFC",
+              "cardBgColor": "#1A243B"
+            },
+            "childrenIds": []
+          },
+          "node_bookingvipbanner_9": {
+            "id": "node_bookingvipbanner_9",
+            "type": "BookingVipBanner",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "promoTag": "ĐẶC QUYỀN ĐẶT BÀN TRƯỚC · TẶNG CHAMPAGNE CHÀO MỪNG & BÀN ÁNH NẾN",
+              "heading": "Liên Hệ Concierge Để Giữ Bàn Đôi Hoặc Phòng Private Salon Tối Nay",
+              "subtext": "Phục vụ giới hạn số bàn mỗi tối nhằm đảm bảo trải nghiệm hoàn mỹ nhất tại {{business.name}}.",
+              "phoneText": "{{business.phone}}",
+              "backgroundColor": "#1A243B",
+              "accentColor": "#F59E0B",
+              "textColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_newseventschedule_10": {
+            "id": "node_newseventschedule_10",
+            "type": "NewsEventSchedule",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "LỊCH DẠ TIỆC & ĐÊM NHẠC THÍNH PHÒNG",
+              "heading": "Chuỗi Đêm Nhạc Jazz, Violin & Thử Vang Chuyên Đề Tại {{business.name}}",
+              "subheading": "Đặt chỗ sớm qua {{business.phone}} để giữ bàn trực diện sân khấu Piano & Cello mà không phụ thu phí âm nhạc.",
+              "events": [
+                {
+                  "day": "20",
+                  "month": "TH12",
+                  "weekday": "THỨ SÁU",
+                  "time": "19:30 – 22:00",
+                  "tag": "Live Acoustic & Jazz",
+                  "venue": "Sảnh Ánh Nến & Sân Vườn",
+                  "host": "Ban nhạc Saxophone & Violin khách mời",
+                  "seatStatus": "Còn 06 bàn đẹp",
+                  "title": "Đêm Nhạc Jazz & Violin Dưới Ánh Nến",
+                  "desc": "Hòa mình vào giai điệu lãng mạn trực tiếp cùng thực đơn nướng than Binchotan và rượu vang Pháp.",
+                  "perk": "Miễn phụ thu âm nhạc · Tặng 01 ly vang đỏ cho bàn đặt trước từ 02 khách",
+                  "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500&q=80"
+                },
+                {
+                  "day": "24",
+                  "month": "TH12",
+                  "weekday": "THỨ BA",
+                  "time": "18:00 – 23:00",
+                  "tag": "Festive Gala Dinner",
+                  "venue": "Toàn bộ Sảnh Chính & Phòng VIP",
+                  "host": "Bếp trưởng Điều hành & Sommelier",
+                  "seatStatus": "Sắp kín chỗ",
+                  "title": "Dạ Tiệc Giáng Sinh Ấm Áp & Thực Đơn Âu 6 Món Đặc Biệt",
+                  "desc": "Set Menu lễ hội thượng hạng kết hợp Tôm hùm bông, Bò Wagyu và tráng miệng khúc cây thủ công.",
+                  "perk": "Tặng thiệp chúc mừng in tên riêng, ảnh chụp lấy liền & quà Giáng sinh tại bàn",
+                  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=500&q=80"
+                },
+                {
+                  "day": "31",
+                  "month": "TH12",
+                  "weekday": "GIAO THỪA",
+                  "time": "20:00 – 00:30",
+                  "tag": "Countdown Party",
+                  "venue": "Rooftop Sân Thượng & Wine Bar",
+                  "host": "Live Band & DJ Lounge",
+                  "seatStatus": "Đang mở đặt sớm",
+                  "title": "Tiệc Đếm Ngược Chào Năm Mới & Nghi Thức Champagne Toast",
+                  "desc": "Không gian thoáng đãng ngắm pháo hoa, tiệc Canapé hải sản tươi sống và hòa tấu nhạc sống sôi động.",
+                  "perk": "Tặng mỗi thực khách 01 ly Champagne Pháp nâng ly thời khắc 00:00",
+                  "image": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=500&q=80"
+                }
+              ],
+              "ctaLabel": "Giữ Bàn Đêm Nhạc",
+              "ctaHref": "#booking",
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#090D16",
+              "textColor": "#F8FAFC",
+              "cardBgColor": "#131B2E"
+            },
+            "childrenIds": []
+          },
+          "node_footerluxurycentered_11": {
+            "id": "node_footerluxurycentered_11",
+            "type": "FooterLuxuryCentered",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "ctaEyebrow": "RESERVATIONS & CONCIERGE",
+              "ctaHeading": "Hẹn Gặp Quý Khách Trong Đêm Tiệc Tinh Tế Tại {{business.name}}",
+              "ctaButtonLabel": "Đặt Bàn Ngay Tối Nay",
+              "ctaButtonHref": "#booking",
+              "brandName": "{{business.name}}",
+              "brandTagline": "HAUTE CUISINE · GRAND CRU CELLAR · PRIVATE SALONS",
+              "address": "{{business.address}}",
+              "openHours": "Đón khách bữa tối: 17:30 – 23:30 (Dress code: Smart Elegant)",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "copyright": "© 2026 {{business.name}} Fine Dining & Wine Lounge. Bảo lưu mọi quyền.",
+              "backgroundColor": "#05080F",
+              "textColor": "#E2E8F0",
+              "accentColor": "#F59E0B"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
   },
-
-  // =========================================================================
-  // 3. SALON & SPA CAO CẤP — salon / light
-  // =========================================================================
   {
-    id: 'tpl-salon-spa-luxury',
-    name: 'Salon & Spa Cao cấp',
-    description:
-      'Thiết kế thanh nhã với sắc hồng phấn – trắng tinh khôi cho Hair Salon, Clinic & Wellness Spa, tích hợp bảng giá liệu trình, thư viện Lookbook và đặt lịch hẹn.',
-    industry: 'salon',
-    theme_mode: 'light',
-    thumbnail_url:
-      'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
-    is_system: true,
-    global_config: {
-      primaryColor: '#db2777',
-      secondaryColor: '#1e293b',
-      fontFamily: 'Inter',
-      themeMode: 'light',
-      introEffect: 'fade-up',
+    "id": "preset_family_buffet",
+    "name": "Mẫu 03 · Đại Tiệc Gia Đình & Buffet Hải Sản",
+    "description": "Giao diện rực rỡ, thân thiện ba thế hệ với tông kem đào ấm luân phiên trắng sáng và sắc cam san hô kích thích vị giác — tối ưu cho đại tiệc gia đình, sinh nhật & vé Buffet 85+ món.",
+    "industry": "restaurant",
+    "theme_mode": "light",
+    "thumbnail_url": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#1C1917",
+      "fontFamily": "Inter",
+      "themeMode": "light",
+      "introEffect": "fade-up"
     },
-    pages_json: [
+    "pages_json": [
       {
-        name: 'Home',
-        slug: '/',
-        root_node_id: 'root',
-        nodes_json: {
-          root: {
-            id: 'root',
-            type: 'Container',
-            parentId: null,
-            props: { paddingY: 0, paddingX: 0, backgroundColor: '#ffffff', maxWidth: '100%' },
-            childrenIds: ['nav_1', 'hero_1', 'features_1', 'pricing_1', 'mosaic_1', 'reviews_1', 'footer_1'],
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#FFFFFF",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_navclassic_1",
+              "node_herobanner_2",
+              "node_abouteditorialcards_3",
+              "node_menuclassiclist_4",
+              "node_highlightstatscounter_5",
+              "node_pricingbuffettiers_6",
+              "node_videoembed_7",
+              "node_trusttestimonials_8",
+              "node_bookingsplitmap_9",
+              "node_newsfeaturedsplit_10",
+              "node_footernewsletter_11"
+            ]
           },
-          nav_1: {
-            id: 'nav_1',
-            parentId: 'root',
-            type: 'NavClassic',
-            props: {
-              logoUrl: '{{business.logo_url}}',
-              brandName: '{{business.name}}',
-              menuItems: [
-                { label: 'Trang chủ', href: '/' },
-                { label: 'Liệu trình', href: '#pricing' },
-                { label: 'Lookbook', href: '#gallery' },
-                { label: 'Khách hàng', href: '#reviews' },
+          "node_navclassic_1": {
+            "id": "node_navclassic_1",
+            "type": "NavClassic",
+            "parentId": "root",
+            "props": {
+              "logoUrl": "{{business.logo_url}}",
+              "brandName": "{{business.name}}",
+              "menuItems": [
+                {
+                  "label": "Giới thiệu",
+                  "href": "#about"
+                },
+                {
+                  "label": "Thực đơn 85+ Món",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Vé Buffet",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Không gian",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Khách hàng",
+                  "href": "#reviews"
+                },
+                {
+                  "label": "Ưu đãi đoàn",
+                  "href": "#news"
+                }
               ],
-              ctaLabel: 'Đặt lịch: {{business.phone}}',
-              ctaHref: '#booking',
-              backgroundColor: '#ffffff',
-              textColor: '#1e293b',
-              accentColor: '#db2777',
-              sticky: true,
+              "ctaLabel": "Đặt bàn đoàn: {{business.phone}}",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FFFFFF",
+              "textColor": "#1C1917",
+              "accentColor": "#EA580C",
+              "sticky": true
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          hero_1: {
-            id: 'hero_1',
-            parentId: 'root',
-            type: 'HeroBanner',
-            props: {
-              title: 'Đánh Thức Vẻ Đẹp Tự Nhiên & Thư Giãn Trọn Vẹn Tại {{business.name}}',
-              subtitle:
-                'Trải nghiệm liệu trình chăm sóc da, tóc & trị liệu thảo mộc chuẩn quốc tế tại {{business.address}}.',
-              backgroundImage:
-                'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80',
-              overlayOpacity: 50,
-              ctaText: 'Đặt lịch hẹn chuyên viên',
-              ctaUrl: '#pricing',
-              ctaColor: '#db2777',
-              textColor: '#ffffff',
-              align: 'center',
-              paddingY: 120,
-              paddingX: 32,
+          "node_herobanner_2": {
+            "id": "node_herobanner_2",
+            "type": "HeroBanner",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "title": "Sum Họp Rộn Ràng Bên Đại Tiệc Buffet Hải Sản & Nướng 85+ Món Tại {{business.name}}",
+              "subtitle": "Sảnh tiệc rộng thoáng có khu vui chơi trẻ em miễn phí, quầy hải sản tươi sống lên món liên tục và ưu đãi hấp dẫn cho đại gia đình tại {{business.address}}.",
+              "backgroundImage": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1600&q=80",
+              "overlayOpacity": 55,
+              "ctaText": "Xem giá vé Buffet & Giữ bàn",
+              "ctaUrl": "#pricing",
+              "ctaColor": "#EA580C",
+              "accentColor": "#EA580C",
+              "textColor": "#FFFFFF",
+              "align": "center",
+              "paddingY": 116,
+              "paddingX": 32
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          features_1: {
-            id: 'features_1',
-            parentId: 'root',
-            type: 'HighlightFeatures3',
-            props: {
-              heading: 'Trải Nghiệm Chăm Sóc Độc Bản Tại {{business.name}}',
-              f1Title: 'Mỹ Phẩm Hữu Cơ Thuần Chay',
-              f1Desc: '100% tinh chất thảo mộc thiên nhiên nhập khẩu châu Âu, an toàn cho cả làn da nhạy cảm nhất.',
-              f2Title: 'Chuyên Viên Tay Nghề Cao',
-              f2Desc: 'Đội ngũ Stylist & Therapist trên 8 năm kinh nghiệm, tư vấn phác đồ cá nhân hóa 1:1.',
-              f3Title: 'Phòng Trị Liệu Hương Tinh Dầu',
-              f3Desc: 'Không gian yên tĩnh tuyệt đối với âm nhạc thiền định và trà hoa cúc thảo mộc chào đón.',
-              accentColor: '#db2777',
-              backgroundColor: '#fdf2f8',
-            },
-            childrenIds: [],
-          },
-          pricing_1: {
-            id: 'pricing_1',
-            parentId: 'root',
-            type: 'PricingSetMenu3',
-            props: {
-              heading: 'Bảng Giá Gói Liệu Trình Nổi Bật Tại {{business.name}}',
-              subheading: 'Ưu đãi giảm 15% cho khách hàng lần đầu đặt lịch trực tuyến.',
-              tier1Name: 'Gội Đầu Dưỡng Sinh Thảo Dược',
-              tier1Price: '290.000đ',
-              tier1Items: 'Gội canh thảo mộc 12 vị nấu tươi | Massage cổ vai gáy đá nóng 45 phút | Ngâm chân muối hồng Himalaya',
-              tier2Name: 'Combo Tái Tạo Da & Thư Giãn Toàn Thân',
-              tier2Price: '890.000đ',
-              tier2Items: 'Soi da chuyên sâu & Cấp ẩm Collagen tươi | Massage Body tinh dầu hoa hồng 60 phút | Đắp mặt nạ vàng 24K | Tặng trà dưỡng nhan',
-              tier3Name: 'Tạo Kiểu & Phục Hồi Tóc Keratin',
-              tier3Price: '1.350.000đ',
-              tier3Items: 'Thiết kế kiểu tóc cùng Master Stylist | Hấp phục hồi Keratin chuyên sâu | Tinh dầu dưỡng bóng mượt chuẩn Salon',
-              accentColor: '#db2777',
-              backgroundColor: '#ffffff',
-            },
-            childrenIds: [],
-          },
-          mosaic_1: {
-            id: 'mosaic_1',
-            parentId: 'root',
-            type: 'Mosaic5',
-            props: {
-              heading: 'Không Gian Thư Giãn & Lookbook {{business.name}}',
-              subheading: 'Nơi mỗi phút giây đều dành trọn cho sự nâng niu cơ thể và tâm trí của bạn.',
-              images: [
+          "node_abouteditorialcards_3": {
+            "id": "node_abouteditorialcards_3",
+            "type": "AboutEditorialCards",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "ĐIỂM HẸN SUM VẦY BA THẾ HỆ",
+              "heading": "Nơi Ông Bà, Cha Mẹ & Các Bé Đều Tìm Thấy Món Ngon Yêu Thích",
+              "intro": "Tại {{business.name}}, bữa ăn cuối tuần của gia đình luôn trọn vẹn niềm vui: từ quầy súp bổ dưỡng thanh đạm cho người lớn tuổi, hải sản hấp nóng hổi đến quầy nướng, kem tươi và góc vui chơi an toàn cho bé.",
+              "heroImage": "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1600&q=80",
+              "values": [
                 {
-                  url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80',
-                  caption: 'Phòng Spa trị liệu đá nóng cao cấp',
+                  "title": "Quầy Hải Sản Châm Mới Liên Tục 15 Phút",
+                  "desc": "Cua biển, ghẹ xanh, tôm càng, bề bề, ốc hương và hàu sữa nướng phô mai luôn nóng sốt trên quầy line suốt ca phục vụ."
                 },
                 {
-                  url: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Khu vực Hair Styling hiện đại',
+                  "title": "Không Gian Sảnh Rộng & Khu Vui Chơi Trẻ Em",
+                  "desc": "Bàn tròn gia đình ấm cúng, ghế em bé tiêu chuẩn cùng khu nhà bóng có nhân viên trông coi để bố mẹ thảnh thơi thưởng thức."
                 },
                 {
-                  url: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Tinh chất dưỡng da Organic',
-                },
-                {
-                  url: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Liệu pháp hương thơm Aromatherapy',
-                },
-                {
-                  url: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Trang điểm & Tạo mẫu chuyên nghiệp',
-                },
+                  "title": "Trọn Gói Minh Bạch · Không Giới Hạn Thời Gian",
+                  "desc": "Giá vé niêm yết rõ ràng, miễn phí cho bé dưới 1m và không giới hạn thời gian dùng bữa để cả nhà trò chuyện thoải mái."
+                }
               ],
-              gap: 16,
-              borderRadius: 20,
-              rowHeight: 200,
-              backgroundColor: '#fdf2f8',
+              "ctaLabel": "Xem danh sách món ngon",
+              "ctaHref": "#menu",
+              "accentColor": "#EA580C",
+              "backgroundColor": "#FFF7ED",
+              "textColor": "#1C1917",
+              "cardBgColor": "#FFFFFF"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          reviews_1: {
-            id: 'reviews_1',
-            parentId: 'root',
-            type: 'TrustTestimonials',
-            props: {
-              heading: 'Khách Hàng Yêu Mến {{business.name}}',
-              r1Name: 'Chị Minh Anh — Khách hàng VIP',
-              r1Text: 'Không gian thơm dịu nhẹ bước vào đã thấy thư thái. Liệu trình cổ vai gáy và chăm sóc da làm xong da căng bóng rõ rệt.',
-              r2Name: 'Chị Bảo Trân — Beauty Blogger',
-              r2Text: 'Stylist tư vấn kiểu tóc rất hợp khuôn mặt, thuốc uốn nhuộm xịn không hề có mùi hắc và tóc cực kỳ mềm mượt.',
-              r3Name: 'Chị Thanh Thảo — Nhân viên ngân hàng',
-              r3Text: 'Cuối tuần nào mình cũng đặt lịch qua hotline {{business.phone}}, nhân viên chu đáo và đúng giờ tuyệt đối.',
-              accentColor: '#db2777',
-              backgroundColor: '#ffffff',
+          "node_menuclassiclist_4": {
+            "id": "node_menuclassiclist_4",
+            "type": "MenuClassicList",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "heading": "Thực Đơn Tiêu Biểu Trên Quầy Line & Gọi Món Gia Đình — {{business.name}}",
+              "subheading": "Tất cả các món dưới đây đều nằm trong thực đơn Buffet Thượng Hạng hoặc có thể gọi lẻ theo mâm gia đình.",
+              "leftGroupTitle": "Quầy Hải Sản Tươi & Sashimi",
+              "leftItems": [
+                {
+                  "name": "Ghẹ Xanh & Cua Thịt Cà Mau Hấp Sả",
+                  "price": "Không giới hạn",
+                  "detail": "Hấp nóng liên tục tại quầy, chấm muối ớt xanh & tiêu chanh"
+                },
+                {
+                  "name": "Tôm Càng Xanh Nướng Bơ Tỏi & Phô Mai",
+                  "price": "Không giới hạn",
+                  "detail": "Tôm càng size lớn chẻ đôi đút lò thơm ngậy"
+                },
+                {
+                  "name": "Sashimi Cá Hồi Na Uy & Bạch Tuộc Nhật",
+                  "price": "Không giới hạn",
+                  "detail": "Cắt tươi trực tiếp tại quầy lạnh cùng gừng hồng & Wasabi"
+                },
+                {
+                  "name": "Hàu Sữa Pháp Nướng Mỡ Hành / Phô Mai",
+                  "price": "Không giới hạn",
+                  "detail": "Ra lò nóng hổi mỗi 10 phút theo mẻ mới"
+                }
+              ],
+              "rightGroupTitle": "Món Nướng, Lẩu Nóng & Bổ Dưỡng",
+              "rightItems": [
+                {
+                  "name": "Dẻ Sườn Bò Mỹ & Thăn Bò Úc Nướng Tảng",
+                  "price": "Phục vụ tại quầy",
+                  "detail": "Thái lát nóng tại quầy Carving Station kèm sốt tiêu đen"
+                },
+                {
+                  "name": "Súp Bào Ngư Vi Cá & Cháo Hải Sản Hạt Sen",
+                  "price": "Phục vụ tại bàn",
+                  "detail": "Thanh ngọt dễ tiêu hóa, đặc biệt được ông bà & các bé yêu thích"
+                },
+                {
+                  "name": "Lẩu Hải Sản Chua Cay Thái Lan / Lẩu Nấm Thanh Ngọt",
+                  "price": "Tặng kèm tại bàn",
+                  "detail": "Nồi lẩu nóng hổi nhúng tôm sú, mực nút, cá chẽm và rau tươi"
+                },
+                {
+                  "name": "Quầy Tráng Miệng 20 Món Chè, Bánh Ngọt & Kem Ý",
+                  "price": "Không giới hạn",
+                  "detail": "Chè khúc bạch, bánh Flan caramel, trái cây nhiệt đới & tháp sô-cô-la"
+                }
+              ],
+              "textColor": "#1C1917",
+              "backgroundColor": "#FFFFFF",
+              "accentColor": "#EA580C"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          footer_1: {
-            id: 'footer_1',
-            parentId: 'root',
-            type: 'FooterDefault',
-            props: {
-              copyright: '© 2026 {{business.name}} Spa & Salon — {{business.address}} | Đặt lịch: {{business.phone}}',
-              backgroundColor: '#1e1b4b',
-              textColor: '#fbcfe8',
+          "node_highlightstatscounter_5": {
+            "id": "node_highlightstatscounter_5",
+            "type": "HighlightStatsCounter",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "stats": [
+                {
+                  "num": "85+ Món",
+                  "label": "Quầy Buffet Hải Sản & Nướng Á – Âu"
+                },
+                {
+                  "num": "350 Chỗ",
+                  "label": "Sảnh Tiệc Rộng & Phòng Gia Đình"
+                },
+                {
+                  "num": "0đ Vé Bé",
+                  "label": "Miễn Phí Trẻ Em Cao Dưới 1.0m"
+                },
+                {
+                  "num": "4.9 ★",
+                  "label": "Hơn 4.500+ Gia Đình Hài Lòng"
+                }
+              ],
+              "backgroundColor": "#1E1612",
+              "accentColor": "#FB923C",
+              "textColor": "#FFF7ED"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-        },
-      },
-    ],
+          "node_pricingbuffettiers_6": {
+            "id": "node_pricingbuffettiers_6",
+            "type": "PricingBuffetTiers",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "heading": "Bảng Giá Vé Buffet Gia Đình & Đoàn Tiệc Tại {{business.name}}",
+              "note": "Trẻ em dưới 1m: Miễn phí · Cao 1m – 1m3: Giảm 50% · Đoàn từ 10 người lớn tặng ngay bánh kem sinh nhật hoặc giảm 10% khi gọi {{business.phone}}.",
+              "plans": [
+                {
+                  "title": "Buffet Trưa Sum Họp (60+ Món Nướng & Hải Sản)",
+                  "price": "359.000đ",
+                  "unit": "/ người lớn (T2 – T6)",
+                  "desc": "Đầy đủ quầy tôm sú, hàu nướng, mực ống, bò Mỹ nướng tảng, sushi, món nóng gia đình, lẩu tại bàn & 20 món tráng miệng.",
+                  "vip": false
+                },
+                {
+                  "title": "Buffet Đại Tiệc Hải Sản Thượng Hạng & Cua Ghẹ (85+ Món)",
+                  "price": "529.000đ",
+                  "unit": "/ người lớn (Tối & Cuối tuần)",
+                  "desc": "Bao gồm toàn bộ quầy tiêu chuẩn + Không giới hạn Cua biển hấp, Ghẹ xanh, Tôm càng xanh, Sashimi cá hồi Na Uy & Súp bào ngư tại bàn.",
+                  "vip": true
+                }
+              ],
+              "accentColor": "#EA580C",
+              "backgroundColor": "#FFF7ED",
+              "textColor": "#1C1917",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_videoembed_7": {
+            "id": "node_videoembed_7",
+            "type": "VideoEmbed",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "heading": "Toàn Cảnh Quầy Line Hải Sản Nóng Sốt & Không Gian Tiệc Gia Đình {{business.name}}",
+              "videoUrl": "https://www.youtube.com/embed/xPPLbEFbCAo",
+              "borderRadius": 20,
+              "aspectRatio": "16/9",
+              "backgroundColor": "#FFFFFF",
+              "textColor": "#1C1917"
+            },
+            "childrenIds": []
+          },
+          "node_trusttestimonials_8": {
+            "id": "node_trusttestimonials_8",
+            "type": "TrustTestimonials",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "heading": "Hàng Ngàn Gia Đình Chọn {{business.name}} Cho Dịp Cuối Tuần & Sinh Nhật",
+              "reviews": [
+                {
+                  "name": "Gia đình Anh Quốc Bảo — Quận 3",
+                  "text": "Đại gia đình 14 người tổ chức thượng thọ cho bố mẹ ở đây ai cũng ưng ý. Cua ghẹ chắc thịt châm liên tục không phải chờ, ông bà khen súp bào ngư rất vừa miệng."
+                },
+                {
+                  "name": "Chị Phương Thảo — Mẹ 2 bé nhỏ",
+                  "text": "Điểm cộng tuyệt đối là có khu vui chơi trẻ em sạch sẽ ngay cạnh khu bàn gia đình. Hai bé ăn xong vào chơi ngoan nên vợ chồng mình ăn hải sản rất thảnh thơi."
+                },
+                {
+                  "name": "Anh Minh Đức — Trưởng phòng Nhân sự",
+                  "text": "Đặt tiệc liên hoan phòng 25 người tại {{business.name}} được giảm 10%, hỗ trợ xuất hóa đơn VAT nhanh gọn và tặng backdrop chúc mừng rất chu đáo."
+                }
+              ],
+              "accentColor": "#EA580C",
+              "backgroundColor": "#FFF7ED",
+              "textColor": "#1C1917",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_bookingsplitmap_9": {
+            "id": "node_bookingsplitmap_9",
+            "type": "BookingSplitMap",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "heading": "Đặt Bàn Gia Đình & Chỉ Đường Tới {{business.name}}",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "weekdayHours": "Thứ 2 – Thứ 6: Ca Trưa 11:00 – 14:30 · Ca Tối 17:30 – 22:00",
+              "weekendHours": "Thứ 7 – Chủ Nhật & Ngày Lễ: 10:30 – 22:30 (Đón khách xuyên suốt)",
+              "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=106.698%2C10.771%2C106.708%2C10.778&layer=mapnik",
+              "accentColor": "#EA580C",
+              "backgroundColor": "#FFFFFF",
+              "textColor": "#1C1917"
+            },
+            "childrenIds": []
+          },
+          "node_newsfeaturedsplit_10": {
+            "id": "node_newsfeaturedsplit_10",
+            "type": "NewsFeaturedSplit",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "KHUYẾN MÃI GIA ĐÌNH & ĐOÀN TIỆC",
+              "heading": "Ưu Đãi Sinh Nhật & Mùa Lễ Hội Tại {{business.name}}",
+              "subheading": "Đặt bàn trước để nhận ngay ưu đãi đi theo nhóm gia đình, miễn phí trang trí tiệc sinh nhật cho bé và quà tặng hấp dẫn.",
+              "featuredBadge": "Ưu Đãi Hot Nhất Tuần Này",
+              "featuredDate": "Áp dụng Cả Tuần · Đặt trước 4 giờ",
+              "featuredVenue": "Sảnh Gia Đình & Phòng Tiệc Riêng",
+              "featuredQuota": "Tặng gói trang trí trị giá 600.000đ",
+              "featuredTitle": "Đi 4 Tặng 1 Vé Buffet Trưa & Miễn Phí Bánh Kem Sinh Nhật Trong Tháng",
+              "featuredExcerpt": "Dành riêng cho gia đình và nhóm bạn đặt bàn trực tuyến hoặc qua hotline {{business.phone}}: Tặng ngay 01 vé Buffet cho mỗi nhóm 4 người lớn khung trưa T2–T6, kèm bánh kem tươi cho khách có sinh nhật trong tháng.",
+              "featuredHighlights": "Miễn phí trang trí bóng bay & bảng tên chúc mừng sinh nhật | Tặng 01 tháp nước ép trái cây nhiệt đới cho bàn từ 6 khách | Giữ khu vực bàn gần góc vui chơi trẻ em",
+              "featuredImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80",
+              "ctaLabel": "Giữ Bàn Nhận Ưu Đãi",
+              "ctaHref": "#booking",
+              "sidePosts": [
+                {
+                  "tag": "Thực Đơn Mới",
+                  "date": "18 Tháng 12 · Phục vụ cả tuần",
+                  "title": "Ra Mắt Bộ Sưu Tập Món Nướng Thảo Mộc Mùa Lễ Hội",
+                  "desc": "Thưởng thức hương vị ấm áp từ sườn cừu Úc nướng hương thảo, tôm hùm đút lò và sốt vang đỏ nấu chậm 24 giờ.",
+                  "thumb": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "tag": "Ưu Đãi Đặt Trước",
+                  "date": "22 Tháng 12 · Thứ 2 – Thứ 5",
+                  "title": "Tặng Rượu Vang Khai Vị Cho Bàn Đặt Trước Từ 4 Khách",
+                  "desc": "Áp dụng cho khung giờ bữa tối từ Thứ Hai đến Thứ Năm hàng tuần khi đặt bàn trực tuyến hoặc gọi {{business.phone}}.",
+                  "thumb": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "tag": "Góc Bếp Trưởng",
+                  "date": "28 Tháng 12 · Tủ ủ Dry-Aged",
+                  "title": "Nghệ Thuật Ủ Khô 28 Ngày Tạo Nên Miếng Steak Mềm Mọng",
+                  "desc": "Khám phá quy trình kiểm soát nhiệt độ 2°C và đá muối Himalaya tại tủ ủ thịt trưng bày ngay sảnh chính.",
+                  "thumb": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=400&q=80"
+                }
+              ],
+              "accentColor": "#EA580C",
+              "backgroundColor": "#FFF7ED",
+              "textColor": "#1C1917",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_footernewsletter_11": {
+            "id": "node_footernewsletter_11",
+            "type": "FooterNewsletter",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "brandName": "{{business.name}}",
+              "tagline": "Đại tiệc Buffet Hải sản & Nướng ấm cúng — Nơi gắn kết yêu thương cho mọi gia đình Việt.",
+              "newsletterTitle": "Nhận Voucher Đi 4 Tính 3 & Lịch Món Mới Hàng Tháng",
+              "newsletterDesc": "Để lại email để nhận ngay mã giảm 15% cho bữa tiệc gia đình đầu tiên tại {{business.name}}.",
+              "buttonLabel": "Nhận Voucher",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "facebookUrl": "https://facebook.com",
+              "instagramUrl": "https://instagram.com",
+              "copyright": "© 2026 {{business.name}} Family Seafood Buffet. Bảo lưu mọi quyền.",
+              "accentColor": "#FB923C",
+              "backgroundColor": "#1E1612",
+              "textColor": "#F5F5F4"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
   },
-
-  // =========================================================================
-  // 4. DOANH NGHIỆP & AGENCY HIỆN ĐẠI — business / dark
-  // =========================================================================
   {
-    id: 'tpl-business-agency-modern',
-    name: 'Doanh nghiệp & Agency Hiện đại',
-    description:
-      'Bố cục chuẩn B2B Corporate & Creative Agency với tông màu xanh Navy công nghệ, trình bày giải pháp, số liệu năng lực, hình ảnh dự án và kết nối đối tác.',
-    industry: 'business',
-    theme_mode: 'dark',
-    thumbnail_url:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-    is_system: true,
-    global_config: {
-      primaryColor: '#2563eb',
-      secondaryColor: '#0f172a',
-      fontFamily: 'Inter',
-      themeMode: 'dark',
-      introEffect: 'fade-up',
+    "id": "preset_indochine_omakase",
+    "name": "Mẫu 04 · Đông Dương Heritage & Mỹ Vị Việt",
+    "description": "Giao thoa kiến trúc Đông Dương hoài cổ trên nền đen sơn mài xen giấy Dó ngà và sắc vàng đồng thau — tôn vinh thực đơn mỹ vị Việt đương đại 5 chương và tiếp khách ngoại giao.",
+    "industry": "restaurant",
+    "theme_mode": "dark",
+    "thumbnail_url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#D97706",
+      "secondaryColor": "#14110F",
+      "fontFamily": "Georgia",
+      "themeMode": "dark",
+      "introEffect": "fade-up"
     },
-    pages_json: [
+    "pages_json": [
       {
-        name: 'Home',
-        slug: '/',
-        root_node_id: 'root',
-        nodes_json: {
-          root: {
-            id: 'root',
-            type: 'Container',
-            parentId: null,
-            props: { paddingY: 0, paddingX: 0, backgroundColor: '#0f172a', maxWidth: '100%' },
-            childrenIds: ['nav_1', 'hero_1', 'stats_1', 'features_1', 'mosaic_1', 'footer_1'],
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#14110F",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_naveditorialsplit_1",
+              "node_heroeditorialarch_2",
+              "node_abouttimelineheritage_3",
+              "node_menuchefspotlight_4",
+              "node_highlightbentogrid_5",
+              "node_pricingomakasetasting_6",
+              "node_mediastoryreel_7",
+              "node_trustsplitfaqguarantee_8",
+              "node_bookingconciergesplit_9",
+              "node_newsmagazineeditorial_10",
+              "node_footerluxurycentered_11"
+            ]
           },
-          nav_1: {
-            id: 'nav_1',
-            parentId: 'root',
-            type: 'NavClassic',
-            props: {
-              logoUrl: '{{business.logo_url}}',
-              brandName: '{{business.name}}',
-              menuItems: [
-                { label: 'Trang chủ', href: '/' },
-                { label: 'Giải pháp', href: '#solutions' },
-                { label: 'Dự án tiêu biểu', href: '#gallery' },
-                { label: 'Liên hệ', href: '#contact' },
+          "node_naveditorialsplit_1": {
+            "id": "node_naveditorialsplit_1",
+            "type": "NavEditorialSplit",
+            "parentId": "root",
+            "props": {
+              "brandName": "{{business.name}}",
+              "brandTagline": "INDOCHINE HERITAGE & MODERN VIETNAMESE CUISINE",
+              "serviceShiftText": "Trưa Di Sản 11:00–14:30 · Tối Mỹ Vị 17:30–22:30",
+              "phone": "{{business.phone}}",
+              "menuItems": [
+                {
+                  "label": "Biên niên sử",
+                  "href": "#about"
+                },
+                {
+                  "label": "Tác phẩm Việt",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Kỹ nghệ bếp",
+                  "href": "#highlights"
+                },
+                {
+                  "label": "Thực đơn 5 Chương",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Hậu trường",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Báo chí",
+                  "href": "#news"
+                }
               ],
-              ctaLabel: 'Tư vấn: {{business.phone}}',
-              ctaHref: '#contact',
-              backgroundColor: '#0f172a',
-              textColor: '#f8fafc',
-              accentColor: '#2563eb',
-              sticky: true,
+              "ctaLabel": "Đặt bàn Đông Dương",
+              "ctaHref": "#booking",
+              "backgroundColor": "#14110F",
+              "textColor": "#FAF5EE",
+              "accentColor": "#D97706"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          hero_1: {
-            id: 'hero_1',
-            parentId: 'root',
-            type: 'HeroBanner',
-            props: {
-              title: 'Kiến Tạo Chuyển Đổi Số & Tăng Trưởng Bền Vững Cùng {{business.name}}',
-              subtitle:
-                'Đối tác chiến lược cung cấp giải pháp công nghệ, vận hành và phát triển thương hiệu toàn diện — Trụ sở: {{business.address}}.',
-              backgroundImage:
-                'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80',
-              overlayOpacity: 68,
-              ctaText: 'Nhận hồ sơ năng lực & Báo giá',
-              ctaUrl: '#contact',
-              ctaColor: '#2563eb',
-              textColor: '#ffffff',
-              align: 'left',
-              paddingY: 124,
-              paddingX: 40,
-            },
-            childrenIds: [],
-          },
-          stats_1: {
-            id: 'stats_1',
-            parentId: 'root',
-            type: 'HighlightStatsCounter',
-            props: {
-              stat1Number: '10+ Năm',
-              stat1Label: 'Kinh Nghiệm Tư Vấn B2B',
-              stat2Number: '380+',
-              stat2Label: 'Dự Án Triển Khai Thành Công',
-              stat3Number: '98.5%',
-              stat3Label: 'Đối Tác Hài Lòng & Tái Ký',
-              stat4Number: '24/7',
-              stat4Label: 'Đội Ngũ Chuyên Gia Hỗ Trợ',
-              backgroundColor: '#1e293b',
-              accentColor: '#38bdf8',
-            },
-            childrenIds: [],
-          },
-          features_1: {
-            id: 'features_1',
-            parentId: 'root',
-            type: 'HighlightFeatures3',
-            props: {
-              heading: 'Năng Lực Cốt Lõi Của {{business.name}}',
-              f1Title: 'Tư Vấn Chiến Lược & Quy Trình',
-              f1Desc: 'Phân tích dữ liệu chuyên sâu, thiết kế lộ trình tối ưu hóa hiệu suất vận hành cho doanh nghiệp.',
-              f2Title: 'Giải Pháp Công Nghệ Tùy Biến',
-              f2Desc: 'Xây dựng nền tảng số tốc độ cao, bảo mật chuẩn quốc tế và dễ dàng mở rộng quy mô.',
-              f3Title: 'Đồng Hành Tăng Trưởng Dài Hạn',
-              f3Desc: 'Cam kết KPI minh bạch, đào tạo chuyển giao và hỗ trợ kỹ thuật trực tiếp tận nơi.',
-              accentColor: '#2563eb',
-              backgroundColor: '#f8fafc',
-            },
-            childrenIds: [],
-          },
-          mosaic_1: {
-            id: 'mosaic_1',
-            parentId: 'root',
-            type: 'Mosaic5',
-            props: {
-              heading: 'Môi Trường Làm Việc & Dự Án Tiêu Biểu {{business.name}}',
-              subheading: 'Nơi hội tụ đội ngũ chuyên gia sáng tạo, kỷ luật và tận tâm vì thành công của khách hàng.',
-              images: [
+          "node_heroeditorialarch_2": {
+            "id": "node_heroeditorialarch_2",
+            "type": "HeroEditorialArch",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "slides": [
                 {
-                  url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
-                  caption: 'Không gian làm việc sáng tạo tại trụ sở chính',
+                  "tag": "CHƯƠNG 01 · DI SẢN ẨM THỰC BA MIỀN",
+                  "title": "Nâng tầm mỹ vị truyền thống Việt trong không gian biệt thự Đông Dương {{business.name}}",
+                  "subtitle": "Từ nước mắm nhĩ ủ thùng gỗ Phú Quốc, hạt tiêu rừng Tây Nguyên đến hải sản biển đảo được chế tác tinh xảo trên bàn tiệc đương đại.",
+                  "dishName": "Tôm Càng Sông Nướng Mỡ Hành & Cốm Làng Vòng",
+                  "dishPrice": "680.000đ",
+                  "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80"
                 },
                 {
-                  url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Họp hoạch định chiến lược cùng đối tác',
+                  "tag": "CHƯƠNG 02 · LỬA THAN & GIA VỊ BẢN ĐỊA",
+                  "title": "Đánh thức ký ức quê hương bằng kỹ thuật nấu chậm và trình bày nghệ thuật",
+                  "subtitle": "Thăn bò tơ nướng ống tre mắc khén, cá mú hấp lá sen non và canh súp bào ngư hầm táo đỏ thanh tao.",
+                  "dishName": "Bò Wagyu Nướng Thảo Mộc Tây Bắc & Sốt Tiêu Rừng",
+                  "dishPrice": "890.000đ",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80"
                 },
                 {
-                  url: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Workshop chuyển đổi số doanh nghiệp',
-                },
-                {
-                  url: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Đội ngũ chuyên gia tư vấn cấp cao',
-                },
-                {
-                  url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
-                  caption: 'Tòa nhà văn phòng hiện đại trung tâm',
-                },
+                  "tag": "CHƯƠNG 03 · PHÒNG KHÁCH NGOẠI GIAO",
+                  "title": "Không gian gỗ lim, gạch bông cổ điển & gốm Bát Tràng tiếp đãi khách quý quốc tế",
+                  "subtitle": "Hệ thống phòng riêng mang tên Hà Nội – Huế – Sài Gòn xưa với nghệ nhân đàn tranh biểu diễn trực tiếp mỗi tối.",
+                  "dishName": "Mâm Mỹ Vị Đông Dương Chiêu Đãi Thượng Khách",
+                  "dishPrice": "1.390.000đ",
+                  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=80"
+                }
               ],
-              gap: 16,
-              borderRadius: 16,
-              rowHeight: 210,
-              backgroundColor: '#0f172a',
+              "primaryLabel": "Giữ bàn khu biệt thự",
+              "primaryHref": "#booking",
+              "secondaryLabel": "Xem thực đơn 5 chương",
+              "secondaryHref": "#pricing",
+              "backgroundColor": "#1C1613",
+              "textColor": "#FAF5EE",
+              "accentColor": "#D97706"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-          footer_1: {
-            id: 'footer_1',
-            parentId: 'root',
-            type: 'FooterMultiColumn',
-            props: {
-              brandName: '{{business.name}}',
-              aboutText: 'Đơn vị tiên phong cung cấp giải pháp doanh nghiệp, công nghệ và tư vấn tăng trưởng B2B.',
-              address: '{{business.address}}',
-              phone: '{{business.phone}}',
-              email: '{{business.email}}',
-              openHours: 'Thứ 2 – Thứ 6: 08:30 – 18:00 | Thứ 7: 08:30 – 12:00',
-              copyright: '© 2026 {{business.name}} Corporation. All rights reserved.',
-              backgroundColor: '#020617',
-              accentColor: '#38bdf8',
+          "node_abouttimelineheritage_3": {
+            "id": "node_abouttimelineheritage_3",
+            "type": "AboutTimelineHeritage",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "BIÊN NIÊN SỬ ĐÔNG DƯƠNG",
+              "heading": "Hành trình gìn giữ hồn cốt ẩm thực Việt qua từng cột mốc của {{business.name}}",
+              "intro": "Chạm vào từng mốc năm để theo dõi chặng đường sưu tầm công thức cổ truyền ba miền và kiến tạo không gian văn hóa ẩm thực Đông Dương.",
+              "milestones": [
+                {
+                  "year": "2012",
+                  "title": "Khởi nguồn từ căn bếp ven biển 8 bàn gỗ",
+                  "highlight": "08 Bàn đầu tiên · 100% Hải sản lưới ngày",
+                  "desc": "Bắt đầu từ niềm trăn trở giữ trọn vị ngọt nguyên bản của hải sản vừa cập bến và các loại thảo mộc bản địa tươi mới mỗi sớm mai.",
+                  "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "year": "2017",
+                  "title": "Mở rộng Sảnh Kiến Trúc Đông Dương & Hầm Vang",
+                  "highlight": "150+ Nhãn vang Thế giới · 04 Phòng VIP",
+                  "desc": "Ra mắt không gian giao thoa giữa gỗ tự nhiên ấm áp, gạch bông thủ công và hầm bảo quản rượu vang tiêu chuẩn nhiệt độ 14°C.",
+                  "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "year": "2021",
+                  "title": "Hệ thống Bể Oxy Tuần Hoàn & Nông Trại Liên Kết",
+                  "highlight": "24 Bể hải sản sống · Rau hữu cơ Đà Lạt",
+                  "desc": "Chủ động chuỗi cung ứng khép kín từ tàu đánh bắt trong ngày và nông trại rau củ theo mùa, minh bạch nguồn gốc từng nguyên liệu.",
+                  "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "year": "2025",
+                  "title": "Điểm hẹn Ẩm Thực Đương Đại được yêu thích",
+                  "highlight": "120.000+ Lượt khách/năm · 4.9/5 Điểm hài lòng",
+                  "desc": "Trở thành không gian quen thuộc cho những buổi sum họp gia đình, tiệc chiêu đãi đối tác và trải nghiệm ẩm thực tinh tuyển.",
+                  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80"
+                }
+              ],
+              "backgroundColor": "#FBF6EC",
+              "textColor": "#29201B",
+              "accentColor": "#B45309",
+              "cardBgColor": "#FFFFFF"
             },
-            childrenIds: [],
+            "childrenIds": []
           },
-        },
-      },
-    ],
+          "node_menuchefspotlight_4": {
+            "id": "node_menuchefspotlight_4",
+            "type": "MenuChefSpotlight",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "BỐN TUYỆT PHẨM ĐƯƠNG ĐẠI",
+              "heading": "Chạm để khám phá 4 món đinh mang hồn Việt tại {{business.name}}",
+              "subtitle": "Mỗi món ăn là một câu chuyện về vùng nguyên liệu bản địa, nghệ thuật gia vị và gợi ý thưởng trà hoặc rượu vang.",
+              "signatures": [
+                {
+                  "name": "Chả Cá Lăng Sông Đà Nướng Nghệ & Thì Là Non",
+                  "tag": "Di sản Bắc Bộ",
+                  "origin": "Cá lăng tự nhiên 3kg · Mắm tôm Thanh Hóa chưng rượu nếp",
+                  "price": "480.000đ",
+                  "pairing": "Dùng kèm Vang trắng Riesling hoặc Trà Sen Tây Hồ ướp lạnh",
+                  "desc": "Cá lăng ướp riềng nghệ tươi và mẻ chua 12 giờ, nướng trên than hồng rồi phục vụ nóng trên chảo đồng cổ điển.",
+                  "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Tôm Hùm Bông Nha Trang Hấp Nước Dừa Xiêm & Lá Chanh",
+                  "tag": "Tinh hoa Biển Việt",
+                  "origin": "Tôm hùm bông 1.1kg · Dừa xiêm Bến Tre & Sốt gạch tôm",
+                  "price": "1.290.000đ",
+                  "pairing": "Dùng kèm Chardonnay Pháp hoặc Rượu Mơ Yên Tử ủ 5 năm",
+                  "desc": "Vị ngọt thanh khiết của nước dừa xiêm thấm sâu vào từng thớ thịt tôm hùm săn chắc, chấm muối ớt xiêm xanh giã tay.",
+                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Thăn Nội Bò Áp Lửa Than Sốt Tiêu Đen Phú Quốc & Hồi Quế",
+                  "tag": "Giao thoa Á – Âu",
+                  "origin": "Thăn nội ủ mềm · Nước sốt phở cô đặc 36 giờ & Tiêu chín cây",
+                  "price": "860.000đ",
+                  "pairing": "Dùng kèm vang đỏ Saint-Émilion Grand Cru",
+                  "desc": "Sự kết hợp độc đáo giữa miếng thăn nội hồng mọng kiểu Pháp cùng tầng hương quế hồi, thảo quả ấm nồng đặc trưng Việt Nam.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Cơm Chiên Cua Cà Mau Nấu Nồi Đất & Trứng Cá Chuồn",
+                  "tag": "Mỹ vị Phương Nam",
+                  "origin": "Gạo ST25 Sóc Trăng · Thịt càng cua gỡ tay 100%",
+                  "price": "420.000đ",
+                  "pairing": "Dùng kèm canh chua bông điên điển hoặc trà Ô Long Bảo Lộc",
+                  "desc": "Hạt cơm gạo ST25 săn giòn cháy cạnh dưới đáy thố đất nung, quyện đầy thịt càng cua tươi và gạch cua béo bùi.",
+                  "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt bàn thưởng thức mỹ vị Việt",
+              "ctaHref": "#booking",
+              "backgroundColor": "#14110F",
+              "textColor": "#FAF5EE",
+              "accentColor": "#D97706"
+            },
+            "childrenIds": []
+          },
+          "node_highlightbentogrid_5": {
+            "id": "node_highlightbentogrid_5",
+            "type": "HighlightBentoGrid",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "eyebrow": "NGŨ VỊ & BỐN GIÁC QUAN",
+              "heading": "4 giá trị văn hóa tạo nên bản sắc độc bản của {{business.name}}",
+              "subtitle": "Từ chiếc bát gốm men rạn thủ công, làn khói trầm dịu nhẹ đến gia vị vùng cao thu hái theo mùa.",
+              "tiles": [
+                {
+                  "badge": "NGHỆ THUẬT LỬA · 750°C",
+                  "metric": "Than trắng Binchotan Nhật Bản",
+                  "title": "Khóa trọn độ mọng ngọt bên trong lớp vỏ nướng thơm giòn",
+                  "desc": "Không khói độc, tỏa bức xạ hồng ngoại giúp thớ thịt bò và hải sản chín đều từ tâm mà vẫn mọng nước.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "badge": "NGUỒN TƯƠI · 05:30 SÁNG",
+                  "metric": "24 Bể oxy tuần hoàn nước biển",
+                  "title": "Hải sản bơi sống tuyển chọn trực tiếp từ ghe lưới ngày",
+                  "desc": "Kiểm soát độ mặn và nhiệt độ nước biển chuẩn tự nhiên cho từng loài.",
+                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "badge": "NƯỚC SỐT · 36 GIỜ",
+                  "metric": "100% Thảo mộc & xương hầm tự nhiên",
+                  "title": "Nói không với bột ngọt công nghiệp và phụ gia tạo màu",
+                  "desc": "Vị ngọt hậu thanh tao chiết xuất từ xương ống, rau củ nướng và rượu vang.",
+                  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "badge": "HẦM VANG · 14°C CHUẨN",
+                  "metric": "120+ Nhãn vang Cựu & Tân Thế Giới",
+                  "title": "Sommelier tư vấn kết hợp hương vị nâng tầm từng món ăn",
+                  "desc": "Từ Sauvignon Blanc thanh mát cho hải sản đến Bordeaux cổ điển cho món nướng.",
+                  "image": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80"
+                }
+              ],
+              "backgroundColor": "#1F1915",
+              "textColor": "#FAF5EE",
+              "accentColor": "#D97706"
+            },
+            "childrenIds": []
+          },
+          "node_pricingomakasetasting_6": {
+            "id": "node_pricingomakasetasting_6",
+            "type": "PricingOmakaseTasting",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "eyebrow": "THỰC ĐƠN MỸ VỊ ĐÔNG DƯƠNG THEO CHƯƠNG",
+              "heading": "Hành trình 5 Chương Ẩm Thực Di Sản Việt tại {{business.name}}",
+              "subtitle": "Lựa chọn thực đơn Trưa Nhã Nhặn tiếp khách hoặc thực đơn Tối Hoàng Cung trọn vẹn 5 chương cùng trà đạo & rượu vang.",
+              "lunchLabel": "Set Trưa Nhã Nhặn (4 Chương)",
+              "lunchPrice": "690.000đ",
+              "lunchTime": "11:00 – 14:00 (Thứ 2 – Chủ Nhật)",
+              "dinnerLabel": "Set Tối Đông Dương Hoàng Cung (5 Chương)",
+              "dinnerPrice": "1.390.000đ",
+              "dinnerTime": "17:30 – 22:00 (Bao gồm Tôm Hùm & Đàn Tranh Live)",
+              "winePairingLabel": "Ghép 03 ly Rượu Vang Pháp hoặc Rượu Thủ Công Bản Địa (+350.000đ / khách)",
+              "courses": [
+                {
+                  "step": "Chương 01 · Amuse-Bouche",
+                  "dishName": "Hàu Pháp Fine de Claire & Trứng Cá Hồi Ikura",
+                  "desc": "Dùng lạnh cùng đá bào giấm Yuzu và lá tía tô non đánh thức vị giác.",
+                  "tierTag": "Phục vụ cả Trưa & Tối"
+                },
+                {
+                  "step": "Chương 02 · Súp Nóng",
+                  "dishName": "Súp Bào Ngư Nấm Matsutake Hầm Chậm",
+                  "desc": "Nước dùng trong vắt hầm 24 giờ cùng táo đỏ và sò điệp khô Hokkaido.",
+                  "tierTag": "Phục vụ cả Trưa & Tối"
+                },
+                {
+                  "step": "Chương 03 · Hải Sản Biển Sâu",
+                  "dishName": "Tôm Hùm Bông Nướng Bơ Thảo Mộc & Măng Tây Trắng",
+                  "desc": "Tôm hùm sống nướng than Binchotan, rưới sốt Bisque cô đặc.",
+                  "tierTag": "Đặc quyền Set Tối Thượng Hạng"
+                },
+                {
+                  "step": "Chương 04 · Món Chính Lửa Than",
+                  "dishName": "Thăn Nội Bò Wagyu MB7 hoặc Cá Tuyết Đen Sốt Miso",
+                  "desc": "Thực khách tùy chọn món chính theo khẩu vị cùng khoai tây nghiền Truffle.",
+                  "tierTag": "Phục vụ cả Trưa & Tối"
+                },
+                {
+                  "step": "Chương 05 · Tráng Miệng & Trà",
+                  "dishName": "Bánh Mousse Chanh Dây Vàng 24K & Trà Ô Long Nướng",
+                  "desc": "Khép lại bữa tiệc bằng vị chua thanh nhẹ và hương trà ấm dịu.",
+                  "tierTag": "Phục vụ cả Trưa & Tối"
+                }
+              ],
+              "ctaLabel": "Giữ bàn Tasting Đông Dương",
+              "ctaHref": "#booking",
+              "backgroundColor": "#14110F",
+              "textColor": "#FAF5EE",
+              "accentColor": "#D97706"
+            },
+            "childrenIds": []
+          },
+          "node_mediastoryreel_7": {
+            "id": "node_mediastoryreel_7",
+            "type": "MediaStoryReel",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "eyebrow": "NHẬT KÝ GIAN BẾP DI SẢN 24H",
+              "heading": "Một ngày chuẩn bị yến tiệc bên trong biệt thự {{business.name}}",
+              "subtitle": "Theo dõi 4 khoảnh khắc từ phiên chợ sớm tuyển chọn rau thơm bản địa đến giờ lên đèn lồng và tiếng đàn tranh ngân vang.",
+              "chapters": [
+                {
+                  "episode": "Tập 01 · 05:30 AM",
+                  "duration": "01:45",
+                  "title": "Đón chuyến ghe hải sản đầu ngày cập bến",
+                  "story": "Bếp trưởng trực tiếp tuyển chọn những mẻ tôm hùm, cá mú đỏ và cua biển khỏe nhất vừa cập cảng để đưa thẳng về hệ thống bể oxy tại nhà hàng.",
+                  "videoUrl": "",
+                  "posterImage": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1300&q=80"
+                },
+                {
+                  "episode": "Tập 02 · 10:00 AM",
+                  "duration": "02:10",
+                  "title": "Nhóm lửa than trắng Binchotan 750°C trong gian bếp mở",
+                  "story": "Quá trình ủ lửa than trắng kéo dài 45 phút để đạt nhiệt hồng ngoại ổn định, sẵn sàng khóa trọn vị ngọt mọng cho từng thớ thịt và hải sản.",
+                  "videoUrl": "",
+                  "posterImage": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1300&q=80"
+                },
+                {
+                  "episode": "Tập 03 · 05:30 PM",
+                  "duration": "01:30",
+                  "title": "Thức giấc hầm rượu vang & nghi thức chuẩn bị bàn tiệc tối",
+                  "story": "Từng chiếc ly pha lê được đánh bóng thủ công, ánh nến thắp sáng và rượu vang được thở ở nhiệt độ lý tưởng trước giờ đón khách.",
+                  "videoUrl": "",
+                  "posterImage": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1300&q=80"
+                },
+                {
+                  "episode": "Tập 04 · 08:00 PM",
+                  "duration": "02:05",
+                  "title": "Khoảnh khắc trình diễn đốt rượu Flambé ngay tại bàn",
+                  "story": "Trải nghiệm thị giác sống động và hương thơm quyến rũ lan tỏa khắp không gian trong những buổi tiệc kỷ niệm đáng nhớ.",
+                  "videoUrl": "",
+                  "posterImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1300&q=80"
+                }
+              ],
+              "backgroundColor": "#1F1915",
+              "textColor": "#FAF5EE",
+              "accentColor": "#D97706"
+            },
+            "childrenIds": []
+          },
+          "node_trustsplitfaqguarantee_8": {
+            "id": "node_trustsplitfaqguarantee_8",
+            "type": "TrustSplitFaqGuarantee",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "eyebrow": "HIẾN CHƯƠNG NGUYÊN LIỆU BẢN ĐỊA & TIẾP ĐÓN",
+              "heading": "Cam kết chuẩn mực dành cho thực khách & đoàn khách ngoại giao tại {{business.name}}",
+              "certCode": "CHỨNG NHẬN BẾP DI SẢN SẠCH & TRUY XUẤT VÙNG MIỀN",
+              "certTitle": "100% Gia vị & đặc sản vùng miền tuyển chọn chính gốc từ nghệ nhân địa phương",
+              "certDesc": "Mỗi đoàn khách quốc tế hay buổi sum họp gia đình đều được chuẩn bị thực đơn song ngữ Việt – Anh – Pháp và điều chỉnh tinh tế theo kiêng kỵ ẩm thực riêng.",
+              "managerHotlineLabel": "Đường dây Lễ tân & Đặt tiệc Ngoại giao",
+              "managerHotline": "{{business.phone}}",
+              "partnersRibbon": "Nước mắm nhĩ Phú Quốc | Gạo ST25 Sóc Trăng | Rau hữu cơ Đà Lạt | Gốm sứ thủ công Bát Tràng | Hầm vang Pháp 14°C",
+              "pledges": [
+                {
+                  "code": "CHUẨN MỰC 01",
+                  "title": "Nguyên liệu tươi sống theo mùa ba miền",
+                  "desc": "Không sử dụng thực phẩm đông lạnh lưu kho dài ngày hay bột ngọt công nghiệp trong toàn bộ nước dùng."
+                },
+                {
+                  "code": "CHUẨN MỰC 02",
+                  "title": "Thực đơn song ngữ & thuyết minh văn hóa món ăn",
+                  "desc": "Đội ngũ phục vụ thông thạo tiếng Anh giới thiệu câu chuyện nguồn gốc từng món cho đối tác nước ngoài."
+                },
+                {
+                  "code": "CHUẨN MỰC 03",
+                  "title": "Phòng VIP Đông Dương riêng tư không phụ phí",
+                  "desc": "Miễn phí sử dụng phòng riêng khép kín và xuất hóa đơn VAT điện tử ngay trong ngày cho doanh nghiệp."
+                },
+                {
+                  "code": "CHUẨN MỰC 04",
+                  "title": "Biểu diễn nhạc cụ dân tộc trực tiếp mỗi tối",
+                  "desc": "Hòa tấu Đàn Tranh & Sáo Trúc dịu nhẹ từ 19:15 – 21:15 không thu phụ phí âm nhạc."
+                }
+              ],
+              "backgroundColor": "#FBF6EC",
+              "textColor": "#29201B",
+              "accentColor": "#B45309",
+              "featuredCardBgColor": "#1C1613"
+            },
+            "childrenIds": []
+          },
+          "node_bookingconciergesplit_9": {
+            "id": "node_bookingconciergesplit_9",
+            "type": "BookingConciergeSplit",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "eyebrow": "ĐẶT BÀN & CHỌN KHÔNG GIAN ĐÔNG DƯƠNG",
+              "heading": "Giữ khung giờ đẹp & phòng khách ưng ý tại {{business.name}}",
+              "subtitle": "Chọn số khách, khung giờ và khu vực ngồi (Sảnh Gạch Bông, Hiên Sân Vườn Đèn Lồng, Phòng VIP Huế – Hà Nội – Sài Gòn).",
+              "seatingZones": "Sảnh Chính Đông Dương | Hiên Vườn Đèn Lồng | Phòng VIP Ngoại Giao | Quầy Bếp Nghệ Nhân",
+              "conciergePerk": "Tặng trà sen Tây Hồ & mứt gừng chào mừng · Hỗ trợ in thực đơn song ngữ riêng cho đoàn tiếp đối tác",
+              "hotline": "{{business.phone}}",
+              "submitLabel": "Xác nhận giữ bàn Đông Dương",
+              "backgroundColor": "#14110F",
+              "textColor": "#FAF5EE",
+              "accentColor": "#D97706"
+            },
+            "childrenIds": []
+          },
+          "node_newsmagazineeditorial_10": {
+            "id": "node_newsmagazineeditorial_10",
+            "type": "NewsMagazineEditorial",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "BÁO CHÍ QUỐC TẾ & TRONG NƯỚC VINH DANH",
+              "heading": "Góc nhìn phê bình ẩm thực về hành trình di sản tại {{business.name}}",
+              "subtitle": "Chạm vào từng ấn phẩm Michelin Guide, Tatler Dining và Vietcetera để đọc các bài viết chuyên sâu về căn bếp của chúng tôi.",
+              "mentions": [
+                {
+                  "outlet": "MICHELIN GUIDE",
+                  "issueDate": "Ấn phẩm Mùa Thu – Đông · 2026",
+                  "verdictBadge": "Michelin Selected · Hải sản & Lửa than",
+                  "headline": "Nghệ thuật nâng tầm hải sản bản địa trên bếp lửa than Binchotan 750°C",
+                  "pullQuote": "“Sự tinh khiết của hải sản lưới ngày kết hợp cùng kỹ thuật nướng than Binchotan chuẩn xác khiến mỗi món ăn tại đây đều mang dấu ấn khó quên.”",
+                  "criticNote": "Hội đồng thẩm định đặc biệt ấn tượng với món Tôm hùm bông nướng bơ nhím biển, quy trình duyệt nguyên liệu sống tại bàn và danh mục 120 nhãn vang trắng phối hợp hài hòa.",
+                  "dishHighlight": "Tôm hùm bông sốt Uni & Cá tuyết đen nướng Miso",
+                  "eventSchedule": "Phục vụ thực đơn Tasting & Hải sản sống mỗi tối 17:30 – 22:30",
+                  "guestPrivilege": "Tặng Amuse-Bouche của Bếp trưởng khi đặt bàn trước qua Website",
+                  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=80"
+                },
+                {
+                  "outlet": "TATLER DINING",
+                  "issueDate": "Top 20 Best Tables · 2026",
+                  "verdictBadge": "Không gian Tiếp khách & Sự kiện Sang trọng nhất",
+                  "headline": "Ốc đảo kiến trúc ấm cúng cho những buổi tiệc kỷ niệm & ký kết thượng lưu",
+                  "pullQuote": "“Một không gian giao thoa tinh tế giữa gỗ ấm, ánh nến và hầm rượu vang 14°C — nơi những phòng tiệc VIP khép kín chiều lòng những vị khách khắt khe nhất.”",
+                  "criticNote": "Phong cách phục vụ chuẩn Fine Dining đúng nhịp độ, kết hợp âm nhạc Jazz Acoustic trực tiếp tối Thứ Sáu và Thứ Bảy giúp thực khách tận hưởng trọn vẹn câu chuyện bên bàn tiệc.",
+                  "dishHighlight": "Thăn nội Wagyu MB7 đốt rượu Cognac tại bàn",
+                  "eventSchedule": "Live Jazz & Violin: 19:30 – 22:00 Thứ Sáu & Thứ Bảy hàng tuần",
+                  "guestPrivilege": "Miễn phí trang trí hoa tươi & thiệp in tên riêng cho tiệc kỷ niệm",
+                  "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=80"
+                },
+                {
+                  "outlet": "VIETCETERA FLAVORS",
+                  "issueDate": "Chuyên đề Bếp Mở Đương Đại · 2026",
+                  "verdictBadge": "Điểm hẹn Ẩm thực Bản địa Đổi mới",
+                  "headline": "Từ chuyến ghe cá lúc 05:30 sáng đến bàn tiệc Chef’s Counter rực lửa",
+                  "pullQuote": "“Không cần những kỹ xảo phô trương, căn bếp chinh phục người trẻ sành vị bằng sự minh bạch nguồn gốc nguyên liệu từ ghe biển đến bàn ăn.”",
+                  "criticNote": "Quầy Chef’s Counter 14 ghế ngồi trực diện gian bếp mở là vị trí đáng đặt trước nhất để chiêm ngưỡng màn trình diễn chế biến nóng và trò chuyện cùng Bếp trưởng.",
+                  "dishHighlight": "Quầy Chef’s Counter 5 chương & Cocktail thảo mộc bản địa",
+                  "eventSchedule": "Chef’s Table Đặc Biệt: Giới hạn 14 ghế mỗi tối",
+                  "guestPrivilege": "Ưu tiên chọn ghế trực diện bếp mở khi giữ chỗ trước 24 giờ",
+                  "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=80"
+                },
+                {
+                  "outlet": "VNEXPRESS ẨM THỰC",
+                  "issueDate": "Cẩm nang Tiệc Gia Đình & Lễ Hội · 2026",
+                  "verdictBadge": "Top Nhà hàng Hải sản & Gia đình Uy tín",
+                  "headline": "Chuẩn mực cân điện tử minh bạch tại bàn và thực đơn chiều lòng ba thế hệ",
+                  "pullQuote": "“Quy trình cân điện tử trừ rổ tại bàn và cam kết bảo chứng độ tươi 100% mang lại sự an tâm tuyệt đối cho các bữa tiệc đại gia đình.”",
+                  "criticNote": "Thực đơn được thiết kế cân bằng từ các món súp bào ngư, cá mú hấp thanh vị cho người lớn tuổi đến tôm hùm đút lò phô mai hấp dẫn trẻ nhỏ.",
+                  "dishHighlight": "Combo Đại Tiệc Hải Sản Gia Đình & Lẩu cá mú nấu ngót",
+                  "eventSchedule": "Ưu đãi Gia đình Cuối tuần: Trưa & Tối Thứ Bảy – Chủ Nhật",
+                  "guestPrivilege": "Tặng 01 tháp nước ép trái cây tươi cho bàn gia đình từ 6 khách",
+                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1100&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt bàn trải nghiệm ngay",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FBF6EC",
+              "textColor": "#29201B",
+              "accentColor": "#B45309",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_footerluxurycentered_11": {
+            "id": "node_footerluxurycentered_11",
+            "type": "FooterLuxuryCentered",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "ctaEyebrow": "KHÔNG GIAN VĂN HÓA & MỸ VỊ VIỆT",
+              "ctaHeading": "Trân Trọng Đón Tiếp Quý Khách Tại Biệt Thự {{business.name}}",
+              "ctaButtonLabel": "Đặt Bàn Tiếp Khách Ngay",
+              "ctaButtonHref": "#booking",
+              "brandName": "{{business.name}}",
+              "brandTagline": "INDOCHINE ARCHITECTURE · VIETNAMESE TASTING · PRIVATE ROOMS",
+              "address": "{{business.address}}",
+              "openHours": "Trưa: 11:00 – 14:30 | Tối: 17:30 – 22:30 (Biểu diễn Đàn Tranh 19:15)",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "copyright": "© 2026 {{business.name}} Indochine Heritage. Bảo lưu mọi quyền.",
+              "backgroundColor": "#0E0B0A",
+              "textColor": "#EFE8DF",
+              "accentColor": "#D97706"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
   },
+  {
+    "id": "preset_garden_artisan",
+    "name": "Mẫu 05 · Hải Sản Tươi Sống Bể Kính & Ocean Grill",
+    "description": "Thiết kế chuyên biệt cho nhà hàng hải sản tươi sống quy mô lớn với sắc xanh ngọc đại dương đồng bộ 100%, bảng niêm yết thời giá tại bể, dự toán chi phí đoàn & đa chi nhánh.",
+    "industry": "restaurant",
+    "theme_mode": "light",
+    "thumbnail_url": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#0F766E",
+      "secondaryColor": "#062826",
+      "fontFamily": "Inter",
+      "themeMode": "light",
+      "introEffect": "fade-up"
+    },
+    "pages_json": [
+      {
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#FFFFFF",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_navglassminimal_1",
+              "node_herobentoshowcase_2",
+              "node_aboutcollagesignature_3",
+              "node_menubentotasting_4",
+              "node_highlightprocesssteps_5",
+              "node_pricingcombocomparison_6",
+              "node_gallerylightboxgrid_7",
+              "node_trustreviewsummary_8",
+              "node_bookingmultibranchmap_9",
+              "node_newspromocarousel_10",
+              "node_footersplitmapcta_11"
+            ]
+          },
+          "node_navglassminimal_1": {
+            "id": "node_navglassminimal_1",
+            "type": "NavGlassMinimal",
+            "parentId": "root",
+            "props": {
+              "brandName": "{{business.name}}",
+              "logoUrl": "{{business.logo_url}}",
+              "drawerTriggerLabel": "Thực đơn & Bể sống",
+              "statusBadge": "Ghe hải sản vừa cập bể sáng nay · 10:00 – 23:00",
+              "hotline": "{{business.phone}}",
+              "address": "{{business.address}}",
+              "featuredDishTag": "Hải sản bơi sống giá tốt hôm nay",
+              "featuredDishName": "Tôm Hùm Bông Nha Trang & Cua Hoàng Đế Sống",
+              "featuredDishPrice": "195.000đ / 100g",
+              "featuredDishImage": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=700&q=80",
+              "menuItems": [
+                {
+                  "label": "Câu chuyện thương hiệu",
+                  "href": "#about"
+                },
+                {
+                  "label": "Thực đơn đặc sản",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Điểm nhấn ẩm thực",
+                  "href": "#highlights"
+                },
+                {
+                  "label": "Bảng giá & Set tiệc",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Không gian & Hầm vang",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Đánh giá thực khách",
+                  "href": "#reviews"
+                }
+              ],
+              "ctaLabel": "Giữ hải sản & Đặt bàn",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FFFFFF",
+              "textColor": "#0F172A",
+              "accentColor": "#0F766E"
+            },
+            "childrenIds": []
+          },
+          "node_herobentoshowcase_2": {
+            "id": "node_herobentoshowcase_2",
+            "type": "HeroBentoShowcase",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "eyebrow": "LIVE SEAFOOD MARKET & OCEAN VIEW DINING",
+              "heading": "Từ 24 bể oxy hải sản bơi sống trực tiếp lên bàn tiệc nóng hổi tại {{business.name}}",
+              "subheading": "Tự tay chọn tôm hùm bông, cua Cà Mau, cá mú đỏ và bào ngư sống — cân điện tử trừ rổ minh bạch tại bàn và chế biến nóng theo 15 kiểu sốt trứ danh.",
+              "ribbonItems": "24 Bể kính nước biển tuần hoàn | Cân điện tử trừ rổ 100% | Miễn phí công chế biến kiểu đầu | Sảnh Sân vườn & 08 Phòng VIP",
+              "primaryLabel": "Xem thời giá bể sống hôm nay",
+              "primaryHref": "#menu",
+              "secondaryLabel": "Đặt bàn & Giữ phòng VIP",
+              "secondaryHref": "#booking",
+              "panoramaImage": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1600&q=80",
+              "strip1Label": "Mẻ lưới mới cập bể 06:00 AM",
+              "strip1Value": "Tôm Hùm Bông · Cá Mú Đỏ Phú Quốc · Ốc Hương Thiên Nhiên",
+              "strip2Label": "Giờ mở cửa đón khách",
+              "strip2Value": "10:00 – 23:00 xuyên suốt (Nhận đặt tiệc đoàn tới 250 khách)",
+              "strip3Label": "Cam kết vàng tại bàn",
+              "strip3Value": "Bao chắc thịt 1 đổi 1 ngay lập tức nếu cua ghẹ óp",
+              "backgroundColor": "#F0FDFA",
+              "textColor": "#0F172A",
+              "accentColor": "#0F766E"
+            },
+            "childrenIds": []
+          },
+          "node_aboutcollagesignature_3": {
+            "id": "node_aboutcollagesignature_3",
+            "type": "AboutCollageSignature",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "KHÔNG GIAN SẢNH BIỂN & PHÒNG VIP",
+              "heading": "Bốn phân khu thưởng thức hải sản thoáng đãng tại {{business.name}}",
+              "intro": "Chạm vào từng phân khu để xem sức chứa, tầm nhìn ra khu bể kính trung tâm, sân vườn gió mát hoặc phòng VIP tiếp đối tác.",
+              "zones": [
+                {
+                  "name": "Sảnh Chính Đương Đại",
+                  "capacity": "60 – 90 khách",
+                  "ambience": "Trần cao thoáng đãng · Ánh sáng vàng ấm",
+                  "bestFor": "Gia đình, hẹn hò & nhóm bạn",
+                  "amenities": "Gần quầy bể hải sản sống & quầy bar trung tâm",
+                  "desc": "Không gian mở lấy cảm hứng từ kiến trúc gỗ tự nhiên kết hợp vách kính lớn đón trọn ánh sáng và cây xanh.",
+                  "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=80"
+                },
+                {
+                  "name": "Vườn Nhiệt Đới Sân Thượng",
+                  "capacity": "40 – 70 khách",
+                  "ambience": "Gió trời tự nhiên · Đèn dây lãng mạn",
+                  "bestFor": "Tiệc sinh nhật tối, chill cuối tuần & kỷ niệm",
+                  "amenities": "Sân khấu Acoustic nhỏ & máy làm mát ngoài trời",
+                  "desc": "Tách biệt khỏi ồn ào phố thị với tán cây xanh mát và làn gió dễ chịu, lý tưởng cho những buổi tối thư thái.",
+                  "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1100&q=80"
+                },
+                {
+                  "name": "Hệ Thống 06 Phòng VIP Khép Kín",
+                  "capacity": "06 – 30 khách / phòng",
+                  "ambience": "Cách âm tuyệt đối · Sang trọng riêng tư",
+                  "bestFor": "Tiếp đãi đối tác, ký kết & tiệc gia đình thân mật",
+                  "amenities": "Màn hình trình chiếu, âm thanh riêng & Quản gia phục vụ",
+                  "desc": "Thiết kế bàn tròn xoay hoặc bàn dài hoàng gia với lối đi kín đáo, đảm bảo sự riêng tư trọn vẹn cho thượng khách.",
+                  "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=80"
+                },
+                {
+                  "name": "Quầy Chef’s Counter & Wine Bar",
+                  "capacity": "14 ghế ngồi trực diện bếp",
+                  "ambience": "Thưởng thức trực tiếp màn trình diễn lửa bếp",
+                  "bestFor": "Cặp đôi & tín đồ ẩm thực sành vị",
+                  "amenities": "Sommelier tư vấn rượu vang theo từng món",
+                  "desc": "Ngồi đối diện khu bếp mở để chiêm ngưỡng từng thao tác nướng than, áp chảo và trang trí món ăn tinh xảo.",
+                  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt bàn tại phân khu này",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FFFFFF",
+              "textColor": "#0F172A",
+              "accentColor": "#0F766E"
+            },
+            "childrenIds": []
+          },
+          "node_menubentotasting_4": {
+            "id": "node_menubentotasting_4",
+            "type": "MenuBentoTasting",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "BẢNG THỜI GIÁ HẢI SẢN BƠI SỐNG HÔM NAY",
+              "heading": "Chọn hải sản tươi tại bể kính & kiểu chế biến theo khẩu vị bàn tiệc",
+              "noteText": "Giá niêm yết cập nhật mỗi sáng · Cân điện tử trừ sạch rổ và nước trước mắt thực khách · Bảo hành độ tươi 1 đổi 1.",
+              "items": [
+                {
+                  "name": "Tôm Hùm Bông Nha Trang",
+                  "status": "Đang bơi tại bể",
+                  "unit": "195.000đ / 100g (Size 1.0 – 1.4kg)",
+                  "styles": "Sashimi & Cháo đầu tôm | Nướng phô mai đút lò | Hấp tỏi bơ chanh",
+                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": "Cua Thịt Cà Mau Dây Nhỏ",
+                  "status": "Nhập mới sáng nay",
+                  "unit": "89.000đ / 100g (Bao chắc thịt 100%)",
+                  "styles": "Rang me miền Nam | Sốt tiêu đen Singapore | Hấp bia sả tươi",
+                  "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": "Cá Mú Đỏ Thiên Nhiên Phú Quốc",
+                  "status": "Đang bơi tại bể",
+                  "unit": "145.000đ / 100g (Size 1.2 – 1.8kg)",
+                  "styles": "Hấp xì dầu Hồng Kông | Phi lê nhúng lẩu thanh | Nướng muối ớt xanh",
+                  "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": "Bào Ngư Hàn Quốc Sống",
+                  "status": "Bể lạnh 12°C",
+                  "unit": "135.000đ / Con (Size lớn 10 con/kg)",
+                  "styles": "Nướng mỡ hành đậu phộng | Sốt dầu hào nấm đông cô | Tiềm thuốc bắc",
+                  "image": "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": "Thăn Ngoại Bò Wagyu Cắt Tại Bàn",
+                  "status": "Tủ ủ khô Dry-Aged",
+                  "unit": "360.000đ / 100g (Cắt tối thiểu 250g)",
+                  "styles": "Nướng than Binchotan | Áp chảo bơ thảo mộc | Sốt tiêu xanh Phú Quốc",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt trước hải sản sống cho bữa tối",
+              "ctaHref": "#booking",
+              "backgroundColor": "#F0FDFA",
+              "textColor": "#0F172A",
+              "accentColor": "#0F766E",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_highlightprocesssteps_5": {
+            "id": "node_highlightprocesssteps_5",
+            "type": "HighlightProcessSteps",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "eyebrow": "CHUẨN MỰC MINH BẠCH HẢI SẢN SỐNG",
+              "heading": "Vì sao thực khách sành hải sản tin chọn {{business.name}}?",
+              "subtitle": "Xóa bỏ hoàn toàn nỗi lo cân thiếu hay hải sản ngất ướp đá bằng quy trình kiểm chứng trực tiếp tại bàn.",
+              "ourColumnTitle": "Chuẩn Bể Sống {{business.name}}",
+              "otherColumnTitle": "Quán hải sản thông thường",
+              "criteria": [
+                {
+                  "topic": "Độ tươi nguyên liệu hải sản",
+                  "ourStandard": "Bơi sống tại bể oxy tuần hoàn, khách duyệt tại bàn mới chế biến",
+                  "commonPractice": "Hải sản cấp đông dài ngày hoặc ướp đá sẵn trong kho"
+                },
+                {
+                  "topic": "Định lượng & Cân đo",
+                  "ourStandard": "Cân điện tử minh bạch trừ rổ 100%, in phiếu trọng lượng rõ ràng",
+                  "commonPractice": "Cân ước lượng trong bếp hoặc lẫn nước/dây buộc dày"
+                },
+                {
+                  "topic": "Nước dùng & Gia vị nền",
+                  "ourStandard": "Ninh chậm 36 giờ từ xương & rau củ hữu cơ, không bột ngọt công nghiệp",
+                  "commonPractice": "Sử dụng cốt gia vị tổng hợp và hương liệu tạo ngọt nhanh"
+                },
+                {
+                  "topic": "Dầu chiên & Nhiệt độ bếp",
+                  "ourStandard": "Dầu mới mỗi ca phục vụ, nướng trên than trắng Binchotan không khói độc",
+                  "commonPractice": "Tái sử dụng dầu chiên nhiều lần, than củi thường dễ ám khói"
+                }
+              ],
+              "sealBadge": "CHỨNG NHẬN BẾP MỞ CHUẨN SẠCH",
+              "sealTitle": "Nhật ký kiểm định đầu ngày 05:30 AM",
+              "sealText": "Mỗi lô hải sản và rau củ nhập bếp đều có sổ lưu mẫu 24h, kiểm tra độ tươi cảm quan bởi Bếp trưởng trước khi mở cửa đón khách.",
+              "sealMetric": "100% Đổi món mới miễn phí nếu thực khách chưa hài lòng hương vị",
+              "ctaLabel": "Đặt bàn kiểm chứng ngay",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FFFFFF",
+              "textColor": "#0F172A",
+              "accentColor": "#0F766E",
+              "featuredCardBgColor": "#062826"
+            },
+            "childrenIds": []
+          },
+          "node_pricingcombocomparison_6": {
+            "id": "node_pricingcombocomparison_6",
+            "type": "PricingComboComparison",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "eyebrow": "TÍNH NHANH NGÂN SÁCH MÂM HẢI SẢN ĐOÀN",
+              "heading": "Dự toán chi phí tiệc hải sản gia đình & công ty không lo phát sinh",
+              "subtitle": "Chọn số lượng khách và hạng thực đơn hải sản để xem ngay tổng chi phí trọn gói kèm ưu đãi phòng VIP.",
+              "tier1Name": "Gói Sum Vầy",
+              "tier1PricePerGuest": 450000,
+              "tier2Name": "Gói Thương Gia",
+              "tier2PricePerGuest": 690000,
+              "tier3Name": "Gói Hoàng Gia",
+              "tier3PricePerGuest": 1150000,
+              "bonusThresholdNote": "Đoàn từ 10 khách trở lên: Miễn phí trang trí bàn tiệc sinh nhật / kỷ niệm & giảm 10% thức uống.",
+              "rows": [
+                {
+                  "feature": "Khai vị & Salad tươi theo mùa",
+                  "tier1": "02 Món khai vị tiêu chuẩn",
+                  "tier2": "03 Món khai vị + Sashimi cá hồi",
+                  "tier3": "Tháp Hải sản Lạnh & Hàu Pháp tươi"
+                },
+                {
+                  "feature": "Hải sản & Món chính lửa than",
+                  "tier1": "Tôm sú biển, Cá chẽm hấp Hồng Kông",
+                  "tier2": "Tôm càng xanh, Cua thịt Cà Mau, Bò Úc",
+                  "tier3": "Tôm Hùm Bông, Bào ngư Hàn Quốc, Wagyu MB7"
+                },
+                {
+                  "feature": "Lẩu đặc sản & Tráng miệng",
+                  "tier1": "Lẩu hải sản chua cay & Trái cây mùa",
+                  "tier2": "Lẩu cá mú nấu ngót & Panna Cotta",
+                  "tier3": "Lẩu Tôm Hùm nấm quý & Bánh Mousse Vàng"
+                },
+                {
+                  "feature": "Không gian & Trang trí bàn tiệc",
+                  "tier1": "Sảnh chính hoặc Sân vườn thoáng mát",
+                  "tier2": "Ưu tiên Phòng riêng + Hoa tươi bàn tiệc",
+                  "tier3": "Phòng VIP Khép kín + Backdrop & Rượu vang"
+                },
+                {
+                  "feature": "Đồ uống đi kèm trong gói",
+                  "tier1": "Trà thảo mộc & Nước suối miễn phí",
+                  "tier2": "Tặng 01 tháp bia thủ công / 10 khách",
+                  "tier3": "Tặng 02 chai Rượu Vang Sommelier / 10 khách"
+                }
+              ],
+              "ctaLabel": "Nhận thực đơn chi tiết & Giữ phòng",
+              "ctaHref": "#booking",
+              "backgroundColor": "#F0FDFA",
+              "textColor": "#0F172A",
+              "accentColor": "#0F766E",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_gallerylightboxgrid_7": {
+            "id": "node_gallerylightboxgrid_7",
+            "type": "GalleryLightboxGrid",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "eyebrow": "THƯ VIỆN HÌNH ẢNH THỰC TẾ",
+              "heading": "Cận cảnh bể hải sản sống & những bàn tiệc rực rỡ tại {{business.name}}",
+              "subtitle": "Lọc xem theo Không gian sảnh biển, Món đặc sản tôm cua, Hầm vang trắng & Tiệc đoàn.",
+              "photos": [
+                {
+                  "title": "Sảnh chính gỗ ấm & ánh đèn đồng cổ điển",
+                  "category": "Không gian",
+                  "aspect": "tall",
+                  "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Tôm hùm bông nướng bơ nhím biển thượng hạng",
+                  "category": "Món đặc sản",
+                  "aspect": "normal",
+                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Hầm vang hơn 120 nhãn chọn lọc cùng Sommelier",
+                  "category": "Hầm vang & Bar",
+                  "aspect": "tall",
+                  "image": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Thăn ngoại Wagyu áp lửa than trắng Binchotan",
+                  "category": "Món đặc sản",
+                  "aspect": "normal",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Khu vườn sân thượng đón gió trời về đêm",
+                  "category": "Không gian",
+                  "aspect": "normal",
+                  "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Bàn tiệc kỷ niệm bài trí hoa tươi riêng tư",
+                  "category": "Tiệc & Sự kiện",
+                  "aspect": "tall",
+                  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80"
+                }
+              ],
+              "backgroundColor": "#FFFFFF",
+              "textColor": "#0F172A",
+              "accentColor": "#0F766E"
+            },
+            "childrenIds": []
+          },
+          "node_trustreviewsummary_8": {
+            "id": "node_trustreviewsummary_8",
+            "type": "TrustReviewSummary",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "eyebrow": "ĐÁNH GIÁ TỪ TÍN ĐỒ HẢI SẢN",
+              "heading": "Hơn 3.600+ Thực Khách Xác Thực 4.9★ Cho Độ Tươi & Cân Đo Minh Bạch",
+              "overallScore": "4.9",
+              "totalReviewsText": "Dựa trên 3.680+ đánh giá trên Google Maps, TripAdvisor & Hội Review Hải Sản",
+              "highlightBadge": "99% Hài lòng về độ tươi chắc thịt & cân đúng ký",
+              "reviews": [
+                {
+                  "author": "Anh Trọng Hiếu · Quận 1",
+                  "platform": "Google Maps · 5.0★",
+                  "dishOrdered": "Tôm Hùm Bông 1.3kg & Cá Mú Đỏ Hấp Hồng Kông",
+                  "comment": "Nhân viên vớt tôm đang bơi ra cân điện tử trừ rổ rõ ràng từng gram ngay tại bàn. Đầu tôm nấu cháo hạt sen ngọt lịm, thân nướng phô mai cực đỉnh."
+                },
+                {
+                  "author": "Chị Mai Hương · TP. Thủ Đức",
+                  "platform": "Facebook Review · 5.0★",
+                  "dishOrdered": "Combo Hải Sản Gia Đình 8 Người",
+                  "comment": "Cua Cà Mau dây buộc siêu mảnh hầu như không đáng kể, thịt chắc nịch ngọt tự nhiên. Sân vườn buổi tối gió mát rượi, giá quá hợp lý."
+                },
+                {
+                  "author": "Anh Quốc Tuấn · Giám đốc Kinh doanh",
+                  "platform": "TripAdvisor · 5.0★",
+                  "dishOrdered": "Phòng VIP Tiếp Khách & Cua Hoàng Đế",
+                  "comment": "Tiếp đoàn khách Nhật tại phòng VIP rất sang trọng, miễn phí phòng riêng và có xuất hóa đơn VAT điện tử ngay khi thanh toán."
+                }
+              ],
+              "backgroundColor": "#F0FDFA",
+              "textColor": "#0F172A",
+              "accentColor": "#0F766E",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_bookingmultibranchmap_9": {
+            "id": "node_bookingmultibranchmap_9",
+            "type": "BookingMultiBranchMap",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "eyebrow": "HỆ THỐNG CƠ SỞ & BÃI ĐỖ Ô TÔ RỘNG RÃI",
+              "heading": "Chọn chi nhánh {{business.name}} gần bạn nhất để giữ bàn & đặt trước hải sản",
+              "subtitle": "Xem mặt tiền nhận diện, số phòng VIP trống và bản đồ chỉ đường tới từng cơ sở.",
+              "branches": [
+                {
+                  "name": "Cơ sở 01 · Trung Tâm Quận 1",
+                  "badge": "Flagship & Hầm Vang",
+                  "capacity": "Sức chứa 180 khách · 06 Phòng VIP riêng",
+                  "specialty": "Bể hải sản sống trung tâm & Quầy nướng Binchotan",
+                  "address": "{{business.address}}",
+                  "phone": "{{business.phone}}",
+                  "hours": "10:30 – 22:30 (Mở cửa cả tuần)",
+                  "parking": "Bãi đỗ ô tô miễn phí 25 xe · Có Valet Parking",
+                  "facadeImage": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+                  "mapEmbedUrl": "https://maps.google.com/maps?q=Ho%20Chi%20Minh%20City&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                },
+                {
+                  "name": "Cơ sở 02 · Sân Vườn Thảo Điền",
+                  "badge": "Vườn Ven Sông & Rooftop",
+                  "capacity": "Sức chứa 220 khách · Sân vườn thoáng mát",
+                  "specialty": "Sân khấu Acoustic tối Thứ 6 – CN & Tiệc sinh nhật ngoài trời",
+                  "address": "28 Xuân Thủy, Thảo Điền, TP. Thủ Đức",
+                  "phone": "{{business.phone}}",
+                  "hours": "11:00 – 23:00 (Acoustic tối Thứ 6 – CN)",
+                  "parking": "Bãi ô tô rộng trước sảnh · Bến du thuyền kế cận",
+                  "facadeImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80",
+                  "mapEmbedUrl": "https://maps.google.com/maps?q=Thao%20Dien%20Ho%20Chi%20Minh&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                },
+                {
+                  "name": "Cơ sở 03 · Khu Đô Thị Phú Mỹ Hưng",
+                  "badge": "Sảnh Tiệc Gia Đình & VIP",
+                  "capacity": "Sức chứa 160 khách · Có góc vui chơi trẻ em",
+                  "specialty": "Phòng tiệc bàn tròn xoay 12–30 khách & Menu Gia đình",
+                  "address": "105 Tôn Dật Tiên, Hồ Bán Nguyệt, Quận 7",
+                  "phone": "{{business.phone}}",
+                  "hours": "10:00 – 22:30 (Có khu vui chơi trẻ em)",
+                  "parking": "Hầm đỗ ô tô trực tiếp · Thang máy riêng lên phòng VIP",
+                  "facadeImage": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80",
+                  "mapEmbedUrl": "https://maps.google.com/maps?q=Crescent%20Mall%20District%207&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                }
+              ],
+              "directionsLabel": "Mở chỉ đường Google Maps",
+              "callCtaLabel": "Gọi lễ tân giữ bàn",
+              "backgroundColor": "#FFFFFF",
+              "textColor": "#0F172A",
+              "accentColor": "#0F766E",
+              "cardBgColor": "#F8FAFC"
+            },
+            "childrenIds": []
+          },
+          "node_newspromocarousel_10": {
+            "id": "node_newspromocarousel_10",
+            "type": "NewsPromoCarousel",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "VOUCHER HẢI SẢN & ĐẶC QUYỀN ĐẶT TRƯỚC",
+              "heading": "Săn Mã Ưu Đãi Hải Sản Tươi Sống Tuần Này Tại {{business.name}}",
+              "subtitle": "Sao chép mã voucher bên dưới khi đặt bàn trực tuyến để giảm ngay 15% bữa trưa hoặc miễn phí phòng VIP.",
+              "highlightNote": "Áp dụng đồng thời tích điểm thành viên · Hỗ trợ giữ ưu đãi trước tới 14 ngày",
+              "promos": [
+                {
+                  "discountBig": "GIẢM 15%",
+                  "stubSub": "TỔNG HÓA ĐƠN",
+                  "title": "Ưu đãi Đặt bàn Trưa Thứ 2 – Thứ 6 cho nhóm từ 4 khách",
+                  "condition": "Áp dụng khung giờ 11:00 – 14:00 · Không giới hạn món hải sản bơi sống tại bể & tặng kèm tráng miệng theo mùa.",
+                  "expiry": "11:00 – 14:00 (Thứ 2 – Thứ 6) · Còn 18 vé tuần này",
+                  "audience": "Nhóm từ 4 khách",
+                  "locationTag": "Toàn hệ thống chi nhánh",
+                  "code": "TRUABIEN15",
+                  "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                  "discountBig": "TẶNG VANG",
+                  "stubSub": "TRỊ GIÁ 890K",
+                  "title": "Tiệc Sinh Nhật & Kỷ Niệm — Tặng Vang Chile hoặc Hoa Tươi Bàn Tiệc",
+                  "condition": "Tặng 01 chai Vang Trắng/Đỏ nhập khẩu hoặc gói setup nến, hoa tươi & bánh kem thủ công khi đặt bàn trước 24 giờ.",
+                  "expiry": "Áp dụng cả tuần · Đặt trước tối thiểu 24h",
+                  "audience": "Tiệc Sinh nhật & Kỷ niệm",
+                  "locationTag": "Sảnh chính · Sân vườn · Phòng VIP",
+                  "code": "SINHNHATVIP",
+                  "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                  "discountBig": "0Đ PHÒNG",
+                  "stubSub": "MIỄN PHỤ THU VIP",
+                  "title": "Đặc Quyền Tiệc Doanh Nghiệp — Miễn 100% Phí Phòng VIP Khép Kín",
+                  "condition": "Miễn phí 3 giờ sử dụng phòng riêng cách âm, màn chiếu LED, âm thanh hội nghị và hỗ trợ xuất hóa đơn VAT điện tử.",
+                  "expiry": "Giới hạn 10 đoàn/tuần · Giữ phòng sớm",
+                  "audience": "Đoàn từ 08 – 30 khách",
+                  "locationTag": "Hệ thống 06 Phòng VIP riêng",
+                  "code": "PHONGVIP0D",
+                  "image": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                  "discountBig": "MUA 1 TẶNG 1",
+                  "stubSub": "SUNSET & JAZZ",
+                  "title": "Đêm Nhạc Acoustic & Sunset Cocktail Thứ Tư — Thứ Sáu Hàng Tuần",
+                  "condition": "Mua 1 tặng 1 toàn bộ danh mục Signature Cocktail, Mocktail thảo mộc & Vang ly khi thưởng thức nhạc sống buổi tối.",
+                  "expiry": "17:30 – 20:30 (Thứ 4 & Thứ 6 hàng tuần)",
+                  "audience": "Cặp đôi & Nhóm bạn",
+                  "locationTag": "Khu Sân vườn & Wine Bar",
+                  "code": "SUNSETVIP",
+                  "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80"
+                }
+              ],
+              "ctaLabel": "Áp mã & Giữ bàn ngay",
+              "ctaHref": "#booking",
+              "backgroundColor": "#062826",
+              "textColor": "#F0FDFA",
+              "accentColor": "#14B8A6"
+            },
+            "childrenIds": []
+          },
+          "node_footersplitmapcta_11": {
+            "id": "node_footersplitmapcta_11",
+            "type": "FooterSplitMapCta",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "brandName": "{{business.name}}",
+              "brandBio": "Hệ thống Nhà hàng Hải sản Tươi sống Bể kính & Ocean Grill — Cam kết cân minh bạch, bao chắc thịt 1 đổi 1 và phục vụ tận tâm.",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "openHours": "Thứ 2 – Chủ Nhật: 10:00 – 23:00 (Phục vụ xuyên trưa & tối)",
+              "amenitiesList": "Đỗ ô tô miễn phí | Xuất hóa đơn VAT điện tử | Phòng VIP cách âm | Wifi tốc độ cao | Ghế trẻ em",
+              "paymentMethods": "Visa · Mastercard · JCB · Apple Pay · VietQR Chuyển khoản",
+              "qrCardTitle": "Quét mã xem Thời Giá Bể Sống Hôm Nay",
+              "qrCardSub": "Cập nhật bảng giá tôm hùm, cua biển theo ngày và nhận voucher giảm 15% qua Zalo OA.",
+              "qrCodeText": "LIVE SEAFOOD · E-MENU",
+              "qrCtaLabel": "Đặt bàn giữ hải sản",
+              "qrCtaHref": "#booking",
+              "copyright": "© 2026 {{business.name}} Live Seafood & Grill. Bảo lưu mọi quyền.",
+              "backgroundColor": "#041B1A",
+              "textColor": "#F0FDFA",
+              "accentColor": "#14B8A6"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "preset_japanese_omakase",
+    "name": "Mẫu 06 · Nhật Bản Sushi Omakase & Sake Bar",
+    "description": "Phong cách Wabi-Sabi tối giản tĩnh tại với nền đen than tre luân phiên xám đá Kyoto và sắc đỏ son Vermilion Nhật Bản — dành cho quầy Hinoki Sushi Omakase, Kaiseki & Sake Bar.",
+    "industry": "restaurant",
+    "theme_mode": "dark",
+    "thumbnail_url": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#0C0D10",
+      "fontFamily": "Georgia",
+      "themeMode": "dark",
+      "introEffect": "fade-up"
+    },
+    "pages_json": [
+      {
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#0C0D10",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_navfloatingpill_1",
+              "node_heroeditorialarch_2",
+              "node_aboutsplitstory_3",
+              "node_menuchefspotlight_4",
+              "node_highlightchefstory_5",
+              "node_pricingomakasetasting_6",
+              "node_galleryfilmstrip_7",
+              "node_trustawardspress_8",
+              "node_bookingconciergesplit_9",
+              "node_newseventschedule_10",
+              "node_footerdefault_11"
+            ]
+          },
+          "node_navfloatingpill_1": {
+            "id": "node_navfloatingpill_1",
+            "type": "NavFloatingPill",
+            "parentId": "root",
+            "props": {
+              "brandName": "{{business.name}}",
+              "tagline": "EDOMAE OMAKASE & SAKE LOUNGE",
+              "leftMenu": [
+                {
+                  "label": "Triết lý Shun",
+                  "href": "#about"
+                },
+                {
+                  "label": "Tuyệt phẩm Nigiri",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Itamae",
+                  "href": "#highlights"
+                }
+              ],
+              "rightMenu": [
+                {
+                  "label": "Set Omakase",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Quầy Hinoki",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Sự kiện Sake",
+                  "href": "#news"
+                }
+              ],
+              "ctaLabel": "Đặt ghế Hinoki",
+              "ctaHref": "#booking",
+              "textColor": "#F4F4F5",
+              "wrapperBg": "#0C0D10",
+              "pillBg": "#161922",
+              "accentColor": "#DC2626"
+            },
+            "childrenIds": []
+          },
+          "node_heroeditorialarch_2": {
+            "id": "node_heroeditorialarch_2",
+            "type": "HeroEditorialArch",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "slides": [
+                {
+                  "tag": "CHƯƠNG 01 · HẢI SẢN CHỢ CÁ TOYOSU TOKYO",
+                  "title": "Tinh hoa Sushi Edomae bay thẳng từ Tokyo tới quầy gỗ Hinoki {{business.name}}",
+                  "subtitle": "Cá ngừ vây xanh Honmaguro, nhím biển Bafun Uni Hokkaido và sò điệp sống được ủ chín Jukusei chuẩn xác trước khi nắm trực tiếp trên tay thực khách.",
+                  "dishName": "Otoro Aburi & Nhím Biển Hokkaido Bafun Uni",
+                  "dishPrice": "690.000đ",
+                  "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1400&q=80"
+                },
+                {
+                  "tag": "CHƯƠNG 02 · QUẦY GỖ BÁCH HINOKI 14 GHẾ",
+                  "title": "Đối thoại tĩnh lặng giữa lưỡi dao Yanagiba và nghệ thuật cơm giấm đỏ Akazu",
+                  "subtitle": "Hạt gạo Koshihikari Niigata trộn giấm đỏ ủ bã rượu Sake 3 năm giữ ấm ở 37°C hòa quyện hoàn hảo cùng lát cá tươi mát.",
+                  "dishName": "Set Nigiri Tuyển Chọn 10 Khoảnh Khắc Theo Mùa",
+                  "dishPrice": "1.590.000đ",
+                  "image": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1400&q=80"
+                },
+                {
+                  "tag": "CHƯƠNG 03 · YAKITORI THAN TRẮNG & SAKE QUÝ",
+                  "title": "Hơn 45 dòng Sake Junmai Daiginjo & Phòng Tatami riêng tư chuẩn Kyoto",
+                  "subtitle": "Khép lại buổi tối bằng bò Wagyu A5 Miyazaki nướng đá núi lửa và chén Sake ướp lạnh trong ly thủy tinh Edo Kiriko.",
+                  "dishName": "Wagyu A5 Miyazaki Nướng Than Binchotan & Sake Pairing",
+                  "dishPrice": "1.250.000đ",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80"
+                }
+              ],
+              "primaryLabel": "Giữ ghế Quầy Hinoki",
+              "primaryHref": "#booking",
+              "secondaryLabel": "Xem thực đơn Omakase",
+              "secondaryHref": "#pricing",
+              "backgroundColor": "#13151C",
+              "textColor": "#F4F4F5",
+              "accentColor": "#DC2626"
+            },
+            "childrenIds": []
+          },
+          "node_aboutsplitstory_3": {
+            "id": "node_aboutsplitstory_3",
+            "type": "AboutSplitStory",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "TRIẾT LÝ SHUN (旬) & WABI-SABI",
+              "heading": "Thuận theo bốn mùa Nhật Bản — Chỉ phục vụ nguyên liệu ở độ rực rỡ nhất",
+              "paragraph1": "Trong văn hóa ẩm thực Nhật Bản, “Omakase” có nghĩa là “Xin gửi trọn niềm tin cho Đầu bếp”. Tại {{business.name}}, thực đơn thay đổi mỗi tuần dựa trên ba chuyến bay vận chuyển hải sản tươi lạnh trực tiếp từ Toyosu (Tokyo) và Sapporo (Hokkaido).",
+              "paragraph2": "Quầy bar chính được chế tác nguyên khối từ gỗ bách Hinoki 200 năm tuổi tỏa hương thơm dịu thanh tịnh, nơi chỉ đón tối đa 14 thực khách mỗi ca để Itamae chăm chút từng miếng Nigiri trong vòng 3 giây vàng.",
+              "imageUrl": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1200&q=80",
+              "badgeValue": "03 Chuyến/Tuần",
+              "badgeLabel": "Bay thẳng từ Toyosu",
+              "facts": [
+                {
+                  "text": "Cơm Shari nấu bằng nước khoáng mềm Phú Sĩ & giấm đỏ Akazu ủ 3 năm"
+                },
+                {
+                  "text": "Củ Wasabi tươi vùng Shizuoka mài trực tiếp trên bàn mài da cá nhám"
+                },
+                {
+                  "text": "04 Phòng Tatami khép kín nhìn ra vườn sỏi Zen yên tĩnh cho tiệc tiếp khách"
+                }
+              ],
+              "ctaLabel": "Đặt lịch trải nghiệm Omakase",
+              "ctaHref": "#booking",
+              "founderName": "Itamae Kenji Sato",
+              "founderRole": "Head Sushi Master — 22 năm kinh nghiệm tại Ginza",
+              "accentColor": "#DC2626",
+              "backgroundColor": "#0C0D10",
+              "textColor": "#F4F4F5",
+              "cardBgColor": "#161922"
+            },
+            "childrenIds": []
+          },
+          "node_menuchefspotlight_4": {
+            "id": "node_menuchefspotlight_4",
+            "type": "MenuChefSpotlight",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "BỐN TUYỆT PHẨM TRÊN QUẦY HINOKI",
+              "heading": "Chạm để chiêm ngưỡng 4 món Omakase biểu tượng tại {{business.name}}",
+              "subtitle": "Từng lát cắt chuẩn xác tới từng milimet đi kèm gợi ý Sake Sommelier (Kikisake-shi).",
+              "signatures": [
+                {
+                  "name": "Honmaguro Otoro Nigiri — Bụng Cá Ngừ Vây Xanh Ủ Lạnh",
+                  "tag": "Tuyệt phẩm #1",
+                  "origin": "Vùng biển Oma Aomori · Ủ Jukusei 7 ngày",
+                  "price": "420.000đ / 2貫",
+                  "pairing": "Dùng kèm Sake Dassai Beyond hoặc Kubota Manju",
+                  "desc": "Phần bụng béo mịn như tuyết đầu mùa của cá ngừ vây xanh tự nhiên, khứa nhẹ 18 đường dao li ti để tan ngay khi chạm đầu lưỡi.",
+                  "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Bafun Uni & Ikura Don — Nhím Biển Đỏ Hokkaido & Trứng Cá Hồi",
+                  "tag": "Hương vị Bắc Hải Đạo",
+                  "origin": "Đảo Rishiri Hokkaido · Đấu giá sáng sớm",
+                  "price": "780.000đ",
+                  "pairing": "Dùng kèm Sake Hakkaisan Junmai Daiginjo",
+                  "desc": "Vị ngọt kem béo ngậy đặc trưng của nhím biển ăn tảo bẹ Kombu hòa cùng trứng cá hồi ướp rượu Mirin nổ giòn tươi mát.",
+                  "image": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Wagyu A5 Miyazaki Sumibiyaki — Bò Nhật Nướng Than Trắng",
+                  "tag": "Món nóng Kaiseki",
+                  "origin": "Bò đen Nhật Bản BMS 11 · Muối tuyết Okinawa",
+                  "price": "1.150.000đ",
+                  "pairing": "Dùng kèm Whisky Yamazaki 12 Years Highball",
+                  "desc": "Áp nhanh trên than trắng Kishu Binchotan tạo lớp vỏ thơm khói thanh khiết, chấm cùng muối biển đảo Okinawa và Wasabi tươi.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Awabi Sakamushi — Bào Ngư Đen Hấp Rượu Sake 6 Giờ",
+                  "tag": "Kỹ nghệ truyền thống",
+                  "origin": "Bào ngư Chiba · Sốt gan bào ngư Kimo-dare",
+                  "price": "890.000đ",
+                  "pairing": "Dùng kèm Sake ấm Atsukan 45°C",
+                  "desc": "Hấp chậm cùng rượu Sake nguyên chất và tảo bẹ suốt 6 giờ giúp thịt bào ngư mềm dẻo, chấm sốt gan bào ngư béo đậm rồi trộn cơm Shari.",
+                  "image": "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=1200&q=80"
+                }
+              ],
+              "ctaLabel": "Giữ ghế thưởng thức trực tiếp",
+              "ctaHref": "#booking",
+              "backgroundColor": "#13151C",
+              "textColor": "#F4F4F5",
+              "accentColor": "#DC2626"
+            },
+            "childrenIds": []
+          },
+          "node_highlightchefstory_5": {
+            "id": "node_highlightchefstory_5",
+            "type": "HighlightChefStory",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "eyebrow": "NGHI THỨC ITAMAE TẠI BÀN",
+              "heading": "Ba Năm Luyện Nấu Cơm, Tám Năm Luyện Dao — Một Khoảnh Khắc Trao Tay",
+              "story": "Không dùng thực đơn đóng khung cố định, Bếp trưởng Kenji Sato quan sát nhịp thưởng thức và sở thích của từng vị khách ngồi trước quầy để điều chỉnh lượng cơm, độ cay của Wasabi và nhiệt độ từng lát cá ngay trong tích tắc.",
+              "quote": "“Ichigo Ichie (一期一会) — Mỗi cuộc gặp gỡ bên quầy gỗ Hinoki là duy nhất trong đời, nên từng nắm Sushi phải đạt tới sự hoàn mỹ không tì vết.”",
+              "chefName": "Itamae Kenji Sato — Master of Edomae Sushi",
+              "chefImage": "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80",
+              "accentColor": "#DC2626",
+              "backgroundColor": "#0C0D10",
+              "textColor": "#F4F4F5",
+              "cardBgColor": "#161922"
+            },
+            "childrenIds": []
+          },
+          "node_pricingomakasetasting_6": {
+            "id": "node_pricingomakasetasting_6",
+            "type": "PricingOmakaseTasting",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "eyebrow": " LỘ TRÌNH OMAKASE TRƯA & TỐI",
+              "heading": "Chọn hành trình Omakase theo mùa tại {{business.name}}",
+              "subtitle": "Nguyên liệu được chuẩn bị riêng theo số lượng khách đặt trước để đảm bảo độ tươi tuyệt đối.",
+              "lunchLabel": "Omakase Trưa · HANA (12 Món)",
+              "lunchPrice": "1.290.000đ",
+              "lunchTime": "11:30 – 14:00 (Khai vị Zensai · 7 Nigiri · Súp Miso · Tamago · Matcha)",
+              "dinnerLabel": "Omakase Tối Thượng Hạng · KIWAMI (18 Món)",
+              "dinnerPrice": "2.690.000đ",
+              "dinnerTime": "Ca 1: 18:00 | Ca 2: 20:15 (Bao gồm Otoro, Bafun Uni, Bào Ngư & Wagyu A5)",
+              "winePairingLabel": "Kikisake-shi Sake Pairing 04 chén Junmai Daiginjo (+650.000đ / khách)",
+              "courses": [
+                {
+                  "step": "Thức 01 · Sakizuke & Sashimi Mùa",
+                  "dishName": "Đậu Hũ Mè Đen Thủ Công & 3 Loại Sashimi Biển Sâu",
+                  "desc": "Mở màn thanh khiết đánh thức vị giác cùng nước tương ủ gỗ tuyết tùng.",
+                  "tierTag": "Phục vụ cả Hana & Kiwami"
+                },
+                {
+                  "step": "Thức 02 · Yakimono Lửa Than",
+                  "dishName": "Cá Tuyết Đen Nướng Tương Saikyo Miso & Bào Ngư Hấp Sake",
+                  "desc": "Hương thơm dịu ngọt của tương trắng Kyoto nướng xém cạnh trên than trắng.",
+                  "tierTag": "Phục vụ cả Hana & Kiwami"
+                },
+                {
+                  "step": "Thức 03 · Tuyệt Phẩm Edomae Nigiri",
+                  "dishName": "Chuỗi 8–10 Nắm Nigiri Thượng Hạng (Chutoro · Otoro · Uni · Botan Ebi)",
+                  "desc": "Itamae nắm trực tiếp và đặt lên đĩa gốm Arita theo thứ tự từ thanh nhẹ đến đậm đà.",
+                  "tierTag": "Đặc quyền Otoro & Uni ở gói Kiwami"
+                },
+                {
+                  "step": "Thức 04 · Món Nóng Wagyu & Súp Đỏ",
+                  "dishName": "Thăn Nội Bò Wagyu A5 Miyazaki & Súp Miso Đỏ Nghêu Shijimi",
+                  "desc": "Cân bằng nhiệt độ ấm áp trước khi khép lại hành trình món mặn.",
+                  "tierTag": "Đặc quyền gói Tối Kiwami"
+                },
+                {
+                  "step": "Thức 05 · Kanmi & Trà Đạo Uji",
+                  "dishName": "Bánh Trứng Castella Tamagoyaki, Kem Yuzu & Matcha Đánh Tay",
+                  "desc": "Bánh trứng nướng 90 phút mịn như bông lan cùng chén trà xanh Uji Kyoto.",
+                  "tierTag": "Phục vụ cả Hana & Kiwami"
+                }
+              ],
+              "ctaLabel": "Đặt chỗ Omakase ngay",
+              "ctaHref": "#booking",
+              "backgroundColor": "#13151C",
+              "textColor": "#F4F4F5",
+              "accentColor": "#DC2626"
+            },
+            "childrenIds": []
+          },
+          "node_galleryfilmstrip_7": {
+            "id": "node_galleryfilmstrip_7",
+            "type": "GalleryFilmstrip",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "heading": "Không Gian Tĩnh Lặng Của Gỗ Tuyết Tùng, Đá Cuội & Ánh Sáng Zen",
+              "frames": [
+                {
+                  "url": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
+                  "cap": "Quầy Hinoki nguyên khối 14 ghế trực diện Itamae"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80",
+                  "cap": "Nghệ thuật trình bày Nigiri trên gốm thủ công Bizen"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+                  "cap": "Phòng Tatami cửa trượt Shoji riêng tư tiếp đón đối tác Nhật"
+                }
+              ],
+              "backgroundColor": "#0C0D10",
+              "textColor": "#F4F4F5",
+              "accentColor": "#DC2626",
+              "cardBorderColor": "rgba(220, 38, 38, 0.35)"
+            },
+            "childrenIds": []
+          },
+          "node_trustawardspress_8": {
+            "id": "node_trustawardspress_8",
+            "type": "TrustAwardsPress",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "eyebrow": "CHỨNG NHẬN NGHỆ NHÂN NHẬT BẢN",
+              "heading": "Chuẩn Mực Nhật Bản Đích Thực Tại {{business.name}}",
+              "awards": [
+                {
+                  "title": "Japanese Food Supporter Certified (MAFF)"
+                },
+                {
+                  "title": "Michelin Selected Japanese Omakase"
+                },
+                {
+                  "title": "SSI Certified Sake Sommelier Lounge"
+                },
+                {
+                  "title": "Top Luxury Omakase Counter 2026"
+                }
+              ],
+              "accentColor": "#DC2626",
+              "backgroundColor": "#13151C",
+              "textColor": "#F4F4F5",
+              "cardBgColor": "#1A1E29"
+            },
+            "childrenIds": []
+          },
+          "node_bookingconciergesplit_9": {
+            "id": "node_bookingconciergesplit_9",
+            "type": "BookingConciergeSplit",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "eyebrow": "ĐẶT GHẾ OMAKASE THEO CA PHỤC VỤ",
+              "heading": "Giữ ghế Quầy Hinoki hoặc Phòng Tatami riêng tại {{business.name}}",
+              "subtitle": "Do số lượng ghế giới hạn 14 chỗ/ca để chuẩn bị hải sản bay trong ngày, quý khách vui lòng chọn trước ca giờ và lưu ý dị ứng hải sản sống.",
+              "seatingZones": "Quầy Hinoki Counter (14 Ghế) | Phòng Tatami Kyoto (4–8 Khách) | Phòng VIP Ginza (10–16 Khách) | Quầy Sake & Yakitori Bar",
+              "conciergePerk": "Mời chén Sake chào mừng từ thùng gỗ Kagamibiraki · Vui lòng hạn chế dùng nước hoa đậm mùi tại quầy Hinoki",
+              "hotline": "{{business.phone}}",
+              "submitLabel": "Xác nhận giữ ghế Omakase",
+              "backgroundColor": "#0C0D10",
+              "textColor": "#F4F4F5",
+              "accentColor": "#DC2626"
+            },
+            "childrenIds": []
+          },
+          "node_newseventschedule_10": {
+            "id": "node_newseventschedule_10",
+            "type": "NewsEventSchedule",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "SỰ KIỆN XẺ CÁ NGỪ & ĐÊM THỬ RƯỢU SAKE",
+              "heading": "Lịch Trình Diễn Ẩm Thực Nhật Bản Đặc Biệt Tại {{business.name}}",
+              "subheading": "Đặt chỗ sớm qua {{business.phone}} để chiêm ngưỡng màn xẻ cá ngừ vây xanh Honmaguro nguyên con 80kg đầu tháng.",
+              "events": [
+                {
+                  "day": "21",
+                  "month": "TH12",
+                  "weekday": "THỨ BẢY",
+                  "time": "18:30 – 21:30",
+                  "tag": "Maguro Kaitai Show",
+                  "venue": "Quầy Chính Hinoki Counter",
+                  "host": "Itamae Kenji Sato & Đội ngũ Bếp Nhật",
+                  "seatStatus": "Chỉ còn 04 ghế quầy",
+                  "title": "Đêm Trình Diễn Xẻ Cá Ngừ Vây Xanh Honmaguro 80kg Trực Tiếp",
+                  "desc": "Thưởng thức phần thịt Nakaochi cạo trực tiếp từ xương cá ngừ vừa xẻ tươi rói ngay tại quầy.",
+                  "perk": "Tặng 01 phần Toro Tartare trứng cá tầm cho mọi thực khách đặt Set Kiwami",
+                  "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=500&q=80"
+                },
+                {
+                  "day": "26",
+                  "month": "TH12",
+                  "weekday": "THỨ NĂM",
+                  "time": "19:00 – 22:00",
+                  "tag": "Sake Brewery Night",
+                  "venue": "Sake Lounge & Phòng Tatami",
+                  "host": "Nghệ nhân nấu rượu Toji từ Niigata",
+                  "seatStatus": "Đang nhận đặt chỗ",
+                  "title": "Đêm Thưởng Thức 06 Dòng Sake Mùa Đông Hiếm Shiboritate",
+                  "desc": "Khám phá dòng Sake tươi vừa ép đầu mùa đông kết hợp thực đơn Yakitori nướng than trắng.",
+                  "perk": "Tặng chén gốm Ochoko thủ công mang về cho khách tham dự",
+                  "image": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=500&q=80"
+                }
+              ],
+              "ctaLabel": "Giữ Ghế Tham Dự",
+              "ctaHref": "#booking",
+              "accentColor": "#DC2626",
+              "backgroundColor": "#13151C",
+              "textColor": "#F4F4F5",
+              "cardBgColor": "#1A1E29"
+            },
+            "childrenIds": []
+          },
+          "node_footerdefault_11": {
+            "id": "node_footerdefault_11",
+            "type": "FooterDefault",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "copyright": "© 2026 {{business.name}} Edomae Sushi Omakase & Sake Bar — {{business.address}} | Concierge: {{business.phone}}",
+              "backgroundColor": "#07080A",
+              "textColor": "#A1A1AA"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "preset_korean_bbq_hotpot",
+    "name": "Mẫu 07 · Lẩu Nướng Không Khói BBQ & Hotpot",
+    "description": "Bố cục giàu năng lượng, kích thích thị giác với độ tương phản cao giữa than hồng đen ấm, kem sáng và đỏ ớt Gochujang — tối ưu chốt bàn nhóm bạn, văn phòng & săn voucher Đi 4 Tính 3.",
+    "industry": "restaurant",
+    "theme_mode": "dark",
+    "thumbnail_url": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#E11D48",
+      "secondaryColor": "#161210",
+      "fontFamily": "Inter",
+      "themeMode": "dark",
+      "introEffect": "fade-up"
+    },
+    "pages_json": [
+      {
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#161210",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_navdoublebar_1",
+              "node_herobanner_2",
+              "node_aboutcollagesignature_3",
+              "node_menucategorytabs_4",
+              "node_highlightbentogrid_5",
+              "node_pricingbuffettiers_6",
+              "node_mosaic5_7",
+              "node_trustreviewsummary_8",
+              "node_bookingmultibranchmap_9",
+              "node_newspromocarousel_10",
+              "node_footersplitmapcta_11"
+            ]
+          },
+          "node_navdoublebar_1": {
+            "id": "node_navdoublebar_1",
+            "type": "NavDoubleBar",
+            "parentId": "root",
+            "props": {
+              "openHours": "🔥 KHUYẾN MÃI HOT: ĐI 4 TÍNH 3 CẢ TUẦN · Mở cửa 10:30 – 23:30",
+              "addressText": "{{business.address}}",
+              "hotline": "{{business.phone}}",
+              "brandName": "{{business.name}}",
+              "logoUrl": "{{business.logo_url}}",
+              "menuItems": [
+                {
+                  "label": "Không gian",
+                  "href": "#about"
+                },
+                {
+                  "label": "Menu Thịt & Lẩu",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Giá Buffet",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Review 4.9★",
+                  "href": "#reviews"
+                },
+                {
+                  "label": "Chi nhánh",
+                  "href": "#booking"
+                },
+                {
+                  "label": "Săn Voucher",
+                  "href": "#news"
+                }
+              ],
+              "ctaLabel": "Giữ bàn Đi 4 Tính 3",
+              "ctaHref": "#booking",
+              "topBarBg": "#E11D48",
+              "topBarTextColor": "#FFFFFF",
+              "backgroundColor": "#161210",
+              "textColor": "#FAF5F0",
+              "accentColor": "#E11D48"
+            },
+            "childrenIds": []
+          },
+          "node_herobanner_2": {
+            "id": "node_herobanner_2",
+            "type": "HeroBanner",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "title": "Xèo Xèo Thịt Nướng Tảng & Lẩu 2 Ngăn Nghi Ngút Khói Tại {{business.name}}",
+              "subtitle": "Thỏa thích gắp 65+ món Dẻ sườn bò Mỹ ướp sốt lê Hàn Quốc, Ba chỉ cuộn nấm, Lẩu Mala – Collagen cùng quầy Panchan 25 món không giới hạn tại {{business.address}}!",
+              "backgroundImage": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1600&q=80",
+              "overlayOpacity": 60,
+              "ctaText": "Săn vé Buffet chỉ từ 269K",
+              "ctaUrl": "#pricing",
+              "ctaColor": "#E11D48",
+              "accentColor": "#E11D48",
+              "textColor": "#FFFFFF",
+              "align": "left",
+              "paddingY": 120,
+              "paddingX": 40
+            },
+            "childrenIds": []
+          },
+          "node_aboutcollagesignature_3": {
+            "id": "node_aboutcollagesignature_3",
+            "type": "AboutCollageSignature",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "HÚT KHÓI ÂM BÀN HIỆN ĐẠI · ĐI ĂN NƯỚNG KHÔNG LO ÁM MÙI",
+              "heading": "Không gian tụ tập cực chất cho hội bạn thân & liên hoan công ty tại {{business.name}}",
+              "intro": "Từ bàn tròn 4–6 người ấm cúng đến dãy bàn dài liên hoan phòng ban 40 người máy lạnh mát rượi, nhân viên thay vỉ nướng liên tục tận bàn.",
+              "zones": [
+                {
+                  "name": "Khu Bàn Nướng Hút Khói Âm Bàn Chuẩn Seoul",
+                  "capacity": "120 khách · Bàn 4–6 ghế",
+                  "ambience": "Sôi động · Nhạc K-Indie trẻ trung · Mát lạnh",
+                  "bestFor": "Nhóm bạn thân, hẹn hò & đồng nghiệp ăn trưa",
+                  "amenities": "Ống hút khói công suất cao ngay mặt vỉ, không bám mùi lên tóc & áo sơ mi",
+                  "desc": "Thiết kế ghế nệm da rộng rãi có hộc cất túi xách bên dưới, thoải mái nướng thịt suốt 2 tiếng mà trang phục vẫn thơm tho.",
+                  "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1100&q=80"
+                },
+                {
+                  "name": "Dãy Bàn Dài Party & Liên Hoan Công Ty",
+                  "capacity": "20 – 60 khách / khu",
+                  "ambience": "Kết nối rộn ràng · Ghép bàn linh hoạt",
+                  "bestFor": "Tiệc tất niên, sinh nhật team & liên hoan tổng kết tháng",
+                  "amenities": "Tặng loa kéo/màn chiếu mini & hỗ trợ treo standee chúc mừng miễn phí",
+                  "desc": "Khu vực riêng biệt dễ dàng nâng ly chúc mừng tập thể mà không ảnh hưởng các bàn xung quanh.",
+                  "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=80"
+                },
+                {
+                  "name": "Quầy Line Panchan, Rau Cuốn & 18 Loại Sốt Chấm",
+                  "capacity": "Tự chọn không giới hạn",
+                  "ambience": "Rực rỡ sắc màu · Châm mới liên tục",
+                  "bestFor": "Tự pha công thức nước chấm thần thánh theo gu riêng",
+                  "amenities": "Kimchi cải thảo muối mới, tokbokki phô mai, cơm trộn, salad & kem tráng miệng",
+                  "desc": "Quầy tự chọn mở rộng ngay trung tâm sảnh với bảng hướng dẫn 5 công thức pha sốt chấm thịt nướng và đồ nhúng lẩu cực cuốn.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1100&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt bàn liên hoan ngay",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FFF8F3",
+              "textColor": "#1C1917",
+              "accentColor": "#E11D48"
+            },
+            "childrenIds": []
+          },
+          "node_menucategorytabs_4": {
+            "id": "node_menucategorytabs_4",
+            "type": "MenuCategoryTabs",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "heading": "Thực Đơn Nướng Xèo Xèo & Lẩu 2 Ngăn Bất Tận Tại {{business.name}}",
+              "tab1Label": "Thịt Nướng Sốt Độc Quyền",
+              "startersItems": [
+                {
+                  "name": "Dẻ Sườn Bò Mỹ Rút Xương Sốt Lê Hàn Quốc 48h",
+                  "price": "Gọi thả ga",
+                  "desc": "Thịt sườn dày mọng thấm vị ngọt thanh của lê tươi xay nhuyễn, dầu mè rang và tỏi nướng.",
+                  "img": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80"
+                },
+                {
+                  "name": "Nạc Vai Heo Iberico & Ba Chỉ Cuộn Nấm Kim Châm Sốt Cay",
+                  "price": "Gọi thả ga",
+                  "desc": "Nướng cháy cạnh cuốn lá kê nhíp Perilla, tỏi ớt xanh và tương đậu Ssamjang chuẩn vị Hàn.",
+                  "img": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=300&q=80"
+                }
+              ],
+              "tab2Label": "Lẩu 2 Ngăn & Hải Sản Nhúng",
+              "mainsItems": [
+                {
+                  "name": "Nồi Lẩu Uyên Ương: Mala Tứ Xuyên Cay Tê & Collagen Xương Hầm",
+                  "price": "Tặng kèm gói VIP",
+                  "desc": "Một ngăn cay nồng dậy mùi thảo quả, một ngăn trắng sữa ngọt thanh bổ dưỡng đẹp da.",
+                  "img": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=300&q=80"
+                },
+                {
+                  "name": "Khay Bò Mỹ Bào Cuộn, Tôm Sú, Bạch Tuộc Baby & Viên Phô Mai Tan Chảy",
+                  "price": "Gọi thả ga",
+                  "desc": "Nhúng 15 giây trong nước lẩu sôi sục chấm sốt bơ đậu phộng mè rang béo ngậy.",
+                  "img": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=300&q=80"
+                }
+              ],
+              "tab3Label": "Món Nóng Hàn & Tháp Bia / Soju",
+              "drinksItems": [
+                {
+                  "name": "Miến Trộn Japchae, Gà Rán Sốt Mật Ong & Bánh Xèo Hải Sản",
+                  "price": "Quầy Line Nóng",
+                  "desc": "Ăn chơi cực bắt miệng trong lúc chờ vỉ nướng rực hồng.",
+                  "img": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80"
+                },
+                {
+                  "name": "Soju Hoa Quả Đá Tuyết & Tháp Bia Tươi Lạnh 3 Lít",
+                  "price": "Từ 69.000đ",
+                  "desc": "Combo giải nhiệt sảng khoái cho mọi cuộc vui tăng 1 tới bến.",
+                  "img": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=300&q=80"
+                }
+              ],
+              "ctaNote": "Nhân viên thay vỉ mới mỗi 15 phút & hỗ trợ cắt nướng thịt ngay tại bàn!",
+              "textColor": "#FAF5F0",
+              "accentColor": "#E11D48",
+              "backgroundColor": "#161210",
+              "cardBgColor": "#231C19"
+            },
+            "childrenIds": []
+          },
+          "node_highlightbentogrid_5": {
+            "id": "node_highlightbentogrid_5",
+            "type": "HighlightBentoGrid",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "eyebrow": "4 VŨ KHÍ KHIẾN GIỚI TRẺ MÊ MẨN",
+              "heading": "Ăn Nướng Thả Ga — Thịt Mềm Sốt Đậm — Lên Món Thần Tốc tại {{business.name}}",
+              "subtitle": "Cam kết lên khay thịt đầu tiên chỉ trong 3 phút sau khi gọi món trên iPad tại bàn.",
+              "tiles": [
+                {
+                  "badge": "SỐT ƯỚP · 48 GIỜ",
+                  "metric": "100% Lê Hàn Quốc & Táo đỏ xay tươi",
+                  "title": "Thấm mềm tự nhiên không dùng chất làm mềm thịt",
+                  "desc": "Giúp từng lát sườn bò nướng lên bóng bẩy, thơm ngọt dịu và không bị cháy khét.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "badge": "KHÔNG KHÓI · 99%",
+                  "metric": "Hệ thống hút âm bàn công nghệ Hàn",
+                  "title": "Ăn trưa văn phòng xong quay lại họp vẫn thơm tho",
+                  "desc": "Toàn bộ khói và mùi dầu mỡ được hút thẳng xuống dưới mặt bàn ngay tức khắc.",
+                  "image": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "badge": "LẨU KÉP · 24 GIỜ",
+                  "metric": "Nước cốt xương ống & thảo mộc tự nhiên",
+                  "title": "Vừa ăn nướng xèo xèo vừa xì xụp lẩu nóng hổi",
+                  "desc": "Kết hợp hoàn hảo hai trải nghiệm Nướng + Lẩu trên cùng một bàn tiệc.",
+                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "badge": "QUẦY LINE · 25+ MÓN",
+                  "metric": "Panchan, Rau cuốn, Kem tươi & Chè lạnh",
+                  "title": "Tự lấy thỏa thích không giới hạn số lần",
+                  "desc": "Lá kê nhíp tươi xanh, kimchi giòn tan, bắp phô mai đút lò luôn sẵn sàng.",
+                  "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80"
+                }
+              ],
+              "backgroundColor": "#211A17",
+              "textColor": "#FAF5F0",
+              "accentColor": "#FB7185"
+            },
+            "childrenIds": []
+          },
+          "node_pricingbuffettiers_6": {
+            "id": "node_pricingbuffettiers_6",
+            "type": "PricingBuffetTiers",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "heading": "Bảng Giá Buffet Nướng & Lẩu Cực Hời Tại {{business.name}}",
+              "note": "Ưu đãi Đi 4 Tính 3 cho bàn đặt trước qua Web hoặc gọi {{business.phone}} · Sinh viên & Học sinh giảm thêm 10% khi xuất trình thẻ!",
+              "plans": [
+                {
+                  "title": "Buffet Nướng Seoul Chuẩn Vị (40+ Món Thịt & Quầy Panchan)",
+                  "price": "269.000đ",
+                  "unit": "/ khách",
+                  "desc": "Ba chỉ bò Mỹ, nạc vai heo sốt cay Gochujang, gà sốt phô mai, toàn bộ quầy Panchan 25 món, tokbokki, cơm trộn & kem tươi tráng miệng.",
+                  "vip": false
+                },
+                {
+                  "title": "Combo Thượng Hạng: Nướng Dẻ Sườn Bò + Hải Sản + Lẩu 2 Ngăn (65+ Món)",
+                  "price": "389.000đ",
+                  "unit": "/ khách (Best Seller)",
+                  "desc": "Ăn không giới hạn Dẻ sườn bò Mỹ sốt lê, Thăn ngoại bò Úc, Bạch tuộc, Tôm sú, Hàu phô mai + Tặng miễn phí Nồi Lẩu 2 Ngăn Mala & Collagen tại bàn!",
+                  "vip": true
+                }
+              ],
+              "accentColor": "#E11D48",
+              "backgroundColor": "#FFF8F3",
+              "textColor": "#1C1917",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_mosaic5_7": {
+            "id": "node_mosaic5_7",
+            "type": "Mosaic5",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "heading": "Bàn Tiệc Đầy Ắp Thịt & Tiếng Cụm Ly Rộn Ràng Tại {{business.name}}",
+              "subheading": "Hình ảnh thực tế từ hàng trăm bữa tiệc liên hoan mỗi tối.",
+              "images": [
+                {
+                  "url": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1000&q=80",
+                  "caption": "Khay thịt bò Mỹ vân mỡ tươi hồng cắt dày"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Dẻ sườn nướng xém cạnh thơm lừng sốt lê Hàn"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Soju Cocktail trái cây mát lạnh"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Không gian tụ tập rộng rãi ấm cúng"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Quầy món nóng Hàn Quốc đa dạng"
+                }
+              ],
+              "gap": 16,
+              "borderRadius": 18,
+              "rowHeight": 210,
+              "backgroundColor": "#FFFFFF",
+              "textColor": "#1C1917"
+            },
+            "childrenIds": []
+          },
+          "node_trustreviewsummary_8": {
+            "id": "node_trustreviewsummary_8",
+            "type": "TrustReviewSummary",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "eyebrow": "CỘNG ĐỒNG FOODIE & VĂN PHÒNG BÌNH CHỌN",
+              "heading": "Hơn 5.400+ Lượt Khen Ngợi 4.9★ Cho {{business.name}}",
+              "overallScore": "4.9",
+              "totalReviewsText": "5.420+ đánh giá xác thực trên Google Maps, TikTok Food & Riviu",
+              "highlightBadge": "Top 1 Quán Nướng Lẩu Lên Đồ Nhanh & Không Ám Khói",
+              "reviews": [
+                {
+                  "author": "Bạn Khánh Vy · GenZ Food Reviewer",
+                  "platform": "Google Maps · 5.0★",
+                  "dishOrdered": "Gói 389K Nướng + Lẩu 2 Ngăn",
+                  "comment": "Dẻ sườn bò sốt lê ở đây đỉnh thật sự, nướng lên mềm ngọt cuốn lá kê nhíp ăn quài không ngấy. Mê nhất là ngồi 2 tiếng bước ra áo không hề có mùi khói!"
+                },
+                {
+                  "author": "Anh Tuấn Kiệt · Team Leader IT",
+                  "platform": "Facebook Review · 5.0★",
+                  "dishOrdered": "Đặt bàn liên hoan Team 16 người",
+                  "comment": "Áp mã Đi 4 Tính 3 tính ra mỗi anh em chưa tới 300k mà vừa ăn nướng vừa ăn lẩu no căng bụng. Các bạn nhân viên thay vỉ cực nhanh và nhiệt tình."
+                },
+                {
+                  "author": "Chị Ngọc Diệp · Nhân viên Ngân hàng",
+                  "platform": "Google Maps · 5.0★",
+                  "dishOrdered": "Buffet Trưa Văn Phòng",
+                  "comment": "Quầy panchan sạch sẽ, kimchi và bắp phô mai ngon xuất sắc. Buổi trưa ghé ăn cùng phòng rất tiện vì lên món nhanh và chỗ đỗ xe ngay cửa."
+                }
+              ],
+              "backgroundColor": "#FFF8F3",
+              "textColor": "#1C1917",
+              "accentColor": "#E11D48",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_bookingmultibranchmap_9": {
+            "id": "node_bookingmultibranchmap_9",
+            "type": "BookingMultiBranchMap",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "eyebrow": "CHỌN CƠ SỞ GẦN NHẤT · ĐỖ XE MIỄN PHÍ",
+              "heading": "Hệ thống chi nhánh {{business.name}} luôn sẵn sàng đón hội của bạn",
+              "subtitle": "Cuối tuần quán thường kín bàn từ 18:30 — đặt giữ bàn trước 30 giây để không phải xếp hàng chờ!",
+              "branches": [
+                {
+                  "name": "Cơ sở 01 · Trung Tâm Quận 1",
+                  "badge": "Flagship & Hầm Vang",
+                  "capacity": "Sức chứa 180 khách · 06 Phòng VIP riêng",
+                  "specialty": "Bể hải sản sống trung tâm & Quầy nướng Binchotan",
+                  "address": "{{business.address}}",
+                  "phone": "{{business.phone}}",
+                  "hours": "10:30 – 22:30 (Mở cửa cả tuần)",
+                  "parking": "Bãi đỗ ô tô miễn phí 25 xe · Có Valet Parking",
+                  "facadeImage": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+                  "mapEmbedUrl": "https://maps.google.com/maps?q=Ho%20Chi%20Minh%20City&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                },
+                {
+                  "name": "Cơ sở 02 · Sân Vườn Thảo Điền",
+                  "badge": "Vườn Ven Sông & Rooftop",
+                  "capacity": "Sức chứa 220 khách · Sân vườn thoáng mát",
+                  "specialty": "Sân khấu Acoustic tối Thứ 6 – CN & Tiệc sinh nhật ngoài trời",
+                  "address": "28 Xuân Thủy, Thảo Điền, TP. Thủ Đức",
+                  "phone": "{{business.phone}}",
+                  "hours": "11:00 – 23:00 (Acoustic tối Thứ 6 – CN)",
+                  "parking": "Bãi ô tô rộng trước sảnh · Bến du thuyền kế cận",
+                  "facadeImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80",
+                  "mapEmbedUrl": "https://maps.google.com/maps?q=Thao%20Dien%20Ho%20Chi%20Minh&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                },
+                {
+                  "name": "Cơ sở 03 · Khu Đô Thị Phú Mỹ Hưng",
+                  "badge": "Sảnh Tiệc Gia Đình & VIP",
+                  "capacity": "Sức chứa 160 khách · Có góc vui chơi trẻ em",
+                  "specialty": "Phòng tiệc bàn tròn xoay 12–30 khách & Menu Gia đình",
+                  "address": "105 Tôn Dật Tiên, Hồ Bán Nguyệt, Quận 7",
+                  "phone": "{{business.phone}}",
+                  "hours": "10:00 – 22:30 (Có khu vui chơi trẻ em)",
+                  "parking": "Hầm đỗ ô tô trực tiếp · Thang máy riêng lên phòng VIP",
+                  "facadeImage": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80",
+                  "mapEmbedUrl": "https://maps.google.com/maps?q=Crescent%20Mall%20District%207&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                }
+              ],
+              "directionsLabel": "Mở chỉ đường Google Maps",
+              "callCtaLabel": "Gọi lễ tân giữ bàn",
+              "backgroundColor": "#FFFFFF",
+              "textColor": "#1C1917",
+              "accentColor": "#E11D48",
+              "cardBgColor": "#FFF8F3"
+            },
+            "childrenIds": []
+          },
+          "node_newspromocarousel_10": {
+            "id": "node_newspromocarousel_10",
+            "type": "NewsPromoCarousel",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "KHO VOUCHER LẨU NƯỚNG CỰC CHÁY",
+              "heading": "Lưu Ngay Mã Khuyến Mãi Đang Áp Dụng Tại {{business.name}}",
+              "subtitle": "Bấm sao chép mã và đưa cho thu ngân hoặc điền vào form đặt bàn để giảm trực tiếp trên hóa đơn.",
+              "highlightNote": "Áp dụng đồng thời tích điểm thành viên · Hỗ trợ giữ ưu đãi trước tới 14 ngày",
+              "promos": [
+                {
+                  "discountBig": "ĐI 4 TÍNH 3",
+                  "stubSub": "MIỄN PHÍ 1 SUẤT",
+                  "title": "Đi 4 Tính Tiền 3 — Áp dụng cho cả Gói 269K & Gói Thượng Hạng 389K",
+                  "condition": "Dành cho nhóm từ 4 người lớn đặt bàn trước tối thiểu 2 giờ qua Website hoặc Hotline. Lũy tiến Đi 8 Tính 6, Đi 12 Tính 9!",
+                  "expiry": "Thứ 2 – Thứ 6 cả ngày · Còn 25 suất hôm nay",
+                  "audience": "Nhóm từ 4 khách",
+                  "locationTag": "Toàn hệ thống chi nhánh",
+                  "code": "BBQDI4TINH3",
+                  "image": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                  "discountBig": "TẶNG LẨU",
+                  "stubSub": "TRỊ GIÁ 159K",
+                  "title": "Miễn Phí Nồi Lẩu Uyên Ương 2 Ngăn Cho Nhóm Nướng Cuối Tuần",
+                  "condition": "Nâng cấp trọn vẹn bữa tiệc với nồi lẩu Mala & Collagen miễn phí khi đặt bàn buổi tối Thứ 7 – Chủ Nhật.",
+                  "expiry": "Thứ 7 & Chủ Nhật · Đặt bàn trước 17:00",
+                  "audience": "Bàn từ 3 khách trở lên",
+                  "locationTag": "Toàn hệ thống chi nhánh",
+                  "code": "TANGNOILAU",
+                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                  "discountBig": "TẶNG THÁP BIA",
+                  "stubSub": "3 LÍT MÁT LẠNH",
+                  "title": "Mừng Sinh Nhật Thành Viên Trong Tháng — Tặng Ngay Tháp Bia Tươi 3L",
+                  "condition": "Chỉ cần 01 thành viên trong bàn có ngày sinh nhật trong tháng, tặng ngay 01 Tháp Bia Tươi 3L hoặc 04 chai nước trái cây Hàn Quốc.",
+                  "expiry": "Áp dụng suốt tháng sinh nhật",
+                  "audience": "Bàn sinh nhật từ 6 khách",
+                  "locationTag": "Toàn hệ thống chi nhánh",
+                  "code": "SINHNHAT3L",
+                  "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt bàn giữ mã ưu đãi",
+              "ctaHref": "#booking",
+              "backgroundColor": "#161210",
+              "textColor": "#FAF5F0",
+              "accentColor": "#FB7185"
+            },
+            "childrenIds": []
+          },
+          "node_footersplitmapcta_11": {
+            "id": "node_footersplitmapcta_11",
+            "type": "FooterSplitMapCta",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "brandName": "{{business.name}}",
+              "brandBio": "Thiên đường Thịt Nướng Không Khói Hàn Quốc & Lẩu 2 Ngăn — Thịt ngon sốt đậm, giá hời cho mọi cuộc vui.",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "openHours": "10:30 – 23:30 (Đón khách xuyên trưa & đêm muộn cả tuần)",
+              "amenitiesList": "Đỗ ô tô miễn phí | Xuất hóa đơn VAT điện tử | Phòng VIP cách âm | Wifi tốc độ cao | Ghế trẻ em",
+              "paymentMethods": "Visa · Mastercard · JCB · Apple Pay · VietQR Chuyển khoản",
+              "qrCardTitle": "Quét QR Nhận Mã Đi 4 Tính 3 Qua Zalo",
+              "qrCardSub": "Nhận vé giảm giá tự động và tích điểm đổi suất Buffet miễn phí trên điện thoại.",
+              "qrCodeText": "VOUCHER · ĐI 4 TÍNH 3",
+              "qrCtaLabel": "Giữ bàn ngay 30s",
+              "qrCtaHref": "#booking",
+              "copyright": "© 2026 {{business.name}} Smokeless BBQ & Hotpot. Bảo lưu mọi quyền.",
+              "backgroundColor": "#0E0B0A",
+              "textColor": "#FAF5F0",
+              "accentColor": "#E11D48"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "preset_vegetarian_zen",
+    "name": "Mẫu 08 · Ẩm Thực Chay Thực Dưỡng & Zen Garden",
+    "description": "Không gian thanh tịnh, an yên với sắc xanh lá trà Matcha và nền vải lanh sáng tự nhiên — tôn vinh ẩm thực Chay hữu cơ thuần khiết từ nấm quý, hạt dinh dưỡng & trà đạo.",
+    "industry": "restaurant",
+    "theme_mode": "light",
+    "thumbnail_url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#15803D",
+      "secondaryColor": "#0D1F16",
+      "fontFamily": "Georgia",
+      "themeMode": "light",
+      "introEffect": "fade-up"
+    },
+    "pages_json": [
+      {
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#FAFBF7",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_navclassic_1",
+              "node_herosplit_2",
+              "node_abouteditorialcards_3",
+              "node_menugridcards_4",
+              "node_highlightprocesssteps_5",
+              "node_pricingsetmenu3_6",
+              "node_gallerylightboxgrid_7",
+              "node_trustsplitfaqguarantee_8",
+              "node_bookingtableform_9",
+              "node_newsevents3_10",
+              "node_footernewsletter_11"
+            ]
+          },
+          "node_navclassic_1": {
+            "id": "node_navclassic_1",
+            "type": "NavClassic",
+            "parentId": "root",
+            "props": {
+              "logoUrl": "{{business.logo_url}}",
+              "brandName": "{{business.name}}",
+              "menuItems": [
+                {
+                  "label": "Triết lý An Yên",
+                  "href": "#about"
+                },
+                {
+                  "label": "Thực đơn Chay",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Thuần tự nhiên",
+                  "href": "#highlights"
+                },
+                {
+                  "label": "Mâm Chay & Tiệc",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Vườn Thiền",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Lịch Buffet Rằm",
+                  "href": "#news"
+                }
+              ],
+              "ctaLabel": "Đặt bàn an yên: {{business.phone}}",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FAFBF7",
+              "textColor": "#14261C",
+              "accentColor": "#15803D",
+              "sticky": true
+            },
+            "childrenIds": []
+          },
+          "node_herosplit_2": {
+            "id": "node_herosplit_2",
+            "type": "HeroSplit",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "badgeText": "PLANT-BASED GASTRONOMY · ORGANIC & MINDFUL DINING",
+              "title": "Nuôi dưỡng thân tâm bằng vị ngọt lành thuần khiết từ thiên nhiên tại {{business.name}}",
+              "subtitle": "Ốc đảo vườn thiền xanh mát giữa lòng phố thị — nơi từng món chay thực dưỡng được chế biến từ nấm quý, hạt dinh dưỡng và rau củ hữu cơ thu hoạch mỗi sớm mai tại {{business.address}}.",
+              "primaryCta": "Đặt bàn vườn thiền",
+              "secondaryCta": "Thưởng lãm thực đơn Chay",
+              "featureImage": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80",
+              "ratingScore": "4.95 / 5.0",
+              "ratingCaption": "Điểm hẹn Chay thanh tịnh được yêu mến nhất",
+              "textColor": "#14261C",
+              "backgroundColor": "#F0F7F1",
+              "accentColor": "#15803D",
+              "paddingY": 76
+            },
+            "childrenIds": []
+          },
+          "node_abouteditorialcards_3": {
+            "id": "node_abouteditorialcards_3",
+            "type": "AboutEditorialCards",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "ĂN CHAY LÀNH · SỐNG TỈNH THỨC",
+              "heading": "Trở Về Với Hương Vị Nguyên Bản Của Đất Trời & Thảo Mộc",
+              "intro": "Chúng tôi không dùng thực phẩm giả mặn công nghiệp hay hương liệu nhân tạo. Mỗi món ăn tại {{business.name}} tôn vinh sắc – hương – vị tự nhiên của nông sản sạch bốn mùa, nhẹ bụng và giàu dưỡng chất.",
+              "heroImage": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1600&q=80",
+              "values": [
+                {
+                  "title": "100% Nông Sản Hữu Cơ & Nấm Quý Tươi",
+                  "desc": "Liên kết trực tiếp cùng nông trại hữu cơ Đà Lạt, nấm mối đen, nấm tùng nhung, hạt sen Huế và gạo lứt huyết rồng."
+                },
+                {
+                  "title": "Nói Không Với Giả Chay Công Nghiệp & Bột Ngọt",
+                  "desc": "Vị ngọt thanh tao của nước dùng được ninh suốt 10 giờ từ mía lau, củ cải trắng, bắp ngọt, táo đỏ và tảo bẹ Kombu."
+                },
+                {
+                  "title": "Không Gian Vườn Trúc, Hồ Sen & Hương Trầm Dịu",
+                  "desc": "Tiếng nước chảy róc rách bên hiên gỗ cùng nhạc thiền nhẹ nhàng giúp bạn buông bỏ mọi bộn bề ngay khi bước qua cổng."
+                }
+              ],
+              "ctaLabel": "Khám phá món chay theo mùa",
+              "ctaHref": "#menu",
+              "accentColor": "#15803D",
+              "backgroundColor": "#FAFBF7",
+              "textColor": "#14261C",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_menugridcards_4": {
+            "id": "node_menugridcards_4",
+            "type": "MenuGridCards",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "THỰC ĐƠN CHAY SÁNG TẠO & THỰC DƯỠNG",
+              "heading": "Món Chay Thanh Tao Nuôi Dưỡng Sức Khỏe Tại {{business.name}}",
+              "subheading": "Có đánh dấu rõ các món Thuần Chay (100% Vegan — không trứng sữa) và tùy chọn Không Ngũ Vị Tân theo yêu cầu.",
+              "dishes": [
+                {
+                  "name": "Lẩu Nấm Quý Tùng Nhung & Đông Trùng Hạ Thảo",
+                  "price": "385.000đ",
+                  "badge": "Signature Thanh Bổ",
+                  "desc": "Nước dùng kỷ tử táo đỏ thanh ngọt nhúng 8 loại nấm tươi quý hiếm, tàu hũ ky tươi và rau mầm Đà Lạt.",
+                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Gỏi Bưởi Hồng Cuốn Lá Sen Non & Hạt Điều Rang Củi",
+                  "price": "165.000đ",
+                  "badge": "Khai vị 100% Vegan",
+                  "desc": "Tép bưởi Da Xanh mọng nước trộn nấm tuyết giòn, hạt điều Bình Phước và sốt chanh dây mật hoa dừa.",
+                  "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Cơm Hạt Sen Tươi & Gạo Lứt Tím Hấp Lá Sen",
+                  "price": "175.000đ",
+                  "badge": "Thực dưỡng",
+                  "desc": "Hạt sen bở tơi quyện nấm đông cô Nhật, hạt bạch quả, đậu Hà Lan gói trong lá sen thơm ngát.",
+                  "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Đậu Hũ Non Thủ Công Áp Chảo Sốt Nấm Truffle Đen",
+                  "price": "210.000đ",
+                  "badge": "Chef Choice",
+                  "desc": "Đậu hũ xay mới mỗi sáng từ đậu nành không biến đổi gen, mềm mịn phủ sốt nấm rừng thơm nồng.",
+                  "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Súp Bí Đỏ Nhật Nướng & Sữa Hạt Óc Chó Hạnh Nhân",
+                  "price": "125.000đ",
+                  "badge": "Tốt cho tim mạch",
+                  "desc": "Bí đỏ Kabocha xay mịn cùng sữa hạt ép lạnh béo thanh tự nhiên, không dùng kem sữa động vật.",
+                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Chè Dưỡng Nhan Tuyết Yến, Nhựa Đào & Long Nhãn Tổ Yến Thực Vật",
+                  "price": "95.000đ",
+                  "badge": "Tráng miệng thanh mát",
+                  "desc": "Nấu bằng đường phèn mật mía thanh dịu, bồi bổ khí huyết và làm dịu mát cơ thể.",
+                  "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "textColor": "#14261C",
+              "accentColor": "#15803D",
+              "backgroundColor": "#F0F7F1",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_highlightprocesssteps_5": {
+            "id": "node_highlightprocesssteps_5",
+            "type": "HighlightProcessSteps",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "eyebrow": "CHUẨN BẾP CHAY TINH KHIẾT",
+              "heading": "Sự khác biệt của ẩm thực Chay Thực Dưỡng tại {{business.name}}",
+              "subtitle": "Ăn chay không chỉ vì tâm linh mà còn để thanh lọc cơ thể mỗi ngày bằng nguồn nguyên liệu lành sạch thật sự.",
+              "ourColumnTitle": "Bếp Chay Thực Dưỡng {{business.name}}",
+              "otherColumnTitle": "Quán chay chế biến sẵn đại trà",
+              "criteria": [
+                {
+                  "topic": "Nguồn đạm & Nguyên liệu chính",
+                  "ourStandard": "100% Nấm tươi, đậu hũ xay thủ công, các loại hạt & rau củ hữu cơ VietGAP",
+                  "commonPractice": "Phụ thuộc nhiều đồ giả chay đóng gói đông lạnh nhiều phụ gia bảo quản"
+                },
+                {
+                  "topic": "Nước dùng & Vị ngọt nền",
+                  "ourStandard": "Ninh 10 giờ từ mía lau, củ quả tươi & tảo bẹ Kombu — Không bột ngọt công nghiệp",
+                  "commonPractice": "Dùng hạt nêm tổng hợp và bột ngọt liều cao gây khát nước sau ăn"
+                },
+                {
+                  "topic": "Dầu ăn & Phương pháp chế biến",
+                  "ourStandard": "Dầu ô-liu, dầu mè ép lạnh & dầu gạo lứt; ưu tiên hấp, tiềm, áp chảo ít dầu",
+                  "commonPractice": "Nhiều món chiên ngập dầu tinh luyện làm mất tính thanh nhẹ của bữa chay"
+                },
+                {
+                  "topic": "Tính tinh khiết của dụng cụ bếp",
+                  "ourStandard": "Gian bếp thuần chay 100% riêng biệt tuyệt đối, có khu chế biến riêng Không Ngũ Vị Tân",
+                  "commonPractice": "Không phân tách rõ chế độ Vegan thuần chay và khách kiêng hành tỏi"
+                }
+              ],
+              "sealBadge": "BẢO CHỨNG THUẦN CHAY TỰ NHIÊN",
+              "sealTitle": "Đậu hũ & Sữa hạt làm tươi tại bếp lúc 06:00 sáng mỗi ngày",
+              "sealText": "Chúng tôi tự ngâm ủ đậu nành hữu cơ và ép sữa hạt mỗi sáng, tuyệt đối không lưu qua ngày để giữ trọn enzyme tự nhiên.",
+              "sealMetric": "Phù hợp cho Phật tử, người ăn thực dưỡng Macrobiotic & người lớn tuổi",
+              "ctaLabel": "Đặt bàn thưởng thức bữa chay lành",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FAFBF7",
+              "textColor": "#14261C",
+              "accentColor": "#15803D",
+              "featuredCardBgColor": "#0D2618"
+            },
+            "childrenIds": []
+          },
+          "node_pricingsetmenu3_6": {
+            "id": "node_pricingsetmenu3_6",
+            "type": "PricingSetMenu3",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "heading": "Thực Đơn Mâm Chay Sum Vầy & Tiệc Chay Thanh Tịnh Tại {{business.name}}",
+              "subheading": "Lý tưởng cho bữa trưa tịnh tâm, họp mặt gia đình ngày Rằm – Mùng 1, tiệc Vu Lan hoặc lễ Hằng Thuận.",
+              "tiers": [
+                {
+                  "name": "Set Trưa An Lạc Cá Nhân",
+                  "price": "235.000đ",
+                  "unit": "/ khách",
+                  "items": "Súp bí đỏ sữa hạt óc chó | Cơm gạo lứt lá sen + Đậu hũ non sốt nấm + Rau mùa luộc chấm kho quẹt chay | Trà hoa cúc mật ong rừng",
+                  "featured": false
+                },
+                {
+                  "name": "Mâm Chay Gia Đình Sum Vầy",
+                  "price": "1.190.000đ",
+                  "unit": "/ bàn 4–5 khách",
+                  "items": "Gỏi bưởi hồng hạt điều & Chả giò sen nấm | Đậu hũ Truffle & Nấm mối nướng giấy bạc | Lẩu nấm Tùng Nhung Đông Trùng | Ấm trà Ô Long & Chè dưỡng nhan",
+                  "featured": true
+                },
+                {
+                  "name": "Yến Tiệc Chay Liên Hoa VIP",
+                  "price": "450.000đ",
+                  "unit": "/ khách (Đoàn từ 10 khách)",
+                  "items": "Thực đơn 7 món chay nghệ thuật cao cấp | Súp tuyết nhĩ hạt sen & Nấm Matsutake | Miễn phí Phòng trà riêng yên tĩnh & Hoa sen tươi bài trí bàn tiệc",
+                  "featured": false
+                }
+              ],
+              "accentColor": "#15803D",
+              "backgroundColor": "#F0F7F1",
+              "textColor": "#14261C",
+              "cardBgColor": "#FFFFFF",
+              "featuredCardBgColor": "#0D2618"
+            },
+            "childrenIds": []
+          },
+          "node_gallerylightboxgrid_7": {
+            "id": "node_gallerylightboxgrid_7",
+            "type": "GalleryLightboxGrid",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "eyebrow": "KHÔNG GIAN VƯỜN THIỀN & TRÀ ĐẠO",
+              "heading": "Từng góc xanh tịnh tâm tại {{business.name}}",
+              "subtitle": "Chạm vào ảnh để cảm nhận vẻ đẹp mộc mạc của gỗ mộc, gốm thô, hồ hoa súng và những món chay thanh nhã.",
+              "photos": [
+                {
+                  "title": "Hiên gỗ nhìn ra vườn trúc xanh và hồ cá Koi tĩnh lặng",
+                  "category": "Vườn thiền",
+                  "aspect": "tall",
+                  "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Mâm món chay thực dưỡng trình bày từ nông sản tươi theo mùa",
+                  "category": "Món chay lành",
+                  "aspect": "normal",
+                  "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Góc thưởng trà đạo Shan Tuyết cổ thụ sau bữa ăn",
+                  "category": "Phòng trà riêng",
+                  "aspect": "tall",
+                  "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Rau củ hữu cơ thu hoạch tươi mới mỗi bình minh",
+                  "category": "Món chay lành",
+                  "aspect": "normal",
+                  "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Súp nấm quý hầm thảo mộc ấm nóng thanh tao",
+                  "category": "Món chay lành",
+                  "aspect": "normal",
+                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Bàn tiệc chay gia đình bài trí hoa sen trắng trang nhã",
+                  "category": "Phòng trà riêng",
+                  "aspect": "tall",
+                  "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80"
+                }
+              ],
+              "backgroundColor": "#FAFBF7",
+              "textColor": "#14261C",
+              "accentColor": "#15803D"
+            },
+            "childrenIds": []
+          },
+          "node_trustsplitfaqguarantee_8": {
+            "id": "node_trustsplitfaqguarantee_8",
+            "type": "TrustSplitFaqGuarantee",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "eyebrow": "SỰ AN TÂM TRỌN VẸN CHO NGƯỜI ĂN CHAY",
+              "heading": "Cam kết phụng sự bằng sự chân thật & tâm từ tại {{business.name}}",
+              "certCode": "100% BẾP THUẦN CHAY · CHỨNG NHẬN NÔNG SẢN VIETGAP & ORGANIC",
+              "certTitle": "Minh bạch thành phần dị ứng, chế độ Vegan thuần thực vật & Không Ngũ Vị Tân",
+              "certDesc": "Quý Phật tử ăn chay trường kiêng hành tỏi (ngũ vị tân) hoặc khách hàng ăn kiêng đường tinh luyện, không Gluten đều được bếp trưởng chuẩn bị nồi và gia vị riêng.",
+              "managerHotlineLabel": "Tư vấn đặt tiệc Chay & Lễ Hằng Thuận",
+              "managerHotline": "{{business.phone}}",
+              "partnersRibbon": "Nông trại hữu cơ Đà Lạt | Nấm sạch công nghệ Nhật | Trà Shan Tuyết Hà Giang | Gạo lứt hữu cơ Quế Lâm",
+              "pledges": [
+                {
+                  "code": "TÂM NGUYỆN 01",
+                  "title": "Không gian bếp thuần chay 100%",
+                  "desc": "Toàn bộ nồi chảo, bát đĩa và khu sơ chế chưa từng tiếp xúc nguyên liệu động vật."
+                },
+                {
+                  "code": "TÂM NGUYỆN 02",
+                  "title": "Tùy chỉnh món Không Ngũ Vị Tân chu đáo",
+                  "desc": "Phục vụ các món không hành, tỏi, hẹ, kiệu, nén cho quý Sư thầy và Phật tử chay trường."
+                },
+                {
+                  "code": "TÂM NGUYỆN 03",
+                  "title": "Giữ giá bình ổn vào ngày Rằm & Mùng 1",
+                  "desc": "Tuyệt đối không tăng giá hay thu phụ phí vào các ngày lễ Phật đản, Vu Lan, Rằm lớn."
+                },
+                {
+                  "code": "TÂM NGUYỆN 04",
+                  "title": "Trích quỹ thiện nguyện bữa cơm yêu thương",
+                  "desc": "Mỗi hóa đơn tại nhà hàng đóng góp 5.000đ vào hoạt động nấu cơm chay thiện nguyện hàng tháng."
+                }
+              ],
+              "backgroundColor": "#F0F7F1",
+              "textColor": "#14261C",
+              "accentColor": "#15803D",
+              "featuredCardBgColor": "#0D2618"
+            },
+            "childrenIds": []
+          },
+          "node_bookingtableform_9": {
+            "id": "node_bookingtableform_9",
+            "type": "BookingTableForm",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "heading": "Đặt Bàn Tịnh Tâm Trước Ngày Rằm & Cuối Tuần Tại {{business.name}}",
+              "subheading": "Vào ngày Mùng 1 và Rằm âm lịch lượng khách rất đông, quý khách nên đặt bàn trước qua form hoặc gọi {{business.phone}} để chúng tôi giữ góc vườn yên tĩnh nhất.",
+              "submitLabel": "Xác Nhận Đặt Bàn Chay",
+              "accentColor": "#15803D",
+              "backgroundColor": "#FAFBF7",
+              "textColor": "#14261C"
+            },
+            "childrenIds": []
+          },
+          "node_newsevents3_10": {
+            "id": "node_newsevents3_10",
+            "type": "NewsEvents3",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "SỰ KIỆN VƯỜN THIỀN & ĐÊM RẰM",
+              "heading": "Lịch Buffet Chay Hàng Tháng & Thưởng Trà Tại {{business.name}}",
+              "subheading": "Những buổi tối thưởng trà, nghe đàn bầu – thiền chuông và đại tiệc Buffet Chay 55 món vào Mùng 1 & Rằm.",
+              "posts": [
+                {
+                  "category": "Buffet Chay Đêm Rằm",
+                  "date": "Mùng 1 & Ngày 14–15 Âm lịch hàng tháng",
+                  "venue": "Toàn bộ Sảnh Vườn Trúc & Hiên Sen",
+                  "title": "Đại Tiệc Buffet Chay Thanh Tịnh 55 Món Quê Hương & Nấm Quý",
+                  "excerpt": "Thưởng thức hơn 55 món cuốn, gỏi, bánh dân gian ba miền, súp nấm thực dưỡng và chè thanh mát trong ánh đèn hoa đăng.",
+                  "perk": "Vé trọn gói chỉ 269.000đ/khách · Giảm 15% khi đặt giữ chỗ trước 2 ngày",
+                  "details": "Bao gồm nước sâm thảo mộc, trà lá dứa không giới hạn và nghi thức thả hoa đăng cầu bình an bên hồ sen lúc 20:00.",
+                  "img": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "category": "Trà Đạo & Thiền Chuông",
+                  "date": "Sáng Chủ Nhật · 09:00 – 11:00",
+                  "venue": "Phòng Trà Gỗ Tùng",
+                  "title": "Buổi Sáng Tỉnh Thức: Thưởng Trà Shan Tuyết Cổ Thụ & Thiền Chuông Xoay",
+                  "excerpt": "Dành 2 giờ cuối tuần lắng nghe âm thanh chữa lành của chuông xoay Himalaya và nhâm nhi bánh đậu xanh thủ công.",
+                  "perk": "Miễn phí tham dự cho thực khách đặt Set Trưa An Lạc Chủ Nhật",
+                  "details": "Giới hạn 16 chỗ ngồi chiếu cói mỗi tuần để đảm bảo sự tĩnh lặng tuyệt đối.",
+                  "img": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "category": "Tiệc Chay Gia Đình",
+                  "date": "Nhận đặt tiệc mọi ngày trong tuần",
+                  "venue": "Phòng Riêng Liên Hoa (10–50 khách)",
+                  "title": "Tổ Chức Tiệc Báo Hiếu Cha Mẹ, Lễ Hằng Thuận & Sinh Nhật Thuần Chay",
+                  "excerpt": "Không gian trang nhã ngập tràn hoa sen tươi, thực đơn chay cao cấp ấm cúng sum vầy nhiều thế hệ.",
+                  "perk": "Tặng bàn trà đón khách & trang trí hoa sen tươi miễn phí cho đoàn từ 15 khách",
+                  "details": "Hỗ trợ thiết kế thực đơn riêng và gói mang mâm cỗ chay nóng hổi tận nhà.",
+                  "img": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "ctaLabel": "Đăng ký giữ chỗ",
+              "ctaHref": "#booking",
+              "accentColor": "#15803D",
+              "backgroundColor": "#F0F7F1",
+              "textColor": "#14261C",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_footernewsletter_11": {
+            "id": "node_footernewsletter_11",
+            "type": "FooterNewsletter",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "brandName": "{{business.name}}",
+              "tagline": "Ẩm thực Chay Thực Dưỡng & Trà Đạo — Gieo mầm sức khỏe và sự bình an trong từng bữa ăn.",
+              "newsletterTitle": "Nhận Lịch Nhắc Ngày Rằm – Mùng 1 & Thực Đơn Chay Theo Mùa",
+              "newsletterDesc": "Đăng ký email để nhận thông báo mở đặt chỗ Buffet Chay ngày Rằm sớm nhất và quà tặng trà thảo mộc từ {{business.name}}.",
+              "buttonLabel": "Đăng Ký Nhận Lịch",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "facebookUrl": "https://facebook.com",
+              "instagramUrl": "https://instagram.com",
+              "copyright": "© 2026 {{business.name}} Mindful Vegetarian & Tea Garden. Bảo lưu mọi quyền.",
+              "accentColor": "#4ADE80",
+              "backgroundColor": "#0D1F16",
+              "textColor": "#E2EFE7"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "preset_garden_brunch",
+    "name": "Mẫu 09 · Garden Bistro, Brunch Lò Củi & Sunset",
+    "description": "Cảm hứng khu vườn Địa Trung Hải ngập nắng với tông kem cát kết hợp cam đất nung Terracotta — phục vụ All-Day Brunch, Pizza lò củi Napoli buổi ngày & Acoustic Cocktail Garden lúc hoàng hôn.",
+    "industry": "restaurant",
+    "theme_mode": "light",
+    "thumbnail_url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#C2410C",
+      "secondaryColor": "#1F1815",
+      "fontFamily": "Inter",
+      "themeMode": "light",
+      "introEffect": "fade-up"
+    },
+    "pages_json": [
+      {
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#FDFBF7",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_navglassminimal_1",
+              "node_herobentoshowcase_2",
+              "node_aboutfullbleedstory_3",
+              "node_menuclassiclist_4",
+              "node_highlightfeatures3_5",
+              "node_pricingcombocomparison_6",
+              "node_mediastoryreel_7",
+              "node_trusttestimonials_8",
+              "node_bookingsplitmap_9",
+              "node_newsfeaturedsplit_10",
+              "node_footermulticolumn_11"
+            ]
+          },
+          "node_navglassminimal_1": {
+            "id": "node_navglassminimal_1",
+            "type": "NavGlassMinimal",
+            "parentId": "root",
+            "props": {
+              "brandName": "{{business.name}}",
+              "logoUrl": "{{business.logo_url}}",
+              "drawerTriggerLabel": "Menu Brunch & Sunset",
+              "statusBadge": "Brunch 08:00–16:00 · Sunset Tapas & Jazz 16:30–23:00",
+              "hotline": "{{business.phone}}",
+              "address": "{{business.address}}",
+              "featuredDishTag": "Ra lò củi nóng hổi 450°C",
+              "featuredDishName": "Pizza Burrata Tươi, Đùi Heo Muối Parma & Lá Rocket",
+              "featuredDishPrice": "325.000đ",
+              "featuredDishImage": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80",
+              "menuItems": [
+                {
+                  "label": "Câu chuyện thương hiệu",
+                  "href": "#about"
+                },
+                {
+                  "label": "Thực đơn đặc sản",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Điểm nhấn ẩm thực",
+                  "href": "#highlights"
+                },
+                {
+                  "label": "Bảng giá & Set tiệc",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Không gian & Hầm vang",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Đánh giá thực khách",
+                  "href": "#reviews"
+                }
+              ],
+              "ctaLabel": "Giữ bàn sân vườn",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FDFBF7",
+              "textColor": "#29201B",
+              "accentColor": "#C2410C"
+            },
+            "childrenIds": []
+          },
+          "node_herobentoshowcase_2": {
+            "id": "node_herobentoshowcase_2",
+            "type": "HeroBentoShowcase",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "eyebrow": "MEDITERRANEAN GARDEN · WOOD-FIRED PIZZA & SUNSET COCKTAILS",
+              "heading": "Sớm mai ngập nắng bên tách cà phê Brunch, chiều buông lãng mạn dưới ánh đèn vườn {{business.name}}",
+              "subheading": "Khu vườn cây ô-liu và giàn hoa giấy thoáng đãng ngay {{business.address}} — nơi mùi bánh Sourdough, Pizza lò củi Napoli hòa quyện cùng giai điệu Indie Acoustic và rượu Sangria mát lạnh.",
+              "ribbonItems": "Lò nướng củi sồi 450°C chuẩn Napoli | All-Day Brunch & Specialty Coffee | Sân vườn Pet-Friendly | Tiệc Sinh nhật & Intimate Wedding",
+              "primaryLabel": "Đặt bàn dưới tán cây",
+              "primaryHref": "#booking",
+              "secondaryLabel": "Xem Menu Brunch & Dinner",
+              "secondaryHref": "#menu",
+              "panoramaImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80",
+              "strip1Label": "Khung giờ Sáng & Trưa (08:00 – 16:00)",
+              "strip1Value": "Sourdough Brunch · Eggs Benedict · Cold Brew Cam Quế",
+              "strip2Label": "Golden Hour Hoàng Hôn (16:30 – 19:00)",
+              "strip2Value": "Mua 1 Tặng 1 Aperol Spritz, Sangria & Tapas Địa Trung Hải",
+              "strip3Label": "Đêm Sân Vườn (19:00 – 23:00)",
+              "strip3Value": "Pizza Lò Củi · Handmade Pasta · Acoustic Dưới Ánh Đèn Dây",
+              "backgroundColor": "#FAF1E8",
+              "textColor": "#29201B",
+              "accentColor": "#C2410C"
+            },
+            "childrenIds": []
+          },
+          "node_aboutfullbleedstory_3": {
+            "id": "node_aboutfullbleedstory_3",
+            "type": "AboutFullBleedStory",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "KHU VƯỜN CỦA NHỮNG CUỘC GẶP GỠ THƯ THÁI",
+              "heading": "Sống Chậm Lại Một Nhịp Giữa Hương Bánh Nướng Củi & Làn Gió Xanh",
+              "quote": "Chúng tôi tạo nên {{business.name}} như một ngôi nhà vườn ven biển Địa Trung Hải — nơi bạn có thể ngồi hàng giờ bên bữa sáng muộn Chủ Nhật, hay nâng ly vang tự nhiên cùng người thương dưới bầu trời đầy sao.",
+              "founderName": "Elena Thảo & Chef Marco",
+              "founderRole": "Sáng lập & Bếp trưởng Lò củi Artesanal",
+              "backgroundImage": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=80",
+              "primaryCtaLabel": "Khám phá thực đơn cả ngày",
+              "primaryCtaHref": "#menu",
+              "secondaryCtaLabel": "Tư vấn tiệc cưới sân vườn nhỏ",
+              "secondaryCtaHref": "#pricing",
+              "stats": [
+                {
+                  "value": "450°C",
+                  "label": "Lò Gạch Củi Sồi Napoli"
+                },
+                {
+                  "value": "72 Giờ",
+                  "label": "Ủ Bột Chua Sourdough Tự Nhiên"
+                },
+                {
+                  "value": "180 Chỗ",
+                  "label": "Khu Vườn Xanh & Nhà Kính"
+                }
+              ],
+              "accentColor": "#EA580C",
+              "backgroundColor": "#221A16",
+              "textColor": "#FDFBF7"
+            },
+            "childrenIds": []
+          },
+          "node_menuclassiclist_4": {
+            "id": "node_menuclassiclist_4",
+            "type": "MenuClassicList",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "heading": "Thực Đơn All-Day Brunch, Pizza Lò Củi & Sunset Dinner — {{business.name}}",
+              "subheading": "Bột bánh Sourdough và mỳ tươi Pasta được nhào cán thủ công mỗi sáng từ bột lúa mì Ý Caputo.",
+              "leftGroupTitle": "All-Day Brunch & Pizza Nướng Lò Củi 90 Giây",
+              "leftItems": [
+                {
+                  "name": "Smoked Salmon & Avocado Sourdough Benedict",
+                  "price": "235.000đ",
+                  "detail": "Bánh mì men tự nhiên nướng giòn, cá hồi xông khói, trứng chần lòng đào & sốt Hollandaise"
+                },
+                {
+                  "name": "Pizza Burrata Parma Ham & Dầu Truffle Trắng",
+                  "price": "325.000đ",
+                  "detail": "Viền bánh phồng xốp xém lửa củi, nguyên quả phô mai tươi Burrata béo mịn ở tâm"
+                },
+                {
+                  "name": "Pizza Nấm Rừng, Phô Mai 4 Loại & Mật Ong Hoa Nhãn",
+                  "price": "285.000đ",
+                  "detail": "Gorgonzola, Mozzarella tươi, Parmigiano 24 tháng và quả óc chó nướng"
+                },
+                {
+                  "name": "Brioche French Toast Trái Cây Rừng & Kem Mascarpone",
+                  "price": "185.000đ",
+                  "detail": "Dâu tây tươi Đà Lạt, việt quất, si-rô lá phong Canada & hạt dẻ cười"
+                }
+              ],
+              "rightGroupTitle": "Handmade Pasta, Món Nướng & Sunset Drinks",
+              "rightItems": [
+                {
+                  "name": "Tagliatelle Tươi Hải Sản & Cà Chua Cherry Nướng Lò Củi",
+                  "price": "295.000đ",
+                  "detail": "Sợi mỳ cán tay tươi dai mềm quyện tôm sú biển, nghêu lụa & rượu vang trắng"
+                },
+                {
+                  "name": "Bạch Tuộc Địa Trung Hải Nướng Than & Khoai Tây Baby Thảo Mộc",
+                  "price": "380.000đ",
+                  "detail": "Xốt ớt chuông đỏ Romesco Tây Ban Nha, ô-liu Kalamata & chanh vàng nướng"
+                },
+                {
+                  "name": "Khay Tapas Hoàng Hôn: Cold Cuts, Olives & Bánh Mì Focaccia Nóng",
+                  "price": "450.000đ",
+                  "detail": "Hoàn hảo để nhâm nhi cho 2–4 người cùng rượu vang tự nhiên hoặc Sangria"
+                },
+                {
+                  "name": "Bình Sangria Trái Cây Tươi Nhiệt Đới / Aperol Spritz Thảo Mộc",
+                  "price": "145.000đ / Ly",
+                  "detail": "Pha chế từ rượu vang Tây Ban Nha, cam vàng, đào tươi, quế hồi & hương thảo vườn nhà"
+                }
+              ],
+              "textColor": "#29201B",
+              "backgroundColor": "#FDFBF7",
+              "accentColor": "#C2410C"
+            },
+            "childrenIds": []
+          },
+          "node_highlightfeatures3_5": {
+            "id": "node_highlightfeatures3_5",
+            "type": "HighlightFeatures3",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "heading": "Điều Khiến Thực Khách Yêu Mê Mẩn Khu Vườn {{business.name}}",
+              "cards": [
+                {
+                  "title": "Lò Nướng Củi Sồi Thủ Công Giữa Vườn",
+                  "desc": "Nhiệt độ vòm gạch 450°C nướng chín chiếc Pizza trong đúng 90 giây với lớp viền Leopard-spotted giòn rụm thơm hương khói gỗ sồi."
+                },
+                {
+                  "title": "Nhà Kính Máy Lạnh & Sân Vườn Ngoài Trời",
+                  "desc": "Dù trời nắng trưa hay chiều gió mát, bạn đều có góc ngồi ngập ánh sáng tự nhiên bên hàng cây ô-liu và hồ nước."
+                },
+                {
+                  "title": "Địa Điểm Lý Tưởng Tiệc Cưới Nhỏ & Cầu Hôn",
+                  "desc": "Không gian lãng mạn dưới hàng ngàn bóng đèn dây vàng ấm, thiết kế riêng kịch bản Bridal Shower, Sinh nhật & Intimate Wedding."
+                }
+              ],
+              "accentColor": "#C2410C",
+              "backgroundColor": "#FAF1E8",
+              "textColor": "#29201B",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_pricingcombocomparison_6": {
+            "id": "node_pricingcombocomparison_6",
+            "type": "PricingComboComparison",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "eyebrow": "TÍNH CHI PHÍ TIỆC SÂN VƯỜN · SINH NHẬT · INTIMATE WEDDING",
+              "heading": "Dự toán ngân sách bao trọn góc vườn hoặc nhà kính cho buổi tiệc thân mật",
+              "subtitle": "Chọn số khách mời (10 – 80 khách) để xem chi phí trọn gói đồ ăn, đồ uống và trang trí hoa tươi phong cách Rustic Địa Trung Hải.",
+              "tier1Name": "Brunch & Tea Party",
+              "tier1PricePerGuest": 390000,
+              "tier2Name": "Sunset Tapas & Wood-Fired",
+              "tier2PricePerGuest": 590000,
+              "tier3Name": "Intimate Garden Gala",
+              "tier3PricePerGuest": 890000,
+              "bonusThresholdNote": "Đoàn từ 15 khách: Tặng bảng Welcome gỗ thiết kế riêng, nến bàn tiệc dài & ưu đãi 15% gói Acoustic Band.",
+              "rows": [
+                {
+                  "feature": "Khai vị & Bánh nướng lò củi",
+                  "tier1": "Salad vườn hữu cơ & Focaccia nướng nóng",
+                  "tier2": "Khay Tapas Địa Trung Hải & 3 vị Pizza Lò Củi",
+                  "tier3": "Quầy Canapé đón khách & Burrata Parma Ham"
+                },
+                {
+                  "feature": "Món chính phục vụ tại bàn",
+                  "tier1": "Tùy chọn 1 món Brunch + Pasta thủ công",
+                  "tier2": "Cá hồi nướng chanh vàng & Sườn nướng thảo mộc",
+                  "tier3": "Thăn bò Úc nướng củi sồi & Bạch tuộc Địa Trung Hải"
+                },
+                {
+                  "feature": "Tráng miệng & Bánh tiệc",
+                  "tier1": "Bánh Tiramisu & Trái cây tươi theo mùa",
+                  "tier2": "Bánh Tiramisu + Panna Cotta chanh dây",
+                  "tier3": "Tặng Bánh Kem Rustic 2 Tầng & Quầy Dessert Bar"
+                },
+                {
+                  "feature": "Không gian & Trang trí bàn dài",
+                  "tier1": "Khu Nhà kính sáng nắng + Hoa tươi nhỏ trên bàn",
+                  "tier2": "Khu Vườn Đèn Dây riêng + Bàn dài Rustic lá Olive",
+                  "tier3": "Bao trọn Sân Vườn + Cổng hoa tươi & Hệ thống âm thanh"
+                },
+                {
+                  "feature": "Đồ uống đi kèm",
+                  "tier1": "Specialty Coffee, Trà trái cây & Nước ép tươi",
+                  "tier2": "Tặng 01 ly Sangria / Cocktail hoàng hôn mỗi khách",
+                  "tier3": "Free-flow Sangria, Vang Ý & Craft Beer trong 2 giờ"
+                }
+              ],
+              "ctaLabel": "Nhận kịch bản tiệc sân vườn",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FDFBF7",
+              "textColor": "#29201B",
+              "accentColor": "#C2410C",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_mediastoryreel_7": {
+            "id": "node_mediastoryreel_7",
+            "type": "MediaStoryReel",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "eyebrow": "BỐN KHUNG GIỜ TRONG KHU VƯỜN {{business.name}}",
+              "heading": "Từ nắng sớm cà phê Brunch đến đêm nhạc Acoustic lung linh ánh đèn",
+              "subtitle": "Mỗi thời điểm trong ngày tại khu vườn lại mang một sắc thái quyến rũ hoàn toàn khác biệt.",
+              "chapters": [
+                {
+                  "episode": "Khung 01 · 08:30 AM",
+                  "duration": "01:20",
+                  "title": "Nắng sớm xuyên qua tán lá & mẻ bánh Sourdough vừa ra lò",
+                  "story": "Hương cà phê Arabica rang mộc quyện cùng mùi bơ Pháp nướng giòn mở đầu một buổi sáng thư thái trên hiên vườn.",
+                  "videoUrl": "",
+                  "posterImage": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1300&q=80"
+                },
+                {
+                  "episode": "Khung 02 · 12:15 PM",
+                  "duration": "01:50",
+                  "title": "Ngọn lửa củi sồi 450°C và chiếc Pizza Burrata phồng giòn trong 90 giây",
+                  "story": "Chiêm ngưỡng nghệ nhân xoay bột điệu nghệ và đưa bánh vào vòm lò gạch nóng rực ngay trước khu bàn sân vườn.",
+                  "videoUrl": "",
+                  "posterImage": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1300&q=80"
+                },
+                {
+                  "episode": "Khung 03 · 05:15 PM",
+                  "duration": "01:35",
+                  "title": "Golden Hour — Khi hoàng hôn nhuộm cam khu vườn & tiếng chạm ly Sangria",
+                  "story": "Khung giờ đẹp nhất để chụp ảnh dưới nắng chiều vàng óng và tận hưởng ưu đãi Mua 1 Tặng 1 Cocktail thảo mộc.",
+                  "videoUrl": "",
+                  "posterImage": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1300&q=80"
+                },
+                {
+                  "episode": "Khung 04 · 08:00 PM",
+                  "duration": "02:15",
+                  "title": "Hàng ngàn ánh đèn dây thắp sáng & giai điệu Indie Acoustic mộc mạc",
+                  "story": "Không gian biến thành ốc đảo hẹn hò lãng mạn bậc nhất thành phố cho những lời tỏ tình và tiệc kỷ niệm ấm áp.",
+                  "videoUrl": "",
+                  "posterImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1300&q=80"
+                }
+              ],
+              "backgroundColor": "#221A16",
+              "textColor": "#FDFBF7",
+              "accentColor": "#FB923C"
+            },
+            "childrenIds": []
+          },
+          "node_trusttestimonials_8": {
+            "id": "node_trusttestimonials_8",
+            "type": "TrustTestimonials",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "heading": "Những Khoảnh Khắc Đáng Nhớ Của Thực Khách Tại Khu Vườn {{business.name}}",
+              "reviews": [
+                {
+                  "name": "Chị Bảo Ngọc & Anh Minh Khôi — Intimate Wedding 45 khách",
+                  "text": "Tụi mình đã tổ chức tiệc báo hỷ tối Chủ Nhật dưới giàn đèn dây sân vườn của quán. Đẹp như một bộ phim Ý, đồ ăn nóng hổi ai cũng khen Pizza Burrata ngon xuất sắc!"
+                },
+                {
+                  "name": "Chị Claire Nguyễn — Art Director",
+                  "text": "Quán Brunch ruột của mình mỗi sáng cuối tuần! Ngồi trong nhà kính ngập nắng cây xanh, gọi đĩa Eggs Benedict với ly Cold Brew cam quế là nạp đầy cảm hứng."
+                },
+                {
+                  "name": "Anh Gia Huy — Khách đặt bàn cầu hôn",
+                  "text": "Cảm ơn team {{business.name}} đã bí mật hỗ trợ mình chuẩn bị bàn góc vườn riêng, hoa tươi và nhờ ban nhạc Acoustic hát đúng bài kỷ niệm của hai đứa."
+                }
+              ],
+              "accentColor": "#C2410C",
+              "backgroundColor": "#FAF1E8",
+              "textColor": "#29201B",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_bookingsplitmap_9": {
+            "id": "node_bookingsplitmap_9",
+            "type": "BookingSplitMap",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "heading": "Ghé Thăm Ốc Đảo Khu Vườn {{business.name}}",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "weekdayHours": "Thứ 2 – Thứ 6: 08:00 – 22:30 (Brunch · Lunch · Sunset Dinner)",
+              "weekendHours": "Thứ 7 – Chủ Nhật: 07:30 – 23:30 (Live Acoustic 19:30 – 21:45)",
+              "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=106.698%2C10.771%2C106.708%2C10.778&layer=mapnik",
+              "accentColor": "#C2410C",
+              "backgroundColor": "#FDFBF7",
+              "textColor": "#29201B"
+            },
+            "childrenIds": []
+          },
+          "node_newsfeaturedsplit_10": {
+            "id": "node_newsfeaturedsplit_10",
+            "type": "NewsFeaturedSplit",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "NHỊP SỐNG KHU VƯỜN & SỰ KIỆN CUỐI TUẦN",
+              "heading": "Lịch Nhạc Acoustic, Sunset Hour & Workshop Tại {{business.name}}",
+              "subheading": "Theo dõi các hoạt động cuối tuần đầy cảm hứng dành cho cặp đôi, hội bạn và gia đình nhỏ.",
+              "featuredBadge": "Tối Thứ Bảy & Chủ Nhật Tuần Này",
+              "featuredDate": "19:30 – 21:45 · Không phụ thu vé nhạc",
+              "featuredVenue": "Sân Vườn Cây Ô-liu Ngoài Trời",
+              "featuredQuota": "Bàn sân vườn thường kín sớm — Hãy giữ chỗ trước",
+              "featuredTitle": "Đêm Nhạc Indie & Bossa Nova Dưới Ánh Đèn Vườn Cùng Sangria Tươi",
+              "featuredExcerpt": "Thả mình trong làn gió mát buổi tối, thưởng thức Pizza vừa ra khỏi lò củi thơm lừng và nhận ưu đãi Mua 2 Tặng 1 toàn bộ danh mục Sangria & Craft Cocktail cho bàn đặt trước.",
+              "featuredHighlights": "Không thu phụ phí âm nhạc Live Band | Miễn phí mang thú cưng nhỏ (Pet-friendly khu vườn ngoài trời) | Tặng bánh Tiramisu cho bàn kỷ niệm đặt trước qua {{business.phone}}",
+              "featuredImage": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80",
+              "ctaLabel": "Giữ Bàn Đêm Acoustic",
+              "ctaHref": "#booking",
+              "sidePosts": [
+                {
+                  "tag": "Thực Đơn Mới",
+                  "date": "18 Tháng 12 · Phục vụ cả tuần",
+                  "title": "Ra Mắt Bộ Sưu Tập Món Nướng Thảo Mộc Mùa Lễ Hội",
+                  "desc": "Thưởng thức hương vị ấm áp từ sườn cừu Úc nướng hương thảo, tôm hùm đút lò và sốt vang đỏ nấu chậm 24 giờ.",
+                  "thumb": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "tag": "Ưu Đãi Đặt Trước",
+                  "date": "22 Tháng 12 · Thứ 2 – Thứ 5",
+                  "title": "Tặng Rượu Vang Khai Vị Cho Bàn Đặt Trước Từ 4 Khách",
+                  "desc": "Áp dụng cho khung giờ bữa tối từ Thứ Hai đến Thứ Năm hàng tuần khi đặt bàn trực tuyến hoặc gọi {{business.phone}}.",
+                  "thumb": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "tag": "Góc Bếp Trưởng",
+                  "date": "28 Tháng 12 · Tủ ủ Dry-Aged",
+                  "title": "Nghệ Thuật Ủ Khô 28 Ngày Tạo Nên Miếng Steak Mềm Mọng",
+                  "desc": "Khám phá quy trình kiểm soát nhiệt độ 2°C và đá muối Himalaya tại tủ ủ thịt trưng bày ngay sảnh chính.",
+                  "thumb": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=400&q=80"
+                }
+              ],
+              "accentColor": "#C2410C",
+              "backgroundColor": "#FAF1E8",
+              "textColor": "#29201B",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_footermulticolumn_11": {
+            "id": "node_footermulticolumn_11",
+            "type": "FooterMultiColumn",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "brandName": "{{business.name}}",
+              "aboutText": "Mediterranean Garden Bistro — All-Day Artisanal Brunch, Wood-Fired Napoli Pizza & Sunset Acoustic Cocktails.",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "openHours": "08:00 – 23:00 Hàng ngày (Sunset Happy Hour 16:30 – 19:00)",
+              "copyright": "© 2026 {{business.name}} Garden Bistro & Lounge. Bảo lưu mọi quyền.",
+              "backgroundColor": "#1C1512",
+              "accentColor": "#FB923C",
+              "textColor": "#F5ECE6"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tpl-salon-spa-luxury",
+    "name": "Salon & Spa Cao cấp",
+    "description": "Thiết kế thanh nhã với sắc hồng phấn – trắng tinh khôi cho Hair Salon, Clinic & Wellness Spa, tích hợp bảng giá liệu trình, thư viện Lookbook và đặt lịch hẹn.",
+    "industry": "salon",
+    "theme_mode": "light",
+    "thumbnail_url": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#db2777",
+      "secondaryColor": "#1e293b",
+      "fontFamily": "Inter",
+      "themeMode": "light",
+      "introEffect": "fade-up"
+    },
+    "pages_json": [
+      {
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#ffffff",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "nav_1",
+              "hero_1",
+              "features_1",
+              "pricing_1",
+              "mosaic_1",
+              "reviews_1",
+              "footer_1"
+            ]
+          },
+          "nav_1": {
+            "id": "nav_1",
+            "parentId": "root",
+            "type": "NavClassic",
+            "props": {
+              "logoUrl": "{{business.logo_url}}",
+              "brandName": "{{business.name}}",
+              "menuItems": [
+                {
+                  "label": "Trang chủ",
+                  "href": "/"
+                },
+                {
+                  "label": "Liệu trình",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Lookbook",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Khách hàng",
+                  "href": "#reviews"
+                }
+              ],
+              "ctaLabel": "Đặt lịch: {{business.phone}}",
+              "ctaHref": "#pricing",
+              "backgroundColor": "#ffffff",
+              "textColor": "#1e293b",
+              "accentColor": "#db2777",
+              "sticky": true
+            },
+            "childrenIds": []
+          },
+          "hero_1": {
+            "id": "hero_1",
+            "parentId": "root",
+            "type": "HeroBanner",
+            "props": {
+              "title": "Đánh Thức Vẻ Đẹp Tự Nhiên & Thư Giãn Trọn Vẹn Tại {{business.name}}",
+              "subtitle": "Trải nghiệm liệu trình chăm sóc da, tóc & trị liệu thảo mộc chuẩn quốc tế tại {{business.address}}.",
+              "backgroundImage": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80",
+              "overlayOpacity": 50,
+              "ctaText": "Đặt lịch hẹn chuyên viên",
+              "ctaUrl": "#pricing",
+              "ctaColor": "#db2777",
+              "accentColor": "#db2777",
+              "textColor": "#ffffff",
+              "align": "center",
+              "paddingY": 120,
+              "paddingX": 32
+            },
+            "childrenIds": []
+          },
+          "features_1": {
+            "id": "features_1",
+            "parentId": "root",
+            "type": "HighlightFeatures3",
+            "props": {
+              "sectionId": "highlights",
+              "heading": "Trải Nghiệm Chăm Sóc Độc Bản Tại {{business.name}}",
+              "cards": [
+                {
+                  "title": "Mỹ Phẩm Hữu Cơ Thuần Chay",
+                  "desc": "100% tinh chất thảo mộc thiên nhiên nhập khẩu châu Âu, an toàn cho cả làn da nhạy cảm nhất."
+                },
+                {
+                  "title": "Chuyên Viên Tay Nghề Cao",
+                  "desc": "Đội ngũ Stylist & Therapist trên 8 năm kinh nghiệm, tư vấn phác đồ cá nhân hóa 1:1."
+                },
+                {
+                  "title": "Phòng Trị Liệu Hương Tinh Dầu",
+                  "desc": "Không gian yên tĩnh tuyệt đối với âm nhạc thiền định và trà hoa cúc thảo mộc chào đón."
+                }
+              ],
+              "accentColor": "#db2777",
+              "backgroundColor": "#fdf2f8",
+              "textColor": "#1e293b",
+              "cardBgColor": "#ffffff"
+            },
+            "childrenIds": []
+          },
+          "pricing_1": {
+            "id": "pricing_1",
+            "parentId": "root",
+            "type": "PricingSetMenu3",
+            "props": {
+              "sectionId": "pricing",
+              "heading": "Bảng Giá Gói Liệu Trình Nổi Bật Tại {{business.name}}",
+              "subheading": "Ưu đãi giảm 15% cho khách hàng lần đầu đặt lịch trực tuyến.",
+              "tiers": [
+                {
+                  "name": "Gội Đầu Dưỡng Sinh Thảo Dược",
+                  "price": "290.000đ",
+                  "unit": "/ buổi",
+                  "items": "Gội canh thảo mộc 12 vị nấu tươi | Massage cổ vai gáy đá nóng 45 phút | Ngâm chân muối hồng Himalaya",
+                  "featured": false
+                },
+                {
+                  "name": "Combo Tái Tạo Da & Thư Giãn Toàn Thân",
+                  "price": "890.000đ",
+                  "unit": "/ gói",
+                  "items": "Soi da chuyên sâu & Cấp ẩm Collagen tươi | Massage Body tinh dầu hoa hồng 60 phút | Đắp mặt nạ vàng 24K | Tặng trà dưỡng nhan",
+                  "featured": true
+                },
+                {
+                  "name": "Tạo Kiểu & Phục Hồi Tóc Keratin",
+                  "price": "1.350.000đ",
+                  "unit": "/ gói",
+                  "items": "Thiết kế kiểu tóc cùng Master Stylist | Hấp phục hồi Keratin chuyên sâu | Tinh dầu dưỡng bóng mượt chuẩn Salon",
+                  "featured": false
+                }
+              ],
+              "accentColor": "#db2777",
+              "backgroundColor": "#ffffff",
+              "textColor": "#1e293b",
+              "cardBgColor": "#fdf2f8",
+              "featuredCardBgColor": "#500724"
+            },
+            "childrenIds": []
+          },
+          "mosaic_1": {
+            "id": "mosaic_1",
+            "parentId": "root",
+            "type": "Mosaic5",
+            "props": {
+              "sectionId": "gallery",
+              "heading": "Không Gian Thư Giãn & Lookbook {{business.name}}",
+              "subheading": "Nơi mỗi phút giây đều dành trọn cho sự nâng niu cơ thể và tâm trí của bạn.",
+              "images": [
+                {
+                  "url": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80",
+                  "caption": "Phòng Spa trị liệu đá nóng cao cấp"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Khu vực Hair Styling hiện đại"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Tinh chất dưỡng da Organic"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Liệu pháp hương thơm Aromatherapy"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Trang điểm & Tạo mẫu chuyên nghiệp"
+                }
+              ],
+              "gap": 16,
+              "borderRadius": 20,
+              "rowHeight": 200,
+              "backgroundColor": "#fdf2f8",
+              "textColor": "#1e293b"
+            },
+            "childrenIds": []
+          },
+          "reviews_1": {
+            "id": "reviews_1",
+            "parentId": "root",
+            "type": "TrustTestimonials",
+            "props": {
+              "sectionId": "reviews",
+              "heading": "Khách Hàng Yêu Mến {{business.name}}",
+              "reviews": [
+                {
+                  "name": "Chị Minh Anh — Khách hàng VIP",
+                  "text": "Không gian thơm dịu nhẹ bước vào đã thấy thư thái. Liệu trình cổ vai gáy và chăm sóc da làm xong da căng bóng rõ rệt."
+                },
+                {
+                  "name": "Chị Bảo Trân — Beauty Blogger",
+                  "text": "Stylist tư vấn kiểu tóc rất hợp khuôn mặt, thuốc uốn nhuộm xịn không hề có mùi hắc và tóc cực kỳ mềm mượt."
+                },
+                {
+                  "name": "Chị Thanh Thảo — Nhân viên ngân hàng",
+                  "text": "Cuối tuần nào mình cũng đặt lịch qua hotline {{business.phone}}, nhân viên chu đáo và đúng giờ tuyệt đối."
+                }
+              ],
+              "accentColor": "#db2777",
+              "backgroundColor": "#ffffff",
+              "textColor": "#1e293b",
+              "cardBgColor": "#fdf2f8"
+            },
+            "childrenIds": []
+          },
+          "footer_1": {
+            "id": "footer_1",
+            "parentId": "root",
+            "type": "FooterDefault",
+            "props": {
+              "copyright": "© 2026 {{business.name}} Spa & Salon — {{business.address}} | Đặt lịch: {{business.phone}}",
+              "backgroundColor": "#1e1b4b",
+              "textColor": "#fbcfe8"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tpl-business-agency-modern",
+    "name": "Doanh nghiệp & Agency Hiện đại",
+    "description": "Bố cục chuẩn B2B Corporate & Creative Agency với tông màu xanh Navy công nghệ, trình bày giải pháp, số liệu năng lực, hình ảnh dự án và kết nối đối tác.",
+    "industry": "business",
+    "theme_mode": "dark",
+    "thumbnail_url": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#2563eb",
+      "secondaryColor": "#0f172a",
+      "fontFamily": "Inter",
+      "themeMode": "dark",
+      "introEffect": "fade-up"
+    },
+    "pages_json": [
+      {
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#0f172a",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "nav_1",
+              "hero_1",
+              "stats_1",
+              "features_1",
+              "mosaic_1",
+              "footer_1"
+            ]
+          },
+          "nav_1": {
+            "id": "nav_1",
+            "parentId": "root",
+            "type": "NavClassic",
+            "props": {
+              "logoUrl": "{{business.logo_url}}",
+              "brandName": "{{business.name}}",
+              "menuItems": [
+                {
+                  "label": "Trang chủ",
+                  "href": "/"
+                },
+                {
+                  "label": "Giải pháp",
+                  "href": "#highlights"
+                },
+                {
+                  "label": "Dự án tiêu biểu",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Liên hệ",
+                  "href": "#contact"
+                }
+              ],
+              "ctaLabel": "Tư vấn: {{business.phone}}",
+              "ctaHref": "#contact",
+              "backgroundColor": "#0f172a",
+              "textColor": "#f8fafc",
+              "accentColor": "#2563eb",
+              "sticky": true
+            },
+            "childrenIds": []
+          },
+          "hero_1": {
+            "id": "hero_1",
+            "parentId": "root",
+            "type": "HeroBanner",
+            "props": {
+              "title": "Kiến Tạo Chuyển Đổi Số & Tăng Trưởng Bền Vững Cùng {{business.name}}",
+              "subtitle": "Đối tác chiến lược cung cấp giải pháp công nghệ, vận hành và phát triển thương hiệu toàn diện — Trụ sở: {{business.address}}.",
+              "backgroundImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
+              "overlayOpacity": 68,
+              "ctaText": "Nhận hồ sơ năng lực & Báo giá",
+              "ctaUrl": "#highlights",
+              "ctaColor": "#2563eb",
+              "accentColor": "#2563eb",
+              "textColor": "#ffffff",
+              "align": "left",
+              "paddingY": 124,
+              "paddingX": 40
+            },
+            "childrenIds": []
+          },
+          "stats_1": {
+            "id": "stats_1",
+            "parentId": "root",
+            "type": "HighlightStatsCounter",
+            "props": {
+              "stats": [
+                {
+                  "num": "10+ Năm",
+                  "label": "Kinh Nghiệm Tư Vấn B2B"
+                },
+                {
+                  "num": "380+",
+                  "label": "Dự Án Triển Khai Thành Công"
+                },
+                {
+                  "num": "98.5%",
+                  "label": "Đối Tác Hài Lòng & Tái Ký"
+                },
+                {
+                  "num": "24/7",
+                  "label": "Đội Ngũ Chuyên Gia Hỗ Trợ"
+                }
+              ],
+              "backgroundColor": "#1e293b",
+              "accentColor": "#38bdf8",
+              "textColor": "#f8fafc"
+            },
+            "childrenIds": []
+          },
+          "features_1": {
+            "id": "features_1",
+            "parentId": "root",
+            "type": "HighlightFeatures3",
+            "props": {
+              "sectionId": "highlights",
+              "heading": "Năng Lực Cốt Lõi Của {{business.name}}",
+              "cards": [
+                {
+                  "title": "Tư Vấn Chiến Lược & Quy Trình",
+                  "desc": "Phân tích dữ liệu chuyên sâu, thiết kế lộ trình tối ưu hóa hiệu suất vận hành cho doanh nghiệp."
+                },
+                {
+                  "title": "Giải Pháp Công Nghệ Tùy Biến",
+                  "desc": "Xây dựng nền tảng số tốc độ cao, bảo mật chuẩn quốc tế và dễ dàng mở rộng quy mô."
+                },
+                {
+                  "title": "Đồng Hành Tăng Trưởng Dài Hạn",
+                  "desc": "Cam kết KPI minh bạch, đào tạo chuyển giao và hỗ trợ kỹ thuật trực tiếp tận nơi."
+                }
+              ],
+              "accentColor": "#38bdf8",
+              "backgroundColor": "#0b1120",
+              "textColor": "#f8fafc",
+              "cardBgColor": "#1e293b"
+            },
+            "childrenIds": []
+          },
+          "mosaic_1": {
+            "id": "mosaic_1",
+            "parentId": "root",
+            "type": "Mosaic5",
+            "props": {
+              "sectionId": "gallery",
+              "heading": "Môi Trường Làm Việc & Dự Án Tiêu Biểu {{business.name}}",
+              "subheading": "Nơi hội tụ đội ngũ chuyên gia sáng tạo, kỷ luật và tận tâm vì thành công của khách hàng.",
+              "images": [
+                {
+                  "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80",
+                  "caption": "Không gian làm việc sáng tạo tại trụ sở chính"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Họp hoạch định chiến lược cùng đối tác"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Workshop chuyển đổi số doanh nghiệp"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Đội ngũ chuyên gia tư vấn cấp cao"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Tòa nhà văn phòng hiện đại trung tâm"
+                }
+              ],
+              "gap": 16,
+              "borderRadius": 16,
+              "rowHeight": 210,
+              "backgroundColor": "#0f172a",
+              "textColor": "#f8fafc"
+            },
+            "childrenIds": []
+          },
+          "footer_1": {
+            "id": "footer_1",
+            "parentId": "root",
+            "type": "FooterMultiColumn",
+            "props": {
+              "sectionId": "contact",
+              "brandName": "{{business.name}}",
+              "aboutText": "Đơn vị tiên phong cung cấp giải pháp doanh nghiệp, công nghệ và tư vấn tăng trưởng B2B.",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "openHours": "Thứ 2 – Thứ 6: 08:30 – 18:00 | Thứ 7: 08:30 – 12:00",
+              "copyright": "© 2026 {{business.name}} Corporation. All rights reserved.",
+              "backgroundColor": "#020617",
+              "accentColor": "#38bdf8"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
+  }
 ];

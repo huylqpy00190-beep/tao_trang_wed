@@ -1,38 +1,66 @@
-import React from 'react';
-import { Calendar } from 'lucide-react';
+import React, { useState } from 'react';
+import { Calendar, MapPin, Gift, Newspaper, ChevronDown, ChevronUp, ArrowRight } from 'lucide-react';
 import {
   useCanvasCardList,
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
-import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
-
+import {
+  resolveBlockColors,
+  resolveSectionId,
+  SECTION_SCROLL_MARGIN_TOP,
+  handleAnchorClick,
+} from '../../../shared/blockTheme.js';
 
 const DEFAULT_POSTS = [
   {
-    date: 'Thứ Sáu Hàng Tuần · 20:00',
+    category: 'Đêm Nhạc Live',
+    date: 'Thứ Sáu & Thứ Bảy · 19:30 – 22:00',
+    venue: 'Sảnh Ánh Nến & Wine Bar',
     title: 'Đêm Nhạc Jazz Acoustic & Rượu Vang Không Giới Hạn',
-    excerpt: 'Thưởng thức giai điệu Saxophone lãng mạn cùng ưu đãi mua 1 tặng 1 dòng vang Pháp tuyển chọn.',
+    excerpt:
+      'Thưởng thức giai điệu Saxophone và Piano lãng mạn trực tiếp cùng danh mục vang Pháp tuyển chọn theo ly hoặc chai.',
+    perk: 'Ưu đãi: Mua 1 tặng 1 vang Pháp nhập khẩu cho bàn đặt trước 18:00',
+    details:
+      'Chương trình biểu diễn 2 set nhạc sống (19:30 & 20:45) không phụ thu vé vào cửa. Sommelier tư vấn pairing miễn phí cùng thực đơn đồ nguội Cold Cuts & Hải sản nướng.',
     img: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80',
   },
   {
-    date: 'Thực Đơn Mùa Mới',
-    title: 'Ra Mắt Bộ Sưu Tập Món Hải Sản Nướng Thảo Mộc Địa Trung Hải',
-    excerpt: 'Sự kết hợp tươi mát từ dầu ô-liu nguyên chất, chanh vàng Sorrento và hải sản đánh bắt trong ngày.',
+    category: 'Thực Đơn Mùa Mới',
+    date: 'Phục vụ hàng ngày · Trưa & Tối',
+    venue: 'Toàn bộ hệ thống nhà hàng',
+    title: 'Ra Mắt Bộ Sưu Tập Hải Sản Nướng Thảo Mộc Địa Trung Hải',
+    excerpt:
+      'Sự kết hợp tươi mát từ dầu ô-liu nguyên chất ép lạnh, chanh vàng Sorrento, hương thảo tươi và hải sản đánh bắt trong ngày.',
+    perk: 'Đặc quyền: Giảm 15% khi gọi combo từ 3 món thuộc bộ sưu tập mùa mới',
+    details:
+      'Bao gồm 08 món mới tiêu biểu: Bạch tuộc nướng than sồi sốt Pesto, Cá chẽm biển đút lò muối thảo mộc và Tôm hùm bông nướng bơ chanh tỏi đen.',
     img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80',
   },
   {
-    date: 'Cẩm Nang Ẩm Thực',
-    title: 'Bí Quyết Chọn Độ Chín Steak Hoàn Hảo Từ Bếp Trưởng',
-    excerpt: 'Khám phá sự khác biệt tinh tế giữa Rare, Medium Rare và Medium cho từng phần thăn bò Wagyu.',
+    category: 'Góc Bếp Trưởng',
+    date: 'Chuyên đề Ẩm thực · Cuối tuần',
+    venue: 'Quầy Bếp Mở Lửa Than',
+    title: 'Bí Quyết Ủ Khô Dry-Aged & Chọn Độ Chín Steak Hoàn Hảo',
+    excerpt:
+      'Khám phá sự khác biệt tinh tế giữa Rare, Medium Rare và Medium cho từng phần thăn bò Wagyu vân cẩm thạch.',
+    perk: 'Trải nghiệm: Bếp trưởng trực tiếp cắt & đốt rượu Flambé tại bàn',
+    details:
+      'Thịt bò được ủ khô 28–35 ngày trong tủ kiểm soát độ ẩm 80% và muối hồng Himalaya, sau đó nướng trên than trắng Binchotan khóa trọn vị ngọt mọng.',
     img: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80',
   },
 ];
 
 const NEW_POST_CARD = {
-  date: 'Sự Kiện Mới',
+  category: 'Sự Kiện Mới',
+  date: 'Cuối tuần này · 18:30 – 22:00',
+  venue: 'Sảnh Chính & Sân Vườn',
   title: 'Đêm Tiệc Ẩm Thực & Ưu Đãi Đặc Biệt Cuối Tuần',
-  excerpt: 'Trải nghiệm không gian sang trọng và các món ăn mới nhất dành riêng cho thực khách đặt bàn trước.',
+  excerpt:
+    'Trải nghiệm không gian sang trọng và các món ăn theo mùa mới nhất dành riêng cho thực khách đặt bàn trước.',
+  perk: 'Tặng Welcome Drink thảo mộc cho mọi khách đặt bàn online',
+  details:
+    'Liên hệ lễ tân hoặc đặt bàn trực tuyến để giữ vị trí ngồi đẹp nhất và nhận ưu đãi trang trí bàn tiệc miễn phí.',
   img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80',
 };
 
@@ -62,122 +90,101 @@ function resolveLegacyPosts(p = {}) {
   return null;
 }
 
+function normalizePostItem(item = {}, idx = 0) {
+  const fallback = DEFAULT_POSTS[idx % DEFAULT_POSTS.length] || DEFAULT_POSTS[0];
+  return {
+    ...item,
+    category: item.category || fallback.category,
+    date: item.date || fallback.date,
+    venue: item.venue || fallback.venue,
+    title: item.title || fallback.title,
+    excerpt: item.excerpt || fallback.excerpt,
+    perk: item.perk || fallback.perk,
+    details: item.details || fallback.details,
+    img: item.img || item.image || fallback.img,
+  };
+}
+
 export const NewsEvents3Config = {
   type: 'NewsEvents3',
   category: '10_news',
   variantCode: '01 · Lưới 3 Tin',
   iconName: 'Newspaper',
-  label: '01 · Tin Tức Ẩm Thực & Sự Kiện Đêm Nhạc',
+  label: '01 · Tin Tức Ẩm Thực & Sự Kiện Đêm Nhạc (Kèm Chi Tiết & Ưu Đãi)',
   isContainer: false,
   defaultProps: {
     sectionId: 'news',
+    eyebrow: 'BẢN TIN & SỰ KIỆN NHÀ HÀNG',
     heading: 'Sự Kiện & Bản Tin Ẩm Thực Tại {{business.name}}',
+    subheading:
+      'Cập nhật lịch nhạc sống hàng tuần, bộ sưu tập món mới theo mùa và đặc quyền dành riêng cho thực khách đặt bàn trước.',
     posts: DEFAULT_POSTS,
+    ctaLabel: 'Đặt bàn tham dự',
+    ctaHref: '#booking',
     accentColor: '#d97706',
     backgroundColor: '#f8fafc',
     textColor: '#0f172a',
   },
   inspectorSchema: [
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
+    { key: 'eyebrow', label: 'Nhãn nhỏ phía trên', type: 'text' },
     { key: 'heading', label: 'Tiêu đề Tin tức & Sự kiện', type: 'text' },
+    { key: 'subheading', label: 'Mô tả phụ dưới tiêu đề', type: 'textarea' },
     {
       key: 'posts',
-      label: 'Danh sách Thẻ bài viết',
+      label: 'Danh sách Thẻ tin tức & sự kiện',
       type: 'cardList',
       itemLabel: 'Thẻ tin tức',
-      addLabel: 'Thêm thẻ',
+      addLabel: 'Thêm thẻ tin mới',
       titleKey: 'title',
       subtitleKey: 'date',
       imageKey: 'img',
       defaultItems: DEFAULT_POSTS,
       defaultItem: NEW_POST_CARD,
       resolveInitial: resolveLegacyPosts,
+      normalizeItem: normalizePostItem,
       fields: [
-        { key: 'date', label: 'Nhãn thời gian / Chuyên mục', type: 'text' },
-        { key: 'title', label: 'Tiêu đề bài viết', type: 'text' },
-        { key: 'excerpt', label: 'Mô tả ngắn', type: 'textarea' },
+        { key: 'category', label: 'Nhãn chuyên mục (VD: Đêm Nhạc Live)', type: 'text' },
+        { key: 'date', label: 'Thời gian diễn ra / Phát hành', type: 'text' },
+        { key: 'venue', label: 'Không gian / Địa điểm áp dụng', type: 'text' },
+        { key: 'title', label: 'Tiêu đề bài viết / sự kiện', type: 'text' },
+        { key: 'excerpt', label: 'Tóm tắt nội dung', type: 'textarea' },
+        { key: 'perk', label: 'Điểm nhấn ưu đãi đính kèm', type: 'text' },
+        { key: 'details', label: 'Thông tin mở rộng khi bấm Xem chi tiết', type: 'textarea' },
         { key: 'img', label: 'Ảnh đại diện', type: 'image' },
       ],
     },
-    { key: 'accentColor', label: 'Màu nhãn thời gian', type: 'color' },
+    { key: 'ctaLabel', label: 'Nhãn nút Đặt bàn trên thẻ', type: 'text' },
+    { key: 'ctaHref', label: 'Liên kết nút Đặt bàn', type: 'text' },
+    { key: 'accentColor', label: 'Màu điểm nhấn', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền', type: 'color' },
     { key: 'textColor', label: 'Màu chữ', type: 'color' },
-  
-    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
     { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
     { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
     { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
     { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
     { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
     { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
-    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
+    { key: 'priceColor', label: 'Màu nhấn ưu đãi', type: 'color', group: 'card' },
   ],
 };
 
 export default function NewsEvents3(props) {
-  let {
+  const {
+    eyebrow = 'BẢN TIN & SỰ KIỆN NHÀ HÀNG',
     heading = '',
-    accentColor,
-    backgroundColor,
-    textColor,
+    subheading = 'Cập nhật lịch nhạc sống hàng tuần, bộ sưu tập món mới theo mùa và đặc quyền dành riêng cho thực khách đặt bàn trước.',
+    ctaLabel = 'Đặt bàn tham dự',
+    ctaHref = '#booking',
     sectionId,
-    primaryColor,
-    bgColor,
-    titleColor,
-    subtitleColor,
-    badgeBgColor,
-    badgeTextColor,
-    cardBgColor,
-    cardBorderColor,
-    cardTitleColor,
-    cardTextColor,
-    priceColor,
-    featuredCardBgColor,
-    featuredCardTitleColor,
-    featuredCardTextColor,
-    featuredPriceColor,
-    buttonBgColor,
-    buttonTextColor,
-    secondaryButtonBgColor,
-    secondaryButtonTextColor,
   } = props;
-  const __theme = resolveBlockColors(
-    {
-      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
-      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
-      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
-      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
-      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
-      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
-      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
-    },
-    { accentColor: '#d97706', backgroundColor: '#f8fafc', textColor: '#0f172a' }
-  );
-  accentColor = __theme.accentColor;
-  primaryColor = __theme.primaryColor;
-  backgroundColor = __theme.backgroundColor;
-  bgColor = __theme.bgColor;
-  textColor = __theme.textColor;
-  titleColor = __theme.titleColor;
-  subtitleColor = __theme.subtitleColor;
-  badgeBgColor = __theme.badgeBgColor;
-  badgeTextColor = __theme.badgeTextColor;
-  cardBgColor = __theme.cardBgColor;
-  cardBorderColor = __theme.cardBorderColor;
-  cardTitleColor = __theme.cardTitleColor;
-  cardTextColor = __theme.cardTextColor;
-  priceColor = __theme.priceColor;
-  featuredCardBgColor = __theme.featuredCardBgColor;
-  featuredCardTitleColor = __theme.featuredCardTitleColor;
-  featuredCardTextColor = __theme.featuredCardTextColor;
-  featuredPriceColor = __theme.featuredPriceColor;
-  buttonBgColor = __theme.buttonBgColor;
-  buttonTextColor = __theme.buttonTextColor;
-  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
-  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
-  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
-  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
-  const __sectionId = resolveSectionId(sectionId, 'news');
 
+  const theme = resolveBlockColors(props, {
+    accentColor: '#d97706',
+    backgroundColor: '#f8fafc',
+    textColor: '#0f172a',
+  });
+  const resolvedSectionId = resolveSectionId(sectionId, 'news');
 
   const { items: posts, addCard, removeCard } = useCanvasCardList({
     propKey: 'posts',
@@ -185,57 +192,196 @@ export default function NewsEvents3(props) {
     legacyBuilder: resolveLegacyPosts,
     defaultItems: DEFAULT_POSTS,
     newItemTemplate: NEW_POST_CARD,
+    normalizeItem: normalizePostItem,
   });
 
+  const [expandedIdx, setExpandedIdx] = useState(null);
+
   return (
-    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
-      <div className="mx-auto max-w-7xl">
-        <h2
-          className="mb-8 text-balance text-center text-2xl font-extrabold sm:mb-10 sm:text-4xl"
-          style={{ color: titleColor }}
-        >
-          {heading}
-        </h2>
+    <section
+      id={resolvedSectionId}
+      className="w-full px-4 py-14 sm:px-6 sm:py-20"
+      style={{
+        scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,
+        backgroundColor: theme.backgroundColor,
+        color: theme.textColor,
+      }}
+    >
+      <div className="mx-auto max-w-7xl space-y-10">
+        {/* Header đầy đủ Eyebrow, Tiêu đề & Mô tả dẫn nhập */}
+        <div className="mx-auto max-w-3xl text-center space-y-3">
+          {eyebrow && (
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+              style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+            >
+              <Newspaper className="h-3.5 w-3.5" />
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            className="text-balance text-2xl font-extrabold sm:text-4xl"
+            style={{ color: theme.titleColor }}
+          >
+            {heading}
+          </h2>
+          {subheading && (
+            <p className="mx-auto max-w-2xl text-pretty text-xs sm:text-sm" style={{ color: theme.subtitleColor }}>
+              {subheading}
+            </p>
+          )}
+        </div>
 
         {posts.length > 0 && (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
-            {posts.map((post, i) => (
-              <article
-                key={i}
-                className="relative overflow-hidden rounded-2xl border shadow-sm transition-shadow hover:shadow-lg"
-               style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
-                <CanvasCardDeleteButton
-                  title={`Xoá bài "${post.title || i + 1}"`}
-                  onClick={() => removeCard(i)}
-                />
-                {post.img && (
-                  <img src={post.img} alt={post.title} className="h-48 w-full object-cover" />
-                )}
-                <div className="p-5">
-                  {post.date && (
-                    <div
-                      className="inline-flex items-center gap-1.5 text-xs font-bold"
-                      style={{ color: accentColor }}
-                    >
-                      <Calendar className="h-3.5 w-3.5" />
-                      <span>{post.date}</span>
+            {posts.map((post, i) => {
+              const isExpanded = expandedIdx === i;
+              return (
+                <article
+                  key={i}
+                  className="group relative flex flex-col overflow-hidden rounded-3xl border shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-xl"
+                  style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá bài "${post.title || i + 1}"`}
+                    onClick={() => removeCard(i)}
+                  />
+
+                  {/* Ảnh đại diện kèm nhãn chuyên mục & không gian */}
+                  <div className="relative h-52 w-full overflow-hidden bg-slate-800">
+                    {post.img && (
+                      <img
+                        src={post.img}
+                        alt={post.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                    {post.category && (
+                      <span
+                        className="absolute left-3.5 top-3.5 rounded-full px-3 py-1 text-[11px] font-extrabold shadow-md"
+                        style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                      >
+                        {post.category}
+                      </span>
+                    )}
+                    {post.venue && (
+                      <span className="absolute bottom-3 left-3.5 inline-flex items-center gap-1 rounded-lg bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                        <MapPin className="h-3 w-3 text-amber-300" />
+                        <span>{post.venue}</span>
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Nội dung thẻ bài viết & sự kiện */}
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                    <div className="space-y-2.5">
+                      {post.date && (
+                        <div
+                          className="inline-flex items-center gap-1.5 text-xs font-bold"
+                          style={{ color: theme.accentColor }}
+                        >
+                          <Calendar className="h-3.5 w-3.5 shrink-0" />
+                          <span>{post.date}</span>
+                        </div>
+                      )}
+
+                      <h3
+                        className="text-base font-extrabold leading-snug sm:text-lg"
+                        style={{ color: theme.cardTitleColor }}
+                      >
+                        {post.title}
+                      </h3>
+
+                      {post.excerpt && (
+                        <p
+                          className="text-pretty text-xs leading-relaxed sm:text-sm"
+                          style={{ color: theme.cardTextColor }}
+                        >
+                          {post.excerpt}
+                        </p>
+                      )}
+
+                      {/* Hộp điểm nhấn quyền lợi / ưu đãi đi kèm */}
+                      {post.perk && (
+                        <div
+                          className="flex items-start gap-2 rounded-xl border p-2.5 text-xs font-semibold"
+                          style={{
+                            borderColor: theme.cardBorderColor,
+                            backgroundColor: theme.isDarkBg
+                              ? 'rgba(255,255,255,0.04)'
+                              : 'rgba(217,119,6,0.06)',
+                            color: theme.priceColor,
+                          }}
+                        >
+                          <Gift className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: theme.accentColor }} />
+                          <span>{post.perk}</span>
+                        </div>
+                      )}
+
+                      {/* Phần mở rộng thông tin chi tiết */}
+                      {isExpanded && post.details && (
+                        <div
+                          className="rounded-xl border border-dashed p-3 text-xs leading-relaxed"
+                          style={{
+                            borderColor: theme.accentColor,
+                            color: theme.cardTextColor,
+                          }}
+                        >
+                          {post.details}
+                        </div>
+                      )}
                     </div>
-                  )}
-                  <h3 className="mt-2 text-base font-bold leading-snug" style={{ color: cardTitleColor }}>{post.title}</h3>
-                  {post.excerpt && (
-                    <p className="mt-2 text-pretty text-xs leading-relaxed opacity-75" style={{ color: cardTextColor }}>
-                      {post.excerpt}
-                    </p>
-                  )}
-                </div>
-              </article>
-            ))}
+
+                    {/* Thanh hành động cuối thẻ */}
+                    <div
+                      className="mt-5 flex items-center justify-between gap-2 border-t pt-3.5"
+                      style={{ borderColor: theme.cardBorderColor }}
+                    >
+                      {post.details ? (
+                        <button
+                          type="button"
+                          onClick={() => setExpandedIdx(isExpanded ? null : i)}
+                          className="inline-flex items-center gap-1 text-xs font-bold transition-opacity hover:opacity-80 cursor-pointer"
+                          style={{ color: theme.cardTitleColor }}
+                        >
+                          <span>{isExpanded ? 'Thu gọn' : 'Xem chi tiết'}</span>
+                          {isExpanded ? (
+                            <ChevronUp className="h-3.5 w-3.5" />
+                          ) : (
+                            <ChevronDown className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+                      ) : (
+                        <span />
+                      )}
+
+                      {ctaLabel && (
+                        <a
+                          href={ctaHref}
+                          onClick={handleAnchorClick}
+                          className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold shadow-sm transition-transform hover:scale-[1.02] no-underline"
+                          style={{
+                            backgroundColor: theme.buttonBgColor,
+                            color: theme.buttonTextColor,
+                          }}
+                        >
+                          <span>{ctaLabel}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
 
         <CanvasAddCardBar
-          label="Thêm thẻ tin tức"
+          label="Thêm thẻ tin tức & sự kiện"
           isEmpty={posts.length === 0}
+          dark={theme.isDarkBg}
           onClick={() => addCard()}
         />
       </div>

@@ -5,8 +5,8 @@ export const VideoEmbedConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'gallery',
-    heading: 'Khám phá không gian {{business.name}}',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    heading: 'Hành Trình Bếp Lửa & Không Gian Đón Tiếp Tại {{business.name}}',
+    videoUrl: 'https://www.youtube.com/embed/xPPLbEFbCAo',
     borderRadius: 16,
     aspectRatio: '16/9',
     backgroundColor: '#ffffff',

@@ -95,7 +95,7 @@ function PageAnchorBar() {
   );
 }
 
-export default function RightInspector() {
+export default function RightInspector({ mobileOpen = false, onCloseMobile }) {
   const [propSearch, setPropSearch] = useState('');
 
   const selectedNodeId = useBuilderStore((s) => s.selectedNodeId);
@@ -144,21 +144,44 @@ export default function RightInspector() {
   };
 
   return (
-    <aside className="flex w-80 shrink-0 flex-col border-l border-slate-800/90 bg-slate-950 overflow-hidden">
-      {/* Header tiêu đề Inspector */}
-      <div className="flex items-center justify-between border-b border-slate-800/90 px-4 py-3">
-        <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-3.5 w-3.5 text-sky-400" />
-          <h3 className="m-0 text-xs font-bold uppercase tracking-wider text-slate-200">
-            Thuộc tính Khối
-          </h3>
+    <>
+      {mobileOpen && (
+        <div
+          onClick={onCloseMobile}
+          className="fixed inset-0 top-14 z-30 bg-slate-950/70 backdrop-blur-xs xl:hidden"
+        />
+      )}
+      <aside
+        className={`fixed top-14 right-0 bottom-10 z-40 flex w-80 max-w-[90vw] shrink-0 flex-col border-l border-slate-800/90 bg-slate-950 overflow-hidden transition-transform duration-200 xl:static xl:z-auto xl:max-w-none xl:translate-x-0 ${
+          mobileOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'
+        }`}
+      >
+        {/* Header tiêu đề Inspector */}
+        <div className="flex items-center justify-between gap-2 border-b border-slate-800/90 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+            <h3 className="m-0 truncate text-xs font-bold uppercase tracking-wider text-slate-200">
+              Thuộc tính Khối
+            </h3>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            {node && (
+              <span className="rounded-full bg-blue-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-400">
+                {definition?.categoryLabel || node.type}
+              </span>
+            )}
+            {onCloseMobile && (
+              <button
+                type="button"
+                onClick={onCloseMobile}
+                aria-label="Đóng bảng thuộc tính"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white xl:hidden cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
         </div>
-        {node && (
-          <span className="rounded-full bg-blue-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-400">
-            {definition?.categoryLabel || node.type}
-          </span>
-        )}
-      </div>
 
       {!node ? (
         <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
@@ -253,6 +276,7 @@ export default function RightInspector() {
           </div>
         </>
       )}
-    </aside>
+      </aside>
+    </>
   );
 }

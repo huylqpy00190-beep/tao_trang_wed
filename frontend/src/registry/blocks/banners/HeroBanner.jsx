@@ -1,5 +1,5 @@
 import React from 'react';
-import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP, handleAnchorClick } from '../../../shared/blockTheme.js';
 
 
 const ALIGNMENT_CLASSES = {
@@ -16,6 +16,7 @@ export default function HeroBanner({
     ctaText,
     buttonLabel,
     ctaUrl = '#',
+    ctaColor,
     textColor,
     align = 'center',
     paddingY = 112,
@@ -45,14 +46,14 @@ export default function HeroBanner({
   }) {
   const __theme = resolveBlockColors(
     {
-      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      sectionId, primaryColor, accentColor, ctaColor, backgroundColor, bgColor, textColor,
       titleColor, subtitleColor, badgeBgColor, badgeTextColor,
       cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
       featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
       buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
       goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
     },
-    { accentColor: '#2563eb', textColor: '#ffffff', backgroundColor: '#0f172a' }
+    { accentColor: '#d97706', textColor: '#ffffff', backgroundColor: '#0f172a' }
   );
   accentColor = __theme.accentColor;
   primaryColor = __theme.primaryColor;
@@ -123,6 +124,7 @@ export default function HeroBanner({
           <div className="w-full pt-1 sm:w-auto sm:pt-2">
             <a
               href={ctaUrl}
+              onClick={(e) => handleAnchorClick(e, ctaUrl)}
               className="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-xl px-7 py-3.5 text-sm font-semibold shadow-lg transition-transform hover:scale-[1.03] no-underline sm:w-auto sm:text-base"
               style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
             >

@@ -34,12 +34,13 @@ export default function MediaPickerModal({
   onClose,
   onSelect,
   defaultCategory = 'all',
+  initialTab = 'library',
   modalTitle = 'Chọn hoặc Tải ảnh từ Thư viện Media',
 }) {
   const businessId = useBuilderStore((s) => s.businessId);
   const businessIndustry = useBuilderStore((s) => s.business?.industry || 'restaurant');
 
-  const [activeTab, setActiveTab] = useState('library'); // 'library' | 'upload' | 'url'
+  const [activeTab, setActiveTab] = useState(initialTab); // 'library' | 'upload' | 'url'
   const [categoryFilter, setCategoryFilter] = useState(defaultCategory);
   const [searchQuery, setSearchQuery] = useState('');
   const [items, setItems] = useState([]);
@@ -75,12 +76,12 @@ export default function MediaPickerModal({
 
   useEffect(() => {
     if (isOpen) {
-      setActiveTab('library');
+      setActiveTab(initialTab || 'library');
       setSelectedItem(null);
       setErrorMsg('');
       fetchMedia();
     }
-  }, [isOpen, fetchMedia]);
+  }, [isOpen, initialTab, fetchMedia]);
 
   // Dọn dẹp ObjectURL preview khi đóng modal
   useEffect(() => {
@@ -531,8 +532,8 @@ export default function MediaPickerModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between border-t border-slate-800 bg-slate-900/40 px-5 py-3.5">
-          <span className="text-[11px] text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-800 bg-slate-900/40 px-4 py-3 sm:px-5 sm:py-3.5">
+          <span className="min-w-0 text-[11px] text-slate-400">
             {activeTab === 'library'
               ? selectedItem
                 ? `Đang chọn: ${selectedItem.title}`
@@ -542,7 +543,7 @@ export default function MediaPickerModal({
                 : 'Lưu liên kết ảnh vào MySQL và áp dụng ngay'}
           </span>
 
-          <div className="flex items-center gap-2.5">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={onClose}

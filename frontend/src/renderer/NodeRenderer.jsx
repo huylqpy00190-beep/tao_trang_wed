@@ -70,12 +70,42 @@ const NodeRenderer = memo(function NodeRenderer({
 
   const bindingContext = useMemo(() => buildDataBindingContext(businessData), [businessData]);
 
-  const resolvedProps = useMemo(
-    () => bindPropsWithData(node?.props || {}, bindingContext),
-    [node?.props, bindingContext]
-  );
-
   const definition = node ? getBlockDefinition(node.type) : null;
+
+  const mergedRawProps = useMemo(() => {
+    const defaults = definition?.defaultProps || {};
+    const schema = definition?.inspectorSchema || [];
+    const current = node?.props || {};
+    const merged = { ...defaults };
+
+    for (const [key, val] of Object.entries(current)) {
+      if (val !== undefined && val !== null) {
+        merged[key] = val;
+      }
+    }
+
+    // Bảo toàn dữ liệu legacy (post1Title, articles, ev1Title...) cho các trường cardList có resolveInitial
+    for (const field of schema) {
+      if (
+        field.type === 'cardList' &&
+        field.key &&
+        current[field.key] === undefined &&
+        typeof field.resolveInitial === 'function'
+      ) {
+        const legacyItems = field.resolveInitial(current);
+        if (Array.isArray(legacyItems) && legacyItems.length > 0) {
+          merged[field.key] = legacyItems;
+        }
+      }
+    }
+
+    return merged;
+  }, [definition?.defaultProps, definition?.inspectorSchema, node?.props]);
+
+  const resolvedProps = useMemo(
+    () => bindPropsWithData(mergedRawProps, bindingContext),
+    [mergedRawProps, bindingContext]
+  );
 
   const handleUpdateBlockProps = useCallback(
     (partialProps) => {
@@ -90,11 +120,11 @@ const NodeRenderer = memo(function NodeRenderer({
       isEditMode: Boolean(isEditMode && !externalNodes),
       isSelected: Boolean(isSelected),
       nodeId,
-      rawProps: node?.props || {},
+      rawProps: mergedRawProps,
       defaultProps: definition?.defaultProps || {},
       updateProps: isEditMode && !externalNodes ? handleUpdateBlockProps : null,
     }),
-    [isEditMode, externalNodes, isSelected, nodeId, node?.props, definition?.defaultProps, handleUpdateBlockProps]
+    [isEditMode, externalNodes, isSelected, nodeId, mergedRawProps, definition?.defaultProps, handleUpdateBlockProps]
   );
 
   if (!node) return null;

@@ -67,7 +67,7 @@ export default function CanvasWorkspace({ isDraggingFromPalette = false }) {
       </div>
 
       {/* Vùng cuộn chứa khung trang web */}
-      <div id="builder-canvas-scroll" data-canvas-scroll className="flex flex-1 justify-center overflow-auto p-4 sm:p-8">
+      <div id="builder-canvas-scroll" data-canvas-scroll className="flex flex-1 justify-center overflow-auto p-2.5 sm:p-6 lg:p-8">
         <div
           style={{
             width: currentViewport.width,
@@ -75,7 +75,7 @@ export default function CanvasWorkspace({ isDraggingFromPalette = false }) {
             transform: `scale(${zoom / 100})`,
             transformOrigin: 'top center',
           }}
-          className="flex shrink-0 flex-col transition-all duration-300 ease-out"
+          className="flex min-w-0 max-w-full shrink-0 flex-col transition-all duration-300 ease-out"
         >
           {/* Thanh trình duyệt mô phỏng */}
           <div className="flex h-9 shrink-0 items-center justify-between gap-2 rounded-t-xl border border-b-0 border-slate-700/80 bg-slate-800/95 px-3.5">
@@ -97,7 +97,7 @@ export default function CanvasWorkspace({ isDraggingFromPalette = false }) {
           <div
             ref={setNodeRef}
             data-bp-lock={currentViewport.bpLock}
-            className={`min-h-[720px] w-full overflow-x-hidden rounded-b-xl bg-white text-slate-900 shadow-[0_25px_70px_rgba(0,0,0,0.55)] transition-all ${
+            className={`overflow-x-clip-safe min-h-[720px] w-full rounded-b-xl bg-white text-slate-900 shadow-[0_25px_70px_rgba(0,0,0,0.55)] transition-all ${
               isOver
                 ? 'ring-4 ring-sky-400/90'
                 : isDraggingFromPalette

@@ -3,32 +3,44 @@ import NavClassic from './blocks/navigation/NavClassic.jsx';
 import { NavClassicConfig } from './blocks/navigation/NavClassic.config.js';
 import NavDoubleBar, { NavDoubleBarConfig } from './blocks/navigation/NavDoubleBar.jsx';
 import NavFloatingPill, { NavFloatingPillConfig } from './blocks/navigation/NavFloatingPill.jsx';
+import NavGlassMinimal, { NavGlassMinimalConfig } from './blocks/navigation/NavGlassMinimal.jsx';
+import NavEditorialSplit, { NavEditorialSplitConfig } from './blocks/navigation/NavEditorialSplit.jsx';
 
 // 02 · Banner đầu
 import HeroBanner from './blocks/banners/HeroBanner.jsx';
 import { HeroBannerConfig } from './blocks/banners/HeroBanner.config.js';
 import HeroSplit, { HeroSplitConfig } from './blocks/banners/HeroSplit.jsx';
 import HeroLuxuryBooking, { HeroLuxuryBookingConfig } from './blocks/banners/HeroLuxuryBooking.jsx';
+import HeroEditorialArch, { HeroEditorialArchConfig } from './blocks/banners/HeroEditorialArch.jsx';
+import HeroBentoShowcase, { HeroBentoShowcaseConfig } from './blocks/banners/HeroBentoShowcase.jsx';
 
 // 03 · Giới thiệu nhà hàng (About)
 import AboutSplitStory, { AboutSplitStoryConfig } from './blocks/about/AboutSplitStory.jsx';
 import AboutEditorialCards, { AboutEditorialCardsConfig } from './blocks/about/AboutEditorialCards.jsx';
 import AboutFullBleedStory, { AboutFullBleedStoryConfig } from './blocks/about/AboutFullBleedStory.jsx';
+import AboutTimelineHeritage, { AboutTimelineHeritageConfig } from './blocks/about/AboutTimelineHeritage.jsx';
+import AboutCollageSignature, { AboutCollageSignatureConfig } from './blocks/about/AboutCollageSignature.jsx';
 
 // 04 · Thực đơn & Cửa hàng
 import MenuGridCards, { MenuGridCardsConfig } from './blocks/menu/MenuGridCards.jsx';
 import MenuClassicList, { MenuClassicListConfig } from './blocks/menu/MenuClassicList.jsx';
 import MenuCategoryTabs, { MenuCategoryTabsConfig } from './blocks/menu/MenuCategoryTabs.jsx';
+import MenuChefSpotlight, { MenuChefSpotlightConfig } from './blocks/menu/MenuChefSpotlight.jsx';
+import MenuBentoTasting, { MenuBentoTastingConfig } from './blocks/menu/MenuBentoTasting.jsx';
 
 // 05 · Điểm nhấn
 import HighlightFeatures3, { HighlightFeatures3Config } from './blocks/highlights/HighlightFeatures3.jsx';
 import HighlightChefStory, { HighlightChefStoryConfig } from './blocks/highlights/HighlightChefStory.jsx';
 import HighlightStatsCounter, { HighlightStatsCounterConfig } from './blocks/highlights/HighlightStatsCounter.jsx';
+import HighlightBentoGrid, { HighlightBentoGridConfig } from './blocks/highlights/HighlightBentoGrid.jsx';
+import HighlightProcessSteps, { HighlightProcessStepsConfig } from './blocks/highlights/HighlightProcessSteps.jsx';
 
 // 06 · Bảng giá
 import PricingSetMenu3, { PricingSetMenu3Config } from './blocks/pricing/PricingSetMenu3.jsx';
 import PricingBuffetTiers, { PricingBuffetTiersConfig } from './blocks/pricing/PricingBuffetTiers.jsx';
 import PricingPrivateEvent, { PricingPrivateEventConfig } from './blocks/pricing/PricingPrivateEvent.jsx';
+import PricingOmakaseTasting, { PricingOmakaseTastingConfig } from './blocks/pricing/PricingOmakaseTasting.jsx';
+import PricingComboComparison, { PricingComboComparisonConfig } from './blocks/pricing/PricingComboComparison.jsx';
 
 // 07 · Ảnh & Video
 import Mosaic5 from './blocks/gallery/Mosaic5.jsx';
@@ -36,27 +48,37 @@ import { Mosaic5Config } from './blocks/gallery/Mosaic5.config.js';
 import VideoEmbed from './blocks/media/VideoEmbed.jsx';
 import { VideoEmbedConfig } from './blocks/media/VideoEmbed.config.js';
 import GalleryFilmstrip, { GalleryFilmstripConfig } from './blocks/gallery/GalleryFilmstrip.jsx';
+import GalleryLightboxGrid, { GalleryLightboxGridConfig } from './blocks/gallery/GalleryLightboxGrid.jsx';
+import MediaStoryReel, { MediaStoryReelConfig } from './blocks/media/MediaStoryReel.jsx';
 
 // 08 · Uy tín & FAQ
 import TrustTestimonials, { TrustTestimonialsConfig } from './blocks/trust/TrustTestimonials.jsx';
 import TrustFaqAccordion, { TrustFaqAccordionConfig } from './blocks/trust/TrustFaqAccordion.jsx';
 import TrustAwardsPress, { TrustAwardsPressConfig } from './blocks/trust/TrustAwardsPress.jsx';
+import TrustReviewSummary, { TrustReviewSummaryConfig } from './blocks/trust/TrustReviewSummary.jsx';
+import TrustSplitFaqGuarantee, { TrustSplitFaqGuaranteeConfig } from './blocks/trust/TrustSplitFaqGuarantee.jsx';
 
 // 09 · Đặt lịch & Map
 import BookingTableForm, { BookingTableFormConfig } from './blocks/booking/BookingTableForm.jsx';
 import BookingSplitMap, { BookingSplitMapConfig } from './blocks/booking/BookingSplitMap.jsx';
 import BookingVipBanner, { BookingVipBannerConfig } from './blocks/booking/BookingVipBanner.jsx';
+import BookingConciergeSplit, { BookingConciergeSplitConfig } from './blocks/booking/BookingConciergeSplit.jsx';
+import BookingMultiBranchMap, { BookingMultiBranchMapConfig } from './blocks/booking/BookingMultiBranchMap.jsx';
 
 // 10 · Tin tức & Sự kiện
 import NewsEvents3, { NewsEvents3Config } from './blocks/footer/NewsEvents3.jsx';
 import NewsFeaturedSplit, { NewsFeaturedSplitConfig } from './blocks/news/NewsFeaturedSplit.jsx';
 import NewsEventSchedule, { NewsEventScheduleConfig } from './blocks/news/NewsEventSchedule.jsx';
+import NewsMagazineEditorial, { NewsMagazineEditorialConfig } from './blocks/news/NewsMagazineEditorial.jsx';
+import NewsPromoCarousel, { NewsPromoCarouselConfig } from './blocks/news/NewsPromoCarousel.jsx';
 
 // 11 · Footer
 import FooterMultiColumn, { FooterMultiColumnConfig } from './blocks/footer/FooterMultiColumn.jsx';
 import FooterNewsletter, { FooterNewsletterConfig } from './blocks/footer/FooterNewsletter.jsx';
 import FooterDefault from './blocks/footer/FooterDefault.jsx';
 import { FooterDefaultConfig } from './blocks/footer/FooterDefault.config.js';
+import FooterLuxuryCentered, { FooterLuxuryCenteredConfig } from './blocks/footer/FooterLuxuryCentered.jsx';
+import FooterSplitMapCta, { FooterSplitMapCtaConfig } from './blocks/footer/FooterSplitMapCta.jsx';
 
 // Chia cột & Thành phần cơ bản (Primitives)
 import Container, { ContainerConfig } from './primitives/Container.jsx';
@@ -112,7 +134,7 @@ function createRegistryItem(config, Component, meta = {}) {
 
 export const COMPONENT_REGISTRY = {
   // =========================================================================
-  // 01 · ĐIỀU HƯỚNG (3 MẪU)
+  // 01 · ĐIỀU HƯỚNG (5 MẪU)
   // =========================================================================
   NavClassic: createRegistryItem(NavClassicConfig, NavClassic, {
     category: '01_navigation',
@@ -126,9 +148,15 @@ export const COMPONENT_REGISTRY = {
   NavFloatingPill: createRegistryItem(NavFloatingPillConfig, NavFloatingPill, {
     category: '01_navigation',
   }),
+  NavGlassMinimal: createRegistryItem(NavGlassMinimalConfig, NavGlassMinimal, {
+    category: '01_navigation',
+  }),
+  NavEditorialSplit: createRegistryItem(NavEditorialSplitConfig, NavEditorialSplit, {
+    category: '01_navigation',
+  }),
 
   // =========================================================================
-  // 02 · BANNER ĐẦU (3 MẪU)
+  // 02 · BANNER ĐẦU (5 MẪU)
   // =========================================================================
   HeroBanner: createRegistryItem(HeroBannerConfig, HeroBanner, {
     category: '02_banners',
@@ -142,9 +170,15 @@ export const COMPONENT_REGISTRY = {
   HeroLuxuryBooking: createRegistryItem(HeroLuxuryBookingConfig, HeroLuxuryBooking, {
     category: '02_banners',
   }),
+  HeroEditorialArch: createRegistryItem(HeroEditorialArchConfig, HeroEditorialArch, {
+    category: '02_banners',
+  }),
+  HeroBentoShowcase: createRegistryItem(HeroBentoShowcaseConfig, HeroBentoShowcase, {
+    category: '02_banners',
+  }),
 
   // =========================================================================
-  // 03 · GIỚI THIỆU NHÀ HÀNG (3 MẪU)
+  // 03 · GIỚI THIỆU NHÀ HÀNG (5 MẪU)
   // =========================================================================
   AboutSplitStory: createRegistryItem(AboutSplitStoryConfig, AboutSplitStory, {
     category: '03_about',
@@ -164,9 +198,15 @@ export const COMPONENT_REGISTRY = {
     iconName: 'Sparkles',
     label: '03 · Giới thiệu Full-bleed Tuyên ngôn',
   }),
+  AboutTimelineHeritage: createRegistryItem(AboutTimelineHeritageConfig, AboutTimelineHeritage, {
+    category: '03_about',
+  }),
+  AboutCollageSignature: createRegistryItem(AboutCollageSignatureConfig, AboutCollageSignature, {
+    category: '03_about',
+  }),
 
   // =========================================================================
-  // 04 · THỰC ĐƠN & CỬA HÀNG (3 MẪU)
+  // 04 · THỰC ĐƠN & CỬA HÀNG (5 MẪU)
   // =========================================================================
   MenuGridCards: createRegistryItem(MenuGridCardsConfig, MenuGridCards, {
     category: '04_menu',
@@ -177,9 +217,15 @@ export const COMPONENT_REGISTRY = {
   MenuCategoryTabs: createRegistryItem(MenuCategoryTabsConfig, MenuCategoryTabs, {
     category: '04_menu',
   }),
+  MenuChefSpotlight: createRegistryItem(MenuChefSpotlightConfig, MenuChefSpotlight, {
+    category: '04_menu',
+  }),
+  MenuBentoTasting: createRegistryItem(MenuBentoTastingConfig, MenuBentoTasting, {
+    category: '04_menu',
+  }),
 
   // =========================================================================
-  // 05 · ĐIỂM NHẤN (3 MẪU)
+  // 05 · ĐIỂM NHẤN (5 MẪU)
   // =========================================================================
   HighlightFeatures3: createRegistryItem(HighlightFeatures3Config, HighlightFeatures3, {
     category: '05_highlights',
@@ -190,9 +236,15 @@ export const COMPONENT_REGISTRY = {
   HighlightStatsCounter: createRegistryItem(HighlightStatsCounterConfig, HighlightStatsCounter, {
     category: '05_highlights',
   }),
+  HighlightBentoGrid: createRegistryItem(HighlightBentoGridConfig, HighlightBentoGrid, {
+    category: '05_highlights',
+  }),
+  HighlightProcessSteps: createRegistryItem(HighlightProcessStepsConfig, HighlightProcessSteps, {
+    category: '05_highlights',
+  }),
 
   // =========================================================================
-  // 06 · BẢNG GIÁ (3 MẪU)
+  // 06 · BẢNG GIÁ (5 MẪU)
   // =========================================================================
   PricingSetMenu3: createRegistryItem(PricingSetMenu3Config, PricingSetMenu3, {
     category: '06_pricing',
@@ -203,9 +255,15 @@ export const COMPONENT_REGISTRY = {
   PricingPrivateEvent: createRegistryItem(PricingPrivateEventConfig, PricingPrivateEvent, {
     category: '06_pricing',
   }),
+  PricingOmakaseTasting: createRegistryItem(PricingOmakaseTastingConfig, PricingOmakaseTasting, {
+    category: '06_pricing',
+  }),
+  PricingComboComparison: createRegistryItem(PricingComboComparisonConfig, PricingComboComparison, {
+    category: '06_pricing',
+  }),
 
   // =========================================================================
-  // 07 · ẢNH & VIDEO (3 MẪU)
+  // 07 · ẢNH & VIDEO (5 MẪU)
   // =========================================================================
   Mosaic5: createRegistryItem(Mosaic5Config, Mosaic5, {
     category: '07_media',
@@ -222,9 +280,15 @@ export const COMPONENT_REGISTRY = {
   GalleryFilmstrip: createRegistryItem(GalleryFilmstripConfig, GalleryFilmstrip, {
     category: '07_media',
   }),
+  GalleryLightboxGrid: createRegistryItem(GalleryLightboxGridConfig, GalleryLightboxGrid, {
+    category: '07_media',
+  }),
+  MediaStoryReel: createRegistryItem(MediaStoryReelConfig, MediaStoryReel, {
+    category: '07_media',
+  }),
 
   // =========================================================================
-  // 08 · UY TÍN & FAQ (3 MẪU)
+  // 08 · UY TÍN & FAQ (5 MẪU)
   // =========================================================================
   TrustTestimonials: createRegistryItem(TrustTestimonialsConfig, TrustTestimonials, {
     category: '08_trust',
@@ -235,9 +299,15 @@ export const COMPONENT_REGISTRY = {
   TrustAwardsPress: createRegistryItem(TrustAwardsPressConfig, TrustAwardsPress, {
     category: '08_trust',
   }),
+  TrustReviewSummary: createRegistryItem(TrustReviewSummaryConfig, TrustReviewSummary, {
+    category: '08_trust',
+  }),
+  TrustSplitFaqGuarantee: createRegistryItem(TrustSplitFaqGuaranteeConfig, TrustSplitFaqGuarantee, {
+    category: '08_trust',
+  }),
 
   // =========================================================================
-  // 09 · ĐẶT LỊCH & MAP (3 MẪU)
+  // 09 · ĐẶT LỊCH & MAP (5 MẪU)
   // =========================================================================
   BookingTableForm: createRegistryItem(BookingTableFormConfig, BookingTableForm, {
     category: '09_booking',
@@ -248,9 +318,15 @@ export const COMPONENT_REGISTRY = {
   BookingVipBanner: createRegistryItem(BookingVipBannerConfig, BookingVipBanner, {
     category: '09_booking',
   }),
+  BookingConciergeSplit: createRegistryItem(BookingConciergeSplitConfig, BookingConciergeSplit, {
+    category: '09_booking',
+  }),
+  BookingMultiBranchMap: createRegistryItem(BookingMultiBranchMapConfig, BookingMultiBranchMap, {
+    category: '09_booking',
+  }),
 
   // =========================================================================
-  // 10 · TIN TỨC & SỰ KIỆN (3 MẪU)
+  // 10 · TIN TỨC & SỰ KIỆN (5 MẪU)
   // =========================================================================
   NewsEvents3: createRegistryItem(NewsEvents3Config, NewsEvents3, {
     category: '10_news',
@@ -261,9 +337,15 @@ export const COMPONENT_REGISTRY = {
   NewsEventSchedule: createRegistryItem(NewsEventScheduleConfig, NewsEventSchedule, {
     category: '10_news',
   }),
+  NewsMagazineEditorial: createRegistryItem(NewsMagazineEditorialConfig, NewsMagazineEditorial, {
+    category: '10_news',
+  }),
+  NewsPromoCarousel: createRegistryItem(NewsPromoCarouselConfig, NewsPromoCarousel, {
+    category: '10_news',
+  }),
 
   // =========================================================================
-  // 11 · FOOTER (3 MẪU)
+  // 11 · FOOTER (5 MẪU)
   // =========================================================================
   FooterMultiColumn: createRegistryItem(FooterMultiColumnConfig, FooterMultiColumn, {
     category: '11_footer',
@@ -276,6 +358,12 @@ export const COMPONENT_REGISTRY = {
     variantCode: '03 · Tối giản',
     iconName: 'PanelBottom',
     label: '03 · Footer Tối Giản Sang Trọng',
+  }),
+  FooterLuxuryCentered: createRegistryItem(FooterLuxuryCenteredConfig, FooterLuxuryCentered, {
+    category: '11_footer',
+  }),
+  FooterSplitMapCta: createRegistryItem(FooterSplitMapCtaConfig, FooterSplitMapCta, {
+    category: '11_footer',
   }),
 
   // =========================================================================

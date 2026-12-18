@@ -152,18 +152,18 @@ export default function HighlightStatsCounter(props) {
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-14" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-6xl">
         {stats.length > 0 && (
-          <div className="grid grid-cols-2 gap-6 text-center sm:gap-8 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 text-center sm:gap-8 md:grid-cols-4">
             {stats.map((item, idx) => (
-              <div key={idx} className="relative rounded-2xl p-3 space-y-1.5">
+              <div key={idx} className="relative min-w-0 rounded-2xl p-2.5 space-y-1.5 sm:p-3">
                 <CanvasCardDeleteButton
                   title={`Xoá "${item.label || idx + 1}"`}
                   className="top-0 right-0"
                   onClick={() => removeCard(idx)}
                 />
-                <div className="text-3xl font-black tracking-tight sm:text-4xl" style={{ color: accentColor }}>
+                <div className="break-words text-2xl font-black tracking-tight sm:text-4xl" style={{ color: accentColor }}>
                   {item.num}
                 </div>
-                <div className="text-xs font-medium uppercase tracking-wider opacity-80" style={{ color: subtitleColor }}>
+                <div className="break-words text-[11px] font-medium uppercase tracking-wider opacity-80 sm:text-xs" style={{ color: subtitleColor }}>
                   {item.label}
                 </div>
               </div>

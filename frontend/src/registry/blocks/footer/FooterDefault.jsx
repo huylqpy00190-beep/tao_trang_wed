@@ -68,7 +68,7 @@ export default function FooterDefault({
 
   return (
     <footer id={__sectionId}
-      className="w-full px-6 py-8 text-center text-sm"
+      className="w-full px-4 py-7 text-center text-xs sm:px-6 sm:py-8 sm:text-sm"
       style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}
     >
       <div className="mx-auto max-w-7xl">{copyright}</div>

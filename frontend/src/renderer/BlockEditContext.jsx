@@ -17,29 +17,48 @@ export function useBlockEdit() {
 /**
  * Chuẩn hóa mảng dữ liệu thẻ từ props hiện tại, hỗ trợ tương thích ngược với các thuộc tính đánh số cũ (f1Title, tier1Name, ...)
  */
-export function resolveCardArray(props = {}, propKey, legacyBuilder = null, defaultItems = []) {
+export function resolveCardArray(
+  props = {},
+  propKey,
+  legacyBuilder = null,
+  defaultItems = [],
+  normalizeItem = null
+) {
+  let baseList = null;
   if (props && Array.isArray(props[propKey])) {
-    return props[propKey];
-  }
-  if (typeof legacyBuilder === 'function' && props) {
+    baseList = props[propKey];
+  } else if (typeof legacyBuilder === 'function' && props) {
     const legacyList = legacyBuilder(props);
     if (Array.isArray(legacyList) && legacyList.length > 0) {
-      return legacyList;
+      baseList = legacyList;
     }
   }
-  return Array.isArray(defaultItems) ? defaultItems : [];
+  if (!baseList) {
+    baseList = Array.isArray(defaultItems) ? defaultItems : [];
+  }
+  if (typeof normalizeItem === 'function') {
+    return baseList.map((item, idx) => normalizeItem(item || {}, idx));
+  }
+  return baseList;
 }
 
 /**
  * Hook quản lý thao tác Thêm / Xoá thẻ trực tiếp trên Canvas mà vẫn bảo toàn biến động {{business.*}} trong rawProps
  */
-export function useCanvasCardList({ propKey, resolvedProps, legacyBuilder = null, defaultItems = [], newItemTemplate = {} }) {
+export function useCanvasCardList({
+  propKey,
+  resolvedProps,
+  legacyBuilder = null,
+  defaultItems = [],
+  newItemTemplate = {},
+  normalizeItem = null,
+}) {
   const { isEditMode, isSelected, rawProps, updateProps } = useBlockEdit();
 
-  const items = resolveCardArray(resolvedProps, propKey, legacyBuilder, defaultItems);
+  const items = resolveCardArray(resolvedProps, propKey, legacyBuilder, defaultItems, normalizeItem);
 
   const getRawItems = () => {
-    const list = resolveCardArray(rawProps, propKey, legacyBuilder, defaultItems);
+    const list = resolveCardArray(rawProps, propKey, legacyBuilder, defaultItems, normalizeItem);
     return JSON.parse(JSON.stringify(list));
   };
 

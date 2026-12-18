@@ -28,13 +28,16 @@ export default function Container({
   children,
 }) {
   const resolvedBg = backgroundColor ?? background ?? 'transparent';
+  const numPadY = Number(paddingY) || 0;
+  const numPadX = Number(paddingX) || 0;
+  const safePadX = numPadX > 16 ? `clamp(16px, 4vw, ${numPadX}px)` : `${numPadX}px`;
   const style = padding
     ? { padding, backgroundColor: resolvedBg, maxWidth }
     : {
-        paddingTop: `${Number(paddingY) || 0}px`,
-        paddingBottom: `${Number(paddingY) || 0}px`,
-        paddingLeft: `${Number(paddingX) || 0}px`,
-        paddingRight: `${Number(paddingX) || 0}px`,
+        paddingTop: `${numPadY}px`,
+        paddingBottom: `${numPadY}px`,
+        paddingLeft: safePadX,
+        paddingRight: safePadX,
         backgroundColor: resolvedBg,
         maxWidth,
       };

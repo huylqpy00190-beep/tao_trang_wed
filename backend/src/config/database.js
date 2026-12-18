@@ -1,5 +1,6 @@
 import mysql from 'mysql2/promise';
 import { SYSTEM_TEMPLATES_SEED } from './templateSeeds.js';
+import { ensureSeedMediaIfEmpty } from '../controllers/media.controller.js';
 
 /**
  * Khởi tạo MySQL 8.0 Connection Pool qua mysql2/promise
@@ -125,7 +126,7 @@ export async function runAutoMigrations() {
     }
   }
 
-  // Tạo bảng `templates` nếu chưa có và tự động nạp/cập nhật 4 Mẫu Hệ Thống chuẩn
+  // Tạo bảng `templates` nếu chưa có và tự động nạp/cập nhật 9 Mẫu Nhà Hàng + 2 Mẫu Đa Ngành chuẩn
   await pool.query(`
     CREATE TABLE IF NOT EXISTS templates (
       id VARCHAR(36) PRIMARY KEY,
@@ -141,6 +142,16 @@ export async function runAutoMigrations() {
       INDEX idx_templates_industry_system (industry, is_system)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
   `);
+
+  // Dọn các mẫu hệ thống cũ (is_system = TRUE) không còn nằm trong bộ seed chính thức (giữ nguyên mọi mẫu custom của người dùng)
+  const activeSeedIds = SYSTEM_TEMPLATES_SEED.map((t) => t.id);
+  if (activeSeedIds.length > 0) {
+    const placeholders = activeSeedIds.map(() => '?').join(', ');
+    await pool.query(
+      `DELETE FROM templates WHERE is_system = TRUE AND id NOT IN (${placeholders})`,
+      activeSeedIds
+    );
+  }
 
   for (const tpl of SYSTEM_TEMPLATES_SEED) {
     await pool.query(
@@ -182,28 +193,46 @@ export async function runAutoMigrations() {
     ]
   );
 
+  // Nạp toàn bộ ảnh từ các mẫu giao diện vào thư viện media của doanh nghiệp mặc định
+  await ensureSeedMediaIfEmpty('biz-default');
+
   const [siteCountRows] = await pool.query('SELECT COUNT(*) AS total FROM websites WHERE business_id = ?', [
     'biz-default',
   ]);
   if (Number(siteCountRows[0]?.total || 0) === 0) {
-    const starterTpl = SYSTEM_TEMPLATES_SEED[1]; // Nhà hàng Ẩm thực
-    await pool.query(
-      `INSERT IGNORE INTO websites (id, business_id, name, subdomain, global_config, thumbnail_url, status, published_version)
-       VALUES (?, ?, ?, ?, ?, ?, 'published', 'v1.0.0')`,
-      [
-        'web-default',
-        'biz-default',
-        'La Maison Bistro — Trang chính',
-        'lamaison',
-        JSON.stringify({ ...starterTpl.global_config, siteName: 'La Maison Bistro — Trang chính' }),
-        starterTpl.thumbnail_url,
-      ]
-    );
-    await pool.query(
-      `INSERT IGNORE INTO pages (id, website_id, name, slug, nodes_json, root_node_id, is_published)
-       VALUES (?, ?, 'Home', '/', ?, 'root', TRUE)`,
-      ['page-home-default', 'web-default', JSON.stringify(starterTpl.pages_json[0].nodes_json)]
-    );
+    const starterDefinitions = [
+      { id: 'web-preset-01-bistro', subdomain: 'bistro-steakhouse-au', tplId: 'preset_bistro_classic' },
+      { id: 'web-default', subdomain: 'lamaison', tplId: 'preset_fine_dining' },
+      { id: 'web-preset-03-family', subdomain: 'nha-hang-gia-dinh', tplId: 'preset_family_buffet' },
+      { id: 'web-preset-04-heritage', subdomain: 'dong-duong-heritage', tplId: 'preset_indochine_omakase' },
+      { id: 'web-preset-05-seafood', subdomain: 'hai-san-bien', tplId: 'preset_garden_artisan' },
+      { id: 'web-preset-06-omakase', subdomain: 'nhat-ban-sushi-omakase', tplId: 'preset_japanese_omakase' },
+      { id: 'web-preset-07-bbq', subdomain: 'lau-nuong-bbq-hotpot', tplId: 'preset_korean_bbq_hotpot' },
+      { id: 'web-preset-08-chay-zen', subdomain: 'am-thuc-chay-zen', tplId: 'preset_vegetarian_zen' },
+      { id: 'web-preset-09-garden-brunch', subdomain: 'garden-bistro-brunch', tplId: 'preset_garden_brunch' },
+    ];
+
+    for (let idx = 0; idx < starterDefinitions.length; idx += 1) {
+      const def = starterDefinitions[idx];
+      const tpl = SYSTEM_TEMPLATES_SEED.find((t) => t.id === def.tplId) || SYSTEM_TEMPLATES_SEED[0];
+      await pool.query(
+        `INSERT IGNORE INTO websites (id, business_id, name, subdomain, global_config, thumbnail_url, status, published_version, updated_at)
+         VALUES (?, 'biz-default', ?, ?, ?, ?, 'published', 'v1.0.0', DATE_SUB(NOW(), INTERVAL ? MINUTE))`,
+        [
+          def.id,
+          tpl.name,
+          def.subdomain,
+          JSON.stringify({ ...tpl.global_config, siteName: tpl.name, thumbnailUrl: tpl.thumbnail_url }),
+          tpl.thumbnail_url,
+          idx,
+        ]
+      );
+      await pool.query(
+        `INSERT IGNORE INTO pages (id, website_id, name, slug, nodes_json, root_node_id, is_published)
+         VALUES (?, ?, 'Home', '/', ?, 'root', TRUE)`,
+        [`page-home-${idx + 1}`, def.id, JSON.stringify(tpl.pages_json[0].nodes_json)]
+      );
+    }
   }
 }
 

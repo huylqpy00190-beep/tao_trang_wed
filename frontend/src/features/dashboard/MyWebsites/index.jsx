@@ -19,57 +19,40 @@ import {
   LayoutTemplate,
   FilePlus2,
   Sparkles,
-  FolderOpen,
+  Camera,
 } from 'lucide-react';
 import { builderApi } from '../../../api/builderApi.js';
 import { useBuilderStore } from '../../builder/store/useBuilderStore.js';
 import {
   RESTAURANT_FULL_PRESETS,
-  buildPageAstFromBlockTypes,
+  buildPresetPageAst,
 } from '../../builder/store/restaurantPresets.js';
-import MediaPickerModal from '../MediaLibrary/MediaPickerModal.jsx';
+import WebsiteCoverPicker, {
+  WEBSITE_COVER_PRESETS,
+} from '../components/WebsiteCoverPicker.jsx';
 
-const TEMPLATE_GALLERY_ITEMS = [
-  {
-    id: 'preset_bistro_classic',
-    title: 'Nhà hàng Bistro & Steakhouse',
-    category: 'Nhà hàng · 12 Khối (01→10)',
-    thumbnail:
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80',
-    blocks: RESTAURANT_FULL_PRESETS[0].blocks,
-  },
-  {
-    id: 'preset_fine_dining',
-    title: 'Fine Dining & Wine Bar Luxury',
-    category: 'Fine Dining · 11 Khối (01→10)',
-    thumbnail:
-      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80',
-    blocks: RESTAURANT_FULL_PRESETS[1].blocks,
-  },
-  {
-    id: 'preset_family_buffet',
-    title: 'Nhà hàng Gia đình & Buffet Hải sản',
-    category: 'Buffet · 10 Khối',
-    thumbnail:
-      'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80',
-    blocks: RESTAURANT_FULL_PRESETS[2].blocks,
-  },
-];
+const TEMPLATE_GALLERY_ITEMS = RESTAURANT_FULL_PRESETS.map((preset) => ({
+  id: preset.id,
+  title: preset.shortTitle || preset.name,
+  category: preset.category || 'Nhà hàng · 11 Khối',
+  themeMode: preset.themeMode || 'light',
+  globalConfig: preset.globalConfig || {},
+  thumbnail: preset.thumbnail,
+  preset,
+}));
 
-const DEFAULT_FALLBACK_WEBSITES = [
-  {
-    id: 'web-default',
-    business_id: 'biz-default',
-    name: 'La Maison Bistro — Trang chính',
-    subdomain: 'lamaison',
-    status: 'published',
-    published_version: 'v1.0.0',
-    page_count: 1,
-    thumbnail_url:
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80',
-    updated_at: new Date().toISOString(),
-  },
-];
+const DEFAULT_FALLBACK_WEBSITES = RESTAURANT_FULL_PRESETS.map((preset, index) => ({
+  id: index === 0 ? 'web-default' : `web-preset-${index + 1}`,
+  business_id: 'biz-default',
+  name: preset.name,
+  subdomain: slugifySubdomain(preset.shortTitle || preset.name),
+  status: 'published',
+  published_version: 'v1.0.0',
+  page_count: 1,
+  thumbnail_url: preset.thumbnail,
+  global_config: preset.globalConfig,
+  updated_at: new Date().toISOString(),
+}));
 
 function slugifySubdomain(input = '') {
   return input
@@ -100,6 +83,7 @@ export default function MyWebsites() {
   const businessId = useBuilderStore((s) => s.businessId);
   const activeWebsiteId = useBuilderStore((s) => s.websiteId);
   const setActiveWebsiteMeta = useBuilderStore((s) => s.setActiveWebsiteMeta);
+  const setWebsitesList = useBuilderStore((s) => s.setWebsitesList);
 
   const [websites, setWebsites] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -111,11 +95,13 @@ export default function MyWebsites() {
 
   // Modal Tạo Website Mới
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const [createMode, setCreateMode] = useState('template'); // 'blank' | 'template'
+  const [createMode, setCreateMode] = useState('blank'); // 'blank' | 'template'
   const [selectedTemplateId, setSelectedTemplateId] = useState(TEMPLATE_GALLERY_ITEMS[0].id);
   const [newSiteName, setNewSiteName] = useState('');
   const [newSubdomain, setNewSubdomain] = useState('');
   const [subdomainTouched, setSubdomainTouched] = useState(false);
+  const [newThumbnailUrl, setNewThumbnailUrl] = useState(WEBSITE_COVER_PRESETS[0].url);
+  const [newThumbTouched, setNewThumbTouched] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
 
   // Modal Cài đặt nhanh Tên / Subdomain / Thumbnail
@@ -127,7 +113,6 @@ export default function MyWebsites() {
     thumbnail_url: '',
   });
   const [isSavingEdit, setIsSavingEdit] = useState(false);
-  const [showThumbPicker, setShowThumbPicker] = useState(false);
 
   // Modal Xác nhận Xóa Website
   const [deletingSite, setDeletingSite] = useState(null);
@@ -146,12 +131,14 @@ export default function MyWebsites() {
       const res = await builderApi.listWebsites(businessId);
       const list = Array.isArray(res?.data) ? res.data : DEFAULT_FALLBACK_WEBSITES;
       setWebsites(list);
+      setWebsitesList?.(list);
     } catch {
       setWebsites(DEFAULT_FALLBACK_WEBSITES);
+      setWebsitesList?.(DEFAULT_FALLBACK_WEBSITES);
     } finally {
       setLoading(false);
     }
-  }, [businessId]);
+  }, [businessId, setWebsitesList]);
 
   useEffect(() => {
     fetchWebsites();
@@ -177,14 +164,38 @@ export default function MyWebsites() {
     });
   }, [websites, statusFilter, searchQuery]);
 
-  // Xử lý Tạo Website Mới
+  // Xử lý Mở Modal Tạo Website Mới
   const handleOpenCreateModal = () => {
+    const defaultTpl = TEMPLATE_GALLERY_ITEMS[0];
     setNewSiteName('');
     setNewSubdomain('');
     setSubdomainTouched(false);
     setCreateMode('template');
-    setSelectedTemplateId(TEMPLATE_GALLERY_ITEMS[0].id);
+    setSelectedTemplateId(defaultTpl.id);
+    setNewThumbnailUrl(defaultTpl.thumbnail);
+    setNewThumbTouched(false);
     setShowCreateModal(true);
+  };
+
+  const handleSelectCreateMode = (mode) => {
+    setCreateMode(mode);
+    if (!newThumbTouched) {
+      if (mode === 'template') {
+        const chosen =
+          TEMPLATE_GALLERY_ITEMS.find((t) => t.id === selectedTemplateId) ||
+          TEMPLATE_GALLERY_ITEMS[0];
+        setNewThumbnailUrl(chosen.thumbnail);
+      } else {
+        setNewThumbnailUrl(WEBSITE_COVER_PRESETS[0].url);
+      }
+    }
+  };
+
+  const handleSelectTemplateCard = (tpl) => {
+    setSelectedTemplateId(tpl.id);
+    if (!newThumbTouched) {
+      setNewThumbnailUrl(tpl.thumbnail);
+    }
   };
 
   const handleNameInput = (val) => {
@@ -207,19 +218,20 @@ export default function MyWebsites() {
     setIsCreating(true);
     try {
       let initialPages = undefined;
-      let thumbnailUrl = null;
+      let chosenGlobalConfig = undefined;
+      const chosenThumb = newThumbnailUrl.trim() || null;
 
       if (createMode === 'template') {
         const chosenTpl =
           TEMPLATE_GALLERY_ITEMS.find((t) => t.id === selectedTemplateId) ||
           TEMPLATE_GALLERY_ITEMS[0];
-        thumbnailUrl = chosenTpl.thumbnail;
+        chosenGlobalConfig = chosenTpl.globalConfig;
         initialPages = [
           {
             name: 'Home',
             slug: '/',
             root_node_id: 'root',
-            nodes_json: buildPageAstFromBlockTypes(chosenTpl.blocks),
+            nodes_json: buildPresetPageAst(chosenTpl.preset),
           },
         ];
       }
@@ -229,7 +241,8 @@ export default function MyWebsites() {
         name: cleanName,
         subdomain: cleanSub,
         templateId: createMode === 'blank' ? 'blank' : selectedTemplateId,
-        thumbnail_url: thumbnailUrl,
+        thumbnail_url: chosenThumb,
+        global_config: chosenGlobalConfig,
         initialPages,
       });
 
@@ -256,7 +269,9 @@ export default function MyWebsites() {
     try {
       const res = await builderApi.duplicateWebsite(site.id);
       if (res?.data) {
-        setWebsites((prev) => [res.data, ...prev]);
+        const nextList = [res.data, ...websites];
+        setWebsites(nextList);
+        setWebsitesList?.(nextList);
         notify('success', res.message || `Đã nhân bản "${site.name}" thành công!`);
       }
     } catch (err) {
@@ -297,13 +312,15 @@ export default function MyWebsites() {
       });
 
       if (res?.data) {
-        setWebsites((prev) => prev.map((w) => (w.id === editingSite.id ? res.data : w)));
+        const nextList = websites.map((w) => (w.id === editingSite.id ? res.data : w));
+        setWebsites(nextList);
+        setWebsitesList?.(nextList);
         if (activeWebsiteId === editingSite.id) {
           setActiveWebsiteMeta?.(res.data);
         }
       }
       setEditingSite(null);
-      notify('success', 'Đã cập nhật cài đặt website thành công.');
+      notify('success', 'Đã cập nhật hình đại diện & cài đặt website thành công.');
     } catch (err) {
       notify('error', err?.message || 'Không thể cập nhật thông tin website.');
     } finally {
@@ -319,6 +336,7 @@ export default function MyWebsites() {
       await builderApi.deleteWebsite(deletingSite.id);
       const remaining = websites.filter((w) => w.id !== deletingSite.id);
       setWebsites(remaining);
+      setWebsitesList?.(remaining);
 
       if (activeWebsiteId === deletingSite.id && remaining[0]) {
         setActiveWebsiteMeta?.(remaining[0]);
@@ -334,7 +352,7 @@ export default function MyWebsites() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6">
       {/* Header & Nút + Tạo Website mới */}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
@@ -451,14 +469,20 @@ export default function MyWebsites() {
           {filteredWebsites.map((site) => {
             const isPublished = site.status === 'published';
             const isDuplicating = duplicatingId === site.id;
+            const isSelectedSite = activeWebsiteId === site.id;
             const liveHref = `/site/${site.subdomain}${isPublished ? '' : '?preview=1'}`;
 
             return (
               <div
                 key={site.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 shadow-sm transition-all hover:border-slate-700 hover:shadow-xl"
+                onClick={() => setActiveWebsiteMeta?.(site)}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-slate-900/50 shadow-sm transition-all hover:shadow-xl cursor-pointer ${
+                  isSelectedSite
+                    ? 'border-sky-500/80 ring-2 ring-sky-500/20'
+                    : 'border-slate-800 hover:border-slate-700'
+                }`}
               >
-                {/* Ảnh Thumbnail + Badge Trạng thái & Phiên bản */}
+                {/* Ảnh Thumbnail + Badge Trạng thái, Phiên bản & Nút Đổi Hình Nhanh */}
                 <div className="relative h-44 w-full overflow-hidden bg-slate-800">
                   {site.thumbnail_url ? (
                     <img
@@ -480,25 +504,48 @@ export default function MyWebsites() {
 
                   {/* Cụm Badge góc trên */}
                   <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold backdrop-blur-md ${
-                        isPublished
-                          ? 'border-teal-400/40 bg-teal-500/20 text-teal-300'
-                          : 'border-amber-400/40 bg-amber-500/20 text-amber-300'
-                      }`}
-                    >
+                    <div className="flex items-center gap-1.5">
                       <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          isPublished ? 'bg-teal-400' : 'bg-amber-400'
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold backdrop-blur-md ${
+                          isPublished
+                            ? 'border-teal-400/40 bg-teal-500/20 text-teal-300'
+                            : 'border-amber-400/40 bg-amber-500/20 text-amber-300'
                         }`}
-                      />
-                      {isPublished ? 'Đã xuất bản' : 'Bản nháp'}
-                    </span>
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            isPublished ? 'bg-teal-400' : 'bg-amber-400'
+                          }`}
+                        />
+                        {isPublished ? 'Đã xuất bản' : 'Bản nháp'}
+                      </span>
+
+                      {isSelectedSite && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/50 bg-sky-500/25 px-2.5 py-1 text-[10px] font-bold text-sky-200 backdrop-blur-md">
+                          <CheckCircle2 className="h-3 w-3 text-sky-300" />
+                          <span>Đang chọn</span>
+                        </span>
+                      )}
+                    </div>
 
                     <span className="rounded-md border border-white/10 bg-slate-950/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-300 backdrop-blur-md">
                       {site.published_version || 'v1.0.0'}
                     </span>
                   </div>
+
+                  {/* Nút Đổi Hình Đại Diện 1 Chạm trực tiếp trên ảnh bìa */}
+                  <button
+                    type="button"
+                    title="Đổi hình đại diện để dễ nhận biết"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openQuickSettings(site);
+                    }}
+                    className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-slate-950/80 px-2.5 py-1.5 text-[11px] font-bold text-slate-100 opacity-95 backdrop-blur-md transition-all hover:border-teal-400 hover:bg-slate-900 hover:text-teal-300 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
+                  >
+                    <Camera className="h-3.5 w-3.5 text-teal-400" />
+                    <span>Đổi hình</span>
+                  </button>
                 </div>
 
                 {/* Thông tin Website */}
@@ -529,8 +576,17 @@ export default function MyWebsites() {
                         {openMenuId === site.id && (
                           <div
                             onClick={(e) => e.stopPropagation()}
-                            className="absolute right-0 top-8 z-30 w-52 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 py-1.5 shadow-2xl"
+                            className="absolute right-0 top-8 z-30 w-56 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 py-1.5 shadow-2xl"
                           >
+                            <button
+                              type="button"
+                              onClick={() => openQuickSettings(site)}
+                              className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800 cursor-pointer"
+                            >
+                              <Camera className="h-3.5 w-3.5 text-teal-400" />
+                              <span>Đổi hình đại diện & Tên</span>
+                            </button>
+
                             <button
                               type="button"
                               onClick={() => handleDuplicate(site)}
@@ -546,7 +602,7 @@ export default function MyWebsites() {
                               className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800 cursor-pointer"
                             >
                               <Settings2 className="h-3.5 w-3.5 text-amber-400" />
-                              <span>Cài đặt tên / Subdomain</span>
+                              <span>Cài đặt Subdomain / Trạng thái</span>
                             </button>
 
                             <div className="my-1 border-t border-slate-800" />
@@ -646,7 +702,7 @@ export default function MyWebsites() {
       )}
 
       {/* ===================================================================== */}
-      {/* MODAL 1: + TẠO WEBSITE MỚI (Trang trắng hoặc Kho Mẫu Giao Diện) */}
+      {/* MODAL 1: + TẠO WEBSITE MỚI (Trang trắng hoặc Kho Mẫu + Chọn Hình Bìa) */}
       {/* ===================================================================== */}
       {showCreateModal && (
         <div
@@ -656,13 +712,13 @@ export default function MyWebsites() {
           <form
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleCreateWebsite}
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl"
+            className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
               <div>
                 <h3 className="m-0 text-base font-bold text-white">Tạo Website Mới</h3>
                 <p className="m-0 mt-0.5 text-xs text-slate-400">
-                  Khởi tạo dự án độc lập với Subdomain và hệ thống trang riêng trong MySQL
+                  Khởi tạo dự án độc lập với Subdomain, hình đại diện nhận biết và hệ thống trang riêng trong MySQL
                 </p>
               </div>
               <button
@@ -712,6 +768,17 @@ export default function MyWebsites() {
                 </label>
               </div>
 
+              {/* Bộ chọn Hình đại diện nhận biết Website (Dùng chung cho cả Trang trắng & Kho Mẫu) */}
+              <WebsiteCoverPicker
+                value={newThumbnailUrl}
+                onChange={(pickedUrl) => {
+                  setNewThumbTouched(true);
+                  setNewThumbnailUrl(pickedUrl);
+                }}
+                previewName={newSiteName}
+                previewSubdomain={newSubdomain}
+              />
+
               {/* Chọn Phương thức Khởi tạo: Trang trắng vs Kho Mẫu Giao diện */}
               <div className="space-y-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
@@ -721,7 +788,7 @@ export default function MyWebsites() {
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <button
                     type="button"
-                    onClick={() => setCreateMode('blank')}
+                    onClick={() => handleSelectCreateMode('blank')}
                     className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all cursor-pointer ${
                       createMode === 'blank'
                         ? 'border-teal-400 bg-teal-500/10 ring-2 ring-teal-500/30'
@@ -739,7 +806,7 @@ export default function MyWebsites() {
 
                   <button
                     type="button"
-                    onClick={() => setCreateMode('template')}
+                    onClick={() => handleSelectCreateMode('template')}
                     className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all cursor-pointer ${
                       createMode === 'template'
                         ? 'border-blue-500 bg-blue-600/15 ring-2 ring-blue-500/30'
@@ -763,7 +830,7 @@ export default function MyWebsites() {
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-xs font-bold text-sky-400">
                       <Sparkles className="h-3.5 w-3.5" />
-                      <span>Chọn Mẫu Giao Diện Khởi Tạo</span>
+                      <span>Chọn Mẫu Giao Diện Khởi Tạo ({TEMPLATE_GALLERY_ITEMS.length} bộ mẫu)</span>
                     </span>
                     <button
                       type="button"
@@ -783,7 +850,7 @@ export default function MyWebsites() {
                       return (
                         <div
                           key={tpl.id}
-                          onClick={() => setSelectedTemplateId(tpl.id)}
+                          onClick={() => handleSelectTemplateCard(tpl)}
                           className={`overflow-hidden rounded-xl border transition-all cursor-pointer ${
                             active
                               ? 'border-blue-500 bg-blue-950/30 ring-2 ring-blue-500/40'
@@ -793,7 +860,7 @@ export default function MyWebsites() {
                           <img
                             src={tpl.thumbnail}
                             alt={tpl.title}
-                            className="h-24 w-full object-cover"
+                            className="h-20 w-full object-cover"
                           />
                           <div className="p-2.5">
                             <div className="text-[10px] font-semibold text-sky-400">{tpl.category}</div>
@@ -831,7 +898,7 @@ export default function MyWebsites() {
       )}
 
       {/* ===================================================================== */}
-      {/* MODAL 2: CÀI ĐẶT NHANH TÊN / SUBDOMAIN / TRẠNG THÁI (PATCH) */}
+      {/* MODAL 2: ĐỔI HÌNH ĐẠI DIỆN & CÀI ĐẶT NHANH WEBSITE (PATCH) */}
       {/* ===================================================================== */}
       {editingSite && (
         <div
@@ -841,10 +908,17 @@ export default function MyWebsites() {
           <form
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleSaveQuickSettings}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl"
+            className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-              <h3 className="m-0 text-base font-bold text-white">Cài đặt Website</h3>
+            <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+              <div>
+                <h3 className="m-0 text-base font-bold text-white">
+                  Đổi hình đại diện & Cài đặt Website
+                </h3>
+                <p className="m-0 mt-0.5 text-xs text-slate-400">
+                  Cập nhật hình bìa nhận diện, tên dự án và Subdomain cho &ldquo;{editingSite.name}&rdquo;
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setEditingSite(null)}
@@ -854,7 +928,16 @@ export default function MyWebsites() {
               </button>
             </div>
 
-            <div className="space-y-4 p-5">
+            <div className="flex-1 overflow-y-auto space-y-4 p-6">
+              <WebsiteCoverPicker
+                value={editForm.thumbnail_url}
+                onChange={(pickedUrl) =>
+                  setEditForm((prev) => ({ ...prev, thumbnail_url: pickedUrl }))
+                }
+                previewName={editForm.name}
+                previewSubdomain={editForm.subdomain}
+              />
+
               <label className="flex flex-col gap-1.5 text-xs">
                 <span className="font-medium text-slate-300">Tên Website *</span>
                 <input
@@ -892,30 +975,9 @@ export default function MyWebsites() {
                   </select>
                 </label>
               </div>
-
-              <div className="flex flex-col gap-1.5 text-xs">
-                <span className="font-medium text-slate-300">Ảnh đại diện thu nhỏ (Thumbnail URL)</span>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={editForm.thumbnail_url}
-                    onChange={(e) => setEditForm({ ...editForm, thumbnail_url: e.target.value })}
-                    placeholder="https://..."
-                    className="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowThumbPicker(true)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-teal-500/40 bg-teal-500/15 px-3 py-2 text-xs font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" />
-                    <span>Thư viện</span>
-                  </button>
-                </div>
-              </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 border-t border-slate-800 bg-slate-900/40 px-5 py-3.5">
+            <div className="flex items-center justify-end gap-2.5 border-t border-slate-800 bg-slate-900/40 px-6 py-4">
               <button
                 type="button"
                 onClick={() => setEditingSite(null)}
@@ -933,13 +995,6 @@ export default function MyWebsites() {
               </button>
             </div>
           </form>
-
-          <MediaPickerModal
-            isOpen={showThumbPicker}
-            modalTitle="Chọn Ảnh Đại Diện Cho Website"
-            onClose={() => setShowThumbPicker(false)}
-            onSelect={(pickedUrl) => setEditForm((prev) => ({ ...prev, thumbnail_url: pickedUrl }))}
-          />
         </div>
       )}
 

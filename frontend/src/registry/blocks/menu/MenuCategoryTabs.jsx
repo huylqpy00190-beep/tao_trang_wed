@@ -258,7 +258,7 @@ export default function MenuCategoryTabs(props) {
         </h2>
 
         {/* Thanh chuyển Tab */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           {Object.entries(tabMap).map(([key, group]) => {
             if (!group.label) return null;
             const active = activeTab === key;
@@ -271,11 +271,15 @@ export default function MenuCategoryTabs(props) {
                   setActiveTab(key);
                 }}
                 style={{
-                  backgroundColor: active ? buttonBgColor : 'rgba(255,255,255,0.08)',
+                  backgroundColor: active
+                    ? buttonBgColor
+                    : __theme.isDarkBg
+                      ? 'rgba(255,255,255,0.08)'
+                      : 'rgba(15,23,42,0.06)',
                   color: active ? buttonTextColor : textColor,
                 }}
-                className={`rounded-full px-5 py-2 text-xs font-bold transition-all cursor-pointer ${
-                  active ? 'shadow-lg' : 'opacity-85 hover:bg-white/15 hover:opacity-100'
+                className={`rounded-full px-4 py-2 text-xs font-bold transition-all sm:px-5 cursor-pointer ${
+                  active ? 'shadow-lg' : 'opacity-85 hover:opacity-100'
                 }`}
               >
                 {group.label}
@@ -286,11 +290,11 @@ export default function MenuCategoryTabs(props) {
 
         {/* Danh sách món trong Tab */}
         {currentTab.ctrl.items.length > 0 && (
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-3.5 sm:mt-10 sm:gap-5 md:grid-cols-2">
             {currentTab.ctrl.items.map((item, idx) => (
               <div
                 key={idx}
-                className="relative flex items-center gap-4 rounded-2xl border p-4 backdrop-blur-sm"
+                className="relative flex items-start gap-3 rounded-2xl border p-3.5 backdrop-blur-sm sm:items-center sm:gap-4 sm:p-4"
                style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
                 <CanvasCardDeleteButton
                   title={`Xoá thẻ "${item.name || idx + 1}"`}
@@ -300,15 +304,15 @@ export default function MenuCategoryTabs(props) {
                   <img
                     src={item.img}
                     alt={item.name}
-                    className="h-20 w-20 shrink-0 rounded-xl object-cover"
+                    className="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-20"
                   />
                 )}
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <h4 className="font-bold" style={{ color: cardTitleColor }}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                    <h4 className="text-sm font-bold sm:text-base" style={{ color: cardTitleColor }}>
                       {item.name}
                     </h4>
-                    <span className="shrink-0 font-extrabold" style={{ color: priceColor }}>
+                    <span className="shrink-0 text-sm font-extrabold sm:text-base" style={{ color: priceColor }}>
                       {item.price}
                     </span>
                   </div>

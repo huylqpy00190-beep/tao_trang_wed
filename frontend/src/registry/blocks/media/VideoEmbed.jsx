@@ -86,7 +86,7 @@ export default function VideoEmbed({
   const isDirectVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(embedSrc);
 
   return (
-    <section id={__sectionId} className="w-full px-6 py-12" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
+    <section id={__sectionId} className="w-full px-4 py-10 sm:px-6 sm:py-12" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-5xl">
         {heading && (
           <h2 className="mb-6 text-2xl font-bold tracking-tight" style={{ color: titleColor }}>

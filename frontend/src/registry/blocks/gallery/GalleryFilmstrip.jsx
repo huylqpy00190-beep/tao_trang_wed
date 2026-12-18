@@ -173,7 +173,10 @@ export default function GalleryFilmstrip(props) {
                   className="top-3 right-3"
                   onClick={() => removeCard(i)}
                 />
-                <div className="h-72 w-full overflow-hidden rounded-t-full rounded-b-2xl border-4 border-white shadow-lg sm:h-96">
+                <div
+                  className="h-72 w-full overflow-hidden rounded-t-full rounded-b-2xl border-4 shadow-lg sm:h-96"
+                  style={{ borderColor: __theme.isDarkBg ? cardBorderColor : '#ffffff' }}
+                >
                   {frame.url && (
                     <img
                       src={frame.url}

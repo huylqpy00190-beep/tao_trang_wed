@@ -16,7 +16,7 @@ export const NavClassicConfig = {
     ctaHref: '#booking',
     backgroundColor: '#ffffff',
     textColor: '#0f172a',
-    accentColor: '#2563eb',
+    accentColor: '#d97706',
     sticky: true,
   },
   inspectorSchema: [

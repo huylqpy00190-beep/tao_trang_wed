@@ -79,7 +79,9 @@ export default function NavFloatingPill({
   }) {
   const __theme = resolveBlockColors(
     {
-      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
+      sectionId, primaryColor, accentColor,
+      backgroundColor: backgroundColor || pillBg,
+      bgColor, textColor,
       titleColor, subtitleColor, badgeBgColor, badgeTextColor,
       cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
       featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
@@ -87,7 +89,7 @@ export default function NavFloatingPill({
       ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
       goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
     },
-    { accentColor: '#f59e0b', textColor: '#ffffff' }
+    { accentColor: '#f59e0b', backgroundColor: pillBg || '#1e293b', textColor: '#ffffff' }
   );
   accentColor = __theme.accentColor;
   primaryColor = __theme.primaryColor;
@@ -119,14 +121,14 @@ export default function NavFloatingPill({
   const allMenuItems = [...leftMenu, ...rightMenu];
 
   return (
-    <header id={__sectionId || undefined} className="w-full px-3.5 py-3.5 sm:px-4 sm:py-4" style={{ backgroundColor: wrapperBg }}>
+    <header id={__sectionId || undefined} className="w-full px-3 py-3 sm:px-4 sm:py-4" style={{ backgroundColor: wrapperBg }}>
       <div
-        className="mx-auto max-w-6xl rounded-2xl border border-white/10 px-4 py-3 shadow-xl md:rounded-full md:px-6"
+        className="mx-auto max-w-6xl rounded-2xl border border-white/10 px-3.5 py-3 shadow-xl sm:px-5 lg:rounded-full lg:px-6"
         style={{ backgroundColor: pillBg, color: textColor }}
       >
-        <div className="flex items-center justify-between gap-3">
-          {/* Nhóm menu trái (Desktop) */}
-          <nav className="hidden items-center gap-6 text-xs font-semibold uppercase tracking-wider md:flex">
+        <div className="flex items-center justify-between gap-2.5 sm:gap-3">
+          {/* Nhóm menu trái (Desktop lg+) */}
+          <nav className="hidden items-center gap-5 text-xs font-semibold uppercase tracking-wider lg:flex xl:gap-6">
             {leftMenu.map((item, i) => (
               <a
                 key={i}
@@ -142,18 +144,18 @@ export default function NavFloatingPill({
           {/* Logo thương hiệu */}
           <a
             href="/"
-            className="flex min-w-0 flex-col items-start whitespace-nowrap no-underline md:items-center md:text-center"
+            className="flex min-w-0 flex-1 flex-col items-start no-underline lg:flex-initial lg:items-center lg:text-center"
             style={{ color: textColor }}
           >
-            <div className="flex max-w-full items-center gap-1.5 whitespace-nowrap text-base font-black tracking-wide sm:text-lg">
+            <div className="flex max-w-full items-center gap-1.5 text-base font-black leading-tight tracking-wide sm:text-lg">
               <UtensilsCrossed className="h-4 w-4 shrink-0" style={{ color: accentColor }} />
-              <span className="max-w-[180px] truncate whitespace-nowrap sm:max-w-none">
+              <span className="min-w-0 break-words [text-wrap:balance]">
                 {brandName}
               </span>
             </div>
             {tagline && (
               <span
-                className="whitespace-nowrap text-[8px] font-bold tracking-[0.2em] sm:text-[9px] sm:tracking-[0.25em]"
+                className="mt-0.5 max-w-full break-words text-[8px] font-bold leading-snug tracking-[0.18em] sm:text-[9px] sm:tracking-[0.25em]"
                 style={{ color: accentColor }}
               >
                 {tagline}
@@ -161,9 +163,9 @@ export default function NavFloatingPill({
             )}
           </a>
 
-          {/* Nhóm menu phải + CTA (Desktop) & Hamburger (Mobile) */}
-          <div className="flex shrink-0 items-center gap-2.5 sm:gap-5">
-            <nav className="hidden items-center gap-6 text-xs font-semibold uppercase tracking-wider md:flex">
+          {/* Nhóm menu phải + CTA (Desktop lg+) & Hamburger (Mobile/Tablet < lg) */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-5">
+            <nav className="hidden items-center gap-5 text-xs font-semibold uppercase tracking-wider lg:flex xl:gap-6">
               {rightMenu.map((item, i) => (
                 <a
                   key={i}
@@ -178,17 +180,17 @@ export default function NavFloatingPill({
 
             <a
               href={ctaHref}
-              className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-bold shadow transition-transform hover:scale-105 no-underline sm:px-4 sm:py-2 sm:text-xs"
+              className="inline-flex shrink-0 items-center rounded-full px-3 py-1.5 text-[11px] font-bold shadow transition-transform hover:scale-105 no-underline sm:whitespace-nowrap sm:px-4 sm:py-2 sm:text-xs"
               style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
              onClick={handleAnchorClick}>
-              {ctaLabel}
+              <span className="max-w-[110px] text-center leading-tight [text-wrap:balance] sm:max-w-none">{ctaLabel}</span>
             </a>
 
             <button
               type="button"
               aria-label="Mở menu điều hướng"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer md:hidden"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer lg:hidden"
               style={{ color: textColor }}
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -196,9 +198,9 @@ export default function NavFloatingPill({
           </div>
         </div>
 
-        {/* Mobile Dropdown */}
+        {/* Mobile / Tablet Dropdown */}
         {mobileOpen && (
-          <nav className="mt-3 flex flex-col space-y-1 border-t border-white/10 pt-3 md:hidden">
+          <nav className="mt-3 flex flex-col space-y-1 border-t border-white/10 pt-3 lg:hidden">
             {allMenuItems.map((item, idx) => (
               <a
                 key={idx}

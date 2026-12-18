@@ -42,6 +42,7 @@ export default function BuilderLayout() {
 
   const [activeDragData, setActiveDragData] = useState(null);
   const [resolvingWebsite, setResolvingWebsite] = useState(false);
+  const [mobilePanel, setMobilePanel] = useState(null); // 'left' | 'right' | null
 
   const effectiveWebsiteId = urlWebsiteId || storeWebsiteId;
 
@@ -223,9 +224,13 @@ export default function BuilderLayout() {
     }
   };
 
+  const handleTogglePanel = (panel) => {
+    setMobilePanel((prev) => (prev === panel ? null : panel));
+  };
+
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-950 text-slate-100">
-      <TopBar />
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-slate-950 text-slate-100">
+      <TopBar mobilePanel={mobilePanel} onTogglePanel={handleTogglePanel} />
 
       {resolvingWebsite ? (
         <div className="flex flex-1 items-center justify-center gap-2 text-sm text-slate-400">
@@ -236,14 +241,27 @@ export default function BuilderLayout() {
         <DndContext
           sensors={sensors}
           collisionDetection={closestCenter}
-          onDragStart={handleDragStart}
+          onDragStart={(e) => {
+            setMobilePanel(null);
+            handleDragStart(e);
+          }}
           onDragEnd={handleDragEnd}
           onDragCancel={() => setActiveDragData(null)}
         >
-          <div className="flex flex-1 overflow-hidden">
-            {isEditMode && <LeftSidebar />}
+          <div className="relative flex min-w-0 flex-1 overflow-hidden">
+            {isEditMode && (
+              <LeftSidebar
+                mobileOpen={mobilePanel === 'left'}
+                onCloseMobile={() => setMobilePanel(null)}
+              />
+            )}
             <CanvasWorkspace isDraggingFromPalette={activeDragData?.source === 'palette'} />
-            {isEditMode && <RightInspector />}
+            {isEditMode && (
+              <RightInspector
+                mobileOpen={mobilePanel === 'right'}
+                onCloseMobile={() => setMobilePanel(null)}
+              />
+            )}
           </div>
 
           <DragOverlay dropAnimation={null}>

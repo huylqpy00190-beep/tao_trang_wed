@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   Monitor,
@@ -18,6 +18,9 @@ import {
   UtensilsCrossed,
   Plus,
   BookmarkPlus,
+  Globe,
+  PanelLeft,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
 import { RESTAURANT_FULL_PRESETS } from '../../store/restaurantPresets.js';
@@ -30,10 +33,14 @@ const VIEWPORT_OPTIONS = [
   { id: 'mobile', label: 'Mobile', widthHint: '390px', icon: Smartphone },
 ];
 
-export default function TopBar() {
+export default function TopBar({ mobilePanel = null, onTogglePanel }) {
+  const navigate = useNavigate();
+  const businessId = useBuilderStore((s) => s.businessId);
   const websiteId = useBuilderStore((s) => s.websiteId);
   const websiteName = useBuilderStore((s) => s.websiteName);
   const subdomain = useBuilderStore((s) => s.subdomain);
+  const storeWebsitesList = useBuilderStore((s) => s.websitesList);
+  const setWebsitesList = useBuilderStore((s) => s.setWebsitesList);
   const setActiveWebsiteMeta = useBuilderStore((s) => s.setActiveWebsiteMeta);
   const pages = useBuilderStore((s) => s.pages);
   const activePageSlug = useBuilderStore((s) => s.activePageSlug);
@@ -59,6 +66,24 @@ export default function TopBar() {
   const [showSaveTemplateModal, setShowSaveTemplateModal] = useState(false);
   const [publishedVersion, setPublishedVersion] = useState(null);
   const [toast, setToast] = useState(null); // { type: 'success' | 'error', text: string }
+  const [localSites, setLocalSites] = useState([]);
+
+  const websitesList =
+    Array.isArray(storeWebsitesList) && storeWebsitesList.length > 0
+      ? storeWebsitesList
+      : localSites;
+
+  useEffect(() => {
+    builderApi
+      .listWebsites(businessId)
+      .then((res) => {
+        if (Array.isArray(res?.data) && res.data.length > 0) {
+          setLocalSites(res.data);
+          setWebsitesList?.(res.data);
+        }
+      })
+      .catch(() => {});
+  }, [businessId, setWebsitesList]);
 
   const showToast = (type, text) => {
     setToast({ type, text });
@@ -119,49 +144,92 @@ export default function TopBar() {
   };
 
   return (
-    <header className="relative z-40 flex h-14 shrink-0 items-center justify-between border-b border-slate-800/90 bg-slate-950 px-4 select-none">
-      {/* Left: Navigation, Active Website Name & Preset Selector */}
-      <div className="flex items-center gap-2.5">
+    <header className="no-scrollbar relative z-40 flex h-14 shrink-0 items-center justify-between gap-2 overflow-x-auto border-b border-slate-800/90 bg-slate-950 px-2.5 select-none sm:gap-3 sm:px-4">
+      {/* Left: Navigation, Active Website Name, Mobile Left Drawer Toggle & Preset Selector */}
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
         <Link
           to="/dashboard/websites"
           title="Quay về danh sách Website của tôi"
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:bg-slate-800 hover:text-white no-underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span className="hidden xl:inline">Website của tôi</span>
+          <span className="hidden 2xl:inline">Website của tôi</span>
         </Link>
 
-        <div className="hidden lg:flex flex-col max-w-[160px]">
-          <span className="truncate text-xs font-bold text-white" title={websiteName}>
-            {websiteName || subdomain}
-          </span>
-          <span className="truncate font-mono text-[10px] text-sky-400">/site/{subdomain}</span>
+        {isEditMode && onTogglePanel && (
+          <button
+            type="button"
+            onClick={() => onTogglePanel('left')}
+            title="Mở / đóng ngăn Khối sẵn & Layers"
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors xl:hidden cursor-pointer ${
+              mobilePanel === 'left'
+                ? 'border-teal-400 bg-teal-500/20 text-teal-300'
+                : 'border-slate-800 bg-slate-900 text-slate-200 hover:bg-slate-800'
+            }`}
+          >
+            <PanelLeft className="h-3.5 w-3.5 text-teal-400" />
+            <span className="hidden sm:inline">Khối sẵn</span>
+          </button>
+        )}
+
+        <div className="relative flex items-center">
+          <Globe className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-sky-400" />
+          <select
+            value={websiteId}
+            title="Chuyển nhanh sang Website khác"
+            onChange={(e) => {
+              const nextId = e.target.value;
+              if (!nextId || nextId === websiteId) return;
+              const chosen = websitesList.find((w) => w.id === nextId);
+              if (chosen) setActiveWebsiteMeta?.(chosen);
+              navigate(`/builder/${nextId}`);
+            }}
+            className="max-w-[130px] rounded-lg border border-sky-500/40 bg-slate-900 py-1.5 pl-8 pr-2 text-xs font-semibold text-white focus:border-sky-400 focus:outline-none sm:max-w-[180px] 2xl:max-w-[230px] cursor-pointer"
+          >
+            {websitesList.length > 0 ? (
+              websitesList.map((site) => (
+                <option key={site.id} value={site.id}>
+                  {site.name} (/site/{site.subdomain})
+                </option>
+              ))
+            ) : (
+              <option value={websiteId}>
+                {websiteName || subdomain} (/site/{subdomain})
+              </option>
+            )}
+          </select>
         </div>
 
-        {/* Nút Tạo Trang Trống + Bộ Chọn 3 Mẫu Nhà Hàng Hoàn Chỉnh (Header -> Footer) */}
+        {/* Nút Tạo Trang Trống + Bộ Chọn Mẫu Nhà Hàng Hoàn Chỉnh */}
         <button
           type="button"
           onClick={() => {
             applyRestaurantPreset('blank');
             showToast('success', 'Đã mở trang trống mới (có thể Undo để quay lại).');
           }}
-          className="inline-flex items-center gap-1 rounded-lg bg-teal-500 px-2.5 py-1.5 text-xs font-bold text-slate-950 shadow transition-colors hover:bg-teal-400 cursor-pointer"
+          title="Tạo trang trống"
+          className="hidden items-center gap-1 rounded-lg bg-teal-500 px-2.5 py-1.5 text-xs font-bold text-slate-950 shadow transition-colors hover:bg-teal-400 md:inline-flex cursor-pointer"
         >
           <Plus className="h-3.5 w-3.5" />
-          <span>Trang trống</span>
+          <span className="hidden xl:inline">Trang trống</span>
         </button>
 
-        <div className="relative flex items-center">
+        <div className="relative hidden items-center lg:flex">
           <UtensilsCrossed className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-teal-400" />
           <select
-            defaultValue={RESTAURANT_FULL_PRESETS[0].id}
+            value=""
             onChange={(e) => {
-              applyRestaurantPreset(e.target.value);
-              const chosen = RESTAURANT_FULL_PRESETS.find((p) => p.id === e.target.value);
+              const chosenId = e.target.value;
+              if (!chosenId) return;
+              applyRestaurantPreset(chosenId);
+              const chosen = RESTAURANT_FULL_PRESETS.find((p) => p.id === chosenId);
               if (chosen) showToast('success', `Đã nạp ${chosen.name}`);
             }}
-            className="rounded-lg border border-teal-500/40 bg-slate-900 py-1.5 pl-8 pr-3 text-xs font-semibold text-teal-300 focus:border-teal-400 focus:outline-none cursor-pointer"
+            className="max-w-[165px] rounded-lg border border-teal-500/40 bg-slate-900 py-1.5 pl-8 pr-2.5 text-xs font-semibold text-teal-300 focus:border-teal-400 focus:outline-none 2xl:max-w-[260px] cursor-pointer"
           >
+            <option value="" disabled>
+              Đổi mẫu nhanh ({RESTAURANT_FULL_PRESETS.length} Mẫu Nhà hàng)...
+            </option>
             {RESTAURANT_FULL_PRESETS.map((preset) => (
               <option key={preset.id} value={preset.id}>
                 {preset.name}
@@ -172,7 +240,7 @@ export default function TopBar() {
       </div>
 
       {/* Center: Undo/Redo + Viewport Switcher + Zoom */}
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         {/* Undo / Redo */}
         <div className="flex items-center rounded-lg border border-slate-800 bg-slate-900 p-0.5">
           <button
@@ -180,20 +248,20 @@ export default function TopBar() {
             onClick={undo}
             disabled={pastCount === 0}
             title={`Hoàn tác (Ctrl+Z) — ${pastCount} bước`}
-            className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-30 disabled:pointer-events-none sm:px-2.5 cursor-pointer"
           >
             <Undo2 className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">Undo</span>
+            <span className="hidden 2xl:inline">Undo</span>
           </button>
           <button
             type="button"
             onClick={redo}
             disabled={futureCount === 0}
             title={`Làm lại (Ctrl+Y) — ${futureCount} bước`}
-            className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-30 disabled:pointer-events-none sm:px-2.5 cursor-pointer"
           >
             <Redo2 className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">Redo</span>
+            <span className="hidden 2xl:inline">Redo</span>
           </button>
         </div>
 
@@ -207,21 +275,21 @@ export default function TopBar() {
                 type="button"
                 title={`${label} (${widthHint})`}
                 onClick={() => setViewport(id)}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-all sm:px-2.5 cursor-pointer ${
                   active
                     ? 'bg-blue-600 text-white shadow-sm'
                     : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
-                <span className="hidden md:inline">{label}</span>
+                <span className="hidden xl:inline">{label}</span>
               </button>
             );
           })}
         </div>
 
         {/* Zoom Controls */}
-        <div className="hidden xl:flex items-center rounded-lg border border-slate-800 bg-slate-900 px-1 py-0.5 text-xs">
+        <div className="hidden 2xl:flex items-center rounded-lg border border-slate-800 bg-slate-900 px-1 py-0.5 text-xs">
           <button
             type="button"
             onClick={() => setZoom(zoom - 10)}
@@ -247,49 +315,70 @@ export default function TopBar() {
         </div>
       </div>
 
-      {/* Right: Save as Template, Preview, Save, Publish */}
-      <div className="flex items-center gap-2">
+      {/* Right: Mobile Right Inspector Toggle, Save as Template, Preview, Save, Publish */}
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        {isEditMode && onTogglePanel && (
+          <button
+            type="button"
+            onClick={() => onTogglePanel('right')}
+            title="Mở / đóng bảng Thuộc tính khối"
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors xl:hidden cursor-pointer ${
+              mobilePanel === 'right'
+                ? 'border-sky-400 bg-sky-500/20 text-sky-300'
+                : 'border-slate-800 bg-slate-900 text-slate-200 hover:bg-slate-800'
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 text-sky-400" />
+            <span className="hidden sm:inline">Thuộc tính</span>
+          </button>
+        )}
+
         <button
           type="button"
           onClick={() => setShowSaveTemplateModal(true)}
           title="Lưu bố cục hiện tại vào tab Mẫu của tôi"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 px-3 py-1.5 text-xs font-semibold text-teal-300 transition-colors hover:bg-teal-500/20 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 px-2.5 py-1.5 text-xs font-semibold text-teal-300 transition-colors hover:bg-teal-500/20 sm:px-3 cursor-pointer"
         >
           <BookmarkPlus className="h-3.5 w-3.5" />
-          <span className="hidden md:inline">Lưu thành Mẫu</span>
+          <span className="hidden 2xl:inline">Lưu thành Mẫu</span>
         </button>
 
         <button
           type="button"
-          onClick={() => setEditMode(!isEditMode)}
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+          onClick={() => {
+            if (mobilePanel) onTogglePanel?.(mobilePanel);
+            setEditMode(!isEditMode);
+          }}
+          title={isEditMode ? 'Xem trước' : 'Thoát Preview'}
+          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 cursor-pointer ${
             !isEditMode
               ? 'border-sky-500/70 bg-sky-500/15 text-sky-300 hover:bg-sky-500/25'
               : 'border-slate-800 bg-slate-900 text-slate-200 hover:border-slate-700 hover:bg-slate-800'
           }`}
         >
           {isEditMode ? <Eye className="h-3.5 w-3.5 text-sky-400" /> : <Pencil className="h-3.5 w-3.5" />}
-          <span>{isEditMode ? 'Preview' : 'Thoát Preview'}</span>
+          <span className="hidden md:inline">{isEditMode ? 'Preview' : 'Thoát Preview'}</span>
         </button>
 
         <button
           type="button"
           onClick={handleSavePage}
           disabled={isSaving}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-100 transition-colors hover:bg-slate-700 disabled:opacity-50 cursor-pointer"
+          title="Lưu trang"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-100 transition-colors hover:bg-slate-700 disabled:opacity-50 sm:px-3 cursor-pointer"
         >
           {isSaving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5 text-sky-400" />}
-          <span>{isSaving ? 'Đang lưu...' : 'Lưu'}</span>
+          <span className="hidden sm:inline">{isSaving ? 'Đang lưu...' : 'Lưu'}</span>
         </button>
 
         <button
           type="button"
           onClick={handlePublishWebsite}
           disabled={isPublishing}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-blue-950/50 transition-all hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-blue-950/50 transition-all hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 sm:px-3.5 cursor-pointer"
         >
           {isPublishing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Rocket className="h-3.5 w-3.5" />}
-          <span>{isPublishing ? 'Đang xuất bản...' : 'Xuất bản'}</span>
+          <span className="whitespace-nowrap">{isPublishing ? 'Đang xuất bản...' : 'Xuất bản'}</span>
         </button>
 
         <Link
@@ -300,7 +389,7 @@ export default function TopBar() {
           className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20 no-underline"
         >
           <ExternalLink className="h-3.5 w-3.5" />
-          <span className="hidden xl:inline">Xem Live</span>
+          <span className="hidden 2xl:inline">Xem Live</span>
         </Link>
       </div>
 

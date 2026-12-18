@@ -29,7 +29,7 @@ export default function Button({
   borderRadius = 10,
 }) {
   return (
-    <div className="px-6 py-3">
+    <div className="px-4 py-3 sm:px-6">
       <a
         href={href}
         className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold shadow-sm transition-transform hover:scale-[1.02] no-underline"

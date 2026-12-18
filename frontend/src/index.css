@@ -19,6 +19,23 @@
   section[id],
   footer[id],
   header[id] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: calc(88px + var(--site-sticky-top, 0px));
+  }
+}
+
+@layer utilities {
+  /* Ngăn tràn ngang nhưng KHÔNG phá vỡ position: sticky như overflow-x: hidden */
+  .overflow-x-clip-safe {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  /* Ẩn thanh cuộn ngang thô trên thanh tab/chip cảm ứng di động */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

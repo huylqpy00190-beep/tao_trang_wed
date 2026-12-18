@@ -2,7 +2,11 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { getBlockDefinition } from '../../../registry/index.js';
 import { getIndustryStrategy } from '../../dashboard/IndustryConfig/industryStrategies.js';
-import { buildPageAstFromBlockTypes, RESTAURANT_FULL_PRESETS } from './restaurantPresets.js';
+import {
+  buildPageAstFromBlockTypes,
+  buildPresetPageAst,
+  RESTAURANT_FULL_PRESETS,
+} from './restaurantPresets.js';
 
 const MAX_HISTORY_STEPS = 50;
 
@@ -197,15 +201,39 @@ function pushHistorySnapshot(state) {
   state.history.future = [];
 }
 
+const ACTIVE_WEBSITE_STORAGE_KEY = 'wb_active_website_id';
+
+function readPersistedWebsiteId() {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return window.localStorage.getItem(ACTIVE_WEBSITE_STORAGE_KEY) || 'web-default';
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return 'web-default';
+}
+
+function persistWebsiteId(id) {
+  try {
+    if (id && typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.setItem(ACTIVE_WEBSITE_STORAGE_KEY, id);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export const useBuilderStore = create(
   immer((set, get) => ({
     // 1. Metadata Website & Hồ sơ Doanh nghiệp (nguồn cho DataBinder)
     businessId: 'biz-default',
-    websiteId: 'web-default',
+    websiteId: readPersistedWebsiteId(),
     websiteName: 'La Maison Bistro — Trang chính',
     websiteStatus: 'published',
     publishedVersion: 'v1.0.0',
     subdomain: 'lamaison',
+    websitesList: [],
     business: {
       id: 'biz-default',
       name: 'La Maison Bistro',
@@ -228,8 +256,8 @@ export const useBuilderStore = create(
     savedPageSlugs: [],
     syncedPagesWebsiteId: null,
 
-    // 2. Normalized JSON Tree (AST) — Mặc định dựng sẵn đầy đủ 1 trang Nhà hàng từ Header (01) đến Footer (09)
-    nodes: buildPageAstFromBlockTypes(RESTAURANT_FULL_PRESETS[0].blocks),
+    // 2. Normalized JSON Tree (AST) — Mặc định dựng sẵn đầy đủ 1 trang Nhà hàng từ Header (01) đến Footer (11)
+    nodes: buildPresetPageAst(RESTAURANT_FULL_PRESETS[0]),
     rootNodeId: 'root',
 
     // 3. UI & Selection State
@@ -291,28 +319,79 @@ export const useBuilderStore = create(
     setBusiness: (businessData) =>
       set((state) => {
         state.business = { ...state.business, ...businessData };
-        if (Array.isArray(businessData?.websites) && businessData.websites[0]?.subdomain) {
-          state.subdomain = businessData.websites[0].subdomain;
-          state.websiteId = businessData.websites[0].id || state.websiteId;
+        if (Array.isArray(businessData?.websites) && businessData.websites.length > 0) {
+          if (state.websitesList.length === 0) {
+            state.websitesList = businessData.websites;
+          }
+          const matched =
+            businessData.websites.find((w) => w.id === state.websiteId) ||
+            businessData.websites[0];
+          if (matched) {
+            state.websiteId = matched.id || state.websiteId;
+            if (matched.name) state.websiteName = matched.name;
+            if (matched.subdomain) state.subdomain = matched.subdomain;
+            if (matched.status) state.websiteStatus = matched.status;
+            if (matched.published_version) state.publishedVersion = matched.published_version;
+            persistWebsiteId(state.websiteId);
+          }
+        }
+      }),
+
+    setWebsitesList: (list) =>
+      set((state) => {
+        const cleanList = Array.isArray(list) ? list : [];
+        state.websitesList = cleanList;
+        if (cleanList.length > 0) {
+          const matched = cleanList.find((w) => w.id === state.websiteId) || cleanList[0];
+          if (matched) {
+            state.websiteId = matched.id;
+            if (matched.name) state.websiteName = matched.name;
+            if (matched.subdomain) state.subdomain = matched.subdomain;
+            if (matched.status) state.websiteStatus = matched.status;
+            if (matched.published_version) state.publishedVersion = matched.published_version;
+            persistWebsiteId(matched.id);
+          }
         }
       }),
 
     setSubdomain: (subdomain) =>
       set((state) => {
-        if (subdomain) state.subdomain = subdomain;
+        if (subdomain) {
+          state.subdomain = subdomain;
+          const idx = state.websitesList.findIndex((w) => w.id === state.websiteId);
+          if (idx >= 0) {
+            state.websitesList[idx].subdomain = subdomain;
+          }
+        }
       }),
 
     /**
-     * Đồng bộ metadata của Website đang mở trong Builder (/builder/:websiteId)
+     * Đồng bộ metadata của Website đang mở hoặc được chọn trên Dashboard / Builder
      */
     setActiveWebsiteMeta: (site) =>
       set((state) => {
         if (!site) return;
-        if (site.id) state.websiteId = site.id;
+        if (site.id) {
+          state.websiteId = site.id;
+          persistWebsiteId(site.id);
+        }
         if (site.name) state.websiteName = site.name;
         if (site.subdomain) state.subdomain = site.subdomain;
         if (site.status) state.websiteStatus = site.status;
         if (site.published_version) state.publishedVersion = site.published_version;
+
+        if (site.id && Array.isArray(state.websitesList)) {
+          const existingIdx = state.websitesList.findIndex((w) => w.id === site.id);
+          if (existingIdx >= 0) {
+            state.websitesList[existingIdx] = {
+              ...state.websitesList[existingIdx],
+              ...site,
+            };
+          } else if (site.name && site.subdomain) {
+            state.websitesList.unshift(site);
+          }
+        }
+
         if (site.business && typeof site.business === 'object') {
           state.business = { ...state.business, ...site.business };
         }
@@ -407,7 +486,7 @@ export const useBuilderStore = create(
       }),
 
     /**
-     * Nạp nhanh 1 trong 3 Mẫu Trang Nhà Hàng Hoàn Chỉnh (Header 01 -> Footer 09) hoặc tạo trang trắng
+     * Nạp nhanh 1 trong 9 Mẫu Trang Nhà Hàng Hoàn Chỉnh (Header 01 -> Footer 11) hoặc tạo trang trắng
      */
     applyRestaurantPreset: (presetId) =>
       set((state) => {
@@ -418,7 +497,7 @@ export const useBuilderStore = create(
         } else {
           const preset =
             RESTAURANT_FULL_PRESETS.find((p) => p.id === presetId) || RESTAURANT_FULL_PRESETS[0];
-          state.nodes = buildPageAstFromBlockTypes(preset.blocks);
+          state.nodes = buildPresetPageAst(preset);
         }
 
         state.rootNodeId = 'root';

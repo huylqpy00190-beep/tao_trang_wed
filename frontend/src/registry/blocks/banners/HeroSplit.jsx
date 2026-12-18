@@ -139,7 +139,7 @@ export default function HeroSplit({
               style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
             >
               <Award className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">{badgeText}</span>
+              <span className="leading-snug">{badgeText}</span>
             </div>
           )}
 
@@ -199,7 +199,7 @@ export default function HeroSplit({
               <div className="whitespace-nowrap text-sm font-extrabold text-slate-900 sm:text-base">
                 {ratingScore}
               </div>
-              <div className="truncate text-xs text-slate-500">{ratingCaption}</div>
+              <div className="text-xs leading-snug text-slate-500">{ratingCaption}</div>
             </div>
           </div>
         </div>

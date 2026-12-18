@@ -1,13 +1,25 @@
 import { getBlockDefinition } from '../../../registry/index.js';
+import { RESTAURANT_PRESETS_1_TO_5 } from './presets1to5.js';
+import { RESTAURANT_PRESETS_6_TO_9 } from './presets6to9.js';
 
 function cloneDeep(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
 /**
- * Xây dựng cây Normalized JSON AST hoàn chỉnh từ danh sách các mã khối Section (Header -> Footer)
+ * Xây dựng cây Normalized JSON AST hoàn chỉnh từ danh sách các khối Section (Header -> Footer).
+ * Hỗ trợ cả mảng tên khối `['NavClassic', ...]` lẫn mảng cấu hình chi tiết `[{ type, props }, ...]`.
  */
-export function buildPageAstFromBlockTypes(blockTypes = []) {
+export function buildPageAstFromBlockTypes(blockEntries = [], rootProps = {}) {
+  const firstObjEntry = Array.isArray(blockEntries)
+    ? blockEntries.find((e) => e && typeof e === 'object' && e.props)
+    : null;
+  const inferredBg =
+    rootProps.backgroundColor ||
+    firstObjEntry?.props?.wrapperBg ||
+    firstObjEntry?.props?.backgroundColor ||
+    '#ffffff';
+
   const nodes = {
     root: {
       id: 'root',
@@ -16,22 +28,35 @@ export function buildPageAstFromBlockTypes(blockTypes = []) {
       props: {
         paddingY: 0,
         paddingX: 0,
-        backgroundColor: '#ffffff',
+        backgroundColor: inferredBg,
         maxWidth: '100%',
+        ...cloneDeep(rootProps),
       },
       childrenIds: [],
     },
   };
 
-  blockTypes.forEach((type, idx) => {
-    const def = getBlockDefinition(type);
+  if (!Array.isArray(blockEntries)) return nodes;
+
+  blockEntries.forEach((rawEntry, idx) => {
+    const entry =
+      typeof rawEntry === 'string'
+        ? { type: rawEntry, props: {} }
+        : rawEntry || {};
+    if (!entry.type) return;
+
+    const def = getBlockDefinition(entry.type);
     if (!def) return;
-    const nodeId = `node_${type.toLowerCase()}_${idx + 1}`;
+
+    const nodeId = `node_${entry.type.toLowerCase()}_${idx + 1}`;
     nodes[nodeId] = {
       id: nodeId,
-      type,
+      type: entry.type,
       parentId: 'root',
-      props: cloneDeep(def.defaultProps || {}),
+      props: {
+        ...cloneDeep(def.defaultProps || {}),
+        ...cloneDeep(entry.props || {}),
+      },
       childrenIds: [],
     };
     nodes.root.childrenIds.push(nodeId);
@@ -41,59 +66,28 @@ export function buildPageAstFromBlockTypes(blockTypes = []) {
 }
 
 /**
- * 3 Bộ Mẫu Trang Web Nhà Hàng Hoàn Chỉnh từ Header (01) đến Footer (10)
- * Giúp người dùng xem ngay sự kết hợp của cả 30 khối giao diện!
+ * Xây dựng AST hoàn chỉnh cho một Preset theo object hoặc presetId
+ */
+export function buildPresetPageAst(presetOrId) {
+  const preset =
+    typeof presetOrId === 'string'
+      ? RESTAURANT_FULL_PRESETS.find((p) => p.id === presetOrId)
+      : presetOrId;
+  if (!preset) return buildPageAstFromBlockTypes([]);
+  return buildPageAstFromBlockTypes(preset.blocks, {
+    backgroundColor: preset.rootBg || '#ffffff',
+  });
+}
+
+/**
+ * 9 Bộ Mẫu Trang Web Nhà Hàng Chuyên Nghiệp Chuẩn UX từ Header (01) đến Footer (11)
+ * Không thêm khối mới — tái sử dụng 100% các khối trong COMPONENT_REGISTRY với 9 concept ẩm thực,
+ * hệ màu sắc, nhịp nền luân phiên và tổ hợp khối hoàn toàn khác biệt.
  */
 export const RESTAURANT_FULL_PRESETS = [
-  {
-    id: 'preset_bistro_classic',
-    name: 'Mẫu 1 · Bistro & Steakhouse (Đầy đủ 01→10)',
-    blocks: [
-      'NavDoubleBar',        // 01 · Điều hướng (Mẫu 2 Tầng)
-      'HeroSplit',           // 02 · Banner đầu (Mẫu Chia đôi 50/50)
-      'MenuGridCards',       // 04 · Thực đơn (Mẫu Lưới thẻ món ăn)
-      'HighlightFeatures3',  // 05 · Điểm nhấn (Mẫu 3 Giá trị cốt lõi)
-      'PricingSetMenu3',     // 06 · Bảng giá (Mẫu 3 Gói Set Menu)
-      'Mosaic5',             // 07 · Ảnh & Video (Mẫu Lưới 5 ảnh Mosaik)
-      'TrustTestimonials',   // 08 · Uy tín & FAQ (Mẫu Cảm nhận 5 sao)
-      'TrustFaqAccordion',   // 08 · Uy tín & FAQ (Mẫu Hỏi đáp đặt bàn)
-      'BookingTableForm',    // 09 · Đặt lịch & Map (Mẫu Form đặt bàn)
-      'BookingSplitMap',     // 09 · Đặt lịch & Map (Mẫu Giờ mở cửa & Map)
-      'NewsEvents3',         // 10 · Tin tức & Sự kiện (Mẫu Lưới 3 tin)
-      'FooterMultiColumn',   // 11 · Footer (Mẫu Footer 4 cột)
-    ],
-  },
-  {
-    id: 'preset_fine_dining',
-    name: 'Mẫu 2 · Fine Dining & Wine Bar Luxury',
-    blocks: [
-      'NavFloatingPill',      // 01 · Điều hướng (Mẫu Viên nổi Luxury)
-      'HeroLuxuryBooking',    // 02 · Banner đầu (Mẫu Fine Dining + Thanh đặt bàn)
-      'MenuCategoryTabs',     // 04 · Thực đơn (Mẫu Phân nhóm theo Tab)
-      'HighlightChefStory',   // 05 · Điểm nhấn (Mẫu Câu chuyện Bếp trưởng)
-      'HighlightStatsCounter',// 05 · Điểm nhấn (Mẫu Dải con số ấn tượng)
-      'PricingPrivateEvent',  // 06 · Bảng giá (Mẫu Gói tiệc VIP & Sự kiện)
-      'GalleryFilmstrip',     // 07 · Ảnh & Video (Mẫu 3 Khung vòm kiến trúc)
-      'TrustAwardsPress',     // 08 · Uy tín & FAQ (Mẫu Giải thưởng Michelin)
-      'BookingVipBanner',     // 09 · Đặt lịch & Map (Mẫu Hotline ưu đãi VIP)
-      'NewsEventSchedule',    // 10 · Tin tức & Sự kiện (Mẫu Lịch sự kiện đêm nhạc)
-      'FooterDefault',        // 11 · Footer (Mẫu Tối giản sang trọng)
-    ],
-  },
-  {
-    id: 'preset_family_buffet',
-    name: 'Mẫu 3 · Nhà Hàng Gia Đình & Buffet Hải Sản',
-    blocks: [
-      'NavClassic',           // 01 · Điều hướng (Mẫu Cổ điển Sticky)
-      'HeroBanner',           // 02 · Banner đầu (Mẫu Toàn cảnh Fullscreen)
-      'MenuClassicList',      // 04 · Thực đơn (Mẫu Âu 2 cột chấm dòng)
-      'HighlightFeatures3',   // 05 · Điểm nhấn (Mẫu 3 Giá trị cốt lõi)
-      'PricingBuffetTiers',   // 06 · Bảng giá (Mẫu Vé Buffet ngang so sánh)
-      'VideoEmbed',           // 07 · Ảnh & Video (Mẫu Video không gian bếp)
-      'TrustTestimonials',    // 08 · Uy tín & FAQ (Mẫu Đánh giá thực khách)
-      'BookingTableForm',     // 09 · Đặt lịch & Map (Mẫu Form đặt bàn)
-      'NewsFeaturedSplit',    // 10 · Tin tức & Sự kiện (Mẫu Tin tiêu điểm)
-      'FooterNewsletter',     // 11 · Footer (Mẫu Bản tin & MXH)
-    ],
-  },
-];
+  ...RESTAURANT_PRESETS_1_TO_5,
+  ...RESTAURANT_PRESETS_6_TO_9,
+].map((preset) => ({
+  ...preset,
+  blockTypes: preset.blocks.map((b) => (typeof b === 'string' ? b : b.type)),
+}));

@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Phone, Clock, Mail } from 'lucide-react';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import MapEmbed from '../../../shared/MapEmbed.jsx';
 
 
 export const BookingSplitMapConfig = {
@@ -159,19 +160,17 @@ export default function BookingSplitMap({
           </div>
         </div>
 
-        <div className="min-h-[260px] overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 shadow-md sm:min-h-[360px] lg:col-span-7">
-          {mapEmbedUrl ? (
-            <iframe
-              src={mapEmbedUrl}
-              title="Bản đồ nhà hàng"
-              className="h-full min-h-[260px] w-full border-0 sm:min-h-[360px]"
-              loading="lazy"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center text-sm text-slate-500">
-              Bản đồ đường đi
-            </div>
-          )}
+        <div className="relative h-72 w-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 shadow-md sm:h-96 lg:col-span-7 lg:h-auto lg:min-h-[380px]">
+          <MapEmbed
+            src={mapEmbedUrl}
+            title="Bản đồ nhà hàng"
+            accentColor={accentColor}
+            openUrl={
+              address
+                ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+                : undefined
+            }
+          />
         </div>
       </div>
     </section>

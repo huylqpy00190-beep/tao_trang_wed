@@ -45,7 +45,8 @@ export const templatesController = {
         sql += ' AND is_system = FALSE';
       }
 
-      sql += ' ORDER BY is_system DESC, created_at DESC';
+      sql +=
+        " ORDER BY is_system DESC, CASE WHEN is_system = TRUE AND industry = 'restaurant' THEN 0 WHEN is_system = TRUE THEN 1 ELSE 2 END ASC, CASE WHEN is_system = TRUE THEN name ELSE '' END ASC, created_at DESC";
 
       const [rows] = await pool.query(sql, params);
       return res.json({
@@ -174,6 +175,8 @@ export const templatesController = {
         newSiteName,
         newSubdomain,
         businessId = 'biz-default',
+        thumbnail_url,
+        thumbnailUrl,
       } = req.body;
 
       const [tplRows] = await connection.query('SELECT * FROM templates WHERE id = ? LIMIT 1', [
@@ -227,13 +230,21 @@ export const templatesController = {
           });
         }
 
+        const customThumbInput = thumbnail_url !== undefined ? thumbnail_url : thumbnailUrl;
+        const resolvedThumb =
+          customThumbInput !== undefined ? customThumbInput || null : template.thumbnail_url || null;
+
         const createdWebsiteId = crypto.randomUUID();
         const nextGlobalConfig = {
           ...template.global_config,
           siteName: resolvedName,
           themeMode: template.theme_mode,
-          ...(template.thumbnail_url ? { thumbnailUrl: template.thumbnail_url } : {}),
         };
+        if (resolvedThumb) {
+          nextGlobalConfig.thumbnailUrl = resolvedThumb;
+        } else {
+          delete nextGlobalConfig.thumbnailUrl;
+        }
 
         await connection.beginTransaction();
 
@@ -246,7 +257,7 @@ export const templatesController = {
             resolvedName,
             cleanSub,
             JSON.stringify(nextGlobalConfig),
-            template.thumbnail_url,
+            resolvedThumb,
           ]
         );
 

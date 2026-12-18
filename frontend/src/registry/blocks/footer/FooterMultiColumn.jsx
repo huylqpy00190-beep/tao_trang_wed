@@ -112,8 +112,8 @@ export default function FooterMultiColumn({
   const __sectionId = resolveSectionId(sectionId, 'footer');
 
   return (
-    <footer id={__sectionId} className="w-full px-6 pt-16 pb-8" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+    <footer id={__sectionId} className="w-full px-4 pt-12 pb-8 sm:px-6 sm:pt-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 border-b border-white/10 pb-10 sm:grid-cols-2 sm:gap-10 sm:pb-12 lg:grid-cols-4">
         {/* Cột 1: Thương hiệu */}
         <div className="space-y-3">
           <div className="text-xl font-black" style={{ color: titleColor }}>{brandName}</div>
@@ -142,7 +142,7 @@ export default function FooterMultiColumn({
         </div>
 
         {/* Cột 4: Thông tin liên hệ */}
-        <div className="space-y-2.5 text-xs">
+        <div className="min-w-0 space-y-2.5 text-xs">
           <div className="font-bold uppercase tracking-wider" style={{ color: titleColor }}>Liên Hệ</div>
           <div className="flex items-start gap-2 opacity-75" style={{ color: textColor }}>
             <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: accentColor }} />
@@ -155,7 +155,7 @@ export default function FooterMultiColumn({
           {email && (
             <div className="flex items-center gap-2 opacity-75" style={{ color: textColor }}>
               <Mail className="h-4 w-4 shrink-0" style={{ color: accentColor }} />
-              <span>{email}</span>
+              <span className="min-w-0 break-all">{email}</span>
             </div>
           )}
         </div>

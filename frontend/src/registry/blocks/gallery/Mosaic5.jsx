@@ -128,12 +128,12 @@ export default function Mosaic5(props) {
     count === 1
       ? 'grid-cols-1'
       : count === 2
-        ? 'grid-cols-1 md:grid-cols-2'
+        ? 'grid-cols-1 sm:grid-cols-2'
         : count === 3
-          ? 'grid-cols-1 md:grid-cols-3'
+          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
           : count === 4
             ? 'grid-cols-1 sm:grid-cols-2'
-            : 'grid-cols-1 md:grid-cols-4';
+            : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
 
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-14" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
@@ -166,12 +166,17 @@ export default function Mosaic5(props) {
           >
             {normalizedImages.map((item, idx) => {
               const isHeroTile = idx === 0 && count >= 5;
+              const isThreeLead = idx === 0 && count === 3;
 
               return (
                 <figure
                   key={`${item.url}-${idx}`}
                   className={`group relative m-0 overflow-hidden bg-slate-200 shadow-sm ${
-                    isHeroTile ? 'md:col-span-2 md:row-span-2' : 'md:col-span-1 md:row-span-1'
+                    isHeroTile
+                      ? 'sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2'
+                      : isThreeLead
+                        ? 'sm:col-span-2 lg:col-span-1'
+                        : 'col-span-1 row-span-1'
                   }`}
                   style={{ borderRadius: `${numericRadius}px` }}
                 >

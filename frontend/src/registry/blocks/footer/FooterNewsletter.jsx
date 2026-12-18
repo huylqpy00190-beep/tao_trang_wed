@@ -129,10 +129,10 @@ export default function FooterNewsletter({
   const [subscribed, setSubscribed] = useState(false);
 
   return (
-    <footer id={__sectionId} className="w-full px-6 pt-16 pb-8" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
+    <footer id={__sectionId} className="w-full px-4 pt-12 pb-8 sm:px-6 sm:pt-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-7xl">
         {/* Khối Đăng ký nhận bản tin & ưu đãi */}
-        <div className="mb-12 grid grid-cols-1 items-center gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 lg:grid-cols-12">
+        <div className="mb-10 grid grid-cols-1 items-center gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:mb-12 sm:p-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div
               className="mb-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"

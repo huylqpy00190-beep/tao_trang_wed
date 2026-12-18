@@ -1,57 +1,88 @@
 import React from 'react';
-import { Clock, Ticket, ArrowUpRight } from 'lucide-react';
+import {
+  Clock,
+  Ticket,
+  ArrowUpRight,
+  MapPin,
+  Mic2,
+  Users,
+  CalendarDays,
+  Gift,
+} from 'lucide-react';
 import {
   useCanvasCardList,
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
-import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
-
-
-function isDarkHex(hex = '') {
-  const clean = String(hex).replace('#', '');
-  if (clean.length !== 6) return false;
-  const r = parseInt(clean.slice(0, 2), 16);
-  const g = parseInt(clean.slice(2, 4), 16);
-  const b = parseInt(clean.slice(4, 6), 16);
-  if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) return false;
-  return (r * 299 + g * 587 + b * 114) / 1000 < 140;
-}
+import {
+  resolveBlockColors,
+  resolveSectionId,
+  SECTION_SCROLL_MARGIN_TOP,
+  handleAnchorClick,
+} from '../../../shared/blockTheme.js';
 
 const DEFAULT_EVENTS = [
   {
     day: '20',
     month: 'TH12',
+    weekday: 'THỨ SÁU',
     time: '19:30 – 22:00',
-    tag: 'Live Acoustic',
+    tag: 'Live Acoustic & Jazz',
+    venue: 'Sảnh Ánh Nến & Sân Vườn',
+    host: 'Ban nhạc Saxophone & Violin khách mời',
+    seatStatus: 'Còn 06 bàn đẹp',
     title: 'Đêm Nhạc Jazz & Violin Dưới Ánh Nến',
-    desc: 'Tặng kèm 01 ly vang đỏ tuyển chọn cho bàn đặt trước từ 02 khách trở lên.',
+    desc: 'Hòa mình vào giai điệu lãng mạn trực tiếp cùng thực đơn nướng than Binchotan và rượu vang Pháp.',
+    perk: 'Miễn phụ thu âm nhạc · Tặng 01 ly vang đỏ cho bàn đặt trước từ 02 khách',
+    image:
+      'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500&q=80',
   },
   {
     day: '24',
     month: 'TH12',
+    weekday: 'THỨ BA',
     time: '18:00 – 23:00',
-    tag: 'Gala Dinner',
-    title: 'Dạ Tiệc Giáng Sinh Ấm Áp & Thực Đơn Âu Đặc Biệt',
-    desc: 'Set Menu lễ hội 6 món thượng hạng kèm tráng miệng thủ công và quà tặng tại bàn.',
+    tag: 'Festive Gala Dinner',
+    venue: 'Toàn bộ Sảnh Chính & Phòng VIP',
+    host: 'Bếp trưởng Điều hành & Sommelier',
+    seatStatus: 'Sắp kín chỗ',
+    title: 'Dạ Tiệc Giáng Sinh Ấm Áp & Thực Đơn Âu 6 Món Đặc Biệt',
+    desc: 'Set Menu lễ hội thượng hạng kết hợp Tôm hùm bông, Bò Wagyu và tráng miệng khúc cây thủ công.',
+    perk: 'Tặng thiệp chúc mừng in tên riêng, ảnh chụp lấy liền & quà Giáng sinh tại bàn',
+    image:
+      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=500&q=80',
   },
   {
     day: '31',
     month: 'TH12',
+    weekday: 'GIAO THỪA',
     time: '20:00 – 00:30',
     tag: 'Countdown Party',
-    title: 'Tiệc Đếm Ngược Chào Năm Mới & Champagne Toast',
-    desc: 'Không gian sang trọng, hòa tấu nhạc sống và nghi thức nâng ly đón khoảnh khắc giao thừa.',
+    venue: 'Rooftop Sân Thượng & Wine Bar',
+    host: 'Live Band & DJ Lounge',
+    seatStatus: 'Đang mở đặt sớm',
+    title: 'Tiệc Đếm Ngược Chào Năm Mới & Nghi Thức Champagne Toast',
+    desc: 'Không gian thoáng đãng ngắm pháo hoa, tiệc Canapé hải sản tươi sống và hòa tấu nhạc sống sôi động.',
+    perk: 'Tặng mỗi thực khách 01 ly Champagne Pháp nâng ly thời khắc 00:00',
+    image:
+      'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=500&q=80',
   },
 ];
 
 const NEW_EVENT_CARD = {
   day: '15',
   month: 'TH01',
+  weekday: 'THỨ BẢY',
   time: '19:00 – 22:00',
   tag: 'Wine Night',
+  venue: 'Hầm Rượu Vang & Sảnh Chính',
+  host: 'Chuyên gia Rượu vang Sommelier',
+  seatStatus: 'Đang nhận đặt bàn',
   title: 'Đêm Thưởng Thức Rượu Vang & Phô Mai Thủ Công',
-  desc: 'Giao lưu cùng Sommelier và trải nghiệm 5 dòng vang tuyển chọn.',
+  desc: 'Giao lưu cùng Sommelier và trải nghiệm 5 dòng vang tuyển chọn kết hợp món nướng.',
+  perk: 'Ưu đãi 15% khi đăng ký giữ chỗ sớm qua Website',
+  image:
+    'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80',
 };
 
 function resolveLegacyEvents(p = {}) {
@@ -86,136 +117,111 @@ function resolveLegacyEvents(p = {}) {
   return null;
 }
 
+function normalizeEventItem(item = {}, idx = 0) {
+  const fallback = DEFAULT_EVENTS[idx % DEFAULT_EVENTS.length] || DEFAULT_EVENTS[0];
+  return {
+    ...item,
+    day: item.day || fallback.day,
+    month: item.month || fallback.month,
+    weekday: item.weekday || fallback.weekday,
+    time: item.time || fallback.time,
+    tag: item.tag || fallback.tag,
+    venue: item.venue || fallback.venue,
+    host: item.host || fallback.host,
+    seatStatus: item.seatStatus || fallback.seatStatus,
+    title: item.title || fallback.title,
+    desc: item.desc || fallback.desc,
+    perk: item.perk || fallback.perk,
+    image: item.image || fallback.image,
+  };
+}
+
 export const NewsEventScheduleConfig = {
   type: 'NewsEventSchedule',
   category: '10_news',
   variantCode: '03 · Lịch sự kiện',
   iconName: 'CalendarDays',
-  label: '03 · Lịch Sự Kiện & Đêm Nhạc Sắp Diễn Ra',
+  label: '03 · Lịch Sự Kiện, Đêm Nhạc & Tình Trạng Bàn Trống',
   isContainer: false,
   defaultProps: {
     sectionId: 'news',
-    eyebrow: 'LỊCH SỰ KIỆN & ĐÊM NHẠC',
+    eyebrow: 'LỊCH SỰ KIỆN & ĐÊM NHẠC SẮP TỚI',
     heading: 'Chuỗi Đêm Tiệc Chủ Đề Tại {{business.name}}',
     subheading:
-      'Đặt bàn trước qua hotline {{business.phone}} để giữ vị trí đẹp nhất thưởng thức âm nhạc và ẩm thực.',
+      'Đặt bàn trước qua website hoặc hotline {{business.phone}} để giữ vị trí đẹp nhất thưởng thức âm nhạc và ẩm thực.',
     events: DEFAULT_EVENTS,
     ctaLabel: 'Giữ Chỗ Ngay',
+    ctaHref: '#booking',
     accentColor: '#f59e0b',
     backgroundColor: '#0f172a',
     textColor: '#ffffff',
   },
   inspectorSchema: [
+    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
     { key: 'eyebrow', label: 'Nhãn phụ phía trên', type: 'text' },
     { key: 'heading', label: 'Tiêu đề Lịch sự kiện', type: 'text' },
     { key: 'subheading', label: 'Mô tả ngắn', type: 'textarea' },
     {
       key: 'events',
-      label: 'Danh sách Thẻ sự kiện',
+      label: 'Danh sách Thẻ lịch sự kiện',
       type: 'cardList',
       itemLabel: 'Sự kiện',
-      addLabel: 'Thêm thẻ',
+      addLabel: 'Thêm sự kiện mới',
       titleKey: 'title',
       subtitleKey: 'time',
+      imageKey: 'image',
       defaultItems: DEFAULT_EVENTS,
       defaultItem: NEW_EVENT_CARD,
       resolveInitial: resolveLegacyEvents,
+      normalizeItem: normalizeEventItem,
       fields: [
         { key: 'day', label: 'Ngày (VD: 20)', type: 'text' },
         { key: 'month', label: 'Tháng (VD: TH12)', type: 'text' },
+        { key: 'weekday', label: 'Thứ / Dịp (VD: THỨ SÁU)', type: 'text' },
         { key: 'time', label: 'Khung giờ (VD: 19:30 – 22:00)', type: 'text' },
         { key: 'tag', label: 'Nhãn chủ đề (VD: Live Acoustic)', type: 'text' },
+        { key: 'venue', label: 'Không gian / Sảnh diễn ra', type: 'text' },
+        { key: 'host', label: 'Nghệ sĩ biểu diễn / Khách mời', type: 'text' },
+        { key: 'seatStatus', label: 'Tình trạng bàn (VD: Còn 06 bàn đẹp)', type: 'text' },
         { key: 'title', label: 'Tên sự kiện', type: 'text' },
-        { key: 'desc', label: 'Chi tiết chương trình & ưu đãi', type: 'textarea' },
+        { key: 'desc', label: 'Chi tiết chương trình', type: 'textarea' },
+        { key: 'perk', label: 'Quà tặng / Quyền lợi khách đặt trước', type: 'text' },
+        { key: 'image', label: 'Ảnh không gian sự kiện', type: 'image' },
       ],
     },
     { key: 'ctaLabel', label: 'Nhãn nút Đặt chỗ', type: 'text' },
+    { key: 'ctaHref', label: 'Liên kết nút Đặt chỗ', type: 'text' },
     { key: 'accentColor', label: 'Màu điểm nhấn', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền khu vực', type: 'color' },
     { key: 'textColor', label: 'Màu chữ', type: 'color' },
-  
-    { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
     { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
     { key: 'subtitleColor', label: 'Mô tả phụ của khối', type: 'color', group: 'header' },
     { key: 'cardBgColor', label: 'Nền thẻ', type: 'color', group: 'card' },
     { key: 'cardBorderColor', label: 'Viền thẻ', type: 'color', group: 'card' },
     { key: 'cardTitleColor', label: 'Tiêu đề trong thẻ', type: 'color', group: 'card' },
     { key: 'cardTextColor', label: 'Mô tả trong thẻ', type: 'color', group: 'card' },
-    { key: 'priceColor', label: 'Màu giá tiền', type: 'color', group: 'card' },
+    { key: 'buttonBgColor', label: 'Nền nút Đặt chỗ', type: 'color', group: 'featuredButton' },
+    { key: 'buttonTextColor', label: 'Chữ nút Đặt chỗ', type: 'color', group: 'featuredButton' },
   ],
 };
 
 export default function NewsEventSchedule(props) {
-  let {
-    eyebrow = 'LỊCH SỰ KIỆN & ĐÊM NHẠC',
+  const {
+    eyebrow = 'LỊCH SỰ KIỆN & ĐÊM NHẠC SẮP TỚI',
     heading = '',
     subheading = '',
     ctaLabel = 'Giữ Chỗ Ngay',
-    accentColor,
-    backgroundColor,
+    ctaHref = '#booking',
     sectionId,
-    primaryColor,
-    bgColor,
-    textColor,
-    titleColor,
-    subtitleColor,
-    badgeBgColor,
-    badgeTextColor,
-    cardBgColor,
-    cardBorderColor,
-    cardTitleColor,
-    cardTextColor,
-    priceColor,
-    featuredCardBgColor,
-    featuredCardTitleColor,
-    featuredCardTextColor,
-    featuredPriceColor,
-    buttonBgColor,
-    buttonTextColor,
-    secondaryButtonBgColor,
-    secondaryButtonTextColor,
   } = props;
-  const __theme = resolveBlockColors(
-    {
-      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
-      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
-      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
-      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
-      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
-      ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
-      goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
-    },
-    { accentColor: '#f59e0b', backgroundColor: '#0f172a', darkCardBgColor: '#1e293b' }
-  );
-  accentColor = __theme.accentColor;
-  primaryColor = __theme.primaryColor;
-  backgroundColor = __theme.backgroundColor;
-  bgColor = __theme.bgColor;
-  textColor = __theme.textColor;
-  titleColor = __theme.titleColor;
-  subtitleColor = __theme.subtitleColor;
-  badgeBgColor = __theme.badgeBgColor;
-  badgeTextColor = __theme.badgeTextColor;
-  cardBgColor = __theme.cardBgColor;
-  cardBorderColor = __theme.cardBorderColor;
-  cardTitleColor = __theme.cardTitleColor;
-  cardTextColor = __theme.cardTextColor;
-  priceColor = __theme.priceColor;
-  featuredCardBgColor = __theme.featuredCardBgColor;
-  featuredCardTitleColor = __theme.featuredCardTitleColor;
-  featuredCardTextColor = __theme.featuredCardTextColor;
-  featuredPriceColor = __theme.featuredPriceColor;
-  buttonBgColor = __theme.buttonBgColor;
-  buttonTextColor = __theme.buttonTextColor;
-  secondaryButtonBgColor = __theme.secondaryButtonBgColor;
-  secondaryButtonTextColor = __theme.secondaryButtonTextColor;
-  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
-  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
-  const __sectionId = resolveSectionId(sectionId, 'news');
 
-
-  const darkBg = isDarkHex(backgroundColor);
-  const effectiveTextColor = __theme.textColor;
+  const theme = resolveBlockColors(props, {
+    accentColor: '#f59e0b',
+    backgroundColor: '#0f172a',
+    textColor: '#ffffff',
+    darkCardBgColor: '#1e293b',
+  });
+  const resolvedSectionId = resolveSectionId(sectionId, 'news');
 
   const { items: events, addCard, removeCard } = useCanvasCardList({
     propKey: 'events',
@@ -223,30 +229,41 @@ export default function NewsEventSchedule(props) {
     legacyBuilder: resolveLegacyEvents,
     defaultItems: DEFAULT_EVENTS,
     newItemTemplate: NEW_EVENT_CARD,
+    normalizeItem: normalizeEventItem,
   });
 
   return (
-    <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-8 text-center sm:mb-10">
+    <section
+      id={resolvedSectionId}
+      className="w-full px-4 py-14 sm:px-6 sm:py-20"
+      style={{
+        scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,
+        backgroundColor: theme.backgroundColor,
+        color: theme.textColor,
+      }}
+    >
+      <div className="mx-auto max-w-6xl space-y-9">
+        {/* Header */}
+        <div className="mx-auto max-w-3xl text-center space-y-3">
           {eyebrow && (
             <span
-              className="text-xs font-bold uppercase tracking-widest"
-              style={{ color: accentColor }}
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+              style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
             >
+              <CalendarDays className="h-3.5 w-3.5" />
               {eyebrow}
             </span>
           )}
           <h2
-            className="mt-2 text-balance text-2xl font-extrabold sm:text-4xl"
-            style={{ color: titleColor }}
+            className="text-balance text-2xl font-extrabold sm:text-4xl"
+            style={{ color: theme.titleColor }}
           >
             {String(heading || '').trim()}
           </h2>
           {subheading && (
             <p
-              className="mx-auto mt-3 max-w-2xl text-pretty text-xs opacity-80 sm:text-sm"
-              style={{ color: subtitleColor }}
+              className="mx-auto max-w-2xl text-pretty text-xs sm:text-sm"
+              style={{ color: theme.subtitleColor }}
             >
               {subheading}
             </p>
@@ -256,35 +273,55 @@ export default function NewsEventSchedule(props) {
         {events.length > 0 && (
           <div className="space-y-4">
             {events.map((ev, idx) => (
-              <div
+              <article
                 key={idx}
-                className="relative flex flex-col gap-5 rounded-3xl border p-5 shadow-sm transition-all sm:flex-row sm:items-center sm:p-6" style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}
+                className="relative flex flex-col gap-5 rounded-3xl border p-5 shadow-md transition-all hover:shadow-xl lg:flex-row lg:items-center lg:p-6"
+                style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
               >
                 <CanvasCardDeleteButton
                   title={`Xoá sự kiện "${ev.title || idx + 1}"`}
                   onClick={() => removeCard(idx)}
                 />
 
-                {/* Hộp Ngày & Tháng */}
-                <div
-                  className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl text-white shadow-md"
-                  style={{ backgroundColor: accentColor }}
-                >
-                  <span className="text-2xl font-black leading-none">{ev.day}</span>
-                  <span className="mt-1 text-[11px] font-bold uppercase tracking-wider opacity-95">
-                    {ev.month}
-                  </span>
+                {/* Cụm Lịch Ngày/Tháng + Ảnh Thumbnail Sự kiện */}
+                <div className="flex shrink-0 items-center gap-3.5 sm:gap-4">
+                  <div
+                    className="flex h-24 w-20 shrink-0 flex-col items-center justify-center rounded-2xl px-2.5 text-center shadow-md"
+                    style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                  >
+                    {ev.weekday && (
+                      <span className="text-[9px] font-extrabold uppercase tracking-widest opacity-90">
+                        {ev.weekday}
+                      </span>
+                    )}
+                    <span className="my-0.5 font-serif text-3xl font-black leading-none">
+                      {ev.day}
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-wider opacity-95">
+                      {ev.month}
+                    </span>
+                  </div>
+
+                  {ev.image && (
+                    <img
+                      src={ev.image}
+                      alt={ev.title}
+                      className="h-24 min-w-0 flex-1 rounded-2xl border object-cover sm:w-36 sm:flex-none"
+                      style={{ borderColor: theme.cardBorderColor }}
+                    />
+                  )}
                 </div>
 
-                {/* Nội dung Sự kiện */}
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                {/* Nội dung chi tiết Sự kiện */}
+                <div className="min-w-0 flex-1 space-y-2">
+                  {/* Hàng Metadata: Chủ đề · Khung giờ · Không gian · Nghệ sĩ */}
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
                     {ev.tag && (
                       <span
                         className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold"
                         style={{
-                          backgroundColor: `${accentColor}22`,
-                          color: accentColor,
+                          backgroundColor: `${theme.accentColor}22`,
+                          color: theme.accentColor,
                         }}
                       >
                         <Ticket className="h-3 w-3" />
@@ -293,57 +330,101 @@ export default function NewsEventSchedule(props) {
                     )}
                     {ev.time && (
                       <span
-                        className="inline-flex items-center gap-1 font-medium opacity-75"
-                        style={{ color: cardTextColor }}
+                        className="inline-flex items-center gap-1 font-semibold"
+                        style={{ color: theme.cardTitleColor }}
                       >
-                        <Clock className="h-3.5 w-3.5" style={{ color: accentColor }} />
+                        <Clock className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
                         {ev.time}
+                      </span>
+                    )}
+                    {ev.venue && (
+                      <span
+                        className="inline-flex items-center gap-1 font-medium"
+                        style={{ color: theme.cardTextColor }}
+                      >
+                        <MapPin className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
+                        {ev.venue}
+                      </span>
+                    )}
+                    {ev.host && (
+                      <span
+                        className="inline-flex items-center gap-1 font-medium"
+                        style={{ color: theme.cardTextColor }}
+                      >
+                        <Mic2 className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
+                        {ev.host}
                       </span>
                     )}
                   </div>
 
                   <h3
-                    className="mt-2 text-lg font-extrabold leading-snug"
-                    style={{ color: cardTitleColor }}
+                    className="text-lg font-extrabold leading-snug sm:text-xl"
+                    style={{ color: theme.cardTitleColor }}
                   >
                     {ev.title}
                   </h3>
 
                   {ev.desc && (
                     <p
-                      className="mt-1 text-pretty text-xs leading-relaxed opacity-75 sm:text-sm"
-                      style={{ color: cardTextColor }}
+                      className="text-pretty text-xs leading-relaxed sm:text-sm"
+                      style={{ color: theme.cardTextColor }}
                     >
                       {ev.desc}
                     </p>
                   )}
+
+                  {ev.perk && (
+                    <div
+                      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold"
+                      style={{
+                        borderColor: theme.cardBorderColor,
+                        color: theme.priceColor,
+                      }}
+                    >
+                      <Gift className="h-3.5 w-3.5 shrink-0" style={{ color: theme.accentColor }} />
+                      <span>{ev.perk}</span>
+                    </div>
+                  )}
                 </div>
 
-                {/* Nút Đặt chỗ sự kiện */}
-                {ctaLabel && (
-                  <div className="shrink-0">
-                    <a
-                      href="#booking"
+                {/* Cột Trạng thái chỗ trống & Nút Giữ Chỗ */}
+                <div className="flex shrink-0 flex-row flex-wrap items-center justify-between gap-2.5 border-t pt-3 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0" style={{ borderColor: theme.cardBorderColor }}>
+                  {ev.seatStatus && (
+                    <span
+                      className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-extrabold"
                       style={{
-                        borderColor: accentColor,
-                        color: cardTitleColor,
-                        backgroundColor: darkBg ? `${accentColor}26` : 'transparent',
+                        borderColor: theme.accentColor,
+                        color: theme.priceColor,
                       }}
-                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border px-4 py-2.5 text-xs font-bold transition-opacity hover:opacity-85 no-underline"
+                    >
+                      <Users className="h-3 w-3" />
+                      {ev.seatStatus}
+                    </span>
+                  )}
+
+                  {ctaLabel && (
+                    <a
+                      href={ctaHref}
+                      onClick={handleAnchorClick}
+                      style={{
+                        backgroundColor: theme.buttonBgColor,
+                        color: theme.buttonTextColor,
+                      }}
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-bold shadow-md transition-transform hover:scale-[1.02] no-underline"
                     >
                       <span>{ctaLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
+              </article>
             ))}
           </div>
         )}
 
         <CanvasAddCardBar
-          dark={darkBg}
-          label="Thêm thẻ sự kiện"
+          dark={theme.isDarkBg}
+          label="Thêm thẻ lịch sự kiện"
           isEmpty={events.length === 0}
           onClick={() => addCard()}
         />

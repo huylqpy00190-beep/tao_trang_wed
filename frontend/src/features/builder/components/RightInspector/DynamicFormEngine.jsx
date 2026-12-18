@@ -605,7 +605,13 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
         // 8. Card List Editor (Thêm thẻ, Xoá thẻ, Nhân bản, Đổi thứ tự & Chỉnh sửa chi tiết từng thẻ)
         if (field.type === 'cardList') {
           const fallbackItems = field.defaultItems || defaultProps[propKey] || [];
-          const list = resolveCardArray(values, propKey, field.resolveInitial, fallbackItems);
+          const list = resolveCardArray(
+            values,
+            propKey,
+            field.resolveInitial,
+            fallbackItems,
+            field.normalizeItem
+          );
           const itemLabel = field.itemLabel || 'Thẻ';
           const addLabel = field.addLabel || 'Thêm thẻ';
           const subFields = Array.isArray(field.fields) ? field.fields : [];

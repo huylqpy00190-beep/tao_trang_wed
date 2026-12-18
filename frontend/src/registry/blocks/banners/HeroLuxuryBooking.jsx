@@ -19,6 +19,7 @@ export const HeroLuxuryBookingConfig = {
     textColor: '#ffffff',
     goldAccent: '#f59e0b',
     quickCtaLabel: 'Kiểm tra bàn trống',
+    paddingY: 112,
   },
   inspectorSchema: [
     { key: 'eyebrow', label: 'Dòng chữ thương hiệu nhỏ', type: 'text' },
@@ -28,6 +29,7 @@ export const HeroLuxuryBookingConfig = {
     { key: 'quickCtaLabel', label: 'Nút thanh đặt bàn nhanh', type: 'text' },
     { key: 'textColor', label: 'Màu chữ', type: 'color' },
     { key: 'goldAccent', label: 'Màu vàng ánh kim', type: 'color' },
+    { key: 'paddingY', label: 'Khoảng đệm trên / dưới (Padding Y)', type: 'slider', min: 48, max: 220, step: 8, unit: 'px' },
   
     { key: 'sectionId', label: 'ID điều hướng (Anchor)', type: 'anchor' },
     { key: 'titleColor', label: 'Tiêu đề chính của khối', type: 'color', group: 'header' },
@@ -67,6 +69,7 @@ export default function HeroLuxuryBooking({
     buttonTextColor,
     secondaryButtonBgColor,
     secondaryButtonTextColor,
+    paddingY = 112,
   }) {
   const __theme = resolveBlockColors(
     {
@@ -105,13 +108,16 @@ export default function HeroLuxuryBooking({
   if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
   if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
   const __sectionId = resolveSectionId(sectionId, 'hero');
+  const responsivePy = `clamp(52px, 8vw, ${Number(paddingY) || 112}px)`;
 
   return (
     <section id={__sectionId}
-      className="relative w-full overflow-hidden bg-slate-950 bg-cover bg-center px-4 pt-14 pb-12 sm:px-6 sm:pt-24 sm:pb-16"
+      className="relative w-full overflow-hidden bg-slate-950 bg-cover bg-center px-4 sm:px-6"
       style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP, 
         backgroundImage: backgroundImage ? `url("${backgroundImage}")` : undefined,
         color: textColor,
+        paddingTop: responsivePy,
+        paddingBottom: responsivePy,
       }}
     >
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/70 to-slate-950/95" />
@@ -139,7 +145,7 @@ export default function HeroLuxuryBooking({
         </p>
 
         {/* Thanh đặt bàn nhanh ngay dưới chân Hero */}
-        <div className="mt-8 grid w-full max-w-4xl grid-cols-1 gap-2.5 rounded-2xl border border-white/15 bg-slate-900/90 p-3.5 text-white backdrop-blur-md sm:mt-12 sm:grid-cols-4 sm:gap-3 sm:p-4">
+        <div className="mt-8 grid w-full max-w-4xl grid-cols-1 gap-2.5 rounded-2xl border border-white/15 bg-slate-900/90 p-3.5 text-white backdrop-blur-md sm:mt-12 sm:grid-cols-2 sm:gap-3 sm:p-4 lg:grid-cols-4">
           <div className="flex items-center gap-2.5 rounded-xl bg-slate-950/80 px-3.5 py-2.5 text-left">
             <Calendar className="h-4 w-4 shrink-0" style={{ color: goldAccent }} />
             <div>

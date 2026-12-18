@@ -190,8 +190,9 @@ export default function PublicWebsitePage() {
   return (
     <div
       onClick={handleInternalLinkIntercept}
-      className="min-h-screen w-full overflow-x-hidden bg-white text-slate-900"
+      className="overflow-x-clip-safe min-h-screen w-full bg-white text-slate-900"
       style={{
+        '--site-sticky-top': isPreview ? '37px' : '0px',
         fontFamily: globalConfig.fontFamily
           ? `${globalConfig.fontFamily}, Inter, sans-serif`
           : undefined,
@@ -199,18 +200,19 @@ export default function PublicWebsitePage() {
     >
       {/* Thanh thông báo nhỏ chỉ hiện khi đang mở chế độ ?preview=1 */}
       {isPreview && (
-        <div className="sticky top-0 z-50 flex items-center justify-between bg-slate-950/95 px-4 py-2 text-xs text-slate-200 backdrop-blur-md border-b border-slate-800">
-          <div className="flex items-center gap-2">
-            <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-300">
-              Preview Mode
+        <div className="sticky top-0 z-50 flex h-[37px] items-center justify-between gap-2 border-b border-slate-800 bg-slate-950/95 px-3 text-xs text-slate-200 backdrop-blur-md sm:px-4">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <span className="shrink-0 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-300 sm:px-2">
+              Preview
             </span>
-            <span>
-              Đang xem bản xem trước của <strong>{business?.name || subdomain}</strong> ({currentPage?.slug})
+            <span className="truncate">
+              <span className="hidden sm:inline">Đang xem bản xem trước của </span>
+              <strong>{business?.name || subdomain}</strong> ({currentPage?.slug})
             </span>
           </div>
           <Link
             to="/builder"
-            className="rounded-lg bg-blue-600 px-3 py-1 text-[11px] font-semibold text-white hover:bg-blue-500 no-underline"
+            className="shrink-0 whitespace-nowrap rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-500 no-underline sm:px-3"
           >
             Quay lại Studio
           </Link>

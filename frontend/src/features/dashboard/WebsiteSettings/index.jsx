@@ -1,18 +1,42 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Globe, Palette, Save, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  Globe,
+  Palette,
+  Save,
+  ExternalLink,
+  CheckCircle2,
+  AlertCircle,
+  LayoutGrid,
+  Wand2,
+} from 'lucide-react';
 import { useBuilderStore } from '../../builder/store/useBuilderStore.js';
 import { builderApi } from '../../../api/builderApi.js';
 
 export default function WebsiteSettings() {
+  const navigate = useNavigate();
+  const businessId = useBuilderStore((s) => s.businessId);
   const websiteId = useBuilderStore((s) => s.websiteId);
+  const websiteStatus = useBuilderStore((s) => s.websiteStatus);
   const subdomain = useBuilderStore((s) => s.subdomain);
+  const storeWebsitesList = useBuilderStore((s) => s.websitesList);
+  const setWebsitesList = useBuilderStore((s) => s.setWebsitesList);
+  const setActiveWebsiteMeta = useBuilderStore((s) => s.setActiveWebsiteMeta);
   const setSubdomain = useBuilderStore((s) => s.setSubdomain);
 
+  const [localSites, setLocalSites] = useState([]);
+  const websitesList =
+    Array.isArray(storeWebsitesList) && storeWebsitesList.length > 0
+      ? storeWebsitesList
+      : localSites;
+
   const [form, setForm] = useState({
+    name: '',
     subdomain: subdomain || 'lamaison',
     custom_domain: '',
-    primaryColor: '#2563eb',
+    status: websiteStatus || 'published',
+    thumbnail_url: '',
+    primaryColor: '#d97706',
     fontFamily: 'Inter',
     themeMode: 'light',
   });
@@ -21,22 +45,48 @@ export default function WebsiteSettings() {
 
   useEffect(() => {
     builderApi
+      .listWebsites(businessId)
+      .then((res) => {
+        if (Array.isArray(res?.data) && res.data.length > 0) {
+          setLocalSites(res.data);
+          setWebsitesList?.(res.data);
+        }
+      })
+      .catch(() => {});
+  }, [businessId, setWebsitesList]);
+
+  useEffect(() => {
+    if (!websiteId) return;
+    builderApi
       .getWebsite(websiteId)
       .then((res) => {
         const site = res?.data;
         if (!site) return;
         const cfg = site.global_config || {};
-        setSubdomain(site.subdomain);
+        setActiveWebsiteMeta?.(site);
         setForm({
+          name: site.name || '',
           subdomain: site.subdomain || 'lamaison',
           custom_domain: site.custom_domain || '',
-          primaryColor: cfg.primaryColor || '#2563eb',
+          status: site.status || 'draft',
+          thumbnail_url: site.thumbnail_url || '',
+          primaryColor: cfg.primaryColor || '#d97706',
           fontFamily: cfg.fontFamily || 'Inter',
           themeMode: cfg.themeMode || 'light',
         });
       })
       .catch(() => {});
-  }, [websiteId, setSubdomain]);
+  }, [websiteId, setActiveWebsiteMeta]);
+
+  const handleSwitchSite = (nextId) => {
+    const chosen = websitesList.find((w) => w.id === nextId);
+    setStatusMsg(null);
+    if (chosen) {
+      setActiveWebsiteMeta?.(chosen);
+    } else if (nextId) {
+      setActiveWebsiteMeta?.({ id: nextId });
+    }
+  };
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -44,19 +94,30 @@ export default function WebsiteSettings() {
     setStatusMsg(null);
 
     try {
-      const cleanSub = form.subdomain.trim().toLowerCase().replace(/[^a-z0-9-]/g, '') || 'lamaison';
-      await builderApi.updateWebsite(websiteId, {
+      const cleanSub =
+        form.subdomain.trim().toLowerCase().replace(/[^a-z0-9-]/g, '') || 'lamaison';
+      const cleanName = form.name.trim() || 'Website Nhà hàng';
+      const res = await builderApi.updateWebsite(websiteId, {
+        name: cleanName,
         subdomain: cleanSub,
         custom_domain: form.custom_domain.trim() || null,
+        status: form.status,
         global_config: {
           primaryColor: form.primaryColor,
           fontFamily: form.fontFamily,
           themeMode: form.themeMode,
         },
       });
-      setSubdomain(cleanSub);
-      setForm((prev) => ({ ...prev, subdomain: cleanSub }));
-      setStatusMsg({ type: 'success', text: 'Đã lưu cấu hình Website & Subdomain xuống MySQL.' });
+      setSubdomain?.(cleanSub);
+      if (res?.data) {
+        setActiveWebsiteMeta?.(res.data);
+        setLocalSites((prev) => prev.map((w) => (w.id === res.data.id ? { ...w, ...res.data } : w)));
+      }
+      setForm((prev) => ({ ...prev, name: cleanName, subdomain: cleanSub }));
+      setStatusMsg({
+        type: 'success',
+        text: `Đã lưu cấu hình cho "${cleanName}" (/site/${cleanSub}) xuống MySQL.`,
+      });
     } catch (err) {
       setStatusMsg({ type: 'error', text: err?.message || 'Không thể lưu cấu hình Website.' });
     } finally {
@@ -64,25 +125,93 @@ export default function WebsiteSettings() {
     }
   };
 
+  const liveHref = `/site/${form.subdomain}${form.status === 'published' ? '' : '?preview=1'}`;
+
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Cài đặt Website & Tên miền</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-white">
+            Cài đặt Website & Tên miền
+          </h1>
           <p className="mt-1 text-sm text-slate-400">
-            Quản lý định danh Subdomain cho đường dẫn xuất bản <code className="text-sky-400">/site/:subdomain</code> và cấu hình giao diện chung.
+            Chọn Website cần cấu hình, quản lý định danh Subdomain{' '}
+            <code className="text-sky-400">/site/:subdomain</code> và cấu hình giao diện chung.
           </p>
         </div>
 
-        <Link
-          to={`/site/${form.subdomain}`}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 no-underline"
-        >
-          <ExternalLink className="h-3.5 w-3.5" />
-          <span>Mở /site/{form.subdomain}</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => navigate(`/builder/${websiteId}`)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 hover:bg-blue-500/20 cursor-pointer"
+          >
+            <Wand2 className="h-3.5 w-3.5" />
+            <span>Mở Builder</span>
+          </button>
+
+          <Link
+            to={liveHref}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 no-underline"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span>Mở /site/{form.subdomain}</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Bộ chọn nhanh Website ngay trên trang Cài đặt */}
+      <div className="rounded-2xl border border-sky-500/35 bg-slate-900/75 p-4 shadow-lg shadow-sky-950/20">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400">
+            <LayoutGrid className="h-4 w-4" />
+            <span>Chọn Website (Site) cần cài đặt ({websitesList.length || 1} dự án)</span>
+          </div>
+          <span
+            className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+              form.status === 'published'
+                ? 'border-teal-400/40 bg-teal-500/15 text-teal-300'
+                : 'border-amber-400/40 bg-amber-500/15 text-amber-300'
+            }`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                form.status === 'published' ? 'bg-teal-400' : 'bg-amber-400'
+              }`}
+            />
+            {form.status === 'published' ? 'Đã xuất bản' : 'Bản nháp'}
+          </span>
+        </div>
+
+        <div className="mt-3 flex items-center gap-3">
+          {form.thumbnail_url ? (
+            <img
+              src={form.thumbnail_url}
+              alt={form.name}
+              className="hidden h-11 w-16 shrink-0 rounded-lg border border-slate-700 object-cover sm:block"
+            />
+          ) : null}
+
+          <select
+            value={websiteId}
+            onChange={(e) => handleSwitchSite(e.target.value)}
+            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-semibold text-white focus:border-sky-500 focus:outline-none cursor-pointer"
+          >
+            {websitesList.length > 0 ? (
+              websitesList.map((site) => (
+                <option key={site.id} value={site.id}>
+                  {site.name} — /site/{site.subdomain} ({site.status === 'published' ? 'Đã xuất bản' : 'Bản nháp'})
+                </option>
+              ))
+            ) : (
+              <option value={websiteId}>
+                {form.name || 'Website hiện tại'} — /site/{form.subdomain}
+              </option>
+            )}
+          </select>
+        </div>
       </div>
 
       {statusMsg && (
@@ -93,19 +222,37 @@ export default function WebsiteSettings() {
               : 'border-red-500/40 bg-red-500/10 text-red-300'
           }`}
         >
-          {statusMsg.type === 'success' ? <CheckCircle2 className="h-4 w-4" /> : <AlertCircle className="h-4 w-4" />}
+          {statusMsg.type === 'success' ? (
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+          ) : (
+            <AlertCircle className="h-4 w-4 shrink-0" />
+          )}
           <span>{statusMsg.text}</span>
         </div>
       )}
 
-      <form onSubmit={handleSave} className="space-y-6 rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+      <form
+        onSubmit={handleSave}
+        className="space-y-6 rounded-2xl border border-slate-800 bg-slate-900/50 p-6"
+      >
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
             <Globe className="h-4 w-4 text-sky-400" />
-            <span>Tên miền & Đường dẫn Public</span>
+            <span>Thông tin Website & Đường dẫn Public</span>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className="flex flex-col gap-1.5 text-xs sm:col-span-2">
+              <span className="font-medium text-slate-300">Tên hiển thị Website</span>
+              <input
+                type="text"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder="Ví dụ: Mẫu 02 · La Maison Fine Dining & Wine Lounge"
+                className="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
+              />
+            </label>
+
             <label className="flex flex-col gap-1.5 text-xs">
               <span className="font-medium text-slate-300">Subdomain định danh</span>
               <input
@@ -114,7 +261,9 @@ export default function WebsiteSettings() {
                 onChange={(e) => setForm({ ...form, subdomain: e.target.value })}
                 className="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-white focus:border-blue-500 focus:outline-none"
               />
-              <span className="text-[11px] text-slate-500">URL: /site/{form.subdomain || 'lamaison'}</span>
+              <span className="text-[11px] text-slate-500">
+                URL: /site/{form.subdomain || 'lamaison'}
+              </span>
             </label>
 
             <label className="flex flex-col gap-1.5 text-xs">
@@ -133,10 +282,10 @@ export default function WebsiteSettings() {
         <div className="space-y-4 border-t border-slate-800 pt-5">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
             <Palette className="h-4 w-4 text-sky-400" />
-            <span>Global Config (Font & Màu chủ đạo)</span>
+            <span>Global Config (Font, Tông nền & Màu chủ đạo)</span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <label className="flex flex-col gap-1.5 text-xs">
               <span className="font-medium text-slate-300">Phông chữ toàn trang</span>
               <select
@@ -147,6 +296,18 @@ export default function WebsiteSettings() {
                 <option value="Inter">Inter (Hiện đại)</option>
                 <option value="Georgia">Georgia (Cổ điển / Sang trọng)</option>
                 <option value="system-ui">System UI</option>
+              </select>
+            </label>
+
+            <label className="flex flex-col gap-1.5 text-xs">
+              <span className="font-medium text-slate-300">Tông giao diện</span>
+              <select
+                value={form.themeMode}
+                onChange={(e) => setForm({ ...form, themeMode: e.target.value })}
+                className="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
+              >
+                <option value="light">Tông sáng (Light)</option>
+                <option value="dark">Tông tối (Dark)</option>
               </select>
             </label>
 
@@ -163,7 +324,7 @@ export default function WebsiteSettings() {
                   type="text"
                   value={form.primaryColor}
                   onChange={(e) => setForm({ ...form, primaryColor: e.target.value })}
-                  className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-white"
+                  className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 font-mono text-sm text-white"
                 />
               </div>
             </label>

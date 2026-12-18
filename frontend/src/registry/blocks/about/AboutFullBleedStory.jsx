@@ -190,15 +190,15 @@ export default function AboutFullBleedStory(props) {
         )}
 
         {(primaryCtaLabel || secondaryCtaLabel) && (
-          <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
+          <div className="mt-9 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
             {primaryCtaLabel && (
               <a
                 href={primaryCtaHref}
                 style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-                className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold shadow-lg transition-transform hover:scale-[1.02] no-underline"
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold shadow-lg transition-transform hover:scale-[1.02] no-underline"
               >
                 {primaryCtaLabel}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </a>
             )}
             {secondaryCtaLabel && (
@@ -209,9 +209,9 @@ export default function AboutFullBleedStory(props) {
                   color: secondaryButtonTextColor,
                   borderColor: secondaryButtonTextColor,
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border px-7 py-3.5 text-sm font-bold backdrop-blur-sm transition-transform hover:scale-[1.02] no-underline"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border px-7 py-3.5 text-sm font-bold backdrop-blur-sm transition-transform hover:scale-[1.02] no-underline"
               >
-                <Phone className="h-4 w-4" />
+                <Phone className="h-4 w-4 shrink-0" />
                 {secondaryCtaLabel}
               </a>
             )}
@@ -219,17 +219,21 @@ export default function AboutFullBleedStory(props) {
         )}
 
         {stats.length > 0 && (
-          <div className="mt-14 grid w-full max-w-2xl grid-cols-3 gap-6 border-t border-white/15 pt-8">
+          <div
+            className={`mt-12 grid w-full max-w-2xl gap-4 border-t border-white/15 pt-8 sm:mt-14 sm:gap-6 ${
+              stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3'
+            }`}
+          >
             {stats.map((stat, idx) => (
-              <div key={idx} className="relative text-center">
+              <div key={idx} className="relative min-w-0 text-center">
                 <CanvasCardDeleteButton
                   title={`Xoá chỉ số "${stat.label || idx + 1}"`}
                   onClick={() => removeCard(idx)}
                 />
-                <div className="text-3xl font-black sm:text-4xl" style={{ color: accentColor }}>
+                <div className="break-words text-2xl font-black sm:text-4xl" style={{ color: accentColor }}>
                   {stat.value}
                 </div>
-                <div className="mt-1 text-xs font-medium uppercase tracking-wider opacity-85" style={{ color: subtitleColor }}>
+                <div className="mt-1 break-words text-[11px] font-medium uppercase tracking-wider opacity-85 sm:text-xs" style={{ color: subtitleColor }}>
                   {stat.label}
                 </div>
               </div>

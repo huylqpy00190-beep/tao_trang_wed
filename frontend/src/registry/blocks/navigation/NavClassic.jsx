@@ -91,14 +91,18 @@ export default function NavClassic({
 
   return (
     <header id={__sectionId || undefined}
-      className={`w-full border-b border-slate-200/70 transition-colors ${sticky ? 'sticky top-0 z-30 backdrop-blur-md' : ''}`}
-      style={{ backgroundColor, color: textColor }}
+      className={`w-full border-b border-slate-200/70 transition-colors ${sticky ? 'sticky z-30 backdrop-blur-md' : ''}`}
+      style={{
+        backgroundColor,
+        color: textColor,
+        ...(sticky ? { top: 'var(--site-sticky-top, 0px)' } : {}),
+      }}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4">
         {/* Logo & Brand Name */}
         <a
           href="/"
-          className="flex min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap text-base font-bold tracking-tight no-underline sm:gap-3 sm:text-lg"
+          className="flex min-w-0 items-center gap-2.5 text-base font-bold tracking-tight no-underline sm:gap-3 sm:text-lg"
           style={{ color: textColor }}
         >
           {hasValidLogo && (
@@ -108,13 +112,13 @@ export default function NavClassic({
               className="h-8 w-auto max-w-[110px] shrink-0 rounded object-contain sm:h-9 sm:max-w-[140px]"
             />
           )}
-          <span className="max-w-[180px] truncate whitespace-nowrap sm:max-w-none">
+          <span className="min-w-0 break-words leading-tight [text-wrap:balance] lg:max-w-[240px] xl:max-w-none">
             {displayBrand}
           </span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+        {/* Desktop Navigation Links (lg+ để tránh tràn trên Tablet 768px) */}
+        <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
           {safeMenu.map((item, index) => (
             <a
               key={`${item.label}-${index}`}
@@ -131,28 +135,28 @@ export default function NavClassic({
         {displayCta && (
           <a
             href={ctaHref}
-            className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold shadow-sm transition-transform hover:scale-[1.02] no-underline md:inline-flex"
+            className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold shadow-sm transition-transform hover:scale-[1.02] no-underline lg:inline-flex"
             style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
            onClick={handleAnchorClick}>
             {displayCta}
           </a>
         )}
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile / Tablet Hamburger Button */}
         <button
           type="button"
           aria-label="Mở menu điều hướng"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300/60 p-1.5 transition-colors hover:bg-black/5 cursor-pointer md:hidden"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300/60 p-1.5 transition-colors hover:bg-black/5 cursor-pointer lg:hidden"
           style={{ color: textColor }}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Mobile Collapsible Drawer */}
+      {/* Mobile / Tablet Collapsible Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200/60 px-4 pt-2 pb-4 md:hidden">
+        <div className="border-t border-slate-200/60 px-4 pt-2 pb-4 sm:px-6 lg:hidden">
           <nav className="flex flex-col space-y-1">
             {safeMenu.map((item, index) => (
               <a
