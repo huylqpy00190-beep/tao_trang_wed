@@ -1,4 +1,5 @@
 import React from 'react';
+import { DualArrow, Pressable, Stagger, StaggerItem } from '../../../shared/motion/MotionPrimitives.jsx';
 import {
   Clock,
   Ticket,
@@ -244,38 +245,41 @@ export default function NewsEventSchedule(props) {
     >
       <div className="mx-auto max-w-6xl space-y-9">
         {/* Header */}
-        <div className="mx-auto max-w-3xl text-center space-y-3">
+        <Stagger className="mx-auto max-w-3xl text-center space-y-3">
           {eyebrow && (
-            <span
+            <StaggerItem
+              as="span"
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
               style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
             >
               <CalendarDays className="h-3.5 w-3.5" />
               {eyebrow}
-            </span>
+            </StaggerItem>
           )}
-          <h2
+          <StaggerItem
+            as="h2"
             className="text-balance text-2xl font-extrabold sm:text-4xl"
             style={{ color: theme.titleColor }}
           >
             {String(heading || '').trim()}
-          </h2>
+          </StaggerItem>
           {subheading && (
-            <p
+            <StaggerItem
+              as="p"
               className="mx-auto max-w-2xl text-pretty text-xs sm:text-sm"
               style={{ color: theme.subtitleColor }}
             >
               {subheading}
-            </p>
+            </StaggerItem>
           )}
-        </div>
+        </Stagger>
 
         {events.length > 0 && (
-          <div className="space-y-4">
+          <Stagger stagger={0.11} amount={0.1} className="space-y-4">
             {events.map((ev, idx) => (
+              <StaggerItem key={idx} y={26} scale={0.99}>
               <article
-                key={idx}
-                className="relative flex flex-col gap-5 rounded-3xl border p-5 shadow-md transition-all hover:shadow-xl lg:flex-row lg:items-center lg:p-6"
+                className="group motion-lift relative flex flex-col gap-5 rounded-3xl border p-5 shadow-md lg:flex-row lg:items-center lg:p-6"
                 style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
               >
                 <CanvasCardDeleteButton
@@ -286,7 +290,7 @@ export default function NewsEventSchedule(props) {
                 {/* Cụm Lịch Ngày/Tháng + Ảnh Thumbnail Sự kiện */}
                 <div className="flex shrink-0 items-center gap-3.5 sm:gap-4">
                   <div
-                    className="flex h-24 w-20 shrink-0 flex-col items-center justify-center rounded-2xl px-2.5 text-center shadow-md"
+                    className="flex h-24 w-20 shrink-0 flex-col items-center justify-center rounded-2xl px-2.5 text-center shadow-md transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
                   >
                     {ev.weekday && (
@@ -303,12 +307,16 @@ export default function NewsEventSchedule(props) {
                   </div>
 
                   {ev.image && (
-                    <img
-                      src={ev.image}
-                      alt={ev.title}
-                      className="h-24 min-w-0 flex-1 rounded-2xl border object-cover sm:w-36 sm:flex-none"
+                    <div
+                      className="h-24 min-w-0 flex-1 overflow-hidden rounded-2xl border sm:w-36 sm:flex-none"
                       style={{ borderColor: theme.cardBorderColor }}
-                    />
+                    >
+                      <img
+                        src={ev.image}
+                        alt={ev.title}
+                        className="motion-zoom-img h-full w-full object-cover"
+                      />
+                    </div>
                   )}
                 </div>
 
@@ -403,23 +411,24 @@ export default function NewsEventSchedule(props) {
                   )}
 
                   {ctaLabel && (
-                    <a
+                    <Pressable
                       href={ctaHref}
                       onClick={handleAnchorClick}
                       style={{
                         backgroundColor: theme.buttonBgColor,
                         color: theme.buttonTextColor,
                       }}
-                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-bold shadow-md transition-transform hover:scale-[1.02] no-underline"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-bold shadow-md transition-shadow duration-300 hover:shadow-lg no-underline"
                     >
                       <span>{ctaLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                      <DualArrow icon={ArrowUpRight} diagonal className="h-3.5 w-3.5" />
+                    </Pressable>
                   )}
                 </div>
               </article>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         )}
 
         <CanvasAddCardBar

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
-import { getBlockDefinition } from '../../../registry/index.js';
+import { getBlockDefinition, isBannerBlockType } from '../../../registry/index.js';
 import { getIndustryStrategy } from '../../dashboard/IndustryConfig/industryStrategies.js';
 import {
   buildPageAstFromBlockTypes,
@@ -121,20 +121,21 @@ export const INITIAL_NODES = {
   },
   node_hero_1: {
     id: 'node_hero_1',
-    type: 'HeroBanner',
+    type: 'BannerFineDining',
     parentId: 'root',
     props: {
-      title: 'Trải nghiệm ẩm thực tinh tế tại {{business.name}}',
-      subtitle: 'Không gian sang trọng và ấm cúng ngay trung tâm — {{business.address}}. Đặt bàn ngay hôm nay để nhận ưu đãi đặc biệt.',
-      backgroundImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80',
-      overlayOpacity: 55,
-      ctaText: 'Khám phá thực đơn',
-      ctaUrl: '#menu',
-      ctaColor: '#2563eb',
-      textColor: '#ffffff',
-      align: 'center',
-      paddingY: 112,
-      paddingX: 32,
+      sectionId: 'hero',
+      eyebrow: 'AUTUMN – WINTER TASTING SYMPHONY',
+      titleLine1: 'Nghệ Thuật',
+      titleAccent: 'Ẩm Thực Thượng Lưu',
+      titleLine3: 'Tinh Tế.',
+      subtitle:
+        'Không gian sang trọng và ấm cúng ngay trung tâm — {{business.address}}. Đặt bàn ngay hôm nay để thưởng thức thực đơn đặc sắc của Bếp trưởng.',
+      primaryCtaLabel: 'Book a Table',
+      secondaryCtaLabel: 'View Menu',
+      primaryCtaHref: '#booking',
+      secondaryCtaHref: '#menu',
+      ctaBehavior: 'anchor',
     },
     childrenIds: [],
   },
@@ -509,6 +510,56 @@ export const useBuilderStore = create(
     // =========================================================================
     // ACTIONS: Thao tác trên Normalized AST (addNode, updateNodeProps, moveNode, deleteNode)
     // =========================================================================
+
+    /**
+     * Thay thế ngay khối Hero Banner hiện tại trên trang bằng 1 trong 6 Mẫu Banner mới
+     * (hoặc chèn mới ngay dưới thanh Điều hướng nếu trang chưa có Banner), sau đó chọn khối để chỉnh sửa trong RightInspector.
+     */
+    replaceOrInsertBanner: (bannerType, overrideProps = {}) =>
+      set((state) => {
+        const definition = getBlockDefinition(bannerType);
+        const rootNode = state.nodes[state.rootNodeId];
+        if (!definition || !rootNode) return;
+
+        pushHistorySnapshot(state);
+
+        const rootChildren = Array.isArray(rootNode.childrenIds) ? rootNode.childrenIds : [];
+        const existingBannerId = rootChildren.find((cid) => {
+          const n = state.nodes[cid];
+          return n && isBannerBlockType(n.type);
+        });
+
+        const nextProps = {
+          ...cloneDeep(definition.defaultProps || {}),
+          ctaBehavior: 'anchor',
+          ...cloneDeep(overrideProps || {}),
+        };
+
+        if (existingBannerId && state.nodes[existingBannerId]) {
+          state.nodes[existingBannerId].type = bannerType;
+          state.nodes[existingBannerId].props = nextProps;
+          state.selectedNodeId = existingBannerId;
+        } else {
+          const newId = generateNodeId(bannerType);
+          state.nodes[newId] = {
+            id: newId,
+            type: bannerType,
+            parentId: state.rootNodeId,
+            props: nextProps,
+            childrenIds: [],
+          };
+          const navIdx = rootChildren.findIndex((cid) => {
+            const n = state.nodes[cid];
+            return n && getBlockDefinition(n.type)?.category === '01_navigation';
+          });
+          const insertIdx = navIdx >= 0 ? navIdx + 1 : 0;
+          rootNode.childrenIds.splice(insertIdx, 0, newId);
+          state.selectedNodeId = newId;
+        }
+
+        state.isEditMode = true;
+        state.isDirty = true;
+      }),
 
     addNode: (blockType, parentId, index = -1) =>
       set((state) => {

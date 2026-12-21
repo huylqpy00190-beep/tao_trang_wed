@@ -111,9 +111,9 @@ export default function SaveAsTemplateModal({ isOpen, onClose, onSaved }) {
         <form
           onClick={(e) => e.stopPropagation()}
           onSubmit={handleSubmit}
-          className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 shadow-2xl"
+          className="flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 shadow-2xl"
         >
-          <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+          <div className="flex shrink-0 items-center justify-between border-b border-slate-800 px-5 py-4">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-500/15 text-teal-400">
                 <BookmarkPlus className="h-4 w-4" />
@@ -135,7 +135,7 @@ export default function SaveAsTemplateModal({ isOpen, onClose, onSaved }) {
             </button>
           </div>
 
-          <div className="space-y-4 p-5">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-5">
             {errorText && (
               <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300">
                 {errorText}
@@ -229,7 +229,7 @@ export default function SaveAsTemplateModal({ isOpen, onClose, onSaved }) {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-800 bg-slate-900/40 px-5 py-3.5">
+          <div className="flex shrink-0 items-center justify-end gap-2.5 border-t border-slate-800 bg-slate-900/40 px-5 py-3.5">
             <button
               type="button"
               onClick={onClose}

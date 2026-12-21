@@ -32,6 +32,8 @@ import {
   LayoutPanelTop,
   PanelBottom,
   Compass,
+  Flame,
+  Leaf,
   SlidersHorizontal,
   Film,
   History,
@@ -51,7 +53,7 @@ import {
   Image as ImageIcon,
   Box,
 } from 'lucide-react';
-import { getCategorizedBlocks } from '../../../../registry/index.js';
+import { getCategorizedBlocks, isBannerBlockType } from '../../../../registry/index.js';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
 
 const ICON_MAP = {
@@ -82,6 +84,8 @@ const ICON_MAP = {
   LayoutPanelTop,
   PanelBottom,
   Compass,
+  Flame,
+  Leaf,
   SlidersHorizontal,
   Film,
   History,
@@ -149,6 +153,7 @@ export default function BlockDrawer({ mode = 'sections' }) {
   const [expandedId, setExpandedId] = useState('01_navigation');
 
   const addNode = useBuilderStore((s) => s.addNode);
+  const replaceOrInsertBanner = useBuilderStore((s) => s.replaceOrInsertBanner);
   const selectedNodeId = useBuilderStore((s) => s.selectedNodeId);
   const nodes = useBuilderStore((s) => s.nodes);
   const rootNodeId = useBuilderStore((s) => s.rootNodeId);
@@ -160,6 +165,12 @@ export default function BlockDrawer({ mode = 'sections' }) {
   };
 
   const handleInsertBlock = (blockType) => {
+    // Khi người dùng bấm vào 1 trong 6 Mẫu ở nhóm "02 · Banner đầu", tự động thay thế Banner hiện tại của trang
+    // (hoặc chèn ngay dưới thanh Điều hướng) và mở bảng chỉnh sửa thuộc tính ngay lập tức!
+    if (isBannerBlockType(blockType) && typeof replaceOrInsertBanner === 'function') {
+      replaceOrInsertBanner(blockType);
+      return;
+    }
     const selected = selectedNodeId ? nodes[selectedNodeId] : null;
     if (selected && (selected.type === 'Container' || selected.type === 'Columns')) {
       addNode(blockType, selected.id);

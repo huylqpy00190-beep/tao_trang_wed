@@ -92,8 +92,10 @@ export const publishController = {
   // GET /api/public/site/:subdomain/:slug? hoặc GET /api/public/site?subdomain=...&slug=...&preview=1
   async getPublishedSite(req, res, next) {
     try {
-      const subdomain = req.params.subdomain || req.query.subdomain || req.tenant?.subdomain;
-      const customDomain = req.query.domain || req.tenant?.customDomain;
+      const explicitSubdomain = req.params.subdomain || req.query.subdomain;
+      const explicitDomain = req.query.domain;
+      const subdomain = explicitSubdomain || req.tenant?.subdomain;
+      const customDomain = explicitDomain || (explicitSubdomain ? null : req.tenant?.customDomain);
       const rawSlug = req.params.slug !== undefined ? req.params.slug : req.query.slug || '/';
       const targetSlug = normalizePageSlug(rawSlug);
       const isPreview = req.query.preview === '1' || req.query.preview === 'true';

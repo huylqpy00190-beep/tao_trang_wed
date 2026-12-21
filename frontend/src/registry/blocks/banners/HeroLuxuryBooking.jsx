@@ -1,5 +1,13 @@
 import React from 'react';
-import { Calendar, Clock, Users } from 'lucide-react';
+import { ArrowRight, Calendar, Clock, Users } from 'lucide-react';
+import {
+  DualArrow,
+  KenBurnsBackground,
+  Pressable,
+  ScrollDrift,
+  Stagger,
+  StaggerItem,
+} from '../../../shared/motion/MotionPrimitives.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 
 
@@ -112,40 +120,57 @@ export default function HeroLuxuryBooking({
 
   return (
     <section id={__sectionId}
-      className="relative w-full overflow-hidden bg-slate-950 bg-cover bg-center px-4 sm:px-6"
-      style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP, 
-        backgroundImage: backgroundImage ? `url("${backgroundImage}")` : undefined,
+      className="relative w-full overflow-hidden bg-slate-950 px-4 sm:px-6"
+      style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,
         color: textColor,
         paddingTop: responsivePy,
         paddingBottom: responsivePy,
       }}
     >
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/70 to-slate-950/95" />
+      <KenBurnsBackground
+        src={backgroundImage}
+        overlayClassName="bg-gradient-to-b from-slate-950/80 via-slate-950/70 to-slate-950/95"
+      />
 
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
-        <span
-          className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] sm:mb-4 sm:text-xs sm:tracking-[0.3em]"
-          style={{ color: goldAccent }}
+      <ScrollDrift offset={-34} className="relative z-10">
+        <Stagger
+          trigger="mount"
+          stagger={0.17}
+          delayChildren={0.06}
+          className="mx-auto flex max-w-5xl flex-col items-center text-center"
         >
-          {eyebrow}
-        </span>
+          <StaggerItem
+            as="span"
+            y={14}
+            className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] sm:mb-4 sm:text-xs sm:tracking-[0.3em]"
+            style={{ color: goldAccent }}
+          >
+            {eyebrow}
+          </StaggerItem>
 
-        <h1
-          className="w-full max-w-4xl break-words text-balance font-serif text-[1.7rem] font-bold leading-snug sm:text-5xl sm:leading-tight"
-          style={{ color: titleColor }}
-        >
-          {title}
-        </h1>
+          <StaggerItem
+            as="h1"
+            y={28}
+            className="w-full max-w-4xl break-words text-balance font-serif text-[1.7rem] font-bold leading-snug sm:text-5xl sm:leading-tight"
+            style={{ color: titleColor }}
+          >
+            {title}
+          </StaggerItem>
 
-        <p
-          className="mt-4 w-full max-w-2xl break-words text-pretty text-sm leading-relaxed opacity-85 sm:mt-5 sm:text-base"
-          style={{ color: subtitleColor }}
-        >
-          {subtitle}
-        </p>
+          <StaggerItem
+            as="p"
+            y={20}
+            className="mt-4 w-full max-w-2xl break-words text-pretty text-sm leading-relaxed opacity-85 sm:mt-5 sm:text-base"
+            style={{ color: subtitleColor }}
+          >
+            {subtitle}
+          </StaggerItem>
 
-        {/* Thanh đặt bàn nhanh ngay dưới chân Hero */}
-        <div className="mt-8 grid w-full max-w-4xl grid-cols-1 gap-2.5 rounded-2xl border border-white/15 bg-slate-900/90 p-3.5 text-white backdrop-blur-md sm:mt-12 sm:grid-cols-2 sm:gap-3 sm:p-4 lg:grid-cols-4">
+          {/* Thanh đặt bàn nhanh ngay dưới chân Hero */}
+          <StaggerItem
+            y={24}
+            className="mt-8 grid w-full max-w-4xl grid-cols-1 gap-2.5 rounded-2xl border border-white/15 bg-slate-900/90 p-3.5 text-white backdrop-blur-md sm:mt-12 sm:grid-cols-2 sm:gap-3 sm:p-4 lg:grid-cols-4"
+          >
           <div className="flex items-center gap-2.5 rounded-xl bg-slate-950/80 px-3.5 py-2.5 text-left">
             <Calendar className="h-4 w-4 shrink-0" style={{ color: goldAccent }} />
             <div>
@@ -170,15 +195,17 @@ export default function HeroLuxuryBooking({
             </div>
           </div>
 
-          <a
+          <Pressable
             href="#booking"
-            className="flex items-center justify-center rounded-xl px-4 py-3 text-xs font-bold uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02] no-underline"
+            className="flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold uppercase tracking-wider shadow-lg transition-shadow duration-300 hover:shadow-2xl no-underline"
             style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
           >
-            {quickCtaLabel}
-          </a>
-        </div>
-      </div>
+            <span>{quickCtaLabel}</span>
+            <DualArrow icon={ArrowRight} className="h-3.5 w-3.5" />
+          </Pressable>
+        </StaggerItem>
+        </Stagger>
+      </ScrollDrift>
     </section>
   );
 }

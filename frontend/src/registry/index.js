@@ -6,7 +6,15 @@ import NavFloatingPill, { NavFloatingPillConfig } from './blocks/navigation/NavF
 import NavGlassMinimal, { NavGlassMinimalConfig } from './blocks/navigation/NavGlassMinimal.jsx';
 import NavEditorialSplit, { NavEditorialSplitConfig } from './blocks/navigation/NavEditorialSplit.jsx';
 
-// 02 · Banner đầu
+// 02 · Banner đầu (6 hệ thống chuyển động ẩm thực chuyên biệt)
+import BannerFineDining, { BannerFineDiningConfig } from './blocks/banners/BannerFineDining.jsx';
+import BannerItalian, { BannerItalianConfig } from './blocks/banners/BannerItalian.jsx';
+import BannerJapanese, { BannerJapaneseConfig } from './blocks/banners/BannerJapanese.jsx';
+import BannerBurger, { BannerBurgerConfig } from './blocks/banners/BannerBurger.jsx';
+import BannerOrganic, { BannerOrganicConfig } from './blocks/banners/BannerOrganic.jsx';
+import BannerSeafood, { BannerSeafoodConfig } from './blocks/banners/BannerSeafood.jsx';
+
+// Legacy Banner (giữ tương thích ngược cho các trang đã lưu trong DB / preset cũ)
 import HeroBanner from './blocks/banners/HeroBanner.jsx';
 import { HeroBannerConfig } from './blocks/banners/HeroBanner.config.js';
 import HeroSplit, { HeroSplitConfig } from './blocks/banners/HeroSplit.jsx';
@@ -156,24 +164,24 @@ export const COMPONENT_REGISTRY = {
   }),
 
   // =========================================================================
-  // 02 · BANNER ĐẦU (5 MẪU)
+  // 02 · BANNER ĐẦU (6 MẪU)
   // =========================================================================
-  HeroBanner: createRegistryItem(HeroBannerConfig, HeroBanner, {
-    category: '02_banners',
-    variantCode: '01 · Toàn cảnh',
-    iconName: 'Sparkles',
-    label: '01 · Hero Banner Toàn Cảnh',
-  }),
-  HeroSplit: createRegistryItem(HeroSplitConfig, HeroSplit, {
+  BannerFineDining: createRegistryItem(BannerFineDiningConfig, BannerFineDining, {
     category: '02_banners',
   }),
-  HeroLuxuryBooking: createRegistryItem(HeroLuxuryBookingConfig, HeroLuxuryBooking, {
+  BannerItalian: createRegistryItem(BannerItalianConfig, BannerItalian, {
     category: '02_banners',
   }),
-  HeroEditorialArch: createRegistryItem(HeroEditorialArchConfig, HeroEditorialArch, {
+  BannerJapanese: createRegistryItem(BannerJapaneseConfig, BannerJapanese, {
     category: '02_banners',
   }),
-  HeroBentoShowcase: createRegistryItem(HeroBentoShowcaseConfig, HeroBentoShowcase, {
+  BannerBurger: createRegistryItem(BannerBurgerConfig, BannerBurger, {
+    category: '02_banners',
+  }),
+  BannerOrganic: createRegistryItem(BannerOrganicConfig, BannerOrganic, {
+    category: '02_banners',
+  }),
+  BannerSeafood: createRegistryItem(BannerSeafoodConfig, BannerSeafood, {
     category: '02_banners',
   }),
 
@@ -396,8 +404,55 @@ export const COMPONENT_REGISTRY = {
   }),
 };
 
+/**
+ * Registry dự phòng cho các trang/mẫu cũ đã lưu trong DB nhưng không hiển thị trong Khối sẵn
+ */
+const LEGACY_COMPONENT_REGISTRY = {
+  HeroBanner: createRegistryItem(HeroBannerConfig, HeroBanner, {
+    category: '02_banners',
+    variantCode: '01 · Toàn cảnh',
+    iconName: 'Sparkles',
+    label: '01 · Hero Banner Toàn Cảnh',
+  }),
+  HeroSplit: createRegistryItem(HeroSplitConfig, HeroSplit, {
+    category: '02_banners',
+  }),
+  HeroLuxuryBooking: createRegistryItem(HeroLuxuryBookingConfig, HeroLuxuryBooking, {
+    category: '02_banners',
+  }),
+  HeroEditorialArch: createRegistryItem(HeroEditorialArchConfig, HeroEditorialArch, {
+    category: '02_banners',
+  }),
+  HeroBentoShowcase: createRegistryItem(HeroBentoShowcaseConfig, HeroBentoShowcase, {
+    category: '02_banners',
+  }),
+};
+
+export const HERO_BANNER_TYPES = [
+  'BannerFineDining',
+  'BannerItalian',
+  'BannerJapanese',
+  'BannerBurger',
+  'BannerOrganic',
+  'BannerSeafood',
+];
+
+export const LEGACY_HERO_BANNER_TYPES = [
+  'HeroBanner',
+  'HeroSplit',
+  'HeroLuxuryBooking',
+  'HeroEditorialArch',
+  'HeroBentoShowcase',
+];
+
+export const ALL_BANNER_BLOCK_TYPES = [...HERO_BANNER_TYPES, ...LEGACY_HERO_BANNER_TYPES];
+
+export function isBannerBlockType(type) {
+  return ALL_BANNER_BLOCK_TYPES.includes(type);
+}
+
 export function getBlockDefinition(type) {
-  return COMPONENT_REGISTRY[type] || null;
+  return COMPONENT_REGISTRY[type] || LEGACY_COMPONENT_REGISTRY[type] || null;
 }
 
 /**

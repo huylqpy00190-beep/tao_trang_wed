@@ -6,6 +6,7 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import { DualArrow, Pressable, Reveal, Stagger, StaggerItem } from '../../../shared/motion/MotionPrimitives.jsx';
 
 const FOOTER_LINKS = [
   { label: 'Câu chuyện', href: '#about' },
@@ -98,7 +99,9 @@ export default function FooterLuxuryCentered(props) {
       <div className="mx-auto max-w-6xl">
         {/* Khung CTA Đặt bàn Sang trọng */}
         {ctaHeading && (
-          <div
+          <Reveal
+            y={24}
+            scale={0.985}
             className="mb-14 flex flex-col items-center justify-between gap-6 rounded-3xl border p-7 text-center sm:p-10 lg:flex-row lg:text-left"
             style={{
               borderColor: theme.accentColor,
@@ -120,21 +123,21 @@ export default function FooterLuxuryCentered(props) {
             </div>
 
             {ctaButtonLabel && (
-              <a
+              <Pressable
                 href={ctaButtonHref}
                 onClick={handleAnchorClick}
-                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02] no-underline sm:w-auto"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-wider shadow-lg transition-shadow duration-300 hover:shadow-2xl no-underline sm:w-auto"
                 style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
               >
                 <span>{ctaButtonLabel}</span>
-                <ArrowRight className="h-4 w-4 shrink-0" />
-              </a>
+                <DualArrow icon={ArrowRight} className="h-4 w-4" />
+              </Pressable>
             )}
-          </div>
+          </Reveal>
         )}
 
         {/* Biểu tượng Thương hiệu Đối xứng ở Trung tâm */}
-        <div className="text-center">
+        <Reveal y={20} className="text-center">
           <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border" style={{ borderColor: theme.accentColor }}>
             <Crown className="h-5 w-5" style={{ color: theme.accentColor }} />
           </div>
@@ -146,14 +149,15 @@ export default function FooterLuxuryCentered(props) {
               {brandTagline}
             </div>
           )}
-        </div>
+        </Reveal>
 
         {/* 3 Cột Thông tin Cân xứng */}
-        <div
+        <Stagger
+          stagger={0.1}
           className="mt-12 grid grid-cols-1 gap-8 border-y py-10 text-center md:grid-cols-3"
           style={{ borderColor: borderCol }}
         >
-          <div className="space-y-2">
+          <StaggerItem y={18} className="space-y-2">
             <MapPin className="mx-auto h-5 w-5" style={{ color: theme.accentColor }} />
             <div className="text-xs font-bold uppercase tracking-wider" style={{ color: theme.titleColor }}>
               Địa chỉ
@@ -161,9 +165,9 @@ export default function FooterLuxuryCentered(props) {
             <p className="text-xs leading-relaxed" style={{ color: theme.subtitleColor }}>
               {address}
             </p>
-          </div>
+          </StaggerItem>
 
-          <div className="space-y-2">
+          <StaggerItem y={18} className="space-y-2">
             <Clock className="mx-auto h-5 w-5" style={{ color: theme.accentColor }} />
             <div className="text-xs font-bold uppercase tracking-wider" style={{ color: theme.titleColor }}>
               Giờ đón khách
@@ -171,9 +175,9 @@ export default function FooterLuxuryCentered(props) {
             <p className="text-xs leading-relaxed" style={{ color: theme.subtitleColor }}>
               {openHours}
             </p>
-          </div>
+          </StaggerItem>
 
-          <div className="min-w-0 space-y-2">
+          <StaggerItem y={18} className="min-w-0 space-y-2">
             <Phone className="mx-auto h-5 w-5" style={{ color: theme.accentColor }} />
             <div className="text-xs font-bold uppercase tracking-wider" style={{ color: theme.titleColor }}>
               Đặt bàn & Liên hệ
@@ -182,8 +186,8 @@ export default function FooterLuxuryCentered(props) {
               {phone}
               {email && !email.includes('{{') ? ` · ${email}` : ''}
             </p>
-          </div>
-        </div>
+          </StaggerItem>
+        </Stagger>
 
         {/* Liên kết Điều hướng ngang & Bản quyền */}
         <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
@@ -193,8 +197,8 @@ export default function FooterLuxuryCentered(props) {
                 key={link.href}
                 href={link.href}
                 onClick={handleAnchorClick}
-                className="text-xs font-semibold uppercase tracking-wider opacity-75 transition-opacity hover:opacity-100 no-underline"
-                style={{ color: theme.textColor }}
+                className="motion-underline text-xs font-semibold uppercase tracking-wider opacity-75 transition-opacity duration-300 hover:opacity-100 no-underline"
+                style={{ color: theme.textColor, '--underline-color': theme.accentColor }}
               >
                 {link.label}
               </a>

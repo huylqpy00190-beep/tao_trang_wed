@@ -29,6 +29,12 @@ export const DEFAULT_SECTION_ID_BY_CATEGORY = {
 };
 
 export const DEFAULT_SECTION_ID_BY_TYPE = {
+  BannerFineDining: 'hero',
+  BannerItalian: 'hero',
+  BannerJapanese: 'hero',
+  BannerBurger: 'hero',
+  BannerOrganic: 'hero',
+  BannerSeafood: 'hero',
   HeroBanner: 'hero',
   HeroSplit: 'hero',
   HeroLuxuryBooking: 'hero',

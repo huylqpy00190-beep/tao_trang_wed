@@ -50,10 +50,12 @@ function sanitizeCategory(raw) {
   return VALID_CATEGORIES.has(clean) ? clean : 'general';
 }
 
-function buildPublicUploadUrl(req, fileName) {
-  const baseUrl =
-    process.env.BACKEND_PUBLIC_URL || `${req.protocol}://${req.get('host') || 'localhost:4000'}`;
-  return `${baseUrl.replace(/\/+$/, '')}/uploads/${encodeURIComponent(fileName)}`;
+function buildPublicUploadUrl(_req, fileName) {
+  const encodedName = encodeURIComponent(fileName);
+  if (process.env.BACKEND_PUBLIC_URL) {
+    return `${process.env.BACKEND_PUBLIC_URL.replace(/\/+$/, '')}/uploads/${encodedName}`;
+  }
+  return `/uploads/${encodedName}`;
 }
 
 /**
@@ -206,7 +208,18 @@ export const mediaController = {
       sql += ' ORDER BY created_at DESC';
 
       const [rows] = await pool.query(sql, params);
-      return res.json({ success: true, data: rows });
+      const normalizedRows = rows.map((row) => {
+        if (
+          row.source_type === 'upload' &&
+          row.file_name &&
+          !process.env.BACKEND_PUBLIC_URL &&
+          /^https?:\/\/(localhost|127\.0\.0\.1|backend)(:\d+)?\/uploads\//i.test(row.url || '')
+        ) {
+          return { ...row, url: `/uploads/${encodeURIComponent(row.file_name)}` };
+        }
+        return row;
+      });
+      return res.json({ success: true, data: normalizedRows });
     } catch (error) {
       return next(error);
     }

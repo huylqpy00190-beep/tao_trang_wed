@@ -1,0 +1,11 @@
+{
+  "name": "tao-trang-wed-root",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Web Builder Platform workspace scripts",
+  "scripts": {
+    "share": "cloudflared tunnel --url http://localhost:5173",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  }
+}

@@ -153,7 +153,7 @@ export default function TopBar({ mobilePanel = null, onTogglePanel }) {
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:bg-slate-800 hover:text-white no-underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span className="hidden 2xl:inline">Website của tôi</span>
+          <span className="hidden min-[1880px]:inline">Website của tôi</span>
         </Link>
 
         {isEditMode && onTogglePanel && (
@@ -184,7 +184,7 @@ export default function TopBar({ mobilePanel = null, onTogglePanel }) {
               if (chosen) setActiveWebsiteMeta?.(chosen);
               navigate(`/builder/${nextId}`);
             }}
-            className="max-w-[130px] rounded-lg border border-sky-500/40 bg-slate-900 py-1.5 pl-8 pr-2 text-xs font-semibold text-white focus:border-sky-400 focus:outline-none sm:max-w-[180px] 2xl:max-w-[230px] cursor-pointer"
+            className="max-w-[130px] rounded-lg border border-sky-500/40 bg-slate-900 py-1.5 pl-8 pr-2 text-xs font-semibold text-white focus:border-sky-400 focus:outline-none sm:max-w-[180px] min-[1880px]:max-w-[230px] cursor-pointer"
           >
             {websitesList.length > 0 ? (
               websitesList.map((site) => (
@@ -225,7 +225,7 @@ export default function TopBar({ mobilePanel = null, onTogglePanel }) {
               const chosen = RESTAURANT_FULL_PRESETS.find((p) => p.id === chosenId);
               if (chosen) showToast('success', `Đã nạp ${chosen.name}`);
             }}
-            className="max-w-[165px] rounded-lg border border-teal-500/40 bg-slate-900 py-1.5 pl-8 pr-2.5 text-xs font-semibold text-teal-300 focus:border-teal-400 focus:outline-none 2xl:max-w-[260px] cursor-pointer"
+            className="max-w-[165px] rounded-lg border border-teal-500/40 bg-slate-900 py-1.5 pl-8 pr-2.5 text-xs font-semibold text-teal-300 focus:border-teal-400 focus:outline-none min-[1880px]:max-w-[260px] cursor-pointer"
           >
             <option value="" disabled>
               Đổi mẫu nhanh ({RESTAURANT_FULL_PRESETS.length} Mẫu Nhà hàng)...
@@ -251,7 +251,7 @@ export default function TopBar({ mobilePanel = null, onTogglePanel }) {
             className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-30 disabled:pointer-events-none sm:px-2.5 cursor-pointer"
           >
             <Undo2 className="h-3.5 w-3.5" />
-            <span className="hidden 2xl:inline">Undo</span>
+            <span className="hidden min-[1880px]:inline">Undo</span>
           </button>
           <button
             type="button"
@@ -261,7 +261,7 @@ export default function TopBar({ mobilePanel = null, onTogglePanel }) {
             className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-30 disabled:pointer-events-none sm:px-2.5 cursor-pointer"
           >
             <Redo2 className="h-3.5 w-3.5" />
-            <span className="hidden 2xl:inline">Redo</span>
+            <span className="hidden min-[1880px]:inline">Redo</span>
           </button>
         </div>
 
@@ -289,7 +289,7 @@ export default function TopBar({ mobilePanel = null, onTogglePanel }) {
         </div>
 
         {/* Zoom Controls */}
-        <div className="hidden 2xl:flex items-center rounded-lg border border-slate-800 bg-slate-900 px-1 py-0.5 text-xs">
+        <div className="hidden min-[1880px]:flex items-center rounded-lg border border-slate-800 bg-slate-900 px-1 py-0.5 text-xs">
           <button
             type="button"
             onClick={() => setZoom(zoom - 10)}
@@ -340,7 +340,7 @@ export default function TopBar({ mobilePanel = null, onTogglePanel }) {
           className="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 px-2.5 py-1.5 text-xs font-semibold text-teal-300 transition-colors hover:bg-teal-500/20 sm:px-3 cursor-pointer"
         >
           <BookmarkPlus className="h-3.5 w-3.5" />
-          <span className="hidden 2xl:inline">Lưu thành Mẫu</span>
+          <span className="hidden min-[1880px]:inline">Lưu thành Mẫu</span>
         </button>
 
         <button
@@ -389,7 +389,7 @@ export default function TopBar({ mobilePanel = null, onTogglePanel }) {
           className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20 no-underline"
         >
           <ExternalLink className="h-3.5 w-3.5" />
-          <span className="hidden 2xl:inline">Xem Live</span>
+          <span className="hidden min-[1880px]:inline">Xem Live</span>
         </Link>
       </div>
 

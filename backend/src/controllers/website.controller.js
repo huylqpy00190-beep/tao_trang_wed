@@ -74,7 +74,7 @@ const SERVER_TEMPLATE_BLUEPRINTS = {
     nodes: {
       root: { id: 'root', type: 'Container', parentId: null, props: { paddingY: 0, paddingX: 0, backgroundColor: '#ffffff' }, childrenIds: ['n1', 'n2', 'n3', 'n4'] },
       n1: { id: 'n1', parentId: 'root', type: 'NavDoubleBar', props: { brandName: '{{business.name}}', hotline: '{{business.phone}}', addressText: '{{business.address}}' }, childrenIds: [] },
-      n2: { id: 'n2', parentId: 'root', type: 'HeroSplit', props: { title: 'Hương vị nguyên bản tại {{business.name}}', subtitle: 'Không gian ấm cúng ngay tại {{business.address}}.' }, childrenIds: [] },
+      n2: { id: 'n2', parentId: 'root', type: 'BannerItalian', props: { subtitle: 'Không gian ẩm thực Âu ấm cúng ngay tại {{business.address}}.' }, childrenIds: [] },
       n3: { id: 'n3', parentId: 'root', type: 'MenuGridCards', props: { heading: 'Thực Đơn Đặc Trưng {{business.name}}' }, childrenIds: [] },
       n4: { id: 'n4', parentId: 'root', type: 'FooterMultiColumn', props: { brandName: '{{business.name}}', address: '{{business.address}}', phone: '{{business.phone}}' }, childrenIds: [] },
     },
@@ -85,7 +85,7 @@ const SERVER_TEMPLATE_BLUEPRINTS = {
     nodes: {
       root: { id: 'root', type: 'Container', parentId: null, props: { paddingY: 0, paddingX: 0, backgroundColor: '#0f172a' }, childrenIds: ['n1', 'n2', 'n3', 'n4'] },
       n1: { id: 'n1', parentId: 'root', type: 'NavFloatingPill', props: { brandName: '{{business.name}}' }, childrenIds: [] },
-      n2: { id: 'n2', parentId: 'root', type: 'HeroLuxuryBooking', props: { title: 'Nghệ Thuật Ẩm Thực Tinh Hoa Tại {{business.name}}' }, childrenIds: [] },
+      n2: { id: 'n2', parentId: 'root', type: 'BannerFineDining', props: {}, childrenIds: [] },
       n3: { id: 'n3', parentId: 'root', type: 'MenuCategoryTabs', props: { heading: 'Thực Đơn Tasting & Rượu Vang' }, childrenIds: [] },
       n4: { id: 'n4', parentId: 'root', type: 'FooterDefault', props: { copyright: '© 2026 {{business.name}} — Hotline: {{business.phone}}' }, childrenIds: [] },
     },

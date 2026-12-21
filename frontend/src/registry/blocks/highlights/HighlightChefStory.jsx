@@ -1,6 +1,7 @@
 import React from 'react';
 import { Quote } from 'lucide-react';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import { ImageSettleFrame, Reveal, Stagger, StaggerItem } from '../../../shared/motion/MotionPrimitives.jsx';
 
 
 export const HighlightChefStoryConfig = {
@@ -116,32 +117,37 @@ export default function HighlightChefStory({
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <div className="overflow-hidden rounded-3xl shadow-xl">
-            <img src={chefImage} alt={chefName} className="h-72 w-full object-cover sm:h-[440px]" />
-          </div>
-        </div>
+        <Reveal y={28} className="lg:col-span-5">
+          <ImageSettleFrame
+            src={chefImage}
+            alt={chefName}
+            parallax={18}
+            frameClassName="rounded-3xl shadow-xl"
+            imgClassName="h-72 w-full object-cover sm:h-[440px]"
+          />
+        </Reveal>
 
-        <div className="space-y-4 sm:space-y-5 lg:col-span-7">
+        <Stagger className="space-y-4 sm:space-y-5 lg:col-span-7">
           {eyebrow && (
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
+            <StaggerItem as="span" className="inline-block text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
               {eyebrow}
-            </span>
+            </StaggerItem>
           )}
-          <h2 className="text-balance font-serif text-2xl font-bold leading-snug sm:text-4xl" style={{ color: titleColor }}>{heading}</h2>
-          <p className="text-pretty text-sm leading-relaxed opacity-80 sm:text-base" style={{ color: subtitleColor }}>{story}</p>
+          <StaggerItem as="h2" className="text-balance font-serif text-2xl font-bold leading-snug sm:text-4xl" style={{ color: titleColor }}>{heading}</StaggerItem>
+          <StaggerItem as="p" className="text-pretty text-sm leading-relaxed opacity-80 sm:text-base" style={{ color: subtitleColor }}>{story}</StaggerItem>
 
           {quote && (
-            <blockquote
+            <StaggerItem
+              as="blockquote"
               className="rounded-2xl border-l-4 p-5 italic"
               style={{ borderColor: accentColor, backgroundColor: cardBgColor, color: cardTitleColor }}
             >
               <Quote className="mb-2 h-5 w-5 opacity-60" style={{ color: accentColor }} />
               <p className="text-sm leading-relaxed opacity-90">{quote}</p>
               {chefName && <footer className="mt-2 not-italic text-xs font-bold" style={{ color: cardTitleColor }}>— {chefName}</footer>}
-            </blockquote>
+            </StaggerItem>
           )}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import React from 'react';
-import { Gift, Music, Wine, PartyPopper } from 'lucide-react';
+import { ArrowRight, Gift, Music, Wine, PartyPopper } from 'lucide-react';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import { DualArrow, ImageSettleFrame, Pressable, Reveal, Stagger, StaggerItem } from '../../../shared/motion/MotionPrimitives.jsx';
 
 
 export const PricingPrivateEventConfig = {
@@ -112,47 +113,52 @@ export default function PricingPrivateEvent({
     { icon: PartyPopper, text: 'Miễn phí gói trang trí Backdrop & Hoa tươi bàn tiệc' },
     { icon: Wine, text: 'Tặng 01 chai vang nổ Sparkling khai tiệc cho đoàn từ 15 khách' },
     { icon: Music, text: 'Hệ thống âm thanh, màn chiếu & ánh sáng ấm cúng riêng tư' },
-    { icon: Gift, text: 'Tặng bánh kem thủ công từ bếp bánh {{business.name}}' },
+    { icon: Gift, text: 'Tặng bánh kem thủ công từ bếp bánh của nhà hàng' },
   ];
 
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-7 rounded-3xl border border-white/10 bg-white/5 p-5 sm:gap-10 sm:p-8 lg:grid-cols-2 lg:p-12">
-        <div className="space-y-4 sm:space-y-5">
-          <div className="text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
+      <Reveal className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-7 rounded-3xl border border-white/10 bg-white/5 p-5 sm:gap-10 sm:p-8 lg:grid-cols-2 lg:p-12">
+        <Stagger className="space-y-4 sm:space-y-5">
+          <StaggerItem className="text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
             PRIVATE DINING & EVENTS
-          </div>
-          <h2 className="text-balance text-2xl font-extrabold leading-tight sm:text-4xl" style={{ color: titleColor }}>{heading}</h2>
-          <p className="text-pretty text-sm leading-relaxed opacity-80" style={{ color: subtitleColor }}>{description}</p>
+          </StaggerItem>
+          <StaggerItem as="h2" className="text-balance text-2xl font-extrabold leading-tight sm:text-4xl" style={{ color: titleColor }}>{heading}</StaggerItem>
+          <StaggerItem as="p" className="text-pretty text-sm leading-relaxed opacity-80" style={{ color: subtitleColor }}>{description}</StaggerItem>
 
-          <div className="rounded-xl bg-white/10 px-4 py-3 text-base font-black sm:text-lg" style={{ color: priceColor }}>
+          <StaggerItem className="rounded-xl bg-white/10 px-4 py-3 text-base font-black sm:text-lg" style={{ color: priceColor }}>
             {startingPrice}
-          </div>
+          </StaggerItem>
 
-          <div className="space-y-2.5 pt-1">
+          <Stagger stagger={0.08} className="space-y-2.5 pt-1">
             {perks.map(({ icon: Icon, text }, i) => (
-              <div key={i} className="flex items-start gap-3 text-xs opacity-90 sm:items-center sm:text-sm" style={{ color: subtitleColor }}>
+              <StaggerItem key={i} y={12} className="flex items-start gap-3 text-xs opacity-90 sm:items-center sm:text-sm" style={{ color: subtitleColor }}>
                 <Icon className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0" style={{ color: accentColor }} />
                 <span>{text}</span>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
 
-          <div className="pt-2 sm:pt-3">
-            <a
+          <StaggerItem className="pt-2 sm:pt-3">
+            <Pressable
               href="#booking"
               style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-              className="inline-flex w-full items-center justify-center rounded-xl px-5 py-3.5 text-center text-sm font-bold shadow-lg hover:opacity-95 no-underline sm:w-auto sm:px-6"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-center text-sm font-bold shadow-lg transition-shadow duration-300 hover:shadow-2xl no-underline sm:w-auto sm:px-6"
             >
-              {ctaLabel}
-            </a>
-          </div>
-        </div>
+              <span>{ctaLabel}</span>
+              <DualArrow icon={ArrowRight} className="h-4 w-4" />
+            </Pressable>
+          </StaggerItem>
+        </Stagger>
 
-        <div className="overflow-hidden rounded-2xl shadow-2xl">
-          <img src={eventImage} alt={heading} className="h-56 w-full object-cover sm:h-[380px]" />
-        </div>
-      </div>
+        <ImageSettleFrame
+          src={eventImage}
+          alt={heading}
+          parallax={16}
+          frameClassName="rounded-2xl shadow-2xl"
+          imgClassName="h-56 w-full object-cover sm:h-[380px]"
+        />
+      </Reveal>
     </section>
   );
 }

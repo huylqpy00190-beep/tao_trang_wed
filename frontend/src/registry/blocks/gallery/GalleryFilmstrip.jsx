@@ -5,6 +5,7 @@ import {
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import { ImageSettleFrame, Reveal, Stagger, StaggerItem } from '../../../shared/motion/MotionPrimitives.jsx';
 
 
 const DEFAULT_FRAMES = [
@@ -156,43 +157,58 @@ export default function GalleryFilmstrip(props) {
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-6xl">
         {heading && (
-          <h2
+          <Reveal
+            as="h2"
             className="mb-8 text-balance text-center font-serif text-2xl font-bold sm:mb-12 sm:text-4xl"
             style={{ color: titleColor }}
           >
             {heading}
-          </h2>
+          </Reveal>
         )}
 
         {frames.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 md:grid-cols-3">
-            {frames.map((frame, i) => (
-              <figure key={i} className="relative m-0 flex flex-col items-center text-center">
+          <Stagger stagger={0.13} className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 md:grid-cols-3">
+            {frames.map((frame, i) => {
+              // Góc xoè quạt nhẹ kiểu Gallery Fan của Kusinera (-2.2°, 0°, +2.2°) rồi hạ cánh thẳng hàng
+              const fanTilt = ((i % 3) - 1) * 2.2;
+              return (
+              <StaggerItem
+                as="figure"
+                key={i}
+                y={34}
+                rotate={fanTilt}
+                scale={0.97}
+                className="group relative m-0 flex flex-col items-center text-center"
+              >
                 <CanvasCardDeleteButton
                   title={`Xoá khung "${frame.cap || i + 1}"`}
                   className="top-3 right-3"
                   onClick={() => removeCard(i)}
                 />
-                <div
-                  className="h-72 w-full overflow-hidden rounded-t-full rounded-b-2xl border-4 shadow-lg sm:h-96"
-                  style={{ borderColor: __theme.isDarkBg ? cardBorderColor : '#ffffff' }}
-                >
-                  {frame.url && (
-                    <img
-                      src={frame.url}
-                      alt={frame.cap}
-                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                    />
-                  )}
-                </div>
+                {frame.url ? (
+                  <ImageSettleFrame
+                    src={frame.url}
+                    alt={frame.cap}
+                    parallax={12}
+                    frameClassName="motion-lift h-72 w-full rounded-t-full rounded-b-2xl border-4 shadow-lg sm:h-96"
+                    frameStyle={{ borderColor: __theme.isDarkBg ? cardBorderColor : '#ffffff' }}
+                    imgClassName="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div
+                    className="motion-lift h-72 w-full overflow-hidden rounded-t-full rounded-b-2xl border-4 shadow-lg sm:h-96"
+                    style={{ borderColor: __theme.isDarkBg ? cardBorderColor : '#ffffff' }}
+                  />
+                )}
                 {frame.cap && (
-                  <figcaption className="mt-3.5 text-sm font-semibold opacity-85" style={{ color: subtitleColor }}>
+                  <figcaption className="mt-3.5 text-sm font-semibold opacity-85 transition-opacity duration-300 group-hover:opacity-100" style={{ color: subtitleColor }}>
                     {frame.cap}
                   </figcaption>
                 )}
-              </figure>
-            ))}
-          </div>
+              </StaggerItem>
+              );
+            })}
+          </Stagger>
         )}
 
         <CanvasAddCardBar

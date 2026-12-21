@@ -1,10 +1,21 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { AnimatePresence, LayoutGroup, motion, useInView } from 'framer-motion';
 import {
   useCanvasCardList,
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  Reveal,
+  Stagger,
+  StaggerItem,
+  useMotionMode,
+  withAlpha,
+  EASE_KUSINERA,
+  SPRING_SNAPPY,
+} from '../../../shared/motion/MotionPrimitives.jsx';
+import { useBlockEdit } from '../../../renderer/BlockEditContext.jsx';
 
 
 const DEFAULT_STARTERS = [
@@ -220,6 +231,7 @@ export default function MenuCategoryTabs(props) {
 
 
   const [activeTab, setActiveTab] = useState('mains');
+  const [hoveredDishIdx, setHoveredDishIdx] = useState(null);
 
   const startersCtrl = useCanvasCardList({
     propKey: 'startersItems',
@@ -250,15 +262,22 @@ export default function MenuCategoryTabs(props) {
 
   const currentTab = tabMap[activeTab] || tabMap.mains;
 
+  // Motion: grid món stagger khi cuộn tới, chuyển tab mượt (AnimatePresence) + pill active trượt (layoutId)
+  const { nodeId } = useBlockEdit();
+  const { canReveal, canInteract } = useMotionMode();
+  const listRef = useRef(null);
+  const listInView = useInView(listRef, { once: true, amount: 0.1 });
+
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-balance text-center text-2xl font-extrabold sm:text-4xl" style={{ color: titleColor }}>
+        <Reveal as="h2" className="text-balance text-center text-2xl font-extrabold sm:text-4xl" style={{ color: titleColor }}>
           {heading}
-        </h2>
+        </Reveal>
 
         {/* Thanh chuyển Tab */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+        <LayoutGroup id={`menu-tabs-${nodeId || 'live'}`}>
+        <Reveal delay={0.1} className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           {Object.entries(tabMap).map(([key, group]) => {
             if (!group.label) return null;
             const active = activeTab === key;
@@ -268,44 +287,83 @@ export default function MenuCategoryTabs(props) {
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
+                  setHoveredDishIdx(null);
                   setActiveTab(key);
                 }}
                 style={{
                   backgroundColor: active
-                    ? buttonBgColor
+                    ? canInteract
+                      ? 'transparent'
+                      : buttonBgColor
                     : __theme.isDarkBg
                       ? 'rgba(255,255,255,0.08)'
                       : 'rgba(15,23,42,0.06)',
                   color: active ? buttonTextColor : textColor,
                 }}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition-all sm:px-5 cursor-pointer ${
-                  active ? 'shadow-lg' : 'opacity-85 hover:opacity-100'
+                className={`relative rounded-full px-4 py-2 text-xs font-bold transition-[opacity,color,box-shadow] duration-300 sm:px-5 cursor-pointer ${
+                  active ? (canInteract ? '' : 'shadow-lg') : 'opacity-85 hover:opacity-100'
                 }`}
               >
-                {group.label}
+                {active && canInteract && (
+                  <motion.span
+                    layoutId="menu-tab-pill"
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full shadow-lg"
+                    style={{ backgroundColor: buttonBgColor }}
+                    transition={SPRING_SNAPPY}
+                  />
+                )}
+                <span className="relative z-10">{group.label}</span>
               </button>
             );
           })}
-        </div>
+        </Reveal>
+        </LayoutGroup>
 
         {/* Danh sách món trong Tab */}
+        <div ref={listRef}>
+        <AnimatePresence mode="wait" initial={false}>
         {currentTab.ctrl.items.length > 0 && (
-          <div className="mt-8 grid grid-cols-1 gap-3.5 sm:mt-10 sm:gap-5 md:grid-cols-2">
-            {currentTab.ctrl.items.map((item, idx) => (
+          <Stagger
+            key={activeTab}
+            show={canReveal ? listInView : undefined}
+            stagger={0.06}
+            exit={canReveal ? { opacity: 0, y: -6, transition: { duration: 0.13, ease: EASE_KUSINERA } } : undefined}
+            className="mt-8 grid grid-cols-1 gap-3.5 sm:mt-10 sm:gap-5 md:grid-cols-2"
+          >
+            {currentTab.ctrl.items.map((item, idx) => {
+              const isHighlighted = hoveredDishIdx === idx;
+              const dishIndex = String(idx + 1).padStart(2, '0');
+              return (
+              <StaggerItem key={idx} y={18} scale={0.985} className="h-full">
               <div
-                key={idx}
-                className="relative flex items-start gap-3 rounded-2xl border p-3.5 backdrop-blur-sm sm:items-center sm:gap-4 sm:p-4"
-               style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
+                onMouseEnter={() => setHoveredDishIdx(idx)}
+                onMouseLeave={() => setHoveredDishIdx((prev) => (prev === idx ? null : prev))}
+                className="group motion-lift relative flex h-full items-start gap-3 rounded-2xl border p-3.5 backdrop-blur-sm sm:items-center sm:gap-4 sm:p-4"
+                style={{
+                  backgroundColor: cardBgColor,
+                  borderColor: isHighlighted ? withAlpha(accentColor, 0.55) : cardBorderColor,
+                }}
+              >
                 <CanvasCardDeleteButton
                   title={`Xoá thẻ "${item.name || idx + 1}"`}
                   onClick={() => currentTab.ctrl.removeCard(idx)}
                 />
                 {item.img && (
-                  <img
-                    src={item.img}
-                    alt={item.name}
-                    className="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-20"
-                  />
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl sm:h-20 sm:w-20">
+                    <img
+                      src={item.img}
+                      alt={item.name}
+                      className="motion-zoom-img h-full w-full object-cover"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-1 left-1 rounded-md bg-slate-950/75 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wider backdrop-blur-xs"
+                      style={{ color: accentColor }}
+                    >
+                      {dishIndex}
+                    </span>
+                  </div>
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
@@ -323,9 +381,13 @@ export default function MenuCategoryTabs(props) {
                   )}
                 </div>
               </div>
-            ))}
-          </div>
+              </StaggerItem>
+              );
+            })}
+          </Stagger>
         )}
+        </AnimatePresence>
+        </div>
 
         <CanvasAddCardBar
           dark

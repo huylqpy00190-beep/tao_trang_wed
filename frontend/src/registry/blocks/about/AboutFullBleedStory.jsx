@@ -2,6 +2,14 @@ import React from 'react';
 import { ArrowRight, Phone } from 'lucide-react';
 import { useCanvasCardList, CanvasCardDeleteButton, CanvasAddCardBar } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  DualArrow,
+  ImageSettleFrame,
+  Pressable,
+  ScrollWordReveal,
+  Stagger,
+  StaggerItem,
+} from '../../../shared/motion/MotionPrimitives.jsx';
 
 const DEFAULT_STATS = [
   { value: '15+', label: 'Năm hoạt động' },
@@ -149,35 +157,47 @@ export default function AboutFullBleedStory(props) {
   return (
     <section
       id={__sectionId}
-      className="relative w-full overflow-hidden bg-slate-950 bg-cover bg-center px-4 py-16 sm:px-6 sm:py-24"
+      className="relative w-full overflow-hidden bg-slate-950 px-4 py-16 sm:px-6 sm:py-24"
       style={{
         scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,
         backgroundColor,
-        backgroundImage: backgroundImage ? `url("${backgroundImage}")` : undefined,
         color: textColor,
       }}
     >
+      {backgroundImage && (
+        <ImageSettleFrame
+          src={backgroundImage}
+          alt=""
+          parallax={24}
+          frameClassName="pointer-events-none absolute inset-0"
+          imgClassName="h-full w-full object-cover"
+        />
+      )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/70 to-slate-950/90" />
 
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
+      <Stagger className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
         {eyebrow && (
-          <span
+          <StaggerItem
+            as="span"
             className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
             style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
           >
             {eyebrow}
-          </span>
+          </StaggerItem>
         )}
-        <h2 className="mt-5 text-balance text-3xl font-extrabold leading-tight sm:text-5xl" style={{ color: titleColor }}>
+        <StaggerItem as="h2" className="mt-5 text-balance text-3xl font-extrabold leading-tight sm:text-5xl" style={{ color: titleColor }}>
           {heading}
-        </h2>
+        </StaggerItem>
         {quote && (
-          <p className="mt-5 max-w-3xl text-pretty text-base leading-relaxed opacity-90 sm:text-lg" style={{ color: subtitleColor }}>
-            {quote}
-          </p>
+          <ScrollWordReveal
+            as="p"
+            text={quote}
+            className="mt-5 max-w-3xl text-pretty text-base leading-relaxed sm:text-lg"
+            style={{ color: subtitleColor }}
+          />
         )}
         {founderName && (
-          <div className="mt-6">
+          <StaggerItem className="mt-6">
             <div className="text-base font-bold" style={{ color: titleColor }}>
               {founderName}
             </div>
@@ -186,46 +206,47 @@ export default function AboutFullBleedStory(props) {
                 {founderRole}
               </div>
             )}
-          </div>
+          </StaggerItem>
         )}
 
         {(primaryCtaLabel || secondaryCtaLabel) && (
-          <div className="mt-9 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
+          <StaggerItem className="mt-9 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
             {primaryCtaLabel && (
-              <a
+              <Pressable
                 href={primaryCtaHref}
                 style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-                className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold shadow-lg transition-transform hover:scale-[1.02] no-underline"
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold shadow-lg transition-shadow duration-300 hover:shadow-2xl no-underline"
               >
-                {primaryCtaLabel}
-                <ArrowRight className="h-4 w-4 shrink-0" />
-              </a>
+                <span>{primaryCtaLabel}</span>
+                <DualArrow icon={ArrowRight} className="h-4 w-4" />
+              </Pressable>
             )}
             {secondaryCtaLabel && (
-              <a
+              <Pressable
                 href={secondaryCtaHref}
                 style={{
                   backgroundColor: secondaryButtonBgColor,
                   color: secondaryButtonTextColor,
                   borderColor: secondaryButtonTextColor,
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border px-7 py-3.5 text-sm font-bold backdrop-blur-sm transition-transform hover:scale-[1.02] no-underline"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border px-7 py-3.5 text-sm font-bold backdrop-blur-sm no-underline"
               >
                 <Phone className="h-4 w-4 shrink-0" />
                 {secondaryCtaLabel}
-              </a>
+              </Pressable>
             )}
-          </div>
+          </StaggerItem>
         )}
 
         {stats.length > 0 && (
-          <div
+          <Stagger
+            stagger={0.12}
             className={`mt-12 grid w-full max-w-2xl gap-4 border-t border-white/15 pt-8 sm:mt-14 sm:gap-6 ${
               stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3'
             }`}
           >
             {stats.map((stat, idx) => (
-              <div key={idx} className="relative min-w-0 text-center">
+              <StaggerItem key={idx} y={18} scale={0.96} className="relative min-w-0 text-center">
                 <CanvasCardDeleteButton
                   title={`Xoá chỉ số "${stat.label || idx + 1}"`}
                   onClick={() => removeCard(idx)}
@@ -236,9 +257,9 @@ export default function AboutFullBleedStory(props) {
                 <div className="mt-1 break-words text-[11px] font-medium uppercase tracking-wider opacity-85 sm:text-xs" style={{ color: subtitleColor }}>
                   {stat.label}
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         )}
 
         <CanvasAddCardBar
@@ -247,7 +268,7 @@ export default function AboutFullBleedStory(props) {
           isEmpty={stats.length === 0}
           onClick={() => addCard()}
         />
-      </div>
+      </Stagger>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { PhoneCall, Sparkles } from 'lucide-react';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import { Pressable, Reveal, Stagger, StaggerItem } from '../../../shared/motion/MotionPrimitives.jsx';
 
 
 export const BookingVipBannerConfig = {
@@ -106,30 +107,32 @@ export default function BookingVipBanner({
 
   return (
     <section id={__sectionId} className="w-full px-4 py-10 sm:px-6 sm:py-14" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-3xl border border-white/15 bg-slate-950/60 p-6 text-center sm:gap-6 sm:p-8 lg:flex-row lg:text-left">
-        <div className="space-y-2">
+      <Reveal scale={0.985} className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-3xl border border-white/15 bg-slate-950/60 p-6 text-center sm:gap-6 sm:p-8 lg:flex-row lg:text-left">
+        <Stagger stagger={0.09} className="space-y-2">
           {promoTag && (
-            <span
+            <StaggerItem
+              as="span"
+              y={12}
               className="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider sm:text-xs lg:justify-start"
               style={{ color: accentColor }}
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
               <span>{promoTag}</span>
-            </span>
+            </StaggerItem>
           )}
-          <h2 className="text-balance text-xl font-extrabold sm:text-3xl" style={{ color: titleColor }}>{heading}</h2>
-          {subtext && <p className="text-pretty text-xs opacity-80 sm:text-sm" style={{ color: subtitleColor }}>{subtext}</p>}
-        </div>
+          <StaggerItem as="h2" y={18} className="text-balance text-xl font-extrabold sm:text-3xl" style={{ color: titleColor }}>{heading}</StaggerItem>
+          {subtext && <StaggerItem as="p" y={14} className="text-pretty text-xs opacity-80 sm:text-sm" style={{ color: subtitleColor }}>{subtext}</StaggerItem>}
+        </Stagger>
 
-        <a
+        <Pressable
           href="#booking"
           style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-          className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl px-6 py-3.5 text-sm font-black shadow-xl transition-transform hover:scale-105 no-underline sm:w-auto sm:px-7 sm:py-4 sm:text-base"
+          className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl px-6 py-3.5 text-sm font-black shadow-xl transition-shadow duration-300 hover:shadow-2xl no-underline sm:w-auto sm:px-7 sm:py-4 sm:text-base"
         >
-          <PhoneCall className="h-5 w-5 shrink-0" />
+          <PhoneCall className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:-rotate-12" />
           <span>Gọi {phoneText}</span>
-        </a>
-      </div>
+        </Pressable>
+      </Reveal>
     </section>
   );
 }

@@ -23,6 +23,178 @@
   }
 }
 
+/* ===========================================================================
+ * Motion utilities (Template 2 · Kusinera-inspired) — easing cubic-bezier(0.16, 1, 0.3, 1)
+ * Chỉ animate transform / opacity (+ box-shadow mềm cho card hover).
+ * =========================================================================== */
+:root {
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-kusinera: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Lớp ánh sáng trượt ngang từ trái sang phải trên nút CTA (kiểu Kusinera Slide Background) */
+.motion-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.26) 60%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.42s var(--ease-kusinera);
+  pointer-events: none;
+}
+.motion-sweep:hover::before,
+.motion-sweep:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+.motion-sweep > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cặp mũi tên đổi chỗ (Arrow Out + Arrow In) kiểu Kusinera */
+.motion-arrow-out,
+.motion-arrow-in {
+  transition: transform 0.38s var(--ease-kusinera), opacity 0.38s var(--ease-kusinera);
+  will-change: transform, opacity;
+}
+.motion-arrow-out {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+.motion-arrow-in {
+  transform: translate3d(-135%, 0, 0);
+  opacity: 0;
+}
+.group:hover .motion-arrow-out,
+.group:focus-visible .motion-arrow-out {
+  transform: translate3d(135%, 0, 0);
+  opacity: 0;
+}
+.group:hover .motion-arrow-in,
+.group:focus-visible .motion-arrow-in {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Biến thể mũi tên chéo (ArrowUpRight ↗) */
+.motion-dual-arrow--diag .motion-arrow-in {
+  transform: translate3d(-120%, 120%, 0);
+}
+.group:hover .motion-dual-arrow--diag .motion-arrow-out,
+.group:focus-visible .motion-dual-arrow--diag .motion-arrow-out {
+  transform: translate3d(120%, -120%, 0);
+}
+.group:hover .motion-dual-arrow--diag .motion-arrow-in,
+.group:focus-visible .motion-dual-arrow--diag .motion-arrow-in {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Gạch chân chạy từ trái sang phải khi hover menu */
+.motion-underline {
+  position: relative;
+}
+.motion-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: var(--underline-color, currentColor);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.42s var(--ease-kusinera);
+}
+.motion-underline:hover::after,
+.motion-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Card nâng nhẹ + đổ bóng mềm khi hover */
+.motion-lift {
+  transition:
+    transform 0.52s var(--ease-kusinera),
+    box-shadow 0.52s var(--ease-kusinera),
+    border-color 0.4s var(--ease-kusinera);
+}
+.motion-lift:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 24px 48px -22px rgba(2, 6, 23, 0.58);
+}
+
+/* Ảnh phóng to tinh tế (scale 1.035 kiểu Kusinera Gallery Grid) trong khung overflow-hidden */
+.motion-zoom-img {
+  transition: transform 0.75s var(--ease-kusinera);
+  will-change: transform;
+}
+.group:hover .motion-zoom-img,
+.motion-zoom-frame:hover .motion-zoom-img {
+  transform: scale(1.035);
+}
+
+/* Icon mũi tên đơn trượt nhẹ sang phải khi hover nút */
+.motion-arrow {
+  transition: transform 0.36s var(--ease-kusinera);
+}
+.group:hover .motion-arrow {
+  transform: translate3d(4px, 0, 0);
+}
+
+/* Ken Burns rất chậm sau khi ảnh Hero đã hạ cánh */
+.motion-kenburns {
+  animation: motion-kenburns 26s ease-in-out 3.6s infinite alternate;
+  will-change: transform;
+}
+@keyframes motion-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.055);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-sweep::before,
+  .motion-arrow-out,
+  .motion-arrow-in,
+  .motion-underline::after,
+  .motion-lift,
+  .motion-zoom-img,
+  .motion-arrow {
+    transition: none !important;
+  }
+  .motion-sweep::before {
+    display: none !important;
+  }
+  .motion-lift:hover,
+  .group:hover .motion-zoom-img,
+  .motion-zoom-frame:hover .motion-zoom-img,
+  .group:hover .motion-arrow,
+  .group:hover .motion-arrow-out {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .motion-arrow-in,
+  .group:hover .motion-arrow-in {
+    opacity: 0 !important;
+  }
+  .motion-kenburns {
+    animation: none !important;
+  }
+}
+
 @layer utilities {
   /* Ngăn tràn ngang nhưng KHÔNG phá vỡ position: sticky như overflow-x: hidden */
   .overflow-x-clip-safe {
