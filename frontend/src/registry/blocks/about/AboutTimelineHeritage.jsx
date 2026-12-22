@@ -10,6 +10,14 @@ import {
   resolveSectionId,
   SECTION_SCROLL_MARGIN_TOP,
 } from '../../../shared/blockTheme.js';
+import {
+  AnimatedCounter,
+  HoverLiftCard,
+  ImageMaskReveal,
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_MILESTONES = [
   {
@@ -160,24 +168,35 @@ export default function AboutTimelineHeritage(props) {
         {/* Tiêu đề trung tâm */}
         <div className="mx-auto max-w-3xl text-center space-y-3">
           {eyebrow && (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
-              style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-            >
-              <History className="h-3.5 w-3.5" />
-              {eyebrow}
-            </span>
+            <ScrollReveal direction="up" delay={0.05}>
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+                style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+              >
+                <History className="h-3.5 w-3.5" />
+                {eyebrow}
+              </span>
+            </ScrollReveal>
           )}
-          <h2
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.14}
             className="font-serif text-balance text-2xl font-bold sm:text-4xl"
             style={{ color: theme.titleColor }}
           >
             {heading}
-          </h2>
+          </ScrollReveal>
           {intro && (
-            <p className="text-pretty text-sm sm:text-base" style={{ color: theme.subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.22}
+              className="text-pretty text-sm sm:text-base"
+              style={{ color: theme.subtitleColor }}
+            >
               {intro}
-            </p>
+            </ScrollReveal>
           )}
         </div>
 
@@ -189,46 +208,53 @@ export default function AboutTimelineHeritage(props) {
               backgroundColor: theme.isDarkBg ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.14)',
             }}
           />
-          <div className="grid grid-cols-2 gap-3 sm:-mt-5 sm:grid-cols-4 sm:gap-4">
+          <StaggerContainer
+            stagger={0.08}
+            className="grid grid-cols-2 gap-3 sm:-mt-5 sm:grid-cols-4 sm:gap-4"
+          >
             {milestones.map((item, idx) => {
               const isSelected = idx === safeIdx;
               return (
-                <div
-                  key={idx}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setActiveIndex(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') setActiveIndex(idx);
-                  }}
-                  className="relative flex flex-col items-center rounded-2xl border p-3.5 text-center transition-all cursor-pointer"
-                  style={{
-                    backgroundColor: isSelected ? theme.badgeBgColor : theme.cardBgColor,
-                    borderColor: isSelected ? theme.accentColor : theme.cardBorderColor,
-                    color: isSelected ? theme.badgeTextColor : theme.cardTitleColor,
-                  }}
-                >
-                  <CanvasCardDeleteButton
-                    title={`Xoá cột mốc ${item.year || idx + 1}`}
-                    onClick={() => removeCard(idx)}
-                  />
-                  <span
-                    className="mb-1.5 hidden h-3.5 w-3.5 rounded-full ring-4 sm:block"
-                    style={{
-                      backgroundColor: isSelected ? theme.badgeTextColor : theme.accentColor,
-                      ringColor: theme.backgroundColor,
+                <StaggerItem key={idx}>
+                  <HoverLiftCard
+                    lift={4}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveIndex(idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') setActiveIndex(idx);
                     }}
-                  />
-                  <span className="font-serif text-xl font-black tracking-wide sm:text-2xl">
-                    {item.year}
-                  </span>
-                  <span className="mt-1 text-[11px] font-semibold leading-snug opacity-90">
-                    {item.title}
-                  </span>
-                </div>
+                    className="relative flex h-full flex-col items-center rounded-2xl border p-3.5 text-center transition-all cursor-pointer"
+                    style={{
+                      backgroundColor: isSelected ? theme.badgeBgColor : theme.cardBgColor,
+                      borderColor: isSelected ? theme.accentColor : theme.cardBorderColor,
+                      color: isSelected ? theme.badgeTextColor : theme.cardTitleColor,
+                    }}
+                  >
+                    <CanvasCardDeleteButton
+                      title={`Xoá cột mốc ${item.year || idx + 1}`}
+                      onClick={() => removeCard(idx)}
+                    />
+                    <span
+                      className={`mb-1.5 hidden h-3.5 w-3.5 rounded-full ring-4 transition-transform sm:block ${
+                        isSelected ? 'scale-125' : ''
+                      }`}
+                      style={{
+                        backgroundColor: isSelected ? theme.badgeTextColor : theme.accentColor,
+                        ringColor: theme.backgroundColor,
+                      }}
+                    />
+                    <span className="font-serif text-xl font-black tracking-wide sm:text-2xl">
+                      <AnimatedCounter value={item.year} duration={1.1} />
+                    </span>
+                    <span className="mt-1 text-[11px] font-semibold leading-snug opacity-90">
+                      {item.title}
+                    </span>
+                  </HoverLiftCard>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
 
           <CanvasAddCardBar
             label="Thêm mốc năm hành trình"
@@ -240,23 +266,28 @@ export default function AboutTimelineHeritage(props) {
 
         {/* Khung Chi Tiết Cột Mốc Đang Chọn */}
         {activeMilestone && (
-          <div
+          <ScrollReveal
+            direction="up"
+            delay={0.18}
             className="overflow-hidden rounded-3xl border shadow-xl"
             style={{
               backgroundColor: theme.cardBgColor,
               borderColor: theme.cardBorderColor,
             }}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div key={safeIdx} className="agy-tab-swap grid grid-cols-1 lg:grid-cols-12">
               {activeMilestone.image && (
                 <div className="relative h-64 overflow-hidden sm:h-80 lg:col-span-6 lg:h-auto lg:min-h-[340px]">
-                  <img
+                  <ImageMaskReveal
                     src={activeMilestone.image}
                     alt={activeMilestone.title}
-                    className="absolute inset-0 h-full w-full object-cover"
+                    direction="left"
+                    hoverZoom
+                    className="absolute inset-0 h-full w-full"
+                    imgClassName="h-full w-full object-cover"
                   />
                   <div
-                    className="absolute left-4 top-4 rounded-xl px-3.5 py-1.5 font-serif text-lg font-black shadow-lg"
+                    className="absolute left-4 top-4 z-10 rounded-xl px-3.5 py-1.5 font-serif text-lg font-black shadow-lg"
                     style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
                   >
                     Năm {activeMilestone.year}
@@ -336,7 +367,7 @@ export default function AboutTimelineHeritage(props) {
                 )}
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         )}
       </div>
     </section>

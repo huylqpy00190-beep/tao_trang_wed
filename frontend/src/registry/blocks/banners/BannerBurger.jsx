@@ -35,7 +35,7 @@ export const BannerBurgerConfig = {
     titleLine1Accent: 'SMASH.',
     titleOutlineLine2: 'PURE FLAVOR.',
     subtitle:
-      '100% dry-aged prime beef smashed paper-thin on blazing cast iron for ultra-crispy lace edges, double melted cheddar, and house secret sauce on toasted brioche.',
+      '100% dry-aged prime beef smashed crispy on blazing cast iron with double aged cheddar.',
     primaryCtaLabel: 'View Menu',
     secondaryCtaLabel: 'Book a Table',
     primaryCtaHref: '#booking',
@@ -150,9 +150,9 @@ export default function BannerBurger(props) {
         />
         <div
           aria-hidden="true"
-          className="font-anton banner-decor-layer absolute inset-x-0 top-1/4 flex justify-center overflow-hidden text-[clamp(4.5rem,13cqi,11rem)] uppercase leading-none tracking-tight whitespace-nowrap opacity-[0.035] select-none"
+          className="font-anton pointer-events-none absolute inset-x-0 bottom-[14%] z-0 flex justify-center overflow-hidden text-[clamp(4.2rem,12cqi,10rem)] uppercase leading-none tracking-tight whitespace-nowrap opacity-[0.026] select-none"
           style={{
-            WebkitTextStroke: `2px ${yellowCol}`,
+            WebkitTextStroke: `1.5px ${yellowCol}`,
             color: 'transparent',
             transform: 'translate3d(0, calc(var(--scroll-y, 0px) * -0.45), 0)',
           }}
@@ -160,9 +160,9 @@ export default function BannerBurger(props) {
           CRISPY SMASH
         </div>
         <div
-          className="smash-flame-flash banner-decor-layer absolute inset-y-0 w-52"
+          className="smash-flame-flash pointer-events-none absolute inset-y-0 z-0 w-48"
           style={{
-            background: `linear-gradient(90deg, transparent, ${redCol}66, ${yellowCol}55, transparent)`,
+            background: `linear-gradient(90deg, transparent, ${redCol}38, ${yellowCol}2E, transparent)`,
           }}
         />
 
@@ -183,19 +183,19 @@ export default function BannerBurger(props) {
                   </div>
                 )}
 
-                {/* Kinetic Typography Slam with Anti-Clipping Line Spacing */}
+                {/* Kinetic Typography Slam with Anti-Clipping Line Mask */}
                 <h1
                   className="font-anton heading-smash uppercase tracking-tight"
                   style={{ color: titleCol }}
                 >
-                  <span className="block py-1">
+                  <span className="banner-line-mask">
                     <span className="smash-type-slam" style={{ animationDelay: '0.16s' }}>
                       {titleLine1Left}{' '}
                       <span style={{ color: yellowCol }}>{titleLine1Accent}</span>
                     </span>
                   </span>
                   {titleOutlineLine2 && (
-                    <span className="block py-1">
+                    <span className="banner-line-mask">
                       <span
                         className="smash-type-slam text-transparent"
                         style={{
@@ -256,7 +256,7 @@ export default function BannerBurger(props) {
 
               {/* Right Arcade Showcase Arena: Shockwave + Speed Lines + Enlarged 3D Burger Pop + Sticker Punch-In */}
               <div className="flex items-center justify-center">
-                <div className="banner-parallax-smash smash-arena relative flex h-[300px] w-full max-w-[420px] items-center justify-center sm:h-[350px]">
+                <div className="banner-parallax-smash smash-arena relative flex h-[320px] w-full max-w-[460px] items-center justify-center sm:h-[380px]">
                   {/* Detonation Shockwave Ring anchored behind the Burger Arena (never crossing headline) */}
                   <span
                     className="smash-shockwave-ring pointer-events-none absolute top-1/2 left-1/2 z-0 h-56 w-56 rounded-full border-solid"
@@ -287,7 +287,7 @@ export default function BannerBurger(props) {
                   />
 
                   {/* Enlarged 3D Burger Pop + Dynamic Levitation */}
-                  <div className="smash-burger-float relative z-10 h-60 w-60 sm:h-72 sm:w-72">
+                  <div className="smash-burger-float relative z-10 h-64 w-64 sm:h-[304px] sm:w-[304px]">
                     <div
                       className="smash-burger-pop group h-full w-full rounded-full border-4 border-black p-2 shadow-[0_24px_60px_rgba(255,42,42,0.5)]"
                       style={{ backgroundColor: yellowCol }}

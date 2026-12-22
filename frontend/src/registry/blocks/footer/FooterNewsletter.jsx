@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { Mail, MapPin, Phone, Send, CheckCircle2, Globe } from 'lucide-react';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP, handleAnchorClick } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  ShineButton,
+  withAlpha,
+} from '../../../components/motion/index.js';
 
 
 export const FooterNewsletterConfig = {
@@ -129,10 +136,26 @@ export default function FooterNewsletter({
   const [subscribed, setSubscribed] = useState(false);
 
   return (
-    <footer id={__sectionId} className="w-full px-4 pt-12 pb-8 sm:px-6 sm:pt-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
+    <footer
+      id={__sectionId}
+      className="w-full px-4 pt-12 pb-8 sm:px-6 sm:pt-16"
+      style={{
+        scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,
+        backgroundColor,
+        color: textColor,
+        '--footer-accent': accentColor,
+        '--input-accent': accentColor,
+        '--input-glow': withAlpha(accentColor, 0.22),
+      }}
+    >
       <div className="mx-auto max-w-7xl">
         {/* Khối Đăng ký nhận bản tin & ưu đãi */}
-        <div className="mb-10 grid grid-cols-1 items-center gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:mb-12 sm:p-8 lg:grid-cols-12">
+        <ScrollReveal
+          direction="up"
+          threshold={0.04}
+          rootMargin="0px"
+          className="mb-10 grid grid-cols-1 items-center gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:mb-12 sm:p-8 lg:grid-cols-12"
+        >
           <div className="lg:col-span-7">
             <div
               className="mb-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
@@ -151,7 +174,7 @@ export default function FooterNewsletter({
 
           <div className="lg:col-span-5">
             {subscribed ? (
-              <div className="flex items-center gap-2.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3.5 text-xs font-semibold text-emerald-300">
+              <div className="agy-tab-swap flex items-center gap-2.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3.5 text-xs font-semibold text-emerald-300">
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
                 <span>Cảm ơn bạn đã đăng ký! Ưu đãi sẽ sớm được gửi qua email.</span>
               </div>
@@ -167,54 +190,60 @@ export default function FooterNewsletter({
                   type="email"
                   required
                   placeholder="Nhập địa chỉ email của bạn..."
-                  className="min-w-0 flex-1 rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-xs text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none"
+                  className="agy-input-glow min-w-0 flex-1 rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-xs text-white placeholder-slate-400"
                 />
-                <button
+                <ShineButton
+                  as="button"
                   type="submit"
                   style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl px-5 py-3 text-xs font-bold shadow-md transition-opacity hover:opacity-90 cursor-pointer"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl px-5 py-3 text-xs font-bold shadow-md cursor-pointer"
                 >
                   <span>{buttonLabel}</span>
-                  <Send className="h-3.5 w-3.5" />
-                </button>
+                  <Send className="agy-arrow-slide h-3.5 w-3.5" />
+                </ShineButton>
               </form>
             )}
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Hàng Thương hiệu, Liên kết điều hướng & Kết nối MXH */}
-        <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-center">
-          <div className="max-w-md space-y-2">
+        <StaggerContainer
+          stagger={0.08}
+          threshold={0.04}
+          rootMargin="0px"
+          className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-center"
+        >
+          <StaggerItem className="max-w-md space-y-2">
             <div className="text-2xl font-black" style={{ color: titleColor }}>{brandName}</div>
             {tagline && <p className="text-xs leading-relaxed opacity-75" style={{ color: subtitleColor }}>{tagline}</p>}
-          </div>
+          </StaggerItem>
 
-          <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold">
-            <a href="#menu" onClick={handleAnchorClick} style={{ color: textColor }} className="opacity-85 hover:opacity-100 no-underline">
+          <StaggerItem as="nav" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold">
+            <a href="#menu" onClick={handleAnchorClick} style={{ color: textColor }} className="agy-footer-link opacity-85 no-underline">
               Thực đơn
             </a>
-            <a href="#about" onClick={handleAnchorClick} style={{ color: textColor }} className="opacity-85 hover:opacity-100 no-underline">
+            <a href="#about" onClick={handleAnchorClick} style={{ color: textColor }} className="agy-footer-link opacity-85 no-underline">
               Câu chuyện
             </a>
-            <a href="#pricing" onClick={handleAnchorClick} style={{ color: textColor }} className="opacity-85 hover:opacity-100 no-underline">
+            <a href="#pricing" onClick={handleAnchorClick} style={{ color: textColor }} className="agy-footer-link opacity-85 no-underline">
               Bảng giá
             </a>
-            <a href="#news" onClick={handleAnchorClick} style={{ color: textColor }} className="opacity-85 hover:opacity-100 no-underline">
+            <a href="#news" onClick={handleAnchorClick} style={{ color: textColor }} className="agy-footer-link opacity-85 no-underline">
               Tin tức & Sự kiện
             </a>
-            <a href="#booking" onClick={handleAnchorClick} style={{ color: textColor }} className="opacity-85 hover:opacity-100 no-underline">
+            <a href="#booking" onClick={handleAnchorClick} style={{ color: textColor }} className="agy-footer-link opacity-85 no-underline">
               Đặt bàn
             </a>
-          </nav>
+          </StaggerItem>
 
-          <div className="flex items-center gap-2.5">
+          <StaggerItem className="flex items-center gap-2.5">
             {facebookUrl && (
               <a
                 href={facebookUrl}
                 target="_blank"
                 rel="noreferrer"
                 style={{ color: textColor }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold opacity-90 transition-colors hover:border-white/30 hover:opacity-100 no-underline"
+                className="agy-social-lift inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold opacity-90 hover:border-white/30 no-underline"
               >
                 <Globe className="h-3.5 w-3.5" style={{ color: accentColor }} />
                 <span>Facebook</span>
@@ -226,17 +255,23 @@ export default function FooterNewsletter({
                 target="_blank"
                 rel="noreferrer"
                 style={{ color: textColor }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold opacity-90 transition-colors hover:border-white/30 hover:opacity-100 no-underline"
+                className="agy-social-lift inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold opacity-90 hover:border-white/30 no-underline"
               >
                 <Globe className="h-3.5 w-3.5" style={{ color: accentColor }} />
                 <span>Instagram</span>
               </a>
             )}
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerContainer>
 
         {/* Hàng Địa chỉ, Hotline & Bản quyền */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 text-xs sm:flex-row" style={{ color: textColor }}>
+        <ScrollReveal
+          direction="up"
+          threshold={0.01}
+          rootMargin="0px"
+          className="mt-6 flex flex-col items-center justify-between gap-4 text-xs sm:flex-row"
+          style={{ color: textColor }}
+        >
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 opacity-75">
             {address && (
               <span className="inline-flex items-center gap-1.5">
@@ -259,7 +294,7 @@ export default function FooterNewsletter({
           </div>
 
           <div className="opacity-60">{copyright}</div>
-        </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

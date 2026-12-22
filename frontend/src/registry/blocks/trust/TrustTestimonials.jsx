@@ -6,6 +6,12 @@ import {
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  HoverLiftCard,
+} from '../../../components/motion/index.js';
 
 
 const DEFAULT_REVIEWS = [
@@ -163,39 +169,47 @@ export default function TrustTestimonials(props) {
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-7xl">
-        <h2
+        <ScrollReveal
+          as="h2"
+          direction="up"
           className="mb-8 text-balance text-center text-2xl font-extrabold sm:mb-12 sm:text-4xl"
           style={{ color: titleColor }}
         >
           {heading}
-        </h2>
+        </ScrollReveal>
 
         {reviews.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
+          <StaggerContainer stagger={0.1} className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
             {reviews.map((rev, idx) => (
-              <div
-                key={idx}
-                className="relative flex flex-col justify-between rounded-2xl border p-6 shadow-sm sm:p-7"
-               style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
-                <CanvasCardDeleteButton
-                  title={`Xoá đánh giá của "${rev.name || idx + 1}"`}
-                  onClick={() => removeCard(idx)}
-                />
-                <div>
-                  <div className="mb-4 flex items-center gap-1" style={{ color: accentColor }}>
-                    {[1, 2, 3, 4, 5].map((s) => (
-                      <Star key={s} className="h-4 w-4 fill-current" />
-                    ))}
+              <StaggerItem key={idx} className="h-full">
+                <HoverLiftCard
+                  className="group relative flex h-full flex-col justify-between rounded-2xl border p-6 shadow-sm sm:p-7"
+                  style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá đánh giá của "${rev.name || idx + 1}"`}
+                    onClick={() => removeCard(idx)}
+                  />
+                  <div>
+                    <div className="mb-4 flex items-center gap-1" style={{ color: accentColor }}>
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <Star
+                          key={s}
+                          className="agy-star-seq h-4 w-4 fill-current"
+                          style={{ '--star-delay': `${idx * 0.09 + s * 0.06}s` }}
+                        />
+                      ))}
+                    </div>
+                    <p className="text-pretty text-sm leading-relaxed opacity-85" style={{ color: cardTextColor }}>“{rev.text}”</p>
                   </div>
-                  <p className="text-pretty text-sm leading-relaxed opacity-85" style={{ color: cardTextColor }}>“{rev.text}”</p>
-                </div>
 
-                <div className="mt-6 border-t border-slate-200/80 pt-4 text-xs font-bold" style={{ color: cardTextColor }}>
-                  {rev.name}
-                </div>
-              </div>
+                  <div className="mt-6 border-t border-slate-200/80 pt-4 text-xs font-bold" style={{ color: cardTextColor }}>
+                    {rev.name}
+                  </div>
+                </HoverLiftCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

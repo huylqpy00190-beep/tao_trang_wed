@@ -2,6 +2,14 @@ import React from 'react';
 import { Check, ArrowRight } from 'lucide-react';
 import { useCanvasCardList, CanvasCardDeleteButton, CanvasAddCardBar } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  AnimatedCounter,
+  ImageMaskReveal,
+  ScrollReveal,
+  ShineButton,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_FACTS = [
   { text: 'Nguyên liệu tươi mỗi ngày từ nông trại địa phương' },
@@ -161,59 +169,88 @@ export default function AboutSplitStory(props) {
             className="absolute -top-4 -left-4 hidden h-28 w-28 rounded-3xl opacity-20 sm:block"
             style={{ backgroundColor: accentColor }}
           />
-          <div className="relative overflow-hidden rounded-3xl shadow-xl">
-            {imageUrl && <img src={imageUrl} alt={heading} className="h-80 w-full object-cover sm:h-[440px]" />}
-          </div>
+          {imageUrl && (
+            <ImageMaskReveal
+              src={imageUrl}
+              alt={heading}
+              direction="up"
+              hoverZoom
+              className="relative rounded-3xl shadow-xl"
+              imgClassName="h-80 w-full object-cover sm:h-[440px]"
+            />
+          )}
           {badgeValue && (
-            <div
+            <ScrollReveal
+              direction="scale"
+              delay={0.28}
               className="absolute -bottom-5 left-5 rounded-2xl border px-5 py-3.5 shadow-lg sm:left-8"
               style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}
             >
               <div className="text-2xl font-black leading-none" style={{ color: cardTitleColor }}>
-                {badgeValue}
+                <AnimatedCounter value={badgeValue} />
               </div>
               {badgeLabel && (
                 <div className="mt-1 text-xs font-medium" style={{ color: cardTextColor }}>
                   {badgeLabel}
                 </div>
               )}
-            </div>
+            </ScrollReveal>
           )}
         </div>
 
         <div className="pt-4 sm:pt-0">
           {eyebrow && (
-            <span
-              className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
-              style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
-            >
-              {eyebrow}
-            </span>
+            <ScrollReveal direction="up" delay={0.05}>
+              <span
+                className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+                style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
+              >
+                {eyebrow}
+              </span>
+            </ScrollReveal>
           )}
-          <h2 className="mt-4 text-balance text-2xl font-extrabold leading-snug sm:text-4xl" style={{ color: titleColor }}>
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.14}
+            className="mt-4 text-balance text-2xl font-extrabold leading-snug sm:text-4xl"
+            style={{ color: titleColor }}
+          >
             {heading}
-          </h2>
+          </ScrollReveal>
           {paragraph1 && (
-            <p className="mt-4 text-pretty text-sm leading-relaxed opacity-90 sm:text-base" style={{ color: subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.22}
+              className="mt-4 text-pretty text-sm leading-relaxed opacity-90 sm:text-base"
+              style={{ color: subtitleColor }}
+            >
               {paragraph1}
-            </p>
+            </ScrollReveal>
           )}
           {paragraph2 && (
-            <p className="mt-3 text-pretty text-sm leading-relaxed opacity-80" style={{ color: subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.3}
+              className="mt-3 text-pretty text-sm leading-relaxed opacity-80"
+              style={{ color: subtitleColor }}
+            >
               {paragraph2}
-            </p>
+            </ScrollReveal>
           )}
 
           {facts.length > 0 && (
-            <ul className="mt-6 space-y-3">
+            <StaggerContainer as="ul" stagger={0.08} delayChildren={0.24} className="mt-6 space-y-3">
               {facts.map((fact, idx) => (
-                <li key={idx} className="relative flex items-start gap-3 pr-8">
+                <StaggerItem as="li" key={idx} className="group relative flex items-start gap-3 pr-8">
                   <CanvasCardDeleteButton
                     title={`Xoá điểm nổi bật "${fact.text || idx + 1}"`}
                     onClick={() => removeCard(idx)}
                   />
                   <span
-                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                    className="agy-icon-micro mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
                     style={{ backgroundColor: accentColor, color: badgeTextColor }}
                   >
                     <Check className="h-3 w-3" />
@@ -221,9 +258,9 @@ export default function AboutSplitStory(props) {
                   <span className="text-sm font-medium leading-relaxed" style={{ color: subtitleColor }}>
                     {fact.text}
                   </span>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </StaggerContainer>
           )}
 
           <CanvasAddCardBar
@@ -232,16 +269,16 @@ export default function AboutSplitStory(props) {
             onClick={() => addCard()}
           />
 
-          <div className="mt-7 flex flex-wrap items-center gap-5">
+          <ScrollReveal direction="up" delay={0.36} className="mt-7 flex flex-wrap items-center gap-5">
             {ctaLabel && (
-              <a
+              <ShineButton
                 href={ctaHref}
                 style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-                className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold shadow-lg transition-transform hover:scale-[1.02] no-underline"
+                className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold shadow-lg no-underline"
               >
-                {ctaLabel}
-                <ArrowRight className="h-4 w-4" />
-              </a>
+                <span>{ctaLabel}</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </ShineButton>
             )}
             {founderName && (
               <div>
@@ -255,7 +292,7 @@ export default function AboutSplitStory(props) {
                 )}
               </div>
             )}
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

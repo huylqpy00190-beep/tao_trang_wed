@@ -16,6 +16,12 @@ import {
   resolveSectionId,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  ShineButton,
+  useBuilderMotionMode,
+  useNavScrollState,
+  withAlpha,
+} from '../../../components/motion/index.js';
 
 export const NavGlassMinimalConfig = {
   type: 'NavGlassMinimal',
@@ -99,17 +105,29 @@ export default function NavGlassMinimal(props) {
   });
   const resolvedSectionId = resolveSectionId(sectionId, '');
   const [drawerOpen, setDrawerOpen] = useState(false);
-  // 'square' | 'wide' | 'monogram' | 'loading' — logo ngang (wordmark) được ẩn trên mobile hẹp
-  // để nhường chỗ cho tên thương hiệu hiển thị ĐẦY ĐỦ (không bị cắt "...").
+  const { isEditMode } = useBuilderMotionMode();
+  const { scrolled } = useNavScrollState({ threshold: 20, enabled: !isEditMode });
+  // 'square' | 'wide' | 'monogram' | 'loading'
   const [logoVariant, setLogoVariant] = useState('loading');
+
+  React.useEffect(() => {
+    if (!drawerOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawerOpen]);
 
   return (
     <header
       id={resolvedSectionId || undefined}
-      className="sticky z-30 w-full border-b backdrop-blur-md transition-colors"
+      className={`${!isEditMode ? 'sticky z-30' : 'relative'} w-full border-b transition-all duration-300 ${
+        scrolled ? 'shadow-lg backdrop-blur-xl' : 'backdrop-blur-md'
+      }`}
       style={{
-        top: 'var(--site-sticky-top, 0px)',
-        backgroundColor: theme.backgroundColor,
+        top: !isEditMode ? 'var(--site-sticky-top, 0px)' : undefined,
+        backgroundColor: scrolled ? withAlpha(theme.backgroundColor, 0.88) : theme.backgroundColor,
         color: theme.textColor,
         borderColor: theme.isDarkBg ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.09)',
       }}
@@ -118,7 +136,11 @@ export default function NavGlassMinimal(props) {
           - Mobile (< md): [Nút Menu gọn] — [Thương hiệu linh hoạt] — [CTA Đặt bàn]
           - Tablet (md..lg): [Nút Ngăn kéo] — [Thương hiệu căn giữa đầy đủ] — [Nút gọi gọn + CTA]
           - Desktop (lg+): 3 cột đối xứng [Ngăn kéo + Status] — [Logo & Thương hiệu chính tâm] — [Hotline + CTA] */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3.5 py-3 sm:px-6 sm:py-3.5 md:grid md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3.5 transition-[padding] duration-300 sm:px-6 md:grid md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4 ${
+          scrolled ? 'py-2.5 sm:py-2.5' : 'py-3 sm:py-3.5'
+        }`}
+      >
         {/* Cột trái: Nút mở Ngăn kéo Mega + Trạng thái mở cửa */}
         <div className="flex shrink-0 items-center gap-2.5 lg:min-w-0">
           <button
@@ -188,8 +210,7 @@ export default function NavGlassMinimal(props) {
                 <Compass className="h-4 w-4" />
               </span>
             )}
-            {/* Tên thương hiệu: tự xuống dòng thay vì cắt "..." trên màn hình hẹp */}
-            <span className="min-w-0 break-words font-serif text-[15px] font-bold leading-tight tracking-wide [text-wrap:balance] sm:text-lg">
+            <span className="truncate whitespace-nowrap font-serif text-[15px] font-bold leading-tight tracking-wide sm:text-lg">
               {brandName}
             </span>
           </a>
@@ -227,16 +248,16 @@ export default function NavGlassMinimal(props) {
           )}
 
           {ctaLabel && (
-            <a
+            <ShineButton
               href={ctaHref}
               onClick={handleAnchorClick}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-2 text-[11px] font-bold shadow-sm transition-transform hover:scale-[1.02] no-underline sm:gap-1.5 sm:whitespace-nowrap sm:px-4 sm:text-xs"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-2 text-[11px] font-bold shadow-sm no-underline sm:gap-1.5 sm:whitespace-nowrap sm:px-4 sm:text-xs"
               style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
             >
               {/* Mobile: nhãn dài tự xuống 2 dòng gọn gàng thay vì bị cắt "..." */}
               <span className="max-w-[112px] text-center leading-tight [text-wrap:balance] sm:max-w-none">{ctaLabel}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-            </a>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </ShineButton>
           )}
         </div>
       </div>
@@ -244,7 +265,7 @@ export default function NavGlassMinimal(props) {
       {/* Ngăn kéo Mega 3 Cột: Danh mục đánh số + Thẻ Món Đinh + Hộp Lễ Tân */}
       {drawerOpen && (
         <div
-          className="border-t shadow-2xl"
+          className="agy-drawer-slide border-t shadow-2xl"
           style={{
             backgroundColor: theme.backgroundColor,
             borderColor: theme.isDarkBg ? 'rgba(255,255,255,0.12)' : '#e2e8f0',
@@ -268,11 +289,12 @@ export default function NavGlassMinimal(props) {
                       setDrawerOpen(false);
                       handleAnchorClick(e);
                     }}
-                    className="group flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-bold no-underline transition-all hover:-translate-y-0.5"
+                    className="agy-drawer-item group flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-bold no-underline transition-all hover:-translate-y-0.5 hover:shadow-sm"
                     style={{
                       backgroundColor: theme.cardBgColor,
                       borderColor: theme.cardBorderColor,
                       color: theme.cardTitleColor,
+                      '--item-delay': `${idx * 0.035}s`,
                     }}
                   >
                     <span className="flex items-center gap-2">
@@ -307,18 +329,21 @@ export default function NavGlassMinimal(props) {
                   setDrawerOpen(false);
                   handleAnchorClick(e);
                 }}
-                className="flex items-center gap-3.5 rounded-2xl border p-3 no-underline shadow-sm transition-shadow hover:shadow-md"
+                className="agy-drawer-item group flex items-center gap-3.5 rounded-2xl border p-3 no-underline shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
                 style={{
                   backgroundColor: theme.cardBgColor,
                   borderColor: theme.cardBorderColor,
+                  '--item-delay': '0.14s',
                 }}
               >
                 {featuredDishImage && (
-                  <img
-                    src={featuredDishImage}
-                    alt={featuredDishName}
-                    className="h-20 w-24 shrink-0 rounded-xl object-cover"
-                  />
+                  <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl">
+                    <img
+                      src={featuredDishImage}
+                      alt={featuredDishName}
+                      className="agy-dish-img h-full w-full object-cover"
+                    />
+                  </div>
                 )}
                 <div className="min-w-0 flex-1">
                   {featuredDishTag && (

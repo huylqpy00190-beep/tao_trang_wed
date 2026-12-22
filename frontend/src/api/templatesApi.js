@@ -51,7 +51,7 @@ const OTHER_FALLBACK_TEMPLATES = [
     id: 'tpl-salon-spa-luxury',
     name: 'Salon & Spa Cao cấp',
     description:
-      'Thiết kế thanh nhã với sắc hồng phấn – trắng tinh khôi cho Hair Salon, Clinic & Wellness Spa, tích hợp bảng giá liệu trình, thư viện Lookbook và đặt lịch hẹn.',
+      'Thiết kế thanh nhã cho Hair Salon & Spa, tích hợp đặt lịch nhanh.',
     industry: 'salon',
     theme_mode: 'light',
     thumbnail_url:
@@ -106,7 +106,7 @@ const OTHER_FALLBACK_TEMPLATES = [
             props: {
               title: 'Đánh Thức Vẻ Đẹp Tự Nhiên & Thư Giãn Trọn Vẹn Tại {{business.name}}',
               subtitle:
-                'Trải nghiệm liệu trình chăm sóc da, tóc & trị liệu thảo mộc chuẩn quốc tế tại {{business.address}}.',
+                'Liệu trình chăm sóc da, tạo mẫu tóc và trị liệu thảo mộc chuẩn quốc tế.',
               backgroundImage:
                 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80',
               overlayOpacity: 50,
@@ -273,7 +273,7 @@ const OTHER_FALLBACK_TEMPLATES = [
     id: 'tpl-business-agency-modern',
     name: 'Doanh nghiệp & Agency Hiện đại',
     description:
-      'Bố cục chuẩn B2B Corporate & Creative Agency với tông màu xanh Navy công nghệ, trình bày giải pháp, số liệu năng lực, hình ảnh dự án và kết nối đối tác.',
+      'Bố cục chuẩn B2B Corporate trình bày giải pháp và hồ sơ năng lực.',
     industry: 'business',
     theme_mode: 'dark',
     thumbnail_url:
@@ -328,7 +328,7 @@ const OTHER_FALLBACK_TEMPLATES = [
             props: {
               title: 'Kiến Tạo Chuyển Đổi Số & Tăng Trưởng Bền Vững Cùng {{business.name}}',
               subtitle:
-                'Đối tác chiến lược cung cấp giải pháp công nghệ, vận hành và phát triển thương hiệu toàn diện — Trụ sở: {{business.address}}.',
+                'Đối tác chiến lược cung cấp giải pháp công nghệ, vận hành và thương hiệu B2B.',
               backgroundImage:
                 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80',
               overlayOpacity: 68,

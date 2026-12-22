@@ -38,7 +38,7 @@ export const BannerSeafoodConfig = {
     titleLine1: 'From Deep Tides',
     titleAccent: 'To Crystal Glacier Ice.',
     subtitle:
-      'Line-caught Brittany blue lobster, Gillardeau N°2 oysters, and dry-aged wild coastal fish served over crushed glacier ice alongside rare grower Champagne.',
+      'Line-caught blue lobster, Gillardeau oysters, and wild coastal fish paired with Champagne.',
     primaryCtaLabel: 'Book a Table',
     secondaryCtaLabel: 'View Menu',
     primaryCtaHref: '#booking',
@@ -170,17 +170,17 @@ export default function BannerSeafood(props) {
           }}
         />
 
-        {/* 2. Caustic Light Animation on Ocean Backdrop (z-1) */}
+        {/* 2. Caustic Light Animation on Ocean Backdrop (z-0, positioned clear of center headline) */}
         <div
-          className="maree-caustic-light banner-decor-layer absolute top-[15%] left-[20%] h-[300px] w-[580px] rounded-full"
+          className="maree-caustic-light pointer-events-none absolute top-[34%] left-[12%] z-0 h-[260px] w-[480px] rounded-full"
           style={{
-            background: `radial-gradient(ellipse, ${aquaCol}38 0%, rgba(12,40,64,0) 70%)`,
+            background: `radial-gradient(ellipse, ${aquaCol}22 0%, rgba(12,40,64,0) 70%)`,
           }}
         />
         <div
-          className="maree-caustic-secondary banner-decor-layer cq-particle-extra absolute top-[28%] right-[12%] h-[230px] w-[440px] rounded-full"
+          className="maree-caustic-secondary cq-particle-extra pointer-events-none absolute top-[36%] right-[10%] z-0 h-[220px] w-[420px] rounded-full"
           style={{
-            background: 'radial-gradient(ellipse, rgba(206,129,86,0.2) 0%, transparent 68%)',
+            background: 'radial-gradient(ellipse, rgba(206,129,86,0.16) 0%, transparent 68%)',
           }}
         />
 
@@ -326,11 +326,11 @@ export default function BannerSeafood(props) {
 
           {/* Lower Full-Width Panoramic Glacier-Ice Stage: Enlarged Focal Window + Water Curtain + Caustics + Ripples */}
           <div className="w-full">
-            <div className="banner-parallax-maree maree-panorama-stage mx-auto w-full max-w-[1080px]">
+            <div className="banner-parallax-maree maree-panorama-stage mx-auto w-full max-w-[1240px]">
               <div
                 onMouseEnter={handleImageEnter}
                 onMouseMove={handleImageRipple}
-                className="maree-water-curtain group relative h-[235px] w-full cursor-crosshair overflow-hidden rounded-2xl border shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:h-[270px]"
+                className="maree-water-curtain group relative h-[250px] w-full cursor-crosshair overflow-hidden rounded-2xl border shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:h-[315px]"
                 style={{ borderColor: `${aquaCol}52` }}
               >
                 <img

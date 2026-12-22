@@ -48,7 +48,7 @@ function PageAnchorBar() {
         <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
           <Anchor className="h-3 w-3 text-sky-400" />
           Thanh điều hướng theo #anchor của trang
-          <span className="rounded-full bg-slate-800 px-1.5 py-0.5 font-mono text-[9px] font-semibold normal-case tracking-normal text-slate-400">
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-slate-800 px-1.5 py-0.5 font-mono text-[9px] font-semibold normal-case tracking-normal text-slate-300">
             {anchors.length} mục
           </span>
         </span>
@@ -95,7 +95,7 @@ function PageAnchorBar() {
   );
 }
 
-export default function RightInspector({ mobileOpen = false, onCloseMobile }) {
+export default function RightInspector({ mobileOpen = false, desktopOpen = true, onCloseMobile }) {
   const [propSearch, setPropSearch] = useState('');
 
   const selectedNodeId = useBuilderStore((s) => s.selectedNodeId);
@@ -148,11 +148,15 @@ export default function RightInspector({ mobileOpen = false, onCloseMobile }) {
       {mobileOpen && (
         <div
           onClick={onCloseMobile}
-          className="fixed inset-0 top-14 z-30 bg-slate-950/70 backdrop-blur-xs xl:hidden"
+          className="fixed inset-0 top-14 z-30 bg-slate-950/70 backdrop-blur-sm xl:hidden"
         />
       )}
       <aside
-        className={`fixed top-14 right-0 bottom-10 z-40 flex w-80 max-w-[90vw] shrink-0 flex-col border-l border-slate-800/90 bg-slate-950 overflow-hidden transition-transform duration-200 xl:static xl:z-auto xl:max-w-none xl:translate-x-0 ${
+        className={`fixed top-14 right-0 bottom-10 z-40 flex w-80 max-w-[90vw] shrink-0 flex-col border-l border-slate-800/90 bg-slate-950 overflow-hidden transition-transform duration-200 ${
+          desktopOpen
+            ? 'xl:static xl:z-auto xl:max-w-none xl:translate-x-0 xl:transition-none'
+            : 'xl:hidden'
+        } ${
           mobileOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'
         }`}
       >

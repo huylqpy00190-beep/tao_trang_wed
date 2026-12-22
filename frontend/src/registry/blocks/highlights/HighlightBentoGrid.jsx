@@ -10,6 +10,12 @@ import {
   resolveSectionId,
   SECTION_SCROLL_MARGIN_TOP,
 } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_TILES = [
   {
@@ -142,80 +148,94 @@ export default function HighlightBentoGrid(props) {
       <div className="mx-auto max-w-7xl space-y-10">
         <div className="mx-auto max-w-3xl text-center space-y-3">
           {eyebrow && (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
-              style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              {eyebrow}
-            </span>
+            <ScrollReveal direction="up" delay={0.04}>
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+                style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" />
+                {eyebrow}
+              </span>
+            </ScrollReveal>
           )}
-          <h2
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.12}
             className="font-serif text-balance text-2xl font-bold sm:text-4xl"
             style={{ color: theme.titleColor }}
           >
             {heading}
-          </h2>
+          </ScrollReveal>
           {subtitle && (
-            <p className="text-sm leading-relaxed sm:text-base" style={{ color: theme.subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.2}
+              className="text-sm leading-relaxed sm:text-base"
+              style={{ color: theme.subtitleColor }}
+            >
               {subtitle}
-            </p>
+            </ScrollReveal>
           )}
         </div>
 
         {/* Lưới Bento bất đối xứng 7/5 & 5/7 */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
+        <StaggerContainer stagger={0.1} className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
           {tiles.map((tile, idx) => (
-            <article
-              key={idx}
-              className={`group relative min-h-[270px] overflow-hidden rounded-3xl shadow-xl sm:min-h-[310px] ${getSpanClass(idx)}`}
-            >
-              <CanvasCardDeleteButton
-                title={`Xoá ô Bento ${tile.title || idx + 1}`}
-                onClick={() => removeCard(idx)}
-              />
-
-              {tile.image && (
-                <img
-                  src={tile.image}
-                  alt={tile.title}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            <StaggerItem key={idx} className={getSpanClass(idx)}>
+              <HoverLiftCard
+                as="article"
+                lift={6}
+                className="group relative min-h-[270px] overflow-hidden rounded-3xl border border-white/10 shadow-xl sm:min-h-[310px]"
+              >
+                <CanvasCardDeleteButton
+                  title={`Xoá ô Bento ${tile.title || idx + 1}`}
+                  onClick={() => removeCard(idx)}
                 />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/20" />
 
-              <div className="relative z-10 flex h-full min-h-[270px] flex-col justify-between p-6 sm:min-h-[310px] sm:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  {tile.badge && (
-                    <span
-                      className="rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest"
-                      style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-                    >
-                      {tile.badge}
-                    </span>
-                  )}
-                  {tile.metric && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[11px] font-semibold text-amber-200 backdrop-blur-sm">
-                      <Sparkles className="h-3 w-3" />
-                      {tile.metric}
-                    </span>
-                  )}
-                </div>
+                {tile.image && (
+                  <img
+                    src={tile.image}
+                    alt={tile.title}
+                    className="agy-dish-img absolute inset-0 h-full w-full object-cover"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/20" />
 
-                <div className="space-y-2 pt-8">
-                  <h3 className="font-serif text-xl font-bold leading-snug text-white sm:text-2xl">
-                    {tile.title}
-                  </h3>
-                  {tile.desc && (
-                    <p className="max-w-xl text-xs leading-relaxed text-slate-200 sm:text-sm">
-                      {tile.desc}
-                    </p>
-                  )}
+                <div className="relative z-10 flex h-full min-h-[270px] flex-col justify-between p-6 sm:min-h-[310px] sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    {tile.badge && (
+                      <span
+                        className="rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest transition-transform duration-300 group-hover:scale-105"
+                        style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                      >
+                        {tile.badge}
+                      </span>
+                    )}
+                    {tile.metric && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[11px] font-semibold text-amber-200 backdrop-blur-sm">
+                        <Sparkles className="agy-icon-micro h-3 w-3" />
+                        {tile.metric}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="space-y-2 pt-8">
+                    <h3 className="font-serif text-xl font-bold leading-snug text-white sm:text-2xl">
+                      {tile.title}
+                    </h3>
+                    {tile.desc && (
+                      <p className="max-w-xl text-xs leading-relaxed text-slate-200 sm:text-sm">
+                        {tile.desc}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
+              </HoverLiftCard>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
 
         <CanvasAddCardBar
           label="Thêm ô Bento kỹ nghệ bếp"

@@ -3,13 +3,16 @@ import { ArrowRight, Phone } from 'lucide-react';
 import { useCanvasCardList, CanvasCardDeleteButton, CanvasAddCardBar } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  AnimatedCounter,
   DualArrow,
-  ImageSettleFrame,
+  ImageMaskReveal,
   Pressable,
+  ScrollReveal,
   ScrollWordReveal,
-  Stagger,
+  ShineButton,
+  StaggerContainer,
   StaggerItem,
-} from '../../../shared/motion/MotionPrimitives.jsx';
+} from '../../../components/motion/index.js';
 
 const DEFAULT_STATS = [
   { value: '15+', label: 'Năm hoạt động' },
@@ -165,29 +168,38 @@ export default function AboutFullBleedStory(props) {
       }}
     >
       {backgroundImage && (
-        <ImageSettleFrame
+        <ImageMaskReveal
           src={backgroundImage}
           alt=""
-          parallax={24}
-          frameClassName="pointer-events-none absolute inset-0"
+          direction="center"
+          hoverZoom={false}
+          className="pointer-events-none absolute inset-0"
           imgClassName="h-full w-full object-cover"
         />
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/70 to-slate-950/90" />
 
-      <Stagger className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
         {eyebrow && (
-          <StaggerItem
+          <ScrollReveal
             as="span"
+            direction="up"
+            delay={0.05}
             className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
             style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
           >
             {eyebrow}
-          </StaggerItem>
+          </ScrollReveal>
         )}
-        <StaggerItem as="h2" className="mt-5 text-balance text-3xl font-extrabold leading-tight sm:text-5xl" style={{ color: titleColor }}>
+        <ScrollReveal
+          as="h2"
+          direction="up"
+          delay={0.14}
+          className="mt-5 text-balance text-3xl font-extrabold leading-tight sm:text-5xl"
+          style={{ color: titleColor }}
+        >
           {heading}
-        </StaggerItem>
+        </ScrollReveal>
         {quote && (
           <ScrollWordReveal
             as="p"
@@ -197,7 +209,7 @@ export default function AboutFullBleedStory(props) {
           />
         )}
         {founderName && (
-          <StaggerItem className="mt-6">
+          <ScrollReveal direction="up" delay={0.26} className="mt-6">
             <div className="text-base font-bold" style={{ color: titleColor }}>
               {founderName}
             </div>
@@ -206,20 +218,24 @@ export default function AboutFullBleedStory(props) {
                 {founderRole}
               </div>
             )}
-          </StaggerItem>
+          </ScrollReveal>
         )}
 
         {(primaryCtaLabel || secondaryCtaLabel) && (
-          <StaggerItem className="mt-9 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
+          <ScrollReveal
+            direction="up"
+            delay={0.34}
+            className="mt-9 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center"
+          >
             {primaryCtaLabel && (
-              <Pressable
+              <ShineButton
                 href={primaryCtaHref}
                 style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
                 className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold shadow-lg transition-shadow duration-300 hover:shadow-2xl no-underline"
               >
                 <span>{primaryCtaLabel}</span>
                 <DualArrow icon={ArrowRight} className="h-4 w-4" />
-              </Pressable>
+              </ShineButton>
             )}
             {secondaryCtaLabel && (
               <Pressable
@@ -235,31 +251,31 @@ export default function AboutFullBleedStory(props) {
                 {secondaryCtaLabel}
               </Pressable>
             )}
-          </StaggerItem>
+          </ScrollReveal>
         )}
 
         {stats.length > 0 && (
-          <Stagger
+          <StaggerContainer
             stagger={0.12}
             className={`mt-12 grid w-full max-w-2xl gap-4 border-t border-white/15 pt-8 sm:mt-14 sm:gap-6 ${
               stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3'
             }`}
           >
             {stats.map((stat, idx) => (
-              <StaggerItem key={idx} y={18} scale={0.96} className="relative min-w-0 text-center">
+              <StaggerItem key={idx} className="relative min-w-0 text-center">
                 <CanvasCardDeleteButton
                   title={`Xoá chỉ số "${stat.label || idx + 1}"`}
                   onClick={() => removeCard(idx)}
                 />
                 <div className="break-words text-2xl font-black sm:text-4xl" style={{ color: accentColor }}>
-                  {stat.value}
+                  <AnimatedCounter value={stat.value} />
                 </div>
                 <div className="mt-1 break-words text-[11px] font-medium uppercase tracking-wider opacity-85 sm:text-xs" style={{ color: subtitleColor }}>
                   {stat.label}
                 </div>
               </StaggerItem>
             ))}
-          </Stagger>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar
@@ -268,7 +284,7 @@ export default function AboutFullBleedStory(props) {
           isEmpty={stats.length === 0}
           onClick={() => addCard()}
         />
-      </Stagger>
+      </div>
     </section>
   );
 }

@@ -19,6 +19,7 @@ import {
   getCategoryLabel,
 } from '../../../api/mediaApi.js';
 import { useBuilderStore } from '../../builder/store/useBuilderStore.js';
+import { useModalEscape } from '../../../shared/hooks/useModalEscape.js';
 
 const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const MAX_BYTES = 5 * 1024 * 1024; // 5MB
@@ -52,6 +53,14 @@ export default function MediaLibrary() {
     category: currentIndustry,
   });
   const [isSavingUrl, setIsSavingUrl] = useState(false);
+
+  useModalEscape(
+    Boolean(showUploadModal || showUrlModal),
+    () => {
+      if (showUploadModal) setShowUploadModal(false);
+      else if (showUrlModal) setShowUrlModal(false);
+    }
+  );
 
   const notify = (type, text) => {
     setFeedback({ type, text });
@@ -151,8 +160,11 @@ export default function MediaLibrary() {
         }
       }
 
-      setItems((prev) => [...createdList, ...prev]);
-      notify('success', `Đã tải lên thành công ${createdList.length} ảnh vào thư viện!`);
+      setItems((prev) => {
+        const existingIds = new Set(createdList.map((x) => x.id));
+        return [...createdList, ...prev.filter((x) => !existingIds.has(x.id))];
+      });
+      notify('success', `Đã đồng bộ thành công ${createdList.length} ảnh vào thư viện!`);
       closeUploadModal();
     } catch (err) {
       notify('error', err?.message || 'Không thể tải ảnh lên máy chủ (kiểm tra Backend API).');
@@ -179,11 +191,11 @@ export default function MediaLibrary() {
       });
 
       if (res?.data) {
-        setItems((prev) => [res.data, ...prev]);
+        setItems((prev) => [res.data, ...prev.filter((x) => x.id !== res.data.id)]);
       }
       setUrlForm({ url: '', title: '', category: currentIndustry });
       setShowUrlModal(false);
-      notify('success', 'Đã lưu ảnh từ URL vào MySQL thành công.');
+      notify('success', res?.message || 'Đã lưu ảnh từ URL vào MySQL thành công.');
     } catch (err) {
       notify('error', err?.message || 'Không thể lưu URL ảnh vào MySQL.');
     } finally {
@@ -208,10 +220,10 @@ export default function MediaLibrary() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6">
       {/* Header & 2 Nút hành động chính */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-5">
-        <div>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="min-w-[260px] flex-1">
           <h1 className="text-2xl font-bold tracking-tight text-white">Thư viện Media</h1>
           <p className="mt-1 text-sm text-slate-400">
             Quản lý ảnh tải lên từ máy tính (<code className="text-sky-400">/uploads</code>) và ảnh liên kết URL — tích hợp trực tiếp vào{' '}
@@ -219,17 +231,17 @@ export default function MediaLibrary() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => {
               setUploadCategory(currentIndustry);
               setShowUploadModal(true);
             }}
-            className="inline-flex items-center gap-2 rounded-xl bg-teal-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-teal-950/50 transition-colors hover:bg-teal-400 cursor-pointer"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-teal-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-teal-950/50 transition-colors hover:bg-teal-400 cursor-pointer"
           >
-            <UploadCloud className="h-4 w-4" />
-            <span>+ Tải ảnh từ máy</span>
+            <UploadCloud className="h-4 w-4 shrink-0" />
+            <span>Tải ảnh từ máy</span>
           </button>
 
           <button
@@ -238,10 +250,10 @@ export default function MediaLibrary() {
               setUrlForm((prev) => ({ ...prev, category: currentIndustry }));
               setShowUrlModal(true);
             }}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-slate-100 transition-colors hover:border-blue-500 hover:bg-slate-800 cursor-pointer"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-slate-100 transition-colors hover:border-blue-500 hover:bg-slate-800 cursor-pointer"
           >
-            <Link2 className="h-4 w-4 text-sky-400" />
-            <span>+ Thêm từ URL</span>
+            <Link2 className="h-4 w-4 shrink-0 text-sky-400" />
+            <span>Thêm từ URL</span>
           </button>
         </div>
       </div>
@@ -322,7 +334,7 @@ export default function MediaLibrary() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filteredItems.map((item) => {
             const isCopied = copiedId === item.id;
             const isConfirming = confirmDeleteId === item.id;
@@ -388,7 +400,7 @@ export default function MediaLibrary() {
                       <button
                         type="button"
                         onClick={() => handleCopy(item)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-blue-500 hover:text-white cursor-pointer"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-blue-500 hover:text-white cursor-pointer"
                       >
                         {isCopied ? (
                           <>

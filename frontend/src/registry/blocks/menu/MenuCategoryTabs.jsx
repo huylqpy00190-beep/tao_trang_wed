@@ -367,10 +367,16 @@ export default function MenuCategoryTabs(props) {
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-                    <h4 className="text-sm font-bold sm:text-base" style={{ color: cardTitleColor }}>
+                    <h4 className="text-sm font-bold transition-colors sm:text-base" style={{ color: cardTitleColor }}>
                       {item.name}
                     </h4>
-                    <span className="shrink-0 text-sm font-extrabold sm:text-base" style={{ color: priceColor }}>
+                    <span
+                      className="shrink-0 rounded-md px-2 py-0.5 text-sm font-extrabold transition-transform duration-300 group-hover:scale-105 sm:text-base"
+                      style={{
+                        color: priceColor,
+                        backgroundColor: withAlpha(accentColor, 0.12),
+                      }}
+                    >
                       {item.price}
                     </span>
                   </div>
@@ -397,9 +403,9 @@ export default function MenuCategoryTabs(props) {
         />
 
         {ctaNote && (
-          <p className="mt-8 text-pretty text-center text-xs opacity-70" style={{ color: cardTextColor }}>
+          <Reveal as="p" delay={0.15} className="mt-8 text-pretty text-center text-xs opacity-70" style={{ color: cardTextColor }}>
             {ctaNote}
-          </p>
+          </Reveal>
         )}
       </div>
     </section>

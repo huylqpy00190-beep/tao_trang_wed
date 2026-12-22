@@ -78,12 +78,12 @@ const SelectionOverlay = memo(function SelectionOverlay({
     >
       {/* Thanh báo vị trí chèn khi đang kéo khối khác đè qua */}
       {isOver && !isDragging && (
-        <div className="pointer-events-none absolute inset-x-0 -top-0.5 z-40 h-1 bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.9)]" />
+        <div className="pointer-events-none absolute inset-x-0 -top-0.5 z-50 h-1 bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.9)]" />
       )}
 
       {/* Badge tên khối khi Hover */}
       {!isSelected && isHovered && !isDragging && (
-        <div className="pointer-events-none absolute top-0 left-0 z-30 rounded-br-md bg-sky-600 px-2 py-0.5 text-[11px] font-medium text-white shadow">
+        <div className="pointer-events-none absolute top-0 left-0 z-50 rounded-br-md bg-sky-600 px-2 py-0.5 text-[11px] font-medium text-white shadow">
           {label}
         </div>
       )}
@@ -92,7 +92,7 @@ const SelectionOverlay = memo(function SelectionOverlay({
       {isSelected && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="pointer-events-none absolute top-1.5 right-1.5 left-1.5 z-30 flex items-center justify-between gap-1.5"
+          className="pointer-events-none absolute top-1.5 right-1.5 left-1.5 z-50 flex items-center justify-between gap-1.5"
         >
           <div className="pointer-events-auto inline-flex min-w-0 items-center gap-1 rounded-md bg-blue-600 px-2 py-1 text-[11px] font-semibold text-white shadow-md">
             <button

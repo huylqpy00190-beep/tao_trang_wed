@@ -6,6 +6,12 @@ import {
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 
 const FEATURE_ICONS = [Leaf, ChefHat, Wine, Sparkles, Award, Utensils];
@@ -166,43 +172,48 @@ export default function HighlightFeatures3(props) {
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-7xl">
         {heading && (
-          <h2
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.06}
             className="mx-auto mb-8 max-w-2xl text-balance text-center text-2xl font-extrabold sm:mb-12 sm:text-3xl"
             style={{ color: titleColor }}
           >
             {heading}
-          </h2>
+          </ScrollReveal>
         )}
 
         {cards.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+          <StaggerContainer stagger={0.095} className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
             {cards.map((card, i) => {
               const Icon = FEATURE_ICONS[i % FEATURE_ICONS.length];
               return (
-                <div
-                  key={i}
-                  className="relative rounded-2xl border p-6 shadow-sm transition-shadow hover:shadow-md sm:p-7"
-                 style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
-                  <CanvasCardDeleteButton
-                    title={`Xoá thẻ "${card.title || i + 1}"`}
-                    onClick={() => removeCard(i)}
-                  />
-                  <div
-                    className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl text-white shadow"
-                    style={{ backgroundColor: accentColor }}
+                <StaggerItem key={i} className="h-full">
+                  <HoverLiftCard
+                    className="group relative h-full rounded-2xl border p-6 shadow-sm sm:p-7"
+                    style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}
                   >
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-lg font-bold" style={{ color: cardTitleColor }}>{card.title}</h3>
-                  {card.desc && (
-                    <p className="mt-2 text-pretty text-sm leading-relaxed opacity-75" style={{ color: cardTextColor }}>
-                      {card.desc}
-                    </p>
-                  )}
-                </div>
+                    <CanvasCardDeleteButton
+                      title={`Xoá thẻ "${card.title || i + 1}"`}
+                      onClick={() => removeCard(i)}
+                    />
+                    <div
+                      className="agy-icon-micro mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl text-white shadow"
+                      style={{ backgroundColor: accentColor }}
+                    >
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="text-lg font-bold" style={{ color: cardTitleColor }}>{card.title}</h3>
+                    {card.desc && (
+                      <p className="mt-2 text-pretty text-sm leading-relaxed opacity-75" style={{ color: cardTextColor }}>
+                        {card.desc}
+                      </p>
+                    )}
+                  </HoverLiftCard>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

@@ -11,6 +11,13 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  HoverLiftCard,
+  ShineButton,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_VOUCHERS = [
   {
@@ -221,7 +228,7 @@ export default function NewsPromoCarousel(props) {
       <div className="mx-auto max-w-7xl space-y-9">
         {/* Header đầy đủ thông tin dẫn nhập & quyền lợi */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div className="max-w-3xl space-y-3">
+          <ScrollReveal direction="up" className="max-w-3xl space-y-3">
             <div className="flex flex-wrap items-center gap-2.5">
               {eyebrow && (
                 <span
@@ -257,210 +264,220 @@ export default function NewsPromoCarousel(props) {
                 {effectiveSubtitle}
               </p>
             )}
-          </div>
+          </ScrollReveal>
 
           {ctaLabel && (
-            <a
-              href={ctaHref}
-              onClick={handleAnchorClick}
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl px-5 py-3 text-xs font-bold shadow-lg transition-transform hover:scale-[1.02] sm:text-sm lg:self-auto no-underline"
-              style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
-            >
-              <span>{ctaLabel}</span>
-              <ArrowRight className="h-4 w-4" />
-            </a>
+            <ScrollReveal direction="right">
+              <ShineButton
+                href={ctaHref}
+                onClick={handleAnchorClick}
+                className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl px-5 py-3 text-xs font-bold shadow-lg sm:text-sm lg:self-auto no-underline"
+                style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
+              >
+                <span>{ctaLabel}</span>
+                <ArrowRight className="agy-arrow-slide h-4 w-4" />
+              </ShineButton>
+            </ScrollReveal>
           )}
         </div>
 
         {/* Lưới 2 Cột Vé Voucher Răng Cưa Ngang Đầy Đủ Thông Tin (Perforated Event & Promo Tickets) */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <StaggerContainer stagger={0.1} className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {promos.map((ticket, idx) => {
             const isCopied = copiedIdx === idx;
             return (
-              <article
-                key={idx}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border shadow-lg transition-shadow hover:shadow-xl sm:flex-row"
-                style={{
-                  backgroundColor: theme.cardBgColor,
-                  borderColor: theme.cardBorderColor,
-                }}
-              >
-                <CanvasCardDeleteButton
-                  title={`Xoá vé "${ticket.code || idx + 1}"`}
-                  onClick={() => removeCard(idx)}
-                />
-
-                {/* Cuống vé bên trái (Perforated Discount Stub + Ảnh nền mờ tinh tế) */}
-                <div
-                  className="relative flex shrink-0 flex-col items-center justify-between overflow-hidden px-4 py-5 text-center sm:w-44"
+              <StaggerItem key={idx} className="h-full">
+                <HoverLiftCard
+                  as="article"
+                  liftY={4}
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border shadow-lg sm:flex-row"
                   style={{
-                    backgroundColor: theme.badgeBgColor,
-                    color: theme.badgeTextColor,
+                    backgroundColor: theme.cardBgColor,
+                    borderColor: theme.cardBorderColor,
                   }}
                 >
-                  {ticket.image && (
-                    <img
-                      src={ticket.image}
-                      alt={ticket.title}
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
-
-                  <span className="relative z-10 inline-flex items-center gap-1 rounded-full bg-black/20 px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-widest">
-                    <Ticket className="h-3 w-3" />
-                    VOUCHER #{String(idx + 1).padStart(2, '0')}
-                  </span>
-
-                  <div className="relative z-10 my-3 space-y-1.5">
-                    <div className="font-serif text-xl font-black leading-tight tracking-tight sm:text-2xl">
-                      {ticket.discountBig}
-                    </div>
-                    {ticket.stubSub && (
-                      <div className="text-[10px] font-extrabold uppercase tracking-widest opacity-95">
-                        {ticket.stubSub}
-                      </div>
-                    )}
-                  </div>
-
-                  {ticket.audience && (
-                    <span className="relative z-10 inline-flex items-center gap-1 rounded-md bg-black/20 px-2 py-1 text-[10px] font-bold">
-                      <Users className="h-3 w-3 shrink-0" />
-                      <span className="leading-snug">{ticket.audience}</span>
-                    </span>
-                  )}
-
-                  {/* Khấc khuyết tròn răng cưa trên & dưới đường xé vé */}
-                  <span
-                    className="pointer-events-none absolute -right-2.5 -top-2.5 z-20 hidden h-5 w-5 rounded-full sm:block"
-                    style={{ backgroundColor: theme.backgroundColor }}
+                  <CanvasCardDeleteButton
+                    title={`Xoá vé "${ticket.code || idx + 1}"`}
+                    onClick={() => removeCard(idx)}
                   />
-                  <span
-                    className="pointer-events-none absolute -bottom-2.5 -right-2.5 z-20 hidden h-5 w-5 rounded-full sm:block"
-                    style={{ backgroundColor: theme.backgroundColor }}
-                  />
-                </div>
 
-                {/* Thân vé bên phải ngăn cách bởi đường đứt nét xé vé */}
-                <div
-                  className="flex flex-1 flex-col justify-between border-t border-dashed p-5 sm:border-l-2 sm:border-t-0"
-                  style={{ borderColor: theme.cardBorderColor }}
-                >
-                  <div className="space-y-2.5">
-                    {/* Hàng Metadata: Thời hạn & Địa điểm áp dụng */}
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold">
-                      {ticket.expiry && (
-                        <span
-                          className="inline-flex items-center gap-1"
-                          style={{ color: theme.priceColor }}
-                        >
-                          <Clock className="h-3.5 w-3.5 shrink-0" />
-                          <span>{ticket.expiry}</span>
-                        </span>
-                      )}
-                      {ticket.locationTag && (
-                        <span
-                          className="inline-flex items-center gap-1 font-semibold opacity-80"
-                          style={{ color: theme.cardTextColor }}
-                        >
-                          <MapPin className="h-3 w-3 shrink-0" style={{ color: theme.accentColor }} />
-                          <span>{ticket.locationTag}</span>
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Tiêu đề kèm ảnh thumbnail tròn sắc nét */}
-                    <div className="flex items-start gap-3">
-                      {ticket.image && (
-                        <img
-                          src={ticket.image}
-                          alt={ticket.title}
-                          className="h-12 w-12 shrink-0 rounded-xl border object-cover"
-                          style={{ borderColor: theme.cardBorderColor }}
-                        />
-                      )}
-                      <h3
-                        className="text-sm font-extrabold leading-snug sm:text-base"
-                        style={{ color: theme.cardTitleColor }}
-                      >
-                        {ticket.title}
-                      </h3>
-                    </div>
-
-                    {ticket.condition && (
-                      <p
-                        className="text-pretty text-xs leading-relaxed"
-                        style={{ color: theme.cardTextColor }}
-                      >
-                        {ticket.condition}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Thanh Mã Coupon & Nút Sao Chép 1 Chạm + Đặt Ngay */}
+                  {/* Cuống vé bên trái (Perforated Discount Stub + Ảnh nền mờ tinh tế) */}
                   <div
-                    className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5"
+                    className="relative flex shrink-0 flex-col items-center justify-between overflow-hidden px-4 py-5 text-center sm:w-44"
+                    style={{
+                      backgroundColor: theme.badgeBgColor,
+                      color: theme.badgeTextColor,
+                    }}
+                  >
+                    {ticket.image && (
+                      <img
+                        src={ticket.image}
+                        alt={ticket.title}
+                        className="agy-dish-img pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity"
+                      />
+                    )}
+
+                    <span className="agy-badge-float relative z-10 inline-flex items-center gap-1 rounded-full bg-black/20 px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-widest">
+                      <Ticket className="h-3 w-3" />
+                      VOUCHER #{String(idx + 1).padStart(2, '0')}
+                    </span>
+
+                    <div className="relative z-10 my-3 space-y-1.5">
+                      <div className="font-serif text-xl font-black leading-tight tracking-tight sm:text-2xl">
+                        {ticket.discountBig}
+                      </div>
+                      {ticket.stubSub && (
+                        <div className="text-[10px] font-extrabold uppercase tracking-widest opacity-95">
+                          {ticket.stubSub}
+                        </div>
+                      )}
+                    </div>
+
+                    {ticket.audience && (
+                      <span className="relative z-10 inline-flex items-center gap-1 rounded-md bg-black/20 px-2 py-1 text-[10px] font-bold">
+                        <Users className="h-3 w-3 shrink-0" />
+                        <span className="leading-snug">{ticket.audience}</span>
+                      </span>
+                    )}
+
+                    {/* Khấc khuyết tròn răng cưa trên & dưới đường xé vé */}
+                    <span
+                      className="pointer-events-none absolute -right-2.5 -top-2.5 z-20 hidden h-5 w-5 rounded-full sm:block"
+                      style={{ backgroundColor: theme.backgroundColor }}
+                    />
+                    <span
+                      className="pointer-events-none absolute -bottom-2.5 -right-2.5 z-20 hidden h-5 w-5 rounded-full sm:block"
+                      style={{ backgroundColor: theme.backgroundColor }}
+                    />
+                  </div>
+
+                  {/* Thân vé bên phải ngăn cách bởi đường đứt nét xé vé */}
+                  <div
+                    className="flex flex-1 flex-col justify-between border-t border-dashed p-5 sm:border-l-2 sm:border-t-0"
                     style={{ borderColor: theme.cardBorderColor }}
                   >
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="text-[10px] font-bold uppercase tracking-wider opacity-75"
-                        style={{ color: theme.cardTextColor }}
-                      >
-                        Mã vé:
-                      </span>
-                      <span
-                        className="rounded-lg border border-dashed px-2.5 py-1 font-mono text-xs font-black tracking-wider"
-                        style={{
-                          borderColor: theme.accentColor,
-                          color: theme.priceColor,
-                        }}
-                      >
-                        {ticket.code}
-                      </span>
+                    <div className="space-y-2.5">
+                      {/* Hàng Metadata: Thời hạn & Địa điểm áp dụng */}
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold">
+                        {ticket.expiry && (
+                          <span
+                            className="agy-badge-float inline-flex items-center gap-1"
+                            style={{ color: theme.priceColor }}
+                          >
+                            <Clock className="h-3.5 w-3.5 shrink-0" />
+                            <span>{ticket.expiry}</span>
+                          </span>
+                        )}
+                        {ticket.locationTag && (
+                          <span
+                            className="inline-flex items-center gap-1 font-semibold opacity-80"
+                            style={{ color: theme.cardTextColor }}
+                          >
+                            <MapPin className="h-3 w-3 shrink-0" style={{ color: theme.accentColor }} />
+                            <span>{ticket.locationTag}</span>
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Tiêu đề kèm ảnh thumbnail tròn sắc nét */}
+                      <div className="flex items-start gap-3">
+                        {ticket.image && (
+                          <div
+                            className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border"
+                            style={{ borderColor: theme.cardBorderColor }}
+                          >
+                            <img
+                              src={ticket.image}
+                              alt={ticket.title}
+                              className="agy-dish-img h-full w-full object-cover"
+                            />
+                          </div>
+                        )}
+                        <h3
+                          className="text-sm font-extrabold leading-snug sm:text-base"
+                          style={{ color: theme.cardTitleColor }}
+                        >
+                          {ticket.title}
+                        </h3>
+                      </div>
+
+                      {ticket.condition && (
+                        <p
+                          className="text-pretty text-xs leading-relaxed"
+                          style={{ color: theme.cardTextColor }}
+                        >
+                          {ticket.condition}
+                        </p>
+                      )}
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleCopyCode(ticket.code, idx)}
-                        className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold shadow-sm transition-all cursor-pointer"
-                        style={{
-                          backgroundColor: isCopied ? '#16a34a' : theme.buttonBgColor,
-                          color: isCopied ? '#ffffff' : theme.buttonTextColor,
-                        }}
-                      >
-                        {isCopied ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" />
-                            <span>Đã lưu mã</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3.5 w-3.5" />
-                            <span>Sao chép mã</span>
-                          </>
-                        )}
-                      </button>
+                    {/* Thanh Mã Coupon & Nút Sao Chép 1 Chạm + Đặt Ngay */}
+                    <div
+                      className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5"
+                      style={{ borderColor: theme.cardBorderColor }}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="text-[10px] font-bold uppercase tracking-wider opacity-75"
+                          style={{ color: theme.cardTextColor }}
+                        >
+                          Mã vé:
+                        </span>
+                        <span
+                          className="rounded-lg border border-dashed px-2.5 py-1 font-mono text-xs font-black tracking-wider"
+                          style={{
+                            borderColor: theme.accentColor,
+                            color: theme.priceColor,
+                          }}
+                        >
+                          {ticket.code}
+                        </span>
+                      </div>
 
-                      <a
-                        href={ctaHref}
-                        onClick={handleAnchorClick}
-                        className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-opacity hover:opacity-80 no-underline"
-                        style={{
-                          borderColor: theme.cardBorderColor,
-                          color: theme.cardTitleColor,
-                        }}
-                      >
-                        <span>Đặt bàn</span>
-                        <ArrowRight className="h-3 w-3" style={{ color: theme.accentColor }} />
-                      </a>
+                      <div className="flex items-center gap-2">
+                        <ShineButton
+                          as="button"
+                          type="button"
+                          onClick={() => handleCopyCode(ticket.code, idx)}
+                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold shadow-sm cursor-pointer"
+                          style={{
+                            backgroundColor: isCopied ? '#16a34a' : theme.buttonBgColor,
+                            color: isCopied ? '#ffffff' : theme.buttonTextColor,
+                          }}
+                        >
+                          {isCopied ? (
+                            <>
+                              <Check className="h-3.5 w-3.5" />
+                              <span>Đã lưu mã</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>Sao chép mã</span>
+                            </>
+                          )}
+                        </ShineButton>
+
+                        <a
+                          href={ctaHref}
+                          onClick={handleAnchorClick}
+                          className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-opacity hover:opacity-90 no-underline"
+                          style={{
+                            borderColor: theme.cardBorderColor,
+                            color: theme.cardTitleColor,
+                          }}
+                        >
+                          <span>Đặt bàn</span>
+                          <ArrowRight className="agy-arrow-slide h-3 w-3" style={{ color: theme.accentColor }} />
+                        </a>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
+                </HoverLiftCard>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
 
         <CanvasAddCardBar
           label="Thêm vé Voucher răng cưa mới"

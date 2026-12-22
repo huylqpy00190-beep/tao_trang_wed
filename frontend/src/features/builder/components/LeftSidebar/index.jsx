@@ -4,7 +4,7 @@ import ToolRail from './ToolRail.jsx';
 import BlockDrawer from './BlockDrawer.jsx';
 import LayerTree from './LayerTree.jsx';
 
-export default function LeftSidebar({ mobileOpen = false, onCloseMobile }) {
+export default function LeftSidebar({ mobileOpen = false, desktopOpen = true, onCloseMobile }) {
   const [activeTab, setActiveTab] = useState('sections');
 
   return (
@@ -12,11 +12,15 @@ export default function LeftSidebar({ mobileOpen = false, onCloseMobile }) {
       {mobileOpen && (
         <div
           onClick={onCloseMobile}
-          className="fixed inset-0 top-14 z-30 bg-slate-950/70 backdrop-blur-xs xl:hidden"
+          className="fixed inset-0 top-14 z-30 bg-slate-950/70 backdrop-blur-sm xl:hidden"
         />
       )}
       <aside
-        className={`fixed top-14 bottom-10 left-0 z-40 flex max-w-[92vw] shrink-0 border-r border-slate-800/90 bg-slate-950 overflow-hidden transition-transform duration-200 xl:static xl:z-auto xl:max-w-none xl:translate-x-0 ${
+        className={`fixed top-14 bottom-10 left-0 z-40 flex max-w-[92vw] shrink-0 border-r border-slate-800/90 bg-slate-950 overflow-hidden transition-transform duration-200 ${
+          desktopOpen
+            ? 'xl:static xl:z-auto xl:max-w-none xl:translate-x-0 xl:transition-none'
+            : 'xl:hidden'
+        } ${
           mobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
         }`}
       >

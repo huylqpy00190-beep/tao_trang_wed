@@ -30,7 +30,22 @@ export function useBannerMotionStage() {
     const el = sectionRef.current;
     if (!el || typeof window === 'undefined') return undefined;
 
-    const scrollRoot = el.closest('[data-canvas-scroll]');
+    const doc = el.ownerDocument || document;
+    const win = doc.defaultView || window;
+
+    const findScrollRoot = (node) => {
+      const tagged = node.closest('[data-canvas-scroll]');
+      if (tagged) return tagged;
+      let p = node.parentElement;
+      while (p && p !== doc.body && p !== doc.documentElement) {
+        const oy = win.getComputedStyle(p).overflowY;
+        if (oy === 'auto' || oy === 'scroll') return p;
+        p = p.parentElement;
+      }
+      return null;
+    };
+
+    const scrollRoot = findScrollRoot(el);
     let rafId = 0;
 
     const updateScrollVars = () => {
@@ -39,16 +54,41 @@ export function useBannerMotionStage() {
       if (!node) return;
 
       const rect = node.getBoundingClientRect();
+      const vh = win.innerHeight || doc.documentElement.clientHeight || 860;
       let viewTop = 0;
-      let viewHeight = window.innerHeight || 800;
+      let viewHeight = vh;
 
       if (scrollRoot) {
         const rootRect = scrollRoot.getBoundingClientRect();
         viewTop = rootRect.top;
         viewHeight = rootRect.height || 800;
+
+        // Full-screen chiều cao trong Studio Canvas cho chế độ Desktop (>= 900px), tự gỡ ngay khi chuyển sang Mobile/Tablet
+        const bannerW = node.clientWidth || rect.width || 1280;
+        if (bannerW >= 900) {
+          const pageCard = scrollRoot.querySelector('[data-bp-lock], .overflow-x-clip-safe') || scrollRoot;
+          const pageRect = pageCard.getBoundingClientRect();
+          const scaleFactor = pageCard.offsetWidth ? pageRect.width / pageCard.offsetWidth : 1;
+          const rawOffsetTop = (rect.top - pageRect.top) / (scaleFactor || 1);
+          const headerOffset = rawOffsetTop >= 0 && rawOffsetTop < 220 ? rawOffsetTop : 0;
+          const rawStudioH = Math.round((scrollRoot.clientHeight || 780) / (scaleFactor || 1) - headerOffset);
+          const studioFullH = Math.min(820, Math.max(580, rawStudioH));
+          node.style.setProperty('--banner-full-h', `${studioFullH}px`);
+        } else {
+          node.style.removeProperty('--banner-full-h');
+        }
+      } else {
+        const bannerW = node.clientWidth || rect.width || 1280;
+        if (bannerW >= 900) {
+          const docTop = Math.max(0, rect.top + win.scrollY);
+          const rawFullH = docTop < vh * 0.45 ? Math.round(vh - docTop) : vh;
+          const targetFullH = Math.min(840, Math.max(560, rawFullH));
+          node.style.setProperty('--banner-full-h', `${targetFullH}px`);
+        } else {
+          node.style.removeProperty('--banner-full-h');
+        }
       }
 
-      // Khoảng lệch tương đối so với đỉnh khung nhìn (-1 -> 1)
       const relTop = rect.top - viewTop;
       const progress = Math.max(-1, Math.min(1.5, -relTop / Math.max(rect.height, viewHeight, 1)));
       const shiftPx = progress * 68;
@@ -59,21 +99,30 @@ export function useBannerMotionStage() {
 
     const onScroll = () => {
       if (!rafId) {
-        rafId = window.requestAnimationFrame(updateScrollVars);
+        rafId = win.requestAnimationFrame(updateScrollVars);
       }
     };
 
     updateScrollVars();
-    const targetScroller = scrollRoot || window;
+    const targetScroller = scrollRoot || win;
     targetScroller.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    win.addEventListener('resize', onScroll, { passive: true });
+
+    const RO = win.ResizeObserver || ResizeObserver;
+    let resizeObs = null;
+    if (typeof RO !== 'undefined') {
+      resizeObs = new RO(onScroll);
+      resizeObs.observe(el);
+      if (scrollRoot) resizeObs.observe(scrollRoot);
+    }
 
     return () => {
       targetScroller.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      win.removeEventListener('resize', onScroll);
+      if (resizeObs) resizeObs.disconnect();
+      if (rafId) win.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [isEditMode]);
 
   const handleMouseMove = useCallback((e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -135,7 +184,11 @@ export function isBookingActionLabel(label = '') {
     lower.includes('prenota') ||
     lower.includes('order') ||
     lower.includes('đặt bàn') ||
-    lower.includes('giữ bàn')
+    lower.includes('giữ bàn') ||
+    lower.includes('đặt ghế') ||
+    lower.includes('giữ ghế') ||
+    lower.includes('giữ chỗ') ||
+    lower.includes('giữ sofa')
   );
 }
 

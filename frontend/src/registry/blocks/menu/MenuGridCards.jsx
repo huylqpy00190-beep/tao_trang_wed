@@ -6,6 +6,13 @@ import {
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  withAlpha,
+} from '../../../components/motion/index.js';
 
 
 const DEFAULT_DISHES = [
@@ -198,69 +205,95 @@ export default function MenuGridCards(props) {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
           {eyebrow && (
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
-              {eyebrow}
-            </span>
+            <ScrollReveal direction="up" delay={0.04}>
+              <span className="text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
+                {eyebrow}
+              </span>
+            </ScrollReveal>
           )}
-          <h2 className="mt-2 text-balance text-2xl font-extrabold sm:text-4xl" style={{ color: titleColor }}>
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.12}
+            className="mt-2 text-balance text-2xl font-extrabold sm:text-4xl"
+            style={{ color: titleColor }}
+          >
             {heading}
-          </h2>
+          </ScrollReveal>
           {subheading && (
-            <p className="mt-3 text-pretty text-sm opacity-80 sm:text-base" style={{ color: subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.2}
+              className="mt-3 text-pretty text-sm opacity-80 sm:text-base"
+              style={{ color: subtitleColor }}
+            >
               {subheading}
-            </p>
+            </ScrollReveal>
           )}
         </div>
 
         {list.length > 0 && (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
+          <StaggerContainer stagger={0.08} className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
             {list.map((dish, idx) => (
-              <article
-                key={idx}
-                className="group relative overflow-hidden rounded-2xl border/80 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
-               style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
-                <CanvasCardDeleteButton
-                  title={`Xoá thẻ "${dish.name || idx + 1}"`}
-                  onClick={() => removeCard(idx)}
-                />
+              <StaggerItem key={idx} className="h-full">
+                <HoverLiftCard
+                  as="article"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border shadow-sm"
+                  style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá thẻ "${dish.name || idx + 1}"`}
+                    onClick={() => removeCard(idx)}
+                  />
 
-                <div className="relative h-52 overflow-hidden bg-slate-100">
-                  {dish.image && (
-                    <img
-                      src={dish.image}
-                      alt={dish.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
-                  {dish.badge && (
-                    <span
-                      className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold shadow"
-                      style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
-                    >
-                      <Flame className="h-3 w-3" />
-                      {dish.badge}
-                    </span>
-                  )}
-                </div>
-
-                <div className="p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-base font-bold" style={{ color: cardTitleColor }}>
-                      {dish.name}
-                    </h3>
-                    <span className="shrink-0 text-base font-extrabold" style={{ color: priceColor }}>
-                      {dish.price}
-                    </span>
+                  <div className="relative h-52 overflow-hidden bg-slate-100">
+                    {dish.image && (
+                      <img
+                        src={dish.image}
+                        alt={dish.name}
+                        className="agy-dish-img h-full w-full object-cover"
+                      />
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    {dish.badge && (
+                      <span
+                        className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold shadow transition-transform duration-300 group-hover:scale-105"
+                        style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
+                      >
+                        <Flame className="agy-icon-micro h-3 w-3" />
+                        {dish.badge}
+                      </span>
+                    )}
                   </div>
-                  {dish.desc && (
-                    <p className="mt-2 text-xs leading-relaxed opacity-75" style={{ color: cardTextColor }}>
-                      {dish.desc}
-                    </p>
-                  )}
-                </div>
-              </article>
+
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="text-base font-bold transition-colors" style={{ color: cardTitleColor }}>
+                          {dish.name}
+                        </h3>
+                        <span
+                          className="shrink-0 rounded-lg px-2 py-0.5 text-base font-extrabold transition-colors duration-300"
+                          style={{
+                            color: priceColor,
+                            backgroundColor: withAlpha(accentColor, 0.1),
+                          }}
+                        >
+                          {dish.price}
+                        </span>
+                      </div>
+                      {dish.desc && (
+                        <p className="mt-2 text-xs leading-relaxed opacity-75" style={{ color: cardTextColor }}>
+                          {dish.desc}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </HoverLiftCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

@@ -29,6 +29,7 @@ import { builderApi } from '../../../api/builderApi.js';
 import { useBuilderStore } from '../../builder/store/useBuilderStore.js';
 import NodeRenderer from '../../../renderer/NodeRenderer.jsx';
 import WebsiteCoverPicker from '../components/WebsiteCoverPicker.jsx';
+import { useModalEscape } from '../../../shared/hooks/useModalEscape.js';
 
 function slugifySubdomain(input = '') {
   return input
@@ -78,6 +79,14 @@ export default function TemplatesGallery() {
   const [applyThumbnailUrl, setApplyThumbnailUrl] = useState('');
   const [targetWebsiteId, setTargetWebsiteId] = useState(currentWebsiteId || 'web-default');
   const [isSubmittingApply, setIsSubmittingApply] = useState(false);
+
+  useModalEscape(
+    Boolean(applyingTemplate || previewTemplate),
+    () => {
+      if (applyingTemplate) setApplyingTemplate(null);
+      else if (previewTemplate) setPreviewTemplate(null);
+    }
+  );
 
   const notify = (type, text) => {
     setFeedback({ type, text });
@@ -348,7 +357,7 @@ export default function TemplatesGallery() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {filteredTemplates.map((tpl) => {
             const industryBadge = INDUSTRY_BADGES[tpl.industry] || INDUSTRY_BADGES.restaurant;
             const isDarkTheme = tpl.theme_mode === 'dark';
@@ -386,7 +395,7 @@ export default function TemplatesGallery() {
                   <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
                       <span
-                        className={`rounded-full border px-2.5 py-1 text-[11px] font-bold backdrop-blur-md ${industryBadge.className}`}
+                        className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-bold backdrop-blur-md ${industryBadge.className}`}
                       >
                         {industryBadge.label}
                       </span>
@@ -399,7 +408,7 @@ export default function TemplatesGallery() {
                     </div>
 
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md ${
+                      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md ${
                         isDarkTheme
                           ? 'border-slate-600 bg-slate-950/85 text-slate-200'
                           : 'border-amber-300/50 bg-white/90 text-slate-900'
@@ -485,18 +494,18 @@ export default function TemplatesGallery() {
                       <button
                         type="button"
                         onClick={() => openFullPreview(tpl)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-sky-500 hover:text-white cursor-pointer"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-sky-500 hover:text-white cursor-pointer"
                       >
-                        <Eye className="h-3.5 w-3.5 text-sky-400" />
+                        <Eye className="h-3.5 w-3.5 shrink-0 text-sky-400" />
                         <span>Xem trước</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => openApplyModal(tpl)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 py-2.5 text-xs font-bold text-slate-950 shadow transition-all hover:from-teal-400 hover:to-emerald-400 cursor-pointer"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 px-3 py-2.5 text-xs font-bold text-slate-950 shadow transition-all hover:from-teal-400 hover:to-emerald-400 cursor-pointer"
                       >
-                        <Wand2 className="h-3.5 w-3.5" />
+                        <Wand2 className="h-3.5 w-3.5 shrink-0" />
                         <span>Dùng mẫu này</span>
                       </button>
                     </div>
@@ -515,7 +524,7 @@ export default function TemplatesGallery() {
         <div className="fixed inset-0 z-50 flex flex-col bg-slate-950 text-slate-100">
           {/* Top Bar của Modal Xem trước */}
           <div className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-2.5 border-b border-slate-800 bg-slate-950 px-3 py-2 sm:px-5">
-            <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <Sparkles className="h-4 w-4 shrink-0 text-teal-400" />
               <div className="min-w-0">
                 <div className="truncate text-xs font-bold text-white sm:text-sm">{previewTemplate.name}</div>
@@ -528,13 +537,13 @@ export default function TemplatesGallery() {
             {/* Bộ chuyển đổi Desktop / Tablet / Mobile + Chọn Trang trong Mẫu */}
             <div className="flex items-center gap-2 sm:gap-3">
               {previewTemplate.pages_json?.length > 1 && (
-                <div className="hidden lg:flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 p-1">
+                <div className="flex max-w-[220px] items-center gap-1 overflow-x-auto no-scrollbar rounded-xl border border-slate-800 bg-slate-900 p-1 sm:max-w-none">
                   {previewTemplate.pages_json.map((p, idx) => (
                     <button
                       key={p.slug || idx}
                       type="button"
                       onClick={() => setPreviewPageIdx(idx)}
-                      className={`rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer ${
+                      className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer ${
                         previewPageIdx === idx
                           ? 'bg-slate-800 text-sky-400'
                           : 'text-slate-400 hover:text-white'
@@ -609,6 +618,7 @@ export default function TemplatesGallery() {
 
           {/* Khung hiển thị trang thực tế bằng NodeRenderer isEditMode = false */}
           <div
+            data-canvas-scroll="true"
             onClick={(e) => {
               if (e.target.closest('a')) e.preventDefault();
             }}

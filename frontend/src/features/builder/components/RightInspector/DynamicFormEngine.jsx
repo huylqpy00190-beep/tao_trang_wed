@@ -224,7 +224,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
               >
                 <span
                   className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
-                    checked ? 'translate-x-4.5' : 'translate-x-1'
+                    checked ? 'translate-x-[18px]' : 'translate-x-1'
                   }`}
                 />
               </button>
@@ -798,7 +798,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                                       role="switch"
                                       aria-checked={checked}
                                       onClick={() => handleUpdateCardField(idx, sf.key, !checked)}
-                                      className={`relative inline-flex h-4.5 w-8 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                                      className={`relative inline-flex h-[18px] w-8 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
                                         checked ? 'bg-teal-500' : 'bg-slate-700'
                                       }`}
                                     >

@@ -43,6 +43,18 @@ export default function BuilderLayout() {
   const [activeDragData, setActiveDragData] = useState(null);
   const [resolvingWebsite, setResolvingWebsite] = useState(false);
   const [mobilePanel, setMobilePanel] = useState(null); // 'left' | 'right' | null
+  const [desktopLeftOpen, setDesktopLeftOpen] = useState(true);
+  const [desktopRightOpen, setDesktopRightOpen] = useState(true);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && mobilePanel) {
+        setMobilePanel(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobilePanel]);
 
   const effectiveWebsiteId = urlWebsiteId || storeWebsiteId;
 
@@ -225,12 +237,22 @@ export default function BuilderLayout() {
   };
 
   const handleTogglePanel = (panel) => {
+    if (typeof window !== 'undefined' && window.innerWidth >= 1280) {
+      if (panel === 'left') setDesktopLeftOpen((v) => !v);
+      else if (panel === 'right') setDesktopRightOpen((v) => !v);
+      return;
+    }
     setMobilePanel((prev) => (prev === panel ? null : panel));
   };
 
   return (
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-slate-950 text-slate-100">
-      <TopBar mobilePanel={mobilePanel} onTogglePanel={handleTogglePanel} />
+      <TopBar
+        mobilePanel={mobilePanel}
+        desktopLeftOpen={desktopLeftOpen}
+        desktopRightOpen={desktopRightOpen}
+        onTogglePanel={handleTogglePanel}
+      />
 
       {resolvingWebsite ? (
         <div className="flex flex-1 items-center justify-center gap-2 text-sm text-slate-400">
@@ -252,6 +274,7 @@ export default function BuilderLayout() {
             {isEditMode && (
               <LeftSidebar
                 mobileOpen={mobilePanel === 'left'}
+                desktopOpen={desktopLeftOpen}
                 onCloseMobile={() => setMobilePanel(null)}
               />
             )}
@@ -259,6 +282,7 @@ export default function BuilderLayout() {
             {isEditMode && (
               <RightInspector
                 mobileOpen={mobilePanel === 'right'}
+                desktopOpen={desktopRightOpen}
                 onCloseMobile={() => setMobilePanel(null)}
               />
             )}

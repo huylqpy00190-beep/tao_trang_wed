@@ -1,10 +1,18 @@
-import React, { useState } from 'react';
-import { SlidersHorizontal, Clock, PhoneCall, CalendarCheck2 } from 'lucide-react';
+import React, { useEffect, useId, useState } from 'react';
+import { motion } from 'framer-motion';
+import { SlidersHorizontal, Clock, PhoneCall, CalendarCheck2, Menu, X, ChevronRight } from 'lucide-react';
 import {
   resolveBlockColors,
   resolveSectionId,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  ShineButton,
+  SPRING_SNAPPY,
+  useBuilderMotionMode,
+  useNavScrollState,
+  withAlpha,
+} from '../../../components/motion/index.js';
 
 export const NavEditorialSplitConfig = {
   type: 'NavEditorialSplit',
@@ -75,25 +83,44 @@ export default function NavEditorialSplit(props) {
   });
   const resolvedSectionId = resolveSectionId(sectionId, '');
   const [activeIdx, setActiveIdx] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const tabGroupId = useId();
+  const { isEditMode, canHover } = useBuilderMotionMode();
+  const { scrolled } = useNavScrollState({ threshold: 22, enabled: !isEditMode });
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
 
   const borderTone = theme.isDarkBg ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.12)';
 
   return (
     <header
       id={resolvedSectionId || undefined}
-      className="sticky z-30 w-full border-b transition-colors"
+      className={`${!isEditMode ? 'sticky z-30' : 'relative'} w-full border-b transition-all duration-300 ${
+        scrolled ? 'shadow-xl backdrop-blur-xl' : ''
+      }`}
       style={{
-        top: 'var(--site-sticky-top, 0px)',
-        backgroundColor: theme.backgroundColor,
+        top: !isEditMode ? 'var(--site-sticky-top, 0px)' : undefined,
+        backgroundColor: scrolled ? withAlpha(theme.backgroundColor, 0.88) : theme.backgroundColor,
         color: theme.textColor,
         borderColor: borderTone,
       }}
     >
       {/* Hàng Masthead gọn: Thương hiệu + Ca phục vụ trực quan + Nút Giữ bàn */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3.5 py-3 sm:gap-4 sm:px-6">
-        <a href="/" className="flex min-w-0 flex-1 items-center gap-2.5 no-underline sm:gap-3 lg:flex-initial">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3.5 transition-[padding] duration-300 sm:gap-4 sm:px-6 ${
+          scrolled ? 'py-2' : 'py-3'
+        }`}
+      >
+        <a href="/" className="group flex min-w-0 flex-1 items-center gap-2.5 no-underline sm:gap-3 lg:flex-initial">
           <span
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-black sm:h-9 sm:w-9"
+            className="agy-icon-micro flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-black sm:h-9 sm:w-9"
             style={{
               borderColor: theme.accentColor,
               color: theme.accentColor,
@@ -103,7 +130,7 @@ export default function NavEditorialSplit(props) {
           </span>
           <div className="min-w-0">
             <div
-              className="break-words font-serif text-[15px] font-bold leading-tight tracking-wide [text-wrap:balance] sm:text-lg"
+              className="truncate font-serif text-[15px] font-bold leading-tight tracking-wide sm:text-lg"
               style={{ color: theme.titleColor }}
             >
               {brandName}
@@ -158,24 +185,78 @@ export default function NavEditorialSplit(props) {
           )}
 
           {ctaLabel && (
-            <a
+            <ShineButton
               href={ctaHref}
               onClick={handleAnchorClick}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider no-underline transition-transform hover:scale-[1.02] sm:whitespace-nowrap sm:px-3.5 sm:py-2 sm:text-xs"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider no-underline sm:px-3.5 sm:py-2 sm:text-xs"
               style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
             >
               <CalendarCheck2 className="h-3.5 w-3.5 shrink-0" />
-              <span className="max-w-[110px] leading-tight [text-wrap:balance] sm:max-w-none">{ctaLabel}</span>
-            </a>
+              <span>{ctaLabel}</span>
+            </ShineButton>
           )}
+
+          <button
+            type="button"
+            aria-label="Mở menu điều hướng"
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((v) => !v)}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors md:hidden cursor-pointer"
+            style={{ borderColor: borderTone, color: theme.titleColor }}
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
       </div>
 
-      {/* Thanh Segmented Index Tabs chia ô đánh số 01 -> 06 */}
-      <div className="border-t" style={{ borderColor: borderTone }}>
+      {/* Mobile Drawer (< md) — Hiển thị trọn vẹn toàn bộ danh mục đánh số không bị cắt mép phải */}
+      {mobileOpen && (
+        <div
+          className="agy-drawer-slide border-t px-3.5 py-3 md:hidden"
+          style={{ borderColor: borderTone, backgroundColor: theme.backgroundColor }}
+        >
+          <nav className="grid grid-cols-1 gap-1.5">
+            {menuItems.map((item, idx) => {
+              const isActive = activeIdx === idx;
+              return (
+                <a
+                  key={idx}
+                  href={item.href || '#'}
+                  onClick={(e) => {
+                    setActiveIdx(idx);
+                    setMobileOpen(false);
+                    handleAnchorClick(e);
+                  }}
+                  className="flex items-center justify-between rounded-lg border px-3 py-2 text-xs font-bold no-underline transition-colors"
+                  style={{
+                    borderColor: isActive ? theme.accentColor : borderTone,
+                    backgroundColor: isActive
+                      ? theme.isDarkBg
+                        ? 'rgba(255,255,255,0.08)'
+                        : 'rgba(15,23,42,0.05)'
+                      : 'transparent',
+                    color: theme.titleColor,
+                  }}
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="font-mono text-[10px] font-black" style={{ color: theme.accentColor }}>
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{item.label}</span>
+                  </span>
+                  <ChevronRight className="h-3.5 w-3.5 opacity-65" style={{ color: theme.accentColor }} />
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+
+      {/* Thanh Segmented Index Tabs chia ô đánh số 01 -> 06 trên Tablet & Desktop (md+) */}
+      <div className="hidden border-t md:block" style={{ borderColor: borderTone }}>
         <nav
           aria-label="Thanh chỉ mục đánh số"
-          className="no-scrollbar mx-auto flex max-w-7xl overflow-x-auto px-2 sm:px-6"
+          className="no-scrollbar mx-auto flex max-w-7xl overflow-x-auto px-2 lg:px-6"
         >
           {menuItems.map((item, idx) => {
             const isActive = activeIdx === idx;
@@ -187,7 +268,7 @@ export default function NavEditorialSplit(props) {
                   setActiveIdx(idx);
                   handleAnchorClick(e);
                 }}
-                className="group relative flex flex-1 items-center justify-center gap-2 border-r px-3.5 py-2.5 text-xs font-bold whitespace-nowrap no-underline transition-colors first:border-l"
+                className="group relative flex flex-1 items-center justify-center gap-1.5 border-r px-2 py-2.5 text-[11px] font-bold whitespace-nowrap no-underline transition-colors first:border-l lg:gap-2 lg:px-3.5 lg:text-xs"
                 style={{
                   borderColor: borderTone,
                   backgroundColor: isActive
@@ -199,18 +280,28 @@ export default function NavEditorialSplit(props) {
                 }}
               >
                 <span
-                  className="font-mono text-[10px] font-black"
+                  className="font-mono text-[10px] font-black transition-transform duration-200 group-hover:scale-110"
                   style={{ color: theme.accentColor }}
                 >
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <span>{item.label}</span>
-                {isActive && (
-                  <span
-                    className="absolute inset-x-0 bottom-0 h-0.5"
-                    style={{ backgroundColor: theme.accentColor }}
-                  />
-                )}
+                <span className="agy-nav-link" style={{ '--underline-color': theme.accentColor }}>
+                  {item.label}
+                </span>
+                {isActive &&
+                  (canHover ? (
+                    <motion.span
+                      layoutId={`nav-editorial-bar-${tabGroupId}`}
+                      transition={SPRING_SNAPPY}
+                      className="absolute inset-x-0 bottom-0 h-0.5"
+                      style={{ backgroundColor: theme.accentColor }}
+                    />
+                  ) : (
+                    <span
+                      className="absolute inset-x-0 bottom-0 h-0.5"
+                      style={{ backgroundColor: theme.accentColor }}
+                    />
+                  ))}
               </a>
             );
           })}

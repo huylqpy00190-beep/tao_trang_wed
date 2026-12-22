@@ -25,7 +25,7 @@ export default function ToolRail({ activeTab, onChangeTab }) {
             key={id}
             type="button"
             onClick={() => onChangeTab(id)}
-            className={`flex w-13 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-semibold transition-all cursor-pointer ${
+            className={`flex w-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-semibold transition-all cursor-pointer ${
               active
                 ? 'bg-white text-slate-950 shadow-md'
                 : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-100'
@@ -42,7 +42,7 @@ export default function ToolRail({ activeTab, onChangeTab }) {
           type="button"
           onClick={() => navigate('/dashboard/profile')}
           title="Cài đặt Hồ sơ Nhà hàng"
-          className="flex w-13 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-semibold text-slate-400 transition-colors hover:bg-slate-800/70 hover:text-slate-100 cursor-pointer"
+          className="flex w-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-semibold text-slate-400 transition-colors hover:bg-slate-800/70 hover:text-slate-100 cursor-pointer"
         >
           <SlidersHorizontal className="h-4 w-4" />
           <span>Cài đặt</span>

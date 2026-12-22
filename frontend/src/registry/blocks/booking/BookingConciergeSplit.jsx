@@ -1,10 +1,16 @@
-import React, { useState } from 'react';
-import { Clock, Users, Sparkles, CheckCircle2, Ticket, PhoneCall } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Clock, Users, Sparkles, CheckCircle2, Ticket, PhoneCall, Loader2 } from 'lucide-react';
 import {
   resolveBlockColors,
   resolveSectionId,
   SECTION_SCROLL_MARGIN_TOP,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  HoverLiftCard,
+  ShineButton,
+  withAlpha,
+} from '../../../components/motion/index.js';
 
 const LUNCH_SLOTS = ['11:00', '11:45', '12:30', '13:15'];
 const DINNER_SLOTS = ['17:30', '18:15', '19:00 ★', '19:45', '20:30'];
@@ -97,11 +103,29 @@ export default function BookingConciergeSplit(props) {
   const [occasion, setOccasion] = useState(OCCASIONS[0]);
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const submitTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current) clearTimeout(submitTimerRef.current);
+    };
+  }, []);
 
   const handleConfirm = (e) => {
     e.preventDefault();
-    setConfirmed(true);
+    if (submitting) return;
+    setSubmitting(true);
+    submitTimerRef.current = setTimeout(() => {
+      setSubmitting(false);
+      setConfirmed(true);
+    }, 480);
+  };
+
+  const inputGlowVars = {
+    '--input-accent': theme.accentColor,
+    '--input-glow': withAlpha(theme.accentColor, 0.24),
   };
 
   return (
@@ -114,9 +138,9 @@ export default function BookingConciergeSplit(props) {
         color: theme.textColor,
       }}
     >
-      <div className="mx-auto max-w-7xl space-y-8">
+      <div className="mx-auto max-w-7xl space-y-8" style={inputGlowVars}>
         {/* Header */}
-        <div className="max-w-3xl space-y-3">
+        <ScrollReveal direction="up" className="max-w-3xl space-y-3">
           {eyebrow && (
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
@@ -137,11 +161,12 @@ export default function BookingConciergeSplit(props) {
               {effectiveSubtitle}
             </p>
           )}
-        </div>
+        </ScrollReveal>
 
         {/* Giao diện Chọn Ca Giờ Trực Quan (8 cột) + Vé Tóm Tắt Đặt Chỗ (4 cột) */}
         <form onSubmit={handleConfirm} className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
-          <div
+          <ScrollReveal
+            direction="left"
             className="space-y-6 rounded-3xl border p-6 shadow-xl sm:p-8 lg:col-span-8"
             style={{
               backgroundColor: theme.cardBgColor,
@@ -299,7 +324,7 @@ export default function BookingConciergeSplit(props) {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Quý danh người đặt bàn *"
-                className="w-full rounded-xl border bg-transparent px-4 py-3 text-xs font-semibold focus:outline-none sm:text-sm"
+                className="agy-input-glow w-full rounded-xl border bg-transparent px-4 py-3 text-xs font-semibold sm:text-sm"
                 style={{ borderColor: theme.cardBorderColor, color: theme.cardTitleColor }}
               />
               <input
@@ -308,96 +333,122 @@ export default function BookingConciergeSplit(props) {
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
                 placeholder="Số điện thoại nhận mã bàn *"
-                className="w-full rounded-xl border bg-transparent px-4 py-3 text-xs font-semibold focus:outline-none sm:text-sm"
+                className="agy-input-glow w-full rounded-xl border bg-transparent px-4 py-3 text-xs font-semibold sm:text-sm"
                 style={{ borderColor: theme.cardBorderColor, color: theme.cardTitleColor }}
               />
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Cột phải: Thẻ Vé Tóm Tắt Giữ Chỗ Trực Tiếp (Live Boarding Pass Ticket) */}
-          <div
-            className="rounded-3xl border-2 p-6 shadow-2xl sm:p-7 lg:col-span-4"
-            style={{
-              backgroundColor: theme.cardBgColor,
-              borderColor: theme.accentColor,
-            }}
-          >
-            <div className="flex items-center justify-between border-b border-dashed pb-4" style={{ borderColor: theme.cardBorderColor }}>
-              <div className="flex items-center gap-2">
-                <Ticket className="h-5 w-5" style={{ color: theme.accentColor }} />
-                <span className="text-xs font-extrabold uppercase tracking-widest" style={{ color: theme.priceColor }}>
-                  Phiếu giữ bàn nhanh
+          <ScrollReveal direction="right" className="lg:col-span-4">
+            <HoverLiftCard
+              liftY={4}
+              className="agy-featured-shimmer rounded-3xl border-2 p-6 shadow-2xl sm:p-7"
+              style={{
+                backgroundColor: theme.cardBgColor,
+                borderColor: theme.accentColor,
+                '--featured-glow': theme.accentColor,
+              }}
+            >
+              <div className="flex items-center justify-between border-b border-dashed pb-4" style={{ borderColor: theme.cardBorderColor }}>
+                <div className="flex items-center gap-2">
+                  <Ticket className="agy-icon-micro h-5 w-5" style={{ color: theme.accentColor }} />
+                  <span className="text-xs font-extrabold uppercase tracking-widest" style={{ color: theme.priceColor }}>
+                    Phiếu giữ bàn nhanh
+                  </span>
+                </div>
+                <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold" style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}>
+                  Còn chỗ
                 </span>
               </div>
-              <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold" style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}>
-                Còn chỗ
-              </span>
-            </div>
 
-            <div className="space-y-3.5 py-5 text-xs sm:text-sm">
-              <div className="flex justify-between">
-                <span style={{ color: theme.cardTextColor }}>Khung giờ chọn:</span>
-                <span className="font-mono font-black" style={{ color: theme.priceColor }}>
-                  {selectedSlot}
-                </span>
+              <div className="space-y-3.5 py-5 text-xs sm:text-sm">
+                <div className="flex justify-between">
+                  <span style={{ color: theme.cardTextColor }}>Khung giờ chọn:</span>
+                  <span className="font-mono font-black" style={{ color: theme.priceColor }}>
+                    {selectedSlot}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span style={{ color: theme.cardTextColor }}>Số lượng khách:</span>
+                  <span className="font-bold" style={{ color: theme.cardTitleColor }}>
+                    {guests === 20 ? '20+ khách' : `${guests} khách`}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span style={{ color: theme.cardTextColor }}>Khu vực ngồi:</span>
+                  <span className="text-right font-bold" style={{ color: theme.cardTitleColor }}>
+                    {selectedZone}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span style={{ color: theme.cardTextColor }}>Dịp gặp gỡ:</span>
+                  <span className="text-right font-semibold" style={{ color: theme.cardTitleColor }}>
+                    {occasion}
+                  </span>
+                </div>
               </div>
-              <div className="flex justify-between">
-                <span style={{ color: theme.cardTextColor }}>Số lượng khách:</span>
-                <span className="font-bold" style={{ color: theme.cardTitleColor }}>
-                  {guests === 20 ? '20+ khách' : `${guests} khách`}
-                </span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span style={{ color: theme.cardTextColor }}>Khu vực ngồi:</span>
-                <span className="text-right font-bold" style={{ color: theme.cardTitleColor }}>
-                  {selectedZone}
-                </span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span style={{ color: theme.cardTextColor }}>Dịp gặp gỡ:</span>
-                <span className="text-right font-semibold" style={{ color: theme.cardTitleColor }}>
-                  {occasion}
-                </span>
-              </div>
-            </div>
 
-            {effectiveConciergePerk && (
-              <div
-                className="mb-5 rounded-2xl border p-3.5 text-xs leading-relaxed"
-                style={{
-                  borderColor: theme.cardBorderColor,
-                  color: theme.cardTextColor,
-                }}
-              >
-                ★ {effectiveConciergePerk}
-              </div>
-            )}
+              {effectiveConciergePerk && (
+                <div
+                  className="mb-5 rounded-2xl border p-3.5 text-xs leading-relaxed"
+                  style={{
+                    borderColor: theme.cardBorderColor,
+                    color: theme.cardTextColor,
+                  }}
+                >
+                  ★ {effectiveConciergePerk}
+                </div>
+              )}
 
-            {confirmed ? (
-              <div
-                className="rounded-2xl p-4 text-center text-xs font-bold sm:text-sm"
-                style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-              >
-                ✓ Đã ghi nhận giữ khung giờ {selectedSlot} cho {customerName || `${guests} khách`}! Lễ tân sẽ gọi xác nhận ngay.
-              </div>
-            ) : (
-              <button
-                type="submit"
-                className="w-full rounded-xl px-5 py-3.5 text-sm font-bold shadow-lg transition-transform hover:scale-[1.02] cursor-pointer"
-                style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
-              >
-                {submitLabel}
-              </button>
-            )}
+              {confirmed ? (
+                <div
+                  className="agy-tab-swap space-y-2.5 rounded-2xl p-4 text-center text-xs font-bold sm:text-sm"
+                  style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                >
+                  <div className="flex items-center justify-center gap-1.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <span>Đã giữ khung giờ {selectedSlot}!</span>
+                  </div>
+                  <div className="text-[11px] font-medium opacity-90">
+                    Lễ tân sẽ liên hệ {customerName || `${guests} khách`} để xác nhận ngay.
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmed(false)}
+                    className="mt-1 inline-block rounded-lg border border-current/30 px-3 py-1 text-[11px] font-bold opacity-90 hover:opacity-100 cursor-pointer"
+                  >
+                    Đổi khung giờ khác
+                  </button>
+                </div>
+              ) : (
+                <ShineButton
+                  as="button"
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-lg disabled:opacity-80 cursor-pointer"
+                  style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Đang khóa khung giờ...</span>
+                    </>
+                  ) : (
+                    <span>{submitLabel}</span>
+                  )}
+                </ShineButton>
+              )}
 
-            {hotline && (
-              <div className="mt-4 flex items-center justify-center gap-1.5 text-xs" style={{ color: theme.cardTextColor }}>
-                <PhoneCall className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
-                <span>Đoàn lớn gọi nhanh:</span>
-                <strong style={{ color: theme.cardTitleColor }}>{hotline}</strong>
-              </div>
-            )}
-          </div>
+              {hotline && (
+                <div className="mt-4 flex items-center justify-center gap-1.5 text-xs" style={{ color: theme.cardTextColor }}>
+                  <PhoneCall className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
+                  <span>Đoàn lớn gọi nhanh:</span>
+                  <strong style={{ color: theme.cardTitleColor }}>{hotline}</strong>
+                </div>
+              )}
+            </HoverLiftCard>
+          </ScrollReveal>
         </form>
       </div>
     </section>

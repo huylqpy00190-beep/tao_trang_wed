@@ -11,6 +11,15 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  AnimatedCounter,
+  HoverLiftCard,
+  ImageMaskReveal,
+  ScrollReveal,
+  ShineButton,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_ZONES = [
   {
@@ -168,66 +177,79 @@ export default function AboutCollageSignature(props) {
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">
             {eyebrow && (
-              <span
-                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
-                style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-              >
-                <Building2 className="h-3.5 w-3.5" />
-                {eyebrow}
-              </span>
+              <ScrollReveal direction="up" delay={0.04}>
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+                  style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                >
+                  <Building2 className="h-3.5 w-3.5" />
+                  {eyebrow}
+                </span>
+              </ScrollReveal>
             )}
-            <h2
+            <ScrollReveal
+              as="h2"
+              direction="up"
+              delay={0.12}
               className="font-serif text-balance text-2xl font-bold sm:text-4xl"
               style={{ color: theme.titleColor }}
             >
               {heading}
-            </h2>
+            </ScrollReveal>
           </div>
           {intro && (
-            <p className="max-w-md text-sm leading-relaxed" style={{ color: theme.subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.2}
+              className="max-w-md text-sm leading-relaxed"
+              style={{ color: theme.subtitleColor }}
+            >
               {intro}
-            </p>
+            </ScrollReveal>
           )}
         </div>
 
         {/* Thanh Chọn Phân Khu Không Gian (Zone Switcher Tabs) */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerContainer stagger={0.08} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {zones.map((zone, idx) => {
             const isActive = idx === safeIdx;
             return (
-              <div
-                key={idx}
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelectedIdx(idx)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') setSelectedIdx(idx);
-                }}
-                className="relative rounded-2xl border p-4 text-left transition-all cursor-pointer"
-                style={{
-                  backgroundColor: isActive ? theme.badgeBgColor : theme.cardBgColor,
-                  borderColor: isActive ? theme.accentColor : theme.cardBorderColor,
-                  color: isActive ? theme.badgeTextColor : theme.cardTitleColor,
-                }}
-              >
-                <CanvasCardDeleteButton
-                  title={`Xoá phân khu ${zone.name || idx + 1}`}
-                  onClick={() => removeCard(idx)}
-                />
-                <div className="font-mono text-[10px] font-black uppercase opacity-75">
-                  Khu {String(idx + 1).padStart(2, '0')}
-                </div>
-                <div className="mt-1 break-words text-sm font-extrabold leading-snug">{zone.name}</div>
-                {zone.capacity && (
-                  <div className="mt-1 flex items-center gap-1.5 text-xs font-medium opacity-85">
-                    <Users className="h-3.5 w-3.5 shrink-0" />
-                    <span>{zone.capacity}</span>
+              <StaggerItem key={idx}>
+                <HoverLiftCard
+                  lift={4}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedIdx(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') setSelectedIdx(idx);
+                  }}
+                  className="relative h-full rounded-2xl border p-4 text-left transition-all cursor-pointer"
+                  style={{
+                    backgroundColor: isActive ? theme.badgeBgColor : theme.cardBgColor,
+                    borderColor: isActive ? theme.accentColor : theme.cardBorderColor,
+                    color: isActive ? theme.badgeTextColor : theme.cardTitleColor,
+                  }}
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá phân khu ${zone.name || idx + 1}`}
+                    onClick={() => removeCard(idx)}
+                  />
+                  <div className="font-mono text-[10px] font-black uppercase opacity-75">
+                    Khu <AnimatedCounter value={String(idx + 1).padStart(2, '0')} duration={0.8} />
                   </div>
-                )}
-              </div>
+                  <div className="mt-1 break-words text-sm font-extrabold leading-snug">{zone.name}</div>
+                  {zone.capacity && (
+                    <div className="mt-1 flex items-center gap-1.5 text-xs font-medium opacity-85">
+                      <Users className="h-3.5 w-3.5 shrink-0" />
+                      <span>{zone.capacity}</span>
+                    </div>
+                  )}
+                </HoverLiftCard>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
 
         <CanvasAddCardBar
           label="Thêm phân khu không gian"
@@ -238,32 +260,38 @@ export default function AboutCollageSignature(props) {
 
         {/* Sân khấu Trưng Bày Phân Khu Đang Chọn: Ảnh lớn + Bảng Thông Số Không Gian */}
         {activeZone && (
-          <div
-            className="grid grid-cols-1 overflow-hidden rounded-3xl border shadow-xl lg:grid-cols-12"
+          <ScrollReveal
+            direction="up"
+            delay={0.16}
+            className="overflow-hidden rounded-3xl border shadow-xl"
             style={{
               backgroundColor: theme.cardBgColor,
               borderColor: theme.cardBorderColor,
             }}
           >
-            {/* Ảnh kiến trúc phân khu */}
-            <div className="relative h-64 overflow-hidden sm:h-80 lg:col-span-7 lg:h-auto lg:min-h-[360px]">
-              {activeZone.image && (
-                <img
-                  src={activeZone.image}
-                  alt={activeZone.name}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              )}
-              {activeZone.capacity && (
-                <div
-                  className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold shadow-lg"
-                  style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-                >
-                  <Users className="h-3.5 w-3.5" />
-                  <span>Sức chứa: {activeZone.capacity}</span>
-                </div>
-              )}
-            </div>
+            <div key={safeIdx} className="agy-tab-swap grid grid-cols-1 lg:grid-cols-12">
+              {/* Ảnh kiến trúc phân khu */}
+              <div className="relative h-64 overflow-hidden sm:h-80 lg:col-span-7 lg:h-auto lg:min-h-[360px]">
+                {activeZone.image && (
+                  <ImageMaskReveal
+                    src={activeZone.image}
+                    alt={activeZone.name}
+                    direction="up"
+                    hoverZoom
+                    className="absolute inset-0 h-full w-full"
+                    imgClassName="h-full w-full object-cover"
+                  />
+                )}
+                {activeZone.capacity && (
+                  <div
+                    className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold shadow-lg"
+                    style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                  >
+                    <Users className="h-3.5 w-3.5" />
+                    <span>Sức chứa: {activeZone.capacity}</span>
+                  </div>
+                )}
+              </div>
 
             {/* Bảng hồ sơ kỹ thuật & tiện ích của khu vực */}
             <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-5">
@@ -337,19 +365,20 @@ export default function AboutCollageSignature(props) {
 
               {ctaLabel && (
                 <div className="mt-7 pt-2">
-                  <a
+                  <ShineButton
                     href={ctaHref}
                     onClick={handleAnchorClick}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-md transition-transform hover:scale-[1.01] no-underline"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-md no-underline"
                     style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
                   >
                     <span>{ctaLabel}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </ShineButton>
                 </div>
               )}
             </div>
-          </div>
+            </div>
+          </ScrollReveal>
         )}
       </div>
     </section>

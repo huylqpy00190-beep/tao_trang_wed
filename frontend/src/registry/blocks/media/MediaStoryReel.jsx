@@ -10,6 +10,13 @@ import {
   resolveSectionId,
   SECTION_SCROLL_MARGIN_TOP,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  ImageMaskReveal,
+  HoverLiftCard,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_CHAPTERS = [
   {
@@ -162,7 +169,7 @@ export default function MediaStoryReel(props) {
       }}
     >
       <div className="mx-auto max-w-7xl space-y-8">
-        <div className="max-w-3xl space-y-3">
+        <ScrollReveal direction="up" className="max-w-3xl space-y-3">
           {eyebrow && (
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
@@ -183,22 +190,24 @@ export default function MediaStoryReel(props) {
               {subtitle}
             </p>
           )}
-        </div>
+        </ScrollReveal>
 
         {/* Giao diện Cinema Player (8 cột) + Playlist Tập (4 cột) */}
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Màn hình chính */}
           {activeChapter && (
-            <div
-              className="overflow-hidden rounded-3xl border shadow-2xl lg:col-span-8"
+            <ScrollReveal
+              direction="left"
+              className="group overflow-hidden rounded-3xl border shadow-2xl lg:col-span-8"
               style={{
                 backgroundColor: theme.cardBgColor,
                 borderColor: theme.cardBorderColor,
               }}
             >
-              <div className="relative aspect-video w-full bg-slate-950">
+              <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
                 {embedUrl ? (
                   <iframe
+                    key={embedUrl}
                     src={embedUrl}
                     title={activeChapter.title}
                     className="h-full w-full border-0"
@@ -208,22 +217,44 @@ export default function MediaStoryReel(props) {
                 ) : (
                   <>
                     {activeChapter.posterImage && (
-                      <img
+                      <ImageMaskReveal
+                        key={safeIdx}
                         src={activeChapter.posterImage}
                         alt={activeChapter.title}
-                        className="h-full w-full object-cover"
+                        direction="center"
+                        hoverZoom
+                        className="h-full w-full"
+                        imgClassName="h-full w-full object-cover"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/30" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/30" />
                     <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-black/55 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-md">
                       <Sparkles className="h-3.5 w-3.5 text-amber-400" />
                       <span>{activeChapter.episode}</span>
                     </div>
+                    {chapters.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setCurrentIdx((safeIdx + 1) % chapters.length)}
+                        aria-label="Chuyển tập tiếp theo"
+                        className="absolute inset-0 flex items-center justify-center cursor-pointer"
+                      >
+                        <span
+                          className="agy-play-ripple flex h-14 w-14 items-center justify-center rounded-full text-white shadow-2xl transition-transform duration-300 group-hover:scale-105 sm:h-16 sm:w-16"
+                          style={{
+                            backgroundColor: theme.accentColor,
+                            '--ripple-color': theme.accentColor,
+                          }}
+                        >
+                          <Play className="ml-0.5 h-6 w-6 fill-current" />
+                        </span>
+                      </button>
+                    )}
                   </>
                 )}
               </div>
 
-              <div className="space-y-3 p-6 sm:p-7">
+              <div key={safeIdx} className="agy-tab-swap space-y-3 p-6 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
                     className="text-xs font-extrabold uppercase tracking-wider"
@@ -255,11 +286,11 @@ export default function MediaStoryReel(props) {
                   </p>
                 )}
               </div>
-            </div>
+            </ScrollReveal>
           )}
 
           {/* Cột Playlist chuyển tập */}
-          <div className="space-y-3 lg:col-span-4">
+          <StaggerContainer stagger={0.08} className="space-y-3 lg:col-span-4">
             <div
               className="text-xs font-extrabold uppercase tracking-widest"
               style={{ color: theme.subtitleColor }}
@@ -270,72 +301,77 @@ export default function MediaStoryReel(props) {
             {chapters.map((ch, idx) => {
               const isPlaying = idx === safeIdx;
               return (
-                <div
-                  key={idx}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setCurrentIdx(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') setCurrentIdx(idx);
-                  }}
-                  className="relative flex items-center gap-3.5 rounded-2xl border p-3 transition-all cursor-pointer"
-                  style={{
-                    backgroundColor: theme.cardBgColor,
-                    borderColor: isPlaying ? theme.accentColor : theme.cardBorderColor,
-                    boxShadow: isPlaying ? `0 0 0 2px ${theme.accentColor}` : 'none',
-                  }}
-                >
-                  <CanvasCardDeleteButton
-                    title={`Xoá tập "${ch.title || idx + 1}"`}
-                    onClick={() => removeCard(idx)}
-                  />
+                <StaggerItem key={idx}>
+                  <HoverLiftCard
+                    liftY={3}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setCurrentIdx(idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') setCurrentIdx(idx);
+                    }}
+                    className="group relative flex items-center gap-3.5 rounded-2xl border p-3 transition-all cursor-pointer"
+                    style={{
+                      backgroundColor: theme.cardBgColor,
+                      borderColor: isPlaying ? theme.accentColor : theme.cardBorderColor,
+                      boxShadow: isPlaying ? `0 0 0 2px ${theme.accentColor}` : 'none',
+                    }}
+                  >
+                    <CanvasCardDeleteButton
+                      title={`Xoá tập "${ch.title || idx + 1}"`}
+                      onClick={() => removeCard(idx)}
+                    />
 
-                  <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-900">
-                    {ch.posterImage && (
-                      <img
-                        src={ch.posterImage}
-                        alt={ch.title}
-                        className="h-full w-full object-cover"
-                      />
-                    )}
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/35">
-                      <span
-                        className="flex h-7 w-7 items-center justify-center rounded-full"
-                        style={{
-                          backgroundColor: isPlaying ? theme.accentColor : 'rgba(0,0,0,0.65)',
-                          color: '#ffffff',
-                        }}
-                      >
-                        <Play className="h-3 w-3 fill-current" />
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <span
-                        className="min-w-0 break-words text-[10px] font-extrabold uppercase leading-snug tracking-wider"
-                        style={{ color: theme.priceColor }}
-                      >
-                        {ch.episode}
-                      </span>
-                      {ch.duration && (
-                        <span
-                          className="font-mono text-[10px]"
-                          style={{ color: theme.cardTextColor }}
-                        >
-                          {ch.duration}
-                        </span>
+                    <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-900">
+                      {ch.posterImage && (
+                        <img
+                          src={ch.posterImage}
+                          alt={ch.title}
+                          className="agy-dish-img h-full w-full object-cover"
+                        />
                       )}
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/35">
+                        <span
+                          className={`flex h-7 w-7 items-center justify-center rounded-full ${
+                            isPlaying ? 'agy-play-ripple' : ''
+                          }`}
+                          style={{
+                            backgroundColor: isPlaying ? theme.accentColor : 'rgba(0,0,0,0.65)',
+                            color: '#ffffff',
+                            '--ripple-color': theme.accentColor,
+                          }}
+                        >
+                          <Play className="h-3 w-3 fill-current" />
+                        </span>
+                      </div>
                     </div>
-                    <div
-                      className="mt-1 line-clamp-2 text-xs font-extrabold leading-snug"
-                      style={{ color: theme.cardTitleColor }}
-                    >
-                      {ch.title}
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <span
+                          className="min-w-0 break-words text-[10px] font-extrabold uppercase leading-snug tracking-wider"
+                          style={{ color: theme.priceColor }}
+                        >
+                          {ch.episode}
+                        </span>
+                        {ch.duration && (
+                          <span
+                            className="font-mono text-[10px]"
+                            style={{ color: theme.cardTextColor }}
+                          >
+                            {ch.duration}
+                          </span>
+                        )}
+                      </div>
+                      <div
+                        className="mt-1 line-clamp-2 text-xs font-extrabold leading-snug"
+                        style={{ color: theme.cardTitleColor }}
+                      >
+                        {ch.title}
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  </HoverLiftCard>
+                </StaggerItem>
               );
             })}
 
@@ -345,7 +381,7 @@ export default function MediaStoryReel(props) {
               dark={theme.isDarkBg}
               onClick={() => addCard()}
             />
-          </div>
+          </StaggerContainer>
         </div>
       </div>
     </section>

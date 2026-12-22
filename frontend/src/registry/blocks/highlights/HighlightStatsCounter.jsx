@@ -5,6 +5,12 @@ import {
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  AnimatedCounter,
+  HoverLiftCard,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 
 const DEFAULT_STATS = [
@@ -152,23 +158,28 @@ export default function HighlightStatsCounter(props) {
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-14" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-6xl">
         {stats.length > 0 && (
-          <div className="grid grid-cols-2 gap-4 text-center sm:gap-8 md:grid-cols-4">
+          <StaggerContainer stagger={0.095} className="grid grid-cols-2 gap-4 text-center sm:gap-8 md:grid-cols-4">
             {stats.map((item, idx) => (
-              <div key={idx} className="relative min-w-0 rounded-2xl p-2.5 space-y-1.5 sm:p-3">
-                <CanvasCardDeleteButton
-                  title={`Xoá "${item.label || idx + 1}"`}
-                  className="top-0 right-0"
-                  onClick={() => removeCard(idx)}
-                />
-                <div className="break-words text-2xl font-black tracking-tight sm:text-4xl" style={{ color: accentColor }}>
-                  {item.num}
-                </div>
-                <div className="break-words text-[11px] font-medium uppercase tracking-wider opacity-80 sm:text-xs" style={{ color: subtitleColor }}>
-                  {item.label}
-                </div>
-              </div>
+              <StaggerItem key={idx}>
+                <HoverLiftCard
+                  lift={5}
+                  className="group relative min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-3 space-y-1.5 sm:p-4"
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá "${item.label || idx + 1}"`}
+                    className="top-1 right-1"
+                    onClick={() => removeCard(idx)}
+                  />
+                  <div className="break-words text-2xl font-black tracking-tight transition-transform duration-300 group-hover:scale-105 sm:text-4xl" style={{ color: accentColor }}>
+                    <AnimatedCounter value={item.num} />
+                  </div>
+                  <div className="break-words text-[11px] font-medium uppercase tracking-wider opacity-80 sm:text-xs" style={{ color: subtitleColor }}>
+                    {item.label}
+                  </div>
+                </HoverLiftCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

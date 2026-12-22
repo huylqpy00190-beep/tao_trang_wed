@@ -1,9 +1,8 @@
 import React from 'react';
-import { DualArrow, Pressable, Stagger, StaggerItem } from '../../../shared/motion/MotionPrimitives.jsx';
 import {
   Clock,
   Ticket,
-  ArrowUpRight,
+  ArrowRight,
   MapPin,
   Mic2,
   Users,
@@ -21,6 +20,13 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  HoverLiftCard,
+  ShineButton,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_EVENTS = [
   {
@@ -245,190 +251,189 @@ export default function NewsEventSchedule(props) {
     >
       <div className="mx-auto max-w-6xl space-y-9">
         {/* Header */}
-        <Stagger className="mx-auto max-w-3xl text-center space-y-3">
+        <ScrollReveal direction="up" className="mx-auto max-w-3xl text-center space-y-3">
           {eyebrow && (
-            <StaggerItem
-              as="span"
+            <span
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
               style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
             >
               <CalendarDays className="h-3.5 w-3.5" />
               {eyebrow}
-            </StaggerItem>
+            </span>
           )}
-          <StaggerItem
-            as="h2"
+          <h2
             className="text-balance text-2xl font-extrabold sm:text-4xl"
             style={{ color: theme.titleColor }}
           >
             {String(heading || '').trim()}
-          </StaggerItem>
+          </h2>
           {subheading && (
-            <StaggerItem
-              as="p"
+            <p
               className="mx-auto max-w-2xl text-pretty text-xs sm:text-sm"
               style={{ color: theme.subtitleColor }}
             >
               {subheading}
-            </StaggerItem>
+            </p>
           )}
-        </Stagger>
+        </ScrollReveal>
 
         {events.length > 0 && (
-          <Stagger stagger={0.11} amount={0.1} className="space-y-4">
+          <StaggerContainer stagger={0.11} className="space-y-4">
             {events.map((ev, idx) => (
-              <StaggerItem key={idx} y={26} scale={0.99}>
-              <article
-                className="group motion-lift relative flex flex-col gap-5 rounded-3xl border p-5 shadow-md lg:flex-row lg:items-center lg:p-6"
-                style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
-              >
-                <CanvasCardDeleteButton
-                  title={`Xoá sự kiện "${ev.title || idx + 1}"`}
-                  onClick={() => removeCard(idx)}
-                />
+              <StaggerItem key={idx}>
+                <HoverLiftCard
+                  as="article"
+                  liftY={4}
+                  className="group relative flex flex-col gap-5 rounded-3xl border p-5 shadow-md lg:flex-row lg:items-center lg:p-6"
+                  style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá sự kiện "${ev.title || idx + 1}"`}
+                    onClick={() => removeCard(idx)}
+                  />
 
-                {/* Cụm Lịch Ngày/Tháng + Ảnh Thumbnail Sự kiện */}
-                <div className="flex shrink-0 items-center gap-3.5 sm:gap-4">
-                  <div
-                    className="flex h-24 w-20 shrink-0 flex-col items-center justify-center rounded-2xl px-2.5 text-center shadow-md transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                    style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-                  >
-                    {ev.weekday && (
-                      <span className="text-[9px] font-extrabold uppercase tracking-widest opacity-90">
-                        {ev.weekday}
+                  {/* Cụm Lịch Ngày/Tháng + Ảnh Thumbnail Sự kiện */}
+                  <div className="flex shrink-0 items-center gap-3.5 sm:gap-4">
+                    <div
+                      className="agy-badge-float flex h-24 w-20 shrink-0 flex-col items-center justify-center rounded-2xl px-2.5 text-center shadow-md"
+                      style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                    >
+                      {ev.weekday && (
+                        <span className="text-[9px] font-extrabold uppercase tracking-widest opacity-90">
+                          {ev.weekday}
+                        </span>
+                      )}
+                      <span className="my-0.5 font-serif text-3xl font-black leading-none">
+                        {ev.day}
                       </span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider opacity-95">
+                        {ev.month}
+                      </span>
+                    </div>
+
+                    {ev.image && (
+                      <div
+                        className="h-24 min-w-0 flex-1 overflow-hidden rounded-2xl border sm:w-36 sm:flex-none"
+                        style={{ borderColor: theme.cardBorderColor }}
+                      >
+                        <img
+                          src={ev.image}
+                          alt={ev.title}
+                          className="agy-dish-img h-full w-full object-cover"
+                        />
+                      </div>
                     )}
-                    <span className="my-0.5 font-serif text-3xl font-black leading-none">
-                      {ev.day}
-                    </span>
-                    <span className="text-[11px] font-bold uppercase tracking-wider opacity-95">
-                      {ev.month}
-                    </span>
                   </div>
 
-                  {ev.image && (
-                    <div
-                      className="h-24 min-w-0 flex-1 overflow-hidden rounded-2xl border sm:w-36 sm:flex-none"
-                      style={{ borderColor: theme.cardBorderColor }}
-                    >
-                      <img
-                        src={ev.image}
-                        alt={ev.title}
-                        className="motion-zoom-img h-full w-full object-cover"
-                      />
+                  {/* Nội dung chi tiết Sự kiện */}
+                  <div className="min-w-0 flex-1 space-y-2">
+                    {/* Hàng Metadata: Chủ đề · Khung giờ · Không gian · Nghệ sĩ */}
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      {ev.tag && (
+                        <span
+                          className="agy-badge-float inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold"
+                          style={{
+                            backgroundColor: `${theme.accentColor}22`,
+                            color: theme.accentColor,
+                          }}
+                        >
+                          <Ticket className="h-3 w-3" />
+                          {ev.tag}
+                        </span>
+                      )}
+                      {ev.time && (
+                        <span
+                          className="inline-flex items-center gap-1 font-semibold"
+                          style={{ color: theme.cardTitleColor }}
+                        >
+                          <Clock className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
+                          {ev.time}
+                        </span>
+                      )}
+                      {ev.venue && (
+                        <span
+                          className="inline-flex items-center gap-1 font-medium"
+                          style={{ color: theme.cardTextColor }}
+                        >
+                          <MapPin className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
+                          {ev.venue}
+                        </span>
+                      )}
+                      {ev.host && (
+                        <span
+                          className="inline-flex items-center gap-1 font-medium"
+                          style={{ color: theme.cardTextColor }}
+                        >
+                          <Mic2 className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
+                          {ev.host}
+                        </span>
+                      )}
                     </div>
-                  )}
-                </div>
 
-                {/* Nội dung chi tiết Sự kiện */}
-                <div className="min-w-0 flex-1 space-y-2">
-                  {/* Hàng Metadata: Chủ đề · Khung giờ · Không gian · Nghệ sĩ */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    {ev.tag && (
-                      <span
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold"
+                    <h3
+                      className="text-lg font-extrabold leading-snug sm:text-xl"
+                      style={{ color: theme.cardTitleColor }}
+                    >
+                      {ev.title}
+                    </h3>
+
+                    {ev.desc && (
+                      <p
+                        className="text-pretty text-xs leading-relaxed sm:text-sm"
+                        style={{ color: theme.cardTextColor }}
+                      >
+                        {ev.desc}
+                      </p>
+                    )}
+
+                    {ev.perk && (
+                      <div
+                        className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold"
                         style={{
-                          backgroundColor: `${theme.accentColor}22`,
-                          color: theme.accentColor,
+                          borderColor: theme.cardBorderColor,
+                          color: theme.priceColor,
                         }}
                       >
-                        <Ticket className="h-3 w-3" />
-                        {ev.tag}
-                      </span>
-                    )}
-                    {ev.time && (
-                      <span
-                        className="inline-flex items-center gap-1 font-semibold"
-                        style={{ color: theme.cardTitleColor }}
-                      >
-                        <Clock className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
-                        {ev.time}
-                      </span>
-                    )}
-                    {ev.venue && (
-                      <span
-                        className="inline-flex items-center gap-1 font-medium"
-                        style={{ color: theme.cardTextColor }}
-                      >
-                        <MapPin className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
-                        {ev.venue}
-                      </span>
-                    )}
-                    {ev.host && (
-                      <span
-                        className="inline-flex items-center gap-1 font-medium"
-                        style={{ color: theme.cardTextColor }}
-                      >
-                        <Mic2 className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
-                        {ev.host}
-                      </span>
+                        <Gift className="h-3.5 w-3.5 shrink-0" style={{ color: theme.accentColor }} />
+                        <span>{ev.perk}</span>
+                      </div>
                     )}
                   </div>
 
-                  <h3
-                    className="text-lg font-extrabold leading-snug sm:text-xl"
-                    style={{ color: theme.cardTitleColor }}
-                  >
-                    {ev.title}
-                  </h3>
+                  {/* Cột Trạng thái chỗ trống & Nút Giữ Chỗ */}
+                  <div className="flex shrink-0 flex-row flex-wrap items-center justify-between gap-2.5 border-t pt-3 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0" style={{ borderColor: theme.cardBorderColor }}>
+                    {ev.seatStatus && (
+                      <span
+                        className="agy-badge-float inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-extrabold"
+                        style={{
+                          borderColor: theme.accentColor,
+                          color: theme.priceColor,
+                        }}
+                      >
+                        <Users className="h-3 w-3" />
+                        {ev.seatStatus}
+                      </span>
+                    )}
 
-                  {ev.desc && (
-                    <p
-                      className="text-pretty text-xs leading-relaxed sm:text-sm"
-                      style={{ color: theme.cardTextColor }}
-                    >
-                      {ev.desc}
-                    </p>
-                  )}
-
-                  {ev.perk && (
-                    <div
-                      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold"
-                      style={{
-                        borderColor: theme.cardBorderColor,
-                        color: theme.priceColor,
-                      }}
-                    >
-                      <Gift className="h-3.5 w-3.5 shrink-0" style={{ color: theme.accentColor }} />
-                      <span>{ev.perk}</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Cột Trạng thái chỗ trống & Nút Giữ Chỗ */}
-                <div className="flex shrink-0 flex-row flex-wrap items-center justify-between gap-2.5 border-t pt-3 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0" style={{ borderColor: theme.cardBorderColor }}>
-                  {ev.seatStatus && (
-                    <span
-                      className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-extrabold"
-                      style={{
-                        borderColor: theme.accentColor,
-                        color: theme.priceColor,
-                      }}
-                    >
-                      <Users className="h-3 w-3" />
-                      {ev.seatStatus}
-                    </span>
-                  )}
-
-                  {ctaLabel && (
-                    <Pressable
-                      href={ctaHref}
-                      onClick={handleAnchorClick}
-                      style={{
-                        backgroundColor: theme.buttonBgColor,
-                        color: theme.buttonTextColor,
-                      }}
-                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-bold shadow-md transition-shadow duration-300 hover:shadow-lg no-underline"
-                    >
-                      <span>{ctaLabel}</span>
-                      <DualArrow icon={ArrowUpRight} diagonal className="h-3.5 w-3.5" />
-                    </Pressable>
-                  )}
-                </div>
-              </article>
+                    {ctaLabel && (
+                      <ShineButton
+                        href={ctaHref}
+                        onClick={handleAnchorClick}
+                        style={{
+                          backgroundColor: theme.buttonBgColor,
+                          color: theme.buttonTextColor,
+                        }}
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-bold shadow-md no-underline"
+                      >
+                        <span>{ctaLabel}</span>
+                        <ArrowRight className="agy-arrow-slide h-3.5 w-3.5" />
+                      </ShineButton>
+                    )}
+                  </div>
+                </HoverLiftCard>
               </StaggerItem>
             ))}
-          </Stagger>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

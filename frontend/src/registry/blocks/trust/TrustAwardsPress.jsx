@@ -1,12 +1,17 @@
 import React from 'react';
-import { Award, ShieldCheck, Medal, Trophy } from 'lucide-react';
+import { Award, ShieldCheck, Medal, Trophy, Star } from 'lucide-react';
 import {
   useCanvasCardList,
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
-import { Reveal, Stagger, StaggerItem } from '../../../shared/motion/MotionPrimitives.jsx';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  HoverLiftCard,
+} from '../../../components/motion/index.js';
 
 
 const AWARD_ICONS = [Trophy, Award, Medal, ShieldCheck];
@@ -162,43 +167,57 @@ export default function TrustAwardsPress(props) {
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-14" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-6xl text-center">
-        <Reveal>
-        {eyebrow && (
-          <div className="text-xs font-bold uppercase tracking-[0.25em]" style={{ color: accentColor }}>
-            {eyebrow}
-          </div>
-        )}
-        <h2 className="mx-auto mt-2 max-w-2xl text-balance text-xl font-bold sm:text-3xl" style={{ color: titleColor }}>{heading}</h2>
-        </Reveal>
+        <ScrollReveal direction="up">
+          {eyebrow && (
+            <div className="text-xs font-bold uppercase tracking-[0.25em]" style={{ color: accentColor }}>
+              {eyebrow}
+            </div>
+          )}
+          <h2 className="mx-auto mt-2 max-w-2xl text-balance text-xl font-bold sm:text-3xl" style={{ color: titleColor }}>
+            {heading}
+          </h2>
+        </ScrollReveal>
 
         {badges.length > 0 && (
-          <Stagger stagger={0.09} className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:gap-5 md:grid-cols-4">
+          <StaggerContainer stagger={0.09} className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:gap-5 md:grid-cols-4">
             {badges.map((badge, i) => {
               const Icon = AWARD_ICONS[i % AWARD_ICONS.length];
               return (
-                <StaggerItem key={i} y={22} scale={0.96} className="h-full">
-                <div
-                  className="group motion-lift relative flex h-full flex-col items-center gap-3 rounded-2xl border p-5 sm:p-6"
-                 style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
-                  <CanvasCardDeleteButton
-                    title={`Xoá "${badge.title || i + 1}"`}
-                    onClick={() => removeCard(i)}
-                  />
-                  <Icon
-                    className="h-8 w-8 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-105"
-                    style={{ color: accentColor }}
-                  />
-                  <span
-                    className="text-balance text-xs font-bold leading-snug opacity-95 sm:text-sm"
-                    style={{ color: cardTitleColor }}
+                <StaggerItem key={i} className="h-full">
+                  <HoverLiftCard
+                    className="group relative flex h-full flex-col items-center justify-between gap-3 rounded-2xl border p-5 sm:p-6"
+                    style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}
                   >
-                    {badge.title}
-                  </span>
-                </div>
+                    <CanvasCardDeleteButton
+                      title={`Xoá "${badge.title || i + 1}"`}
+                      onClick={() => removeCard(i)}
+                    />
+                    <div className="flex flex-col items-center gap-2.5">
+                      <Icon
+                        className="agy-icon-micro h-8 w-8"
+                        style={{ color: accentColor }}
+                      />
+                      <div className="flex items-center gap-0.5" style={{ color: accentColor }}>
+                        {[0, 1, 2].map((s) => (
+                          <Star
+                            key={s}
+                            className="agy-star-seq h-2.5 w-2.5 fill-current opacity-85"
+                            style={{ '--star-delay': `${i * 0.08 + s * 0.07}s` }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <span
+                      className="text-balance text-xs font-bold leading-snug opacity-95 sm:text-sm"
+                      style={{ color: cardTitleColor }}
+                    >
+                      {badge.title}
+                    </span>
+                  </HoverLiftCard>
                 </StaggerItem>
               );
             })}
-          </Stagger>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

@@ -43,6 +43,26 @@ export default function DashboardLayout() {
     setMobileSidebarOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileSidebarOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSwitcherOpen(false);
+        setMobileSidebarOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
   const businessId = useBuilderStore((s) => s.businessId);
   const websiteId = useBuilderStore((s) => s.websiteId);
   const websiteName = useBuilderStore((s) => s.websiteName);
@@ -165,13 +185,13 @@ export default function DashboardLayout() {
       {mobileSidebarOpen && (
         <div
           onClick={() => setMobileSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-sm lg:hidden"
         />
       )}
 
       {/* Sidebar Quản trị + Bộ chọn Website + Menu gợi ý động */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] shrink-0 flex-col overflow-y-auto border-r border-slate-800/90 bg-slate-950 p-4 transition-transform duration-200 lg:static lg:z-auto lg:max-w-none lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] shrink-0 flex-col overflow-y-auto border-r border-slate-800/90 bg-slate-950 p-4 transition-transform duration-200 lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:max-w-none lg:translate-x-0 lg:transition-none ${
           mobileSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
         }`}
       >
@@ -189,7 +209,7 @@ export default function DashboardLayout() {
           </button>
         </div>
         {/* Bộ chọn Website đang quản trị (Site Switcher) */}
-        <div ref={switcherRef} className="relative mb-6">
+        <div ref={switcherRef} className="relative mb-4">
           <button
             type="button"
             onClick={() => setSwitcherOpen((prev) => !prev)}
@@ -332,7 +352,7 @@ export default function DashboardLayout() {
         </div>
 
         {/* Nhóm 2: Danh sách Menu Gợi ý Động (Industry Strategy Pattern) */}
-        <div className="mt-6 space-y-1.5">
+        <div className="mt-4 space-y-1.5">
           <div className="flex items-center justify-between px-2.5 pb-1">
             <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-400">
               <Sparkles className="h-3 w-3" />
@@ -360,7 +380,7 @@ export default function DashboardLayout() {
         </div>
 
         {/* Nút chuyển nhanh sang Studio & Trang Public của Website đang chọn */}
-        <div className="mt-auto space-y-2 pt-6">
+        <div className="mt-auto space-y-2 pt-4">
           <Link
             to={builderTargetUrl}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-950/50 transition-all hover:from-blue-500 hover:to-indigo-500 no-underline"
@@ -382,7 +402,7 @@ export default function DashboardLayout() {
       </aside>
 
       {/* Khu vực nội dung chính */}
-      <main className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-10">
+      <main className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-6 xl:p-8 2xl:p-10">
         <Outlet />
       </main>
     </div>

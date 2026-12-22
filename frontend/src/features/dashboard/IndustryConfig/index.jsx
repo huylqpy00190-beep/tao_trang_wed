@@ -45,7 +45,7 @@ export default function IndustryConfig() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {INDUSTRY_OPTIONS.map((strategy) => {
           const isCurrent = business?.industry === strategy.id;
 
@@ -81,10 +81,10 @@ export default function IndustryConfig() {
                   {strategy.suggestedSidebarMenus.map((m) => (
                     <div
                       key={m.id}
-                      className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-1.5 text-xs"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-1.5 text-xs"
                     >
-                      <span className="text-slate-200">{m.label}</span>
-                      <span className="font-mono text-[10px] text-sky-400">{m.slug}</span>
+                      <span className="truncate text-slate-200">{m.label}</span>
+                      <span className="shrink-0 font-mono text-[10px] text-sky-400">{m.slug}</span>
                     </div>
                   ))}
                 </div>
@@ -111,7 +111,7 @@ export default function IndustryConfig() {
                 {isCurrent && (
                   <button
                     type="button"
-                    onClick={() => navigate('/builder')}
+                    onClick={() => navigate(websiteId ? `/builder/${websiteId}` : '/builder')}
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 py-2 text-xs font-medium text-sky-300 hover:bg-slate-800 cursor-pointer"
                   >
                     <Wand2 className="h-3.5 w-3.5" />

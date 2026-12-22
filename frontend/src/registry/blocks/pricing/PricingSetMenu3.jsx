@@ -5,7 +5,14 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
-import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP, handleAnchorClick } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ScrollReveal,
+  ShineButton,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 
 const DEFAULT_TIERS = [
@@ -211,12 +218,33 @@ export default function PricingSetMenu3(props) {
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
-          <h2 className="text-balance text-2xl font-extrabold sm:text-4xl" style={{ color: titleColor }}>{heading}</h2>
-          {subheading && <p className="mt-2 text-pretty text-sm opacity-75 sm:text-base" style={{ color: subtitleColor }}>{subheading}</p>}
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.05}
+            className="text-balance text-2xl font-extrabold sm:text-4xl"
+            style={{ color: titleColor }}
+          >
+            {heading}
+          </ScrollReveal>
+          {subheading && (
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.14}
+              className="mt-2 text-pretty text-sm opacity-75 sm:text-base"
+              style={{ color: subtitleColor }}
+            >
+              {subheading}
+            </ScrollReveal>
+          )}
         </div>
 
         {tiers.length > 0 && (
-          <div className="grid grid-cols-1 items-stretch gap-6 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerContainer
+            stagger={0.1}
+            className="grid grid-cols-1 items-stretch gap-6 sm:gap-7 md:grid-cols-2 lg:grid-cols-3"
+          >
             {tiers.map((tier, idx) => {
               const perks = String(tier.items || '')
                 .split('|')
@@ -224,77 +252,102 @@ export default function PricingSetMenu3(props) {
                 .filter(Boolean);
 
               return (
-                <div
-                  key={idx}
-                  style={tier.featured ? { backgroundColor: featuredCardBgColor, color: featuredCardTitleColor, borderColor: featuredPriceColor } : { backgroundColor: cardBgColor, color: cardTitleColor, borderColor: cardBorderColor }}
-                  className={`relative flex flex-col justify-between rounded-3xl p-6 transition-transform sm:p-8 ${
-                    tier.featured
-                      ? 'shadow-2xl lg:-translate-y-2'
-                      : 'border shadow-sm'
-                  }`}
-                >
-                  <CanvasCardDeleteButton
-                    title={`Xoá gói "${tier.name || idx + 1}"`}
-                    onClick={() => removeCard(idx)}
-                  />
-
-                  {tier.featured && (
-                    <span
-                      className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-wider shadow"
-                      style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
-                    >
-                      Được Đặt Nhiều Nhất
-                    </span>
-                  )}
-
-                  <div>
-                    <h3 className="text-lg font-bold" style={{ color: tier.featured ? featuredCardTitleColor : cardTitleColor }}>{tier.name}</h3>
-                    <div className="mt-4 flex items-baseline gap-1.5">
-                      <span
-                        className="text-3xl font-black"
-                        style={{ color: tier.featured ? featuredPriceColor : priceColor }}
-                      >
-                        {tier.price}
-                      </span>
-                      {tier.unit && (
-                        <span className="text-xs" style={{ color: tier.featured ? featuredCardTextColor : cardTextColor }}>
-                          {tier.unit}
-                        </span>
-                      )}
-                    </div>
-
-                    <ul className="mt-6 list-none space-y-3 p-0">
-                      {perks.map((perk, pIdx) => (
-                        <li key={pIdx} className="flex items-start gap-2.5 text-sm">
-                          <Check
-                            className="mt-0.5 h-4 w-4 shrink-0"
-                            style={{ color: tier.featured ? featuredPriceColor : priceColor }}
-                          />
-                          <span style={{ color: tier.featured ? featuredCardTextColor : cardTextColor }}>
-                            {perk}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <a
-                    href="#booking"
-                    style={{
-                      backgroundColor: tier.featured ? buttonBgColor : secondaryButtonBgColor,
-                      borderColor: tier.featured ? buttonBgColor : cardBorderColor,
-                      color: tier.featured ? buttonTextColor : secondaryButtonTextColor,
-                    }}
-                    className={`mt-8 block w-full rounded-xl border py-3 text-center text-sm font-bold transition-opacity hover:opacity-90 no-underline ${
-                      tier.featured ? 'text-white' : 'hover:bg-slate-50'
+                <StaggerItem key={idx} className="flex">
+                  <HoverLiftCard
+                    lift={7}
+                    style={
+                      tier.featured
+                        ? {
+                            backgroundColor: featuredCardBgColor,
+                            color: featuredCardTitleColor,
+                            borderColor: featuredPriceColor,
+                            '--featured-glow': featuredPriceColor || accentColor,
+                          }
+                        : {
+                            backgroundColor: cardBgColor,
+                            color: cardTitleColor,
+                            borderColor: cardBorderColor,
+                          }
+                    }
+                    className={`group relative flex w-full flex-col justify-between rounded-3xl p-6 sm:p-8 ${
+                      tier.featured
+                        ? 'agy-featured-shimmer shadow-2xl lg:-translate-y-2'
+                        : 'border shadow-sm'
                     }`}
                   >
-                    Đặt Set Này Ngay
-                  </a>
-                </div>
+                    <CanvasCardDeleteButton
+                      title={`Xoá gói "${tier.name || idx + 1}"`}
+                      onClick={() => removeCard(idx)}
+                    />
+
+                    {tier.featured && (
+                      <span
+                        className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-wider shadow transition-transform duration-300 group-hover:scale-105"
+                        style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
+                      >
+                        Được Đặt Nhiều Nhất
+                      </span>
+                    )}
+
+                    <div>
+                      <h3
+                        className="text-lg font-bold"
+                        style={{ color: tier.featured ? featuredCardTitleColor : cardTitleColor }}
+                      >
+                        {tier.name}
+                      </h3>
+                      <div className="mt-4 flex items-baseline gap-1.5">
+                        <span
+                          className="text-3xl font-black transition-transform duration-300 group-hover:scale-[1.03]"
+                          style={{ color: tier.featured ? featuredPriceColor : priceColor }}
+                        >
+                          {tier.price}
+                        </span>
+                        {tier.unit && (
+                          <span
+                            className="text-xs"
+                            style={{ color: tier.featured ? featuredCardTextColor : cardTextColor }}
+                          >
+                            {tier.unit}
+                          </span>
+                        )}
+                      </div>
+
+                      <ul className="mt-6 list-none space-y-3 p-0">
+                        {perks.map((perk, pIdx) => (
+                          <li key={pIdx} className="flex items-start gap-2.5 text-sm">
+                            <Check
+                              className="agy-icon-micro mt-0.5 h-4 w-4 shrink-0"
+                              style={{ color: tier.featured ? featuredPriceColor : priceColor }}
+                            />
+                            <span style={{ color: tier.featured ? featuredCardTextColor : cardTextColor }}>
+                              {perk}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <ShineButton
+                      href="#booking"
+                      onClick={handleAnchorClick}
+                      periodic={Boolean(tier.featured)}
+                      style={{
+                        backgroundColor: tier.featured ? buttonBgColor : secondaryButtonBgColor,
+                        borderColor: tier.featured ? buttonBgColor : cardBorderColor,
+                        color: tier.featured ? buttonTextColor : secondaryButtonTextColor,
+                      }}
+                      className={`mt-8 block w-full rounded-xl border py-3 text-center text-sm font-bold no-underline ${
+                        tier.featured ? 'shadow-md' : 'hover:bg-black/[0.03]'
+                      }`}
+                    >
+                      <span>Đặt Set Này Ngay</span>
+                    </ShineButton>
+                  </HoverLiftCard>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

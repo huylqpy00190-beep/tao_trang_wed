@@ -29,7 +29,7 @@ export const BannerItalianConfig = {
     titleAccent: 'Artisanal Pasta',
     titleLine3: '& Wood Fire.',
     subtitle:
-      'Organic stone-ground semolina rolled by hand every dawn, paired with volcanic San Marzano tomatoes, aged Parmigiano, and Tuscan natural wines.',
+      'Hand-rolled organic pasta, volcanic San Marzano tomatoes, and Tuscan natural cellar wines.',
     primaryCtaLabel: 'View Menu',
     secondaryCtaLabel: 'Book a Table',
     primaryCtaHref: '#booking',
@@ -141,20 +141,20 @@ export default function BannerItalian(props) {
       >
         {/* 1. Architectural Roman Arch Watermark Lines (Background z-0, low contrast clear of text) */}
         <svg
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-[0.08]"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-[0.055]"
           style={{ transform: 'translate3d(0, calc(var(--scroll-y, 0px) * -0.4), 0)' }}
           viewBox="0 0 1280 720"
           fill="none"
         >
-          <path d="M840 720V260C840 138 938 40 1060 40C1182 40 1280 138 1280 260V720" stroke={accCol} strokeWidth="1.5" />
-          <circle cx="90" cy="650" r="170" stroke={txtCol} strokeWidth="1.1" strokeDasharray="6 6" />
+          <path d="M860 720V250C860 132 955 38 1072 38C1188 38 1280 132 1280 250V720" stroke={accCol} strokeWidth="1.4" />
+          <circle cx="64" cy="672" r="145" stroke={txtCol} strokeWidth="1" strokeDasharray="6 6" />
         </svg>
 
-        {/* 2. Sunlight Sweep: Diagonal Warm Mediterranean Sunbeam (Decorative Layer z-1) */}
+        {/* 2. Sunlight Sweep: Diagonal Warm Mediterranean Sunbeam (Background z-0 shifted away from left headline) */}
         <div
-          className="sole-sunlight-sweep banner-decor-layer absolute -inset-y-32 left-1/4 w-[460px]"
+          className="sole-sunlight-sweep pointer-events-none absolute -inset-y-32 left-[44%] z-0 w-[420px]"
           style={{
-            background: 'linear-gradient(90deg, transparent, rgba(229,169,60,0.3), rgba(200,75,49,0.12), transparent)',
+            background: 'linear-gradient(90deg, transparent, rgba(229,169,60,0.2), rgba(200,75,49,0.08), transparent)',
           }}
         />
 
@@ -178,10 +178,10 @@ export default function BannerItalian(props) {
           <path d="M15 9 C17 4, 23 4, 25 8" stroke={txtCol} strokeWidth="1.8" strokeLinecap="round" fill="none" />
         </svg>
 
-        {/* 4. Main Content Frame (Centered max-w-1240px, No Header, No Logo) */}
-        <div key={motionKey} className="banner-stage-inner banner-stage-pad flex flex-1 flex-col justify-center gap-6">
+        {/* 4. Main Content Frame (Full-Screen Vertical Balance, No Header, No Logo) */}
+        <div key={motionKey} className="banner-stage-inner banner-stage-pad flex flex-1 flex-col justify-between gap-6">
           {/* Multi-Directional Split-Screen 3-Column Editorial Body */}
-          <div className="layout-sole-triptych">
+          <div className="layout-sole-triptych my-auto py-3">
             {/* Column 1 — Split from Left + Anti-Clipping Typography Stagger */}
             <div className="sole-split-left space-y-4">
               {eyebrow && (
@@ -338,7 +338,7 @@ export default function BannerItalian(props) {
 
             {/* Column 3 — Split from Right + Enlarged 3D Roman Arch Pasta Stage + Diagonal Image Wipe */}
             <div className="sole-split-right flex items-center justify-center">
-              <div className="banner-parallax-sole sole-arch-stage w-full max-w-[455px]">
+              <div className="banner-parallax-sole sole-arch-stage w-full max-w-[485px]">
                 <div className="sole-3d-arch-swing relative mx-auto aspect-[5/4] w-full">
                   <div
                     className="pointer-events-none absolute -inset-2 translate-x-2 translate-y-2 rounded-t-[999px] border-2"

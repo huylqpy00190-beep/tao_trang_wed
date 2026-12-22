@@ -165,8 +165,8 @@ export default function BusinessProfile() {
           </Link>
 
           <Link
-            to="/builder"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md transition-colors hover:bg-blue-500 no-underline"
+            to={websiteId ? `/builder/${websiteId}` : '/builder'}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md transition-colors hover:bg-blue-500 no-underline"
           >
             <Wand2 className="h-3.5 w-3.5" />
             <span>Mở Builder Studio</span>
@@ -191,11 +191,11 @@ export default function BusinessProfile() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         {/* Cột trái (2/3): Form chỉnh sửa Hồ sơ & Ngành nghề */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 rounded-2xl border border-slate-800/90 bg-slate-900/50 p-6 lg:col-span-2"
+          className="space-y-6 rounded-2xl border border-slate-800/90 bg-slate-900/50 p-6 xl:col-span-2"
         >
           {isLoading && (
             <div className="flex items-center gap-2 text-xs text-slate-400">

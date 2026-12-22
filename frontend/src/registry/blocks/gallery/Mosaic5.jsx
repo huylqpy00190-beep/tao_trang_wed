@@ -5,6 +5,12 @@ import {
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  ImageMaskReveal,
+} from '../../../components/motion/index.js';
 
 
 const FALLBACK_IMAGES = [
@@ -139,7 +145,7 @@ export default function Mosaic5(props) {
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-14" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-7xl">
         {(heading || subheading) && (
-          <div className="mb-8 max-w-2xl">
+          <ScrollReveal direction="up" className="mb-8 max-w-2xl">
             {heading && (
               <h2
                 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl"
@@ -153,11 +159,12 @@ export default function Mosaic5(props) {
                 {subheading}
               </p>
             )}
-          </div>
+          </ScrollReveal>
         )}
 
         {count > 0 && (
-          <div
+          <StaggerContainer
+            stagger={0.09}
             className={`grid ${gridColsClass}`}
             style={{
               gap: `${numericGap}px`,
@@ -169,9 +176,10 @@ export default function Mosaic5(props) {
               const isThreeLead = idx === 0 && count === 3;
 
               return (
-                <figure
+                <StaggerItem
+                  as="figure"
                   key={`${item.url}-${idx}`}
-                  className={`group relative m-0 overflow-hidden bg-slate-200 shadow-sm ${
+                  className={`group relative m-0 overflow-hidden bg-slate-200 shadow-sm transition-shadow duration-500 hover:shadow-xl ${
                     isHeroTile
                       ? 'sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2'
                       : isThreeLead
@@ -185,22 +193,25 @@ export default function Mosaic5(props) {
                     onClick={() => removeCard(idx)}
                   />
                   {item.url && (
-                    <img
+                    <ImageMaskReveal
                       src={item.url}
                       alt={item.caption || `Mosaic ${idx + 1}`}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
+                      direction={isHeroTile ? 'center' : 'up'}
+                      delay={idx * 0.06}
+                      hoverZoom
+                      className="h-full w-full"
+                      imgClassName="h-full w-full object-cover"
                     />
                   )}
                   {item.caption && (
-                    <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent px-4 py-3 text-xs font-medium text-white sm:text-sm">
-                      {item.caption}
+                    <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent px-4 py-3.5 text-xs font-medium text-white sm:text-sm">
+                      <span className="agy-caption-slide block">{item.caption}</span>
                     </figcaption>
                   )}
-                </figure>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

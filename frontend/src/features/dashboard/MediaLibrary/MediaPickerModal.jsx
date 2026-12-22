@@ -18,6 +18,7 @@ import {
   getCategoryLabel,
 } from '../../../api/mediaApi.js';
 import { useBuilderStore } from '../../builder/store/useBuilderStore.js';
+import { useModalEscape } from '../../../shared/hooks/useModalEscape.js';
 
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
@@ -206,6 +207,8 @@ export default function MediaPickerModal({
     }
   };
 
+  useModalEscape(Boolean(isOpen), onClose);
+
   if (!isOpen) return null;
 
   return createPortal(
@@ -265,7 +268,7 @@ export default function MediaPickerModal({
             }`}
           >
             <UploadCloud className="h-3.5 w-3.5" />
-            <span>+ Tải ảnh từ máy</span>
+            <span>Tải ảnh từ máy</span>
           </button>
 
           <button
@@ -278,7 +281,7 @@ export default function MediaPickerModal({
             }`}
           >
             <Link2 className="h-3.5 w-3.5" />
-            <span>+ Thêm từ URL</span>
+            <span>Thêm từ URL</span>
           </button>
         </div>
 
@@ -340,7 +343,15 @@ export default function MediaPickerModal({
                     return (
                       <div
                         key={item.id}
+                        role="button"
+                        tabIndex={0}
                         onClick={() => setSelectedItem(item)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setSelectedItem(item);
+                          }
+                        }}
                         onDoubleClick={() => {
                           onSelect?.(item.url, item);
                           onClose?.();

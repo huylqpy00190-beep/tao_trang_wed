@@ -6,6 +6,11 @@ import {
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 
 const DEFAULT_FAQS = [
@@ -169,51 +174,67 @@ export default function TrustFaqAccordion(props) {
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-3xl">
-        <h2
+        <ScrollReveal
+          as="h2"
+          direction="up"
           className="mb-8 text-balance text-center text-2xl font-extrabold sm:mb-10 sm:text-3xl"
           style={{ color: titleColor }}
         >
           {heading}
-        </h2>
+        </ScrollReveal>
 
         {faqs.length > 0 && (
-          <div className="space-y-3">
+          <StaggerContainer stagger={0.07} className="space-y-3">
             {faqs.map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
-                <div
-                  key={idx}
-                  className="relative overflow-hidden rounded-2xl border shadow-sm"
-                 style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
-                  <CanvasCardDeleteButton
-                    title={`Xoá câu hỏi #${idx + 1}`}
-                    className="top-3 right-11"
-                    onClick={() => removeCard(idx)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold cursor-pointer sm:px-6"
-                    style={{ color: cardTitleColor }}
+                <StaggerItem key={idx}>
+                  <div
+                    className="relative overflow-hidden rounded-2xl border shadow-sm transition-colors duration-300"
+                    style={{
+                      backgroundColor: cardBgColor,
+                      borderColor: isOpen ? accentColor : cardBorderColor,
+                    }}
                   >
-                    <span className="pr-8">{item.q}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                      style={{ color: accentColor }}
+                    <CanvasCardDeleteButton
+                      title={`Xoá câu hỏi #${idx + 1}`}
+                      className="top-3 right-11"
+                      onClick={() => removeCard(idx)}
                     />
-                  </button>
-                  {isOpen && (
-                    <div
-                      className="border-t border-slate-100 px-5 py-4 text-pretty text-xs leading-relaxed opacity-80 sm:px-6 sm:text-sm"
-                      style={{ color: cardTextColor }}
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenIdx(isOpen ? -1 : idx)}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold cursor-pointer sm:px-6"
+                      style={{ color: cardTitleColor }}
                     >
-                      {item.a}
+                      <span className="pr-8">{item.q}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                          isOpen ? 'rotate-180' : 'rotate-0'
+                        }`}
+                        style={{ color: accentColor }}
+                      />
+                    </button>
+
+                    <div className="agy-accordion-grid" data-open={isOpen ? 'true' : 'false'}>
+                      <div className="agy-accordion-inner">
+                        <div
+                          className="border-t px-5 py-4 text-pretty text-xs leading-relaxed opacity-85 sm:px-6 sm:text-sm"
+                          style={{
+                            color: cardTextColor,
+                            borderColor: cardBorderColor,
+                          }}
+                        >
+                          {item.a}
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
+                  </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

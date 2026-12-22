@@ -1,7 +1,13 @@
 import React from 'react';
 import { Quote } from 'lucide-react';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
-import { ImageSettleFrame, Reveal, Stagger, StaggerItem } from '../../../shared/motion/MotionPrimitives.jsx';
+import {
+  HoverLiftCard,
+  ImageMaskReveal,
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 
 export const HighlightChefStoryConfig = {
@@ -117,17 +123,18 @@ export default function HighlightChefStory({
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12">
-        <Reveal y={28} className="lg:col-span-5">
-          <ImageSettleFrame
+        <ScrollReveal direction="left" delay={0.08} className="lg:col-span-5">
+          <ImageMaskReveal
             src={chefImage}
             alt={chefName}
-            parallax={18}
-            frameClassName="rounded-3xl shadow-xl"
+            direction="up"
+            hoverZoom
+            className="rounded-3xl shadow-xl"
             imgClassName="h-72 w-full object-cover sm:h-[440px]"
           />
-        </Reveal>
+        </ScrollReveal>
 
-        <Stagger className="space-y-4 sm:space-y-5 lg:col-span-7">
+        <StaggerContainer stagger={0.09} className="space-y-4 sm:space-y-5 lg:col-span-7">
           {eyebrow && (
             <StaggerItem as="span" className="inline-block text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
               {eyebrow}
@@ -137,17 +144,20 @@ export default function HighlightChefStory({
           <StaggerItem as="p" className="text-pretty text-sm leading-relaxed opacity-80 sm:text-base" style={{ color: subtitleColor }}>{story}</StaggerItem>
 
           {quote && (
-            <StaggerItem
-              as="blockquote"
-              className="rounded-2xl border-l-4 p-5 italic"
-              style={{ borderColor: accentColor, backgroundColor: cardBgColor, color: cardTitleColor }}
-            >
-              <Quote className="mb-2 h-5 w-5 opacity-60" style={{ color: accentColor }} />
-              <p className="text-sm leading-relaxed opacity-90">{quote}</p>
-              {chefName && <footer className="mt-2 not-italic text-xs font-bold" style={{ color: cardTitleColor }}>— {chefName}</footer>}
+            <StaggerItem>
+              <HoverLiftCard
+                as="blockquote"
+                lift={4}
+                className="group rounded-2xl border-l-4 p-5 italic shadow-sm"
+                style={{ borderColor: accentColor, backgroundColor: cardBgColor, color: cardTitleColor }}
+              >
+                <Quote className="agy-icon-micro mb-2 h-5 w-5 opacity-75" style={{ color: accentColor }} />
+                <p className="text-sm leading-relaxed opacity-90">{quote}</p>
+                {chefName && <footer className="mt-2 not-italic text-xs font-bold" style={{ color: cardTitleColor }}>— {chefName}</footer>}
+              </HoverLiftCard>
             </StaggerItem>
           )}
-        </Stagger>
+        </StaggerContainer>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, MapPin, Gift, Newspaper, ChevronDown, ChevronUp, ArrowRight } from 'lucide-react';
+import { Calendar, MapPin, Gift, Newspaper, ChevronDown, ArrowRight } from 'lucide-react';
 import {
   useCanvasCardList,
   CanvasCardDeleteButton,
@@ -11,6 +11,13 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  HoverLiftCard,
+  ShineButton,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_POSTS = [
   {
@@ -209,7 +216,7 @@ export default function NewsEvents3(props) {
     >
       <div className="mx-auto max-w-7xl space-y-10">
         {/* Header đầy đủ Eyebrow, Tiêu đề & Mô tả dẫn nhập */}
-        <div className="mx-auto max-w-3xl text-center space-y-3">
+        <ScrollReveal direction="up" className="mx-auto max-w-3xl text-center space-y-3">
           {eyebrow && (
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
@@ -230,152 +237,158 @@ export default function NewsEvents3(props) {
               {subheading}
             </p>
           )}
-        </div>
+        </ScrollReveal>
 
         {posts.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
+          <StaggerContainer stagger={0.1} className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
             {posts.map((post, i) => {
               const isExpanded = expandedIdx === i;
               return (
-                <article
-                  key={i}
-                  className="group relative flex flex-col overflow-hidden rounded-3xl border shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-xl"
-                  style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
-                >
-                  <CanvasCardDeleteButton
-                    title={`Xoá bài "${post.title || i + 1}"`}
-                    onClick={() => removeCard(i)}
-                  />
+                <StaggerItem key={i} className="h-full">
+                  <HoverLiftCard
+                    as="article"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border shadow-sm"
+                    style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
+                  >
+                    <CanvasCardDeleteButton
+                      title={`Xoá bài "${post.title || i + 1}"`}
+                      onClick={() => removeCard(i)}
+                    />
 
-                  {/* Ảnh đại diện kèm nhãn chuyên mục & không gian */}
-                  <div className="relative h-52 w-full overflow-hidden bg-slate-800">
-                    {post.img && (
-                      <img
-                        src={post.img}
-                        alt={post.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    )}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    {post.category && (
-                      <span
-                        className="absolute left-3.5 top-3.5 rounded-full px-3 py-1 text-[11px] font-extrabold shadow-md"
-                        style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-                      >
-                        {post.category}
-                      </span>
-                    )}
-                    {post.venue && (
-                      <span className="absolute bottom-3 left-3.5 inline-flex items-center gap-1 rounded-lg bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-                        <MapPin className="h-3 w-3 text-amber-300" />
-                        <span>{post.venue}</span>
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Nội dung thẻ bài viết & sự kiện */}
-                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                    <div className="space-y-2.5">
-                      {post.date && (
-                        <div
-                          className="inline-flex items-center gap-1.5 text-xs font-bold"
-                          style={{ color: theme.accentColor }}
-                        >
-                          <Calendar className="h-3.5 w-3.5 shrink-0" />
-                          <span>{post.date}</span>
-                        </div>
+                    {/* Ảnh đại diện kèm nhãn chuyên mục & không gian */}
+                    <div className="relative h-52 w-full overflow-hidden bg-slate-800">
+                      {post.img && (
+                        <img
+                          src={post.img}
+                          alt={post.title}
+                          className="agy-dish-img h-full w-full object-cover"
+                        />
                       )}
-
-                      <h3
-                        className="text-base font-extrabold leading-snug sm:text-lg"
-                        style={{ color: theme.cardTitleColor }}
-                      >
-                        {post.title}
-                      </h3>
-
-                      {post.excerpt && (
-                        <p
-                          className="text-pretty text-xs leading-relaxed sm:text-sm"
-                          style={{ color: theme.cardTextColor }}
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                      {post.category && (
+                        <span
+                          className="agy-badge-float absolute left-3.5 top-3.5 rounded-full px-3 py-1 text-[11px] font-extrabold shadow-md"
+                          style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
                         >
-                          {post.excerpt}
-                        </p>
+                          {post.category}
+                        </span>
                       )}
-
-                      {/* Hộp điểm nhấn quyền lợi / ưu đãi đi kèm */}
-                      {post.perk && (
-                        <div
-                          className="flex items-start gap-2 rounded-xl border p-2.5 text-xs font-semibold"
-                          style={{
-                            borderColor: theme.cardBorderColor,
-                            backgroundColor: theme.isDarkBg
-                              ? 'rgba(255,255,255,0.04)'
-                              : 'rgba(217,119,6,0.06)',
-                            color: theme.priceColor,
-                          }}
-                        >
-                          <Gift className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: theme.accentColor }} />
-                          <span>{post.perk}</span>
-                        </div>
-                      )}
-
-                      {/* Phần mở rộng thông tin chi tiết */}
-                      {isExpanded && post.details && (
-                        <div
-                          className="rounded-xl border border-dashed p-3 text-xs leading-relaxed"
-                          style={{
-                            borderColor: theme.accentColor,
-                            color: theme.cardTextColor,
-                          }}
-                        >
-                          {post.details}
-                        </div>
+                      {post.venue && (
+                        <span className="agy-caption-slide absolute bottom-3 left-3.5 inline-flex items-center gap-1 rounded-lg bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                          <MapPin className="h-3 w-3 text-amber-300" />
+                          <span>{post.venue}</span>
+                        </span>
                       )}
                     </div>
 
-                    {/* Thanh hành động cuối thẻ */}
-                    <div
-                      className="mt-5 flex items-center justify-between gap-2 border-t pt-3.5"
-                      style={{ borderColor: theme.cardBorderColor }}
-                    >
-                      {post.details ? (
-                        <button
-                          type="button"
-                          onClick={() => setExpandedIdx(isExpanded ? null : i)}
-                          className="inline-flex items-center gap-1 text-xs font-bold transition-opacity hover:opacity-80 cursor-pointer"
+                    {/* Nội dung thẻ bài viết & sự kiện */}
+                    <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                      <div className="space-y-2.5">
+                        {post.date && (
+                          <div
+                            className="agy-badge-float inline-flex items-center gap-1.5 text-xs font-bold"
+                            style={{ color: theme.accentColor }}
+                          >
+                            <Calendar className="h-3.5 w-3.5 shrink-0" />
+                            <span>{post.date}</span>
+                          </div>
+                        )}
+
+                        <h3
+                          className="text-base font-extrabold leading-snug sm:text-lg"
                           style={{ color: theme.cardTitleColor }}
                         >
-                          <span>{isExpanded ? 'Thu gọn' : 'Xem chi tiết'}</span>
-                          {isExpanded ? (
-                            <ChevronUp className="h-3.5 w-3.5" />
-                          ) : (
-                            <ChevronDown className="h-3.5 w-3.5" />
-                          )}
-                        </button>
-                      ) : (
-                        <span />
-                      )}
+                          {post.title}
+                        </h3>
 
-                      {ctaLabel && (
-                        <a
-                          href={ctaHref}
-                          onClick={handleAnchorClick}
-                          className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold shadow-sm transition-transform hover:scale-[1.02] no-underline"
-                          style={{
-                            backgroundColor: theme.buttonBgColor,
-                            color: theme.buttonTextColor,
-                          }}
-                        >
-                          <span>{ctaLabel}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </a>
-                      )}
+                        {post.excerpt && (
+                          <p
+                            className="text-pretty text-xs leading-relaxed sm:text-sm"
+                            style={{ color: theme.cardTextColor }}
+                          >
+                            {post.excerpt}
+                          </p>
+                        )}
+
+                        {/* Hộp điểm nhấn quyền lợi / ưu đãi đi kèm */}
+                        {post.perk && (
+                          <div
+                            className="flex items-start gap-2 rounded-xl border p-2.5 text-xs font-semibold"
+                            style={{
+                              borderColor: theme.cardBorderColor,
+                              backgroundColor: theme.isDarkBg
+                                ? 'rgba(255,255,255,0.04)'
+                                : 'rgba(217,119,6,0.06)',
+                              color: theme.priceColor,
+                            }}
+                          >
+                            <Gift className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: theme.accentColor }} />
+                            <span>{post.perk}</span>
+                          </div>
+                        )}
+
+                        {/* Phần mở rộng thông tin chi tiết mượt bằng CSS Grid */}
+                        {post.details && (
+                          <div className="agy-accordion-grid" data-open={isExpanded ? 'true' : 'false'}>
+                            <div className="agy-accordion-inner">
+                              <div
+                                className="mt-1 rounded-xl border border-dashed p-3 text-xs leading-relaxed"
+                                style={{
+                                  borderColor: theme.accentColor,
+                                  color: theme.cardTextColor,
+                                }}
+                              >
+                                {post.details}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Thanh hành động cuối thẻ */}
+                      <div
+                        className="mt-5 flex items-center justify-between gap-2 border-t pt-3.5"
+                        style={{ borderColor: theme.cardBorderColor }}
+                      >
+                        {post.details ? (
+                          <button
+                            type="button"
+                            onClick={() => setExpandedIdx(isExpanded ? null : i)}
+                            className="inline-flex items-center gap-1 text-xs font-bold transition-opacity hover:opacity-80 cursor-pointer"
+                            style={{ color: theme.cardTitleColor }}
+                          >
+                            <span>{isExpanded ? 'Thu gọn' : 'Xem chi tiết'}</span>
+                            <ChevronDown
+                              className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                                isExpanded ? 'rotate-180' : 'rotate-0'
+                              }`}
+                            />
+                          </button>
+                        ) : (
+                          <span />
+                        )}
+
+                        {ctaLabel && (
+                          <ShineButton
+                            href={ctaHref}
+                            onClick={handleAnchorClick}
+                            className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold shadow-sm no-underline"
+                            style={{
+                              backgroundColor: theme.buttonBgColor,
+                              color: theme.buttonTextColor,
+                            }}
+                          >
+                            <span>{ctaLabel}</span>
+                            <ArrowRight className="agy-arrow-slide h-3.5 w-3.5" />
+                          </ShineButton>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </article>
+                  </HoverLiftCard>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

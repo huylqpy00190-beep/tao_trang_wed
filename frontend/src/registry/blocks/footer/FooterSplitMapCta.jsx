@@ -16,6 +16,13 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  HoverLiftCard,
+  ShineButton,
+} from '../../../components/motion/index.js';
 
 const QUICK_NAV = [
   { label: 'Giới thiệu', href: '#about' },
@@ -177,12 +184,18 @@ export default function FooterSplitMapCta(props) {
         backgroundColor: theme.backgroundColor,
         color: theme.textColor,
         borderColor: borderTone,
+        '--footer-accent': theme.accentColor,
       }}
     >
       <div className="mx-auto max-w-7xl space-y-10">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <StaggerContainer
+          stagger={0.09}
+          threshold={0.04}
+          rootMargin="0px"
+          className="grid grid-cols-1 gap-8 lg:grid-cols-12"
+        >
           {/* Cột 1 (5 cột): Thương hiệu + Mô tả + Huy hiệu Tiện ích & Thanh toán */}
-          <div className="space-y-4 lg:col-span-5">
+          <StaggerItem className="space-y-4 lg:col-span-5">
             <div
               className="font-serif text-2xl font-black tracking-tight"
               style={{ color: theme.titleColor }}
@@ -204,7 +217,7 @@ export default function FooterSplitMapCta(props) {
                 {amenities.map((am, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold"
+                    className="agy-social-lift inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold"
                     style={{
                       borderColor: borderTone,
                       backgroundColor: theme.isDarkBg
@@ -229,10 +242,10 @@ export default function FooterSplitMapCta(props) {
                 <span>Thanh toán: {effectivePayments}</span>
               </div>
             )}
-          </div>
+          </StaggerItem>
 
           {/* Cột 2 (3 cột): Điều hướng nhanh, Giờ mở cửa & Liên hệ */}
-          <div className="space-y-4 lg:col-span-3">
+          <StaggerItem className="space-y-4 lg:col-span-3">
             <div
               className="text-xs font-extrabold uppercase tracking-widest"
               style={{ color: theme.accentColor }}
@@ -245,7 +258,7 @@ export default function FooterSplitMapCta(props) {
                   key={item.href}
                   href={item.href}
                   onClick={handleAnchorClick}
-                  className="text-xs font-semibold opacity-80 transition-opacity hover:opacity-100 no-underline"
+                  className="agy-footer-link text-xs font-semibold opacity-80 no-underline"
                   style={{ color: theme.textColor }}
                 >
                   {item.label}
@@ -279,12 +292,13 @@ export default function FooterSplitMapCta(props) {
                 </div>
               )}
             </div>
-          </div>
+          </StaggerItem>
 
           {/* Cột 3 (4 cột): Thẻ QR E-Menu Điện Tử & Đặt Bàn Trực Tuyến */}
-          <div className="lg:col-span-4">
-            <div
-              className="flex flex-col justify-between gap-4 rounded-3xl border p-5 shadow-lg"
+          <StaggerItem className="lg:col-span-4">
+            <HoverLiftCard
+              lift={4}
+              className="group flex flex-col justify-between gap-4 rounded-3xl border p-5 shadow-lg"
               style={{
                 backgroundColor: theme.cardBgColor,
                 borderColor: theme.cardBorderColor,
@@ -293,7 +307,7 @@ export default function FooterSplitMapCta(props) {
               <div className="flex items-center gap-4">
                 {/* Khung biểu tượng Mã QR sắc nét */}
                 <div
-                  className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl border-2 p-2 text-center shadow-sm"
+                  className="agy-icon-micro flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl border-2 p-2 text-center shadow-sm"
                   style={{
                     borderColor: theme.accentColor,
                     backgroundColor: '#ffffff',
@@ -330,33 +344,36 @@ export default function FooterSplitMapCta(props) {
                 <a
                   href="#menu"
                   onClick={handleAnchorClick}
-                  className="text-xs font-bold transition-opacity hover:opacity-80 no-underline"
+                  className="agy-footer-link text-xs font-bold no-underline"
                   style={{ color: theme.accentColor }}
                 >
                   Xem thực đơn thời giá →
                 </a>
 
                 {effectiveQrCta && (
-                  <a
+                  <ShineButton
                     href={qrCtaHref}
                     onClick={handleAnchorClick}
-                    className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold shadow-sm transition-transform hover:scale-[1.02] no-underline"
+                    className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold shadow-sm no-underline"
                     style={{
                       backgroundColor: theme.buttonBgColor,
                       color: theme.buttonTextColor,
                     }}
                   >
                     <span>{effectiveQrCta}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+                    <ArrowUpRight className="agy-arrow-slide h-3.5 w-3.5" />
+                  </ShineButton>
                 )}
               </div>
-            </div>
-          </div>
-        </div>
+            </HoverLiftCard>
+          </StaggerItem>
+        </StaggerContainer>
 
         {/* Thanh đáy bản quyền + Nút Cuộn Lên Đầu Trang */}
-        <div
+        <ScrollReveal
+          direction="up"
+          threshold={0.01}
+          rootMargin="0px"
           className="flex flex-col items-center justify-between gap-4 border-t pt-6 sm:flex-row"
           style={{ borderColor: borderTone }}
         >
@@ -367,7 +384,7 @@ export default function FooterSplitMapCta(props) {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-transform hover:-translate-y-0.5 cursor-pointer"
+            className="agy-social-lift inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold cursor-pointer"
             style={{
               borderColor: borderTone,
               color: theme.titleColor,
@@ -376,7 +393,7 @@ export default function FooterSplitMapCta(props) {
             <span>Về đầu trang</span>
             <ArrowUp className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
           </button>
-        </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

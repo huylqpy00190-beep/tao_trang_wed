@@ -10,6 +10,13 @@ import {
   resolveSectionId,
   SECTION_SCROLL_MARGIN_TOP,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  AnimatedCounter,
+  HoverLiftCard,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_REVIEWS = [
   {
@@ -138,7 +145,7 @@ export default function TrustReviewSummary(props) {
       }}
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-12 max-w-3xl text-center">
+        <ScrollReveal direction="up" className="mx-auto mb-12 max-w-3xl text-center">
           {eyebrow && (
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider"
@@ -151,115 +158,135 @@ export default function TrustReviewSummary(props) {
           <h2 className="mt-4 text-balance text-2xl font-black sm:text-4xl" style={{ color: theme.titleColor }}>
             {heading}
           </h2>
-        </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Bảng Tổng hợp Điểm Rating (4 cột) */}
-          <div
-            className="flex flex-col justify-between rounded-3xl p-7 shadow-xl lg:col-span-4"
-            style={{
-              backgroundColor: theme.featuredCardBgColor,
-              color: theme.featuredCardTitleColor,
-            }}
-          >
-            <div>
-              <div className="flex items-end gap-3">
-                <span className="text-5xl font-black leading-none" style={{ color: theme.featuredPriceColor }}>
-                  {overallScore}
-                </span>
-                <span className="pb-1 text-sm font-semibold opacity-80">/ 5.0</span>
-              </div>
+          <ScrollReveal direction="left" className="lg:col-span-4">
+            <HoverLiftCard
+              className="agy-featured-shimmer flex h-full flex-col justify-between rounded-3xl p-7 shadow-xl"
+              style={{
+                backgroundColor: theme.featuredCardBgColor,
+                color: theme.featuredCardTitleColor,
+                '--featured-glow': theme.featuredPriceColor,
+              }}
+            >
+              <div>
+                <div className="flex items-end gap-3">
+                  <span className="text-5xl font-black leading-none" style={{ color: theme.featuredPriceColor }}>
+                    <AnimatedCounter value={overallScore} />
+                  </span>
+                  <span className="pb-1 text-sm font-semibold opacity-80">/ 5.0</span>
+                </div>
 
-              <div className="mt-3 flex items-center gap-1" style={{ color: theme.featuredPriceColor }}>
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
+                <div className="mt-3 flex items-center gap-1" style={{ color: theme.featuredPriceColor }}>
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className="agy-star-seq h-4 w-4 fill-current"
+                      style={{ '--star-delay': `${0.12 + i * 0.08}s` }}
+                    />
+                  ))}
+                </div>
 
-              {totalReviewsText && (
-                <p className="mt-3 text-xs leading-relaxed" style={{ color: theme.featuredCardTextColor }}>
-                  {totalReviewsText}
-                </p>
-              )}
+                {totalReviewsText && (
+                  <p className="mt-3 text-xs leading-relaxed" style={{ color: theme.featuredCardTextColor }}>
+                    {totalReviewsText}
+                  </p>
+                )}
 
-              {/* Thanh phân bổ sao */}
-              <div className="mt-6 space-y-2.5">
-                {RATING_BARS.map((bar) => (
-                  <div key={bar.stars} className="flex items-center gap-3 text-xs">
-                    <span className="w-12 shrink-0 font-semibold">{bar.stars}</span>
-                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/15">
-                      <div
-                        className="h-full rounded-full"
-                        style={{
-                          width: `${bar.percent}%`,
-                          backgroundColor: theme.featuredPriceColor,
-                        }}
-                      />
+                {/* Thanh phân bổ sao */}
+                <div className="mt-6 space-y-2.5">
+                  {RATING_BARS.map((bar) => (
+                    <div key={bar.stars} className="flex items-center gap-3 text-xs">
+                      <span className="w-12 shrink-0 font-semibold">{bar.stars}</span>
+                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/15">
+                        <div
+                          className="h-full rounded-full transition-all duration-1000"
+                          style={{
+                            width: `${bar.percent}%`,
+                            backgroundColor: theme.featuredPriceColor,
+                          }}
+                        />
+                      </div>
+                      <span className="w-9 text-right font-mono text-[11px] opacity-80">
+                        {bar.percent}%
+                      </span>
                     </div>
-                    <span className="w-9 text-right font-mono text-[11px] opacity-80">
-                      {bar.percent}%
-                    </span>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {highlightBadge && (
-              <div
-                className="mt-7 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-bold"
-                style={{ color: theme.featuredPriceColor }}
-              >
-                ✓ {highlightBadge}
-              </div>
-            )}
-          </div>
+              {highlightBadge && (
+                <div
+                  className="mt-7 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-bold"
+                  style={{ color: theme.featuredPriceColor }}
+                >
+                  ✓ {highlightBadge}
+                </div>
+              )}
+            </HoverLiftCard>
+          </ScrollReveal>
 
           {/* Danh sách Thẻ Review xác thực (8 cột) */}
           <div className="lg:col-span-8">
             {reviews.length > 0 && (
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              <StaggerContainer stagger={0.1} className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {reviews.map((rev, idx) => (
-                  <div
+                  <StaggerItem
                     key={idx}
-                    className={`relative flex flex-col justify-between rounded-3xl border p-6 shadow-sm ${
-                      idx === 0 && reviews.length % 2 === 1 ? 'md:col-span-2' : ''
-                    }`}
-                    style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
+                    className={`h-full ${idx === 0 && reviews.length % 2 === 1 ? 'md:col-span-2' : ''}`}
                   >
-                    <CanvasCardDeleteButton
-                      title={`Xoá đánh giá của "${rev.author || idx + 1}"`}
-                      onClick={() => removeCard(idx)}
-                    />
+                    <HoverLiftCard
+                      className="group relative flex h-full flex-col justify-between rounded-3xl border p-6 shadow-sm"
+                      style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
+                    >
+                      <CanvasCardDeleteButton
+                        title={`Xoá đánh giá của "${rev.author || idx + 1}"`}
+                        onClick={() => removeCard(idx)}
+                      />
 
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider"
-                          style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-                        >
-                          {rev.platform}
-                        </span>
-                        <Quote className="h-4 w-4 opacity-30" style={{ color: theme.accentColor }} />
-                      </div>
-
-                      <p className="mt-4 text-sm leading-relaxed" style={{ color: theme.cardTextColor }}>
-                        &ldquo;{rev.comment}&rdquo;
-                      </p>
-                    </div>
-
-                    <div className="mt-5 border-t pt-3.5" style={{ borderColor: theme.cardBorderColor }}>
-                      <div className="text-sm font-extrabold" style={{ color: theme.cardTitleColor }}>
-                        {rev.author}
-                      </div>
-                      {rev.dishOrdered && (
-                        <div className="mt-0.5 text-xs font-semibold" style={{ color: theme.priceColor }}>
-                          Đã trải nghiệm: {rev.dishOrdered}
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider"
+                              style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                            >
+                              {rev.platform}
+                            </span>
+                            <span className="inline-flex items-center gap-0.5" style={{ color: theme.accentColor }}>
+                              {[0, 1, 2, 3, 4].map((s) => (
+                                <Star
+                                  key={s}
+                                  className="agy-star-seq h-3 w-3 fill-current"
+                                  style={{ '--star-delay': `${idx * 0.08 + s * 0.05}s` }}
+                                />
+                              ))}
+                            </span>
+                          </div>
+                          <Quote className="agy-icon-micro h-4 w-4 opacity-30" style={{ color: theme.accentColor }} />
                         </div>
-                      )}
-                    </div>
-                  </div>
+
+                        <p className="mt-4 text-sm leading-relaxed" style={{ color: theme.cardTextColor }}>
+                          &ldquo;{rev.comment}&rdquo;
+                        </p>
+                      </div>
+
+                      <div className="mt-5 border-t pt-3.5" style={{ borderColor: theme.cardBorderColor }}>
+                        <div className="text-sm font-extrabold" style={{ color: theme.cardTitleColor }}>
+                          {rev.author}
+                        </div>
+                        {rev.dishOrdered && (
+                          <div className="mt-0.5 text-xs font-semibold" style={{ color: theme.priceColor }}>
+                            Đã trải nghiệm: {rev.dishOrdered}
+                          </div>
+                        )}
+                      </div>
+                    </HoverLiftCard>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
             )}
 
             <CanvasAddCardBar

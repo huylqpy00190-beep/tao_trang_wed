@@ -1,6 +1,11 @@
-import React, { useState } from 'react';
-import { CalendarCheck2, CheckCircle2 } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { CalendarCheck2, CheckCircle2, Loader2 } from 'lucide-react';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  ShineButton,
+  withAlpha,
+} from '../../../components/motion/index.js';
 
 
 export const BookingTableFormConfig = {
@@ -106,14 +111,41 @@ export default function BookingTableForm({
   if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
   const __sectionId = resolveSectionId(sectionId, 'booking');
 
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const submitTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current) clearTimeout(submitTimerRef.current);
+    };
+  }, []);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    submitTimerRef.current = setTimeout(() => {
+      setSubmitting(false);
+      setSubmitted(true);
+    }, 480);
+  };
+
+  const inputGlowVars = {
+    '--input-accent': accentColor,
+    '--input-glow': withAlpha(accentColor, 0.22),
+  };
 
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
-      <div className="mx-auto max-w-3xl rounded-3xl border p-5 shadow-xl sm:p-10" style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
+      <ScrollReveal
+        direction="up"
+        className="mx-auto max-w-3xl rounded-3xl border p-5 shadow-xl sm:p-10"
+        style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor, ...inputGlowVars }}
+      >
         <div className="mb-6 text-center sm:mb-8">
           <div
-            className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-white"
+            className="agy-icon-micro mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-md"
             style={{ backgroundColor: accentColor }}
           >
             <CalendarCheck2 className="h-6 w-6" />
@@ -123,7 +155,7 @@ export default function BookingTableForm({
         </div>
 
         {submitted ? (
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
+          <div className="agy-tab-swap rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
             <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
             <h3 className="mt-2 text-base font-bold text-emerald-900">Đã ghi nhận yêu cầu đặt bàn!</h3>
             <p className="mt-1 text-xs text-emerald-700">
@@ -132,63 +164,81 @@ export default function BookingTableForm({
             <button
               type="button"
               onClick={() => setSubmitted(false)}
-              className="mt-4 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white cursor-pointer"
+              className="mt-4 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
               Đặt thêm bàn khác
             </button>
           </div>
         ) : (
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSubmitted(true);
-            }}
+            onSubmit={handleSubmit}
             className="grid grid-cols-1 gap-4 sm:grid-cols-2"
           >
-            <input
-              type="text"
-              required
-              placeholder="Họ và tên quý khách *"
-              className="rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:border-amber-500 focus:outline-none"
-            />
-            <input
-              type="tel"
-              required
-              placeholder="Số điện thoại liên hệ *"
-              className="rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:border-amber-500 focus:outline-none"
-            />
-            <input
-              type="date"
-              className="rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:border-amber-500 focus:outline-none"
-            />
-            <select className="rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:border-amber-500 focus:outline-none">
-              <option>18:30 — Bữa tối sớm</option>
-              <option>19:30 — Khung giờ chính</option>
-              <option>20:30 — Bữa tối muộn</option>
-              <option>12:00 — Bữa trưa</option>
-            </select>
-            <select className="rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:border-amber-500 focus:outline-none">
-              <option>02 Khách (Bàn đôi)</option>
-              <option>04 Khách (Gia đình)</option>
-              <option>06 – 10 Khách (Nhóm bạn)</option>
-              <option>Phòng VIP Riêng (10+ Khách)</option>
-            </select>
-            <input
-              type="text"
-              placeholder="Ghi chú (Sinh nhật, ghế trẻ em, ăn chay...)"
-              className="rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:border-amber-500 focus:outline-none"
-            />
+            <ScrollReveal direction="left" distance={20}>
+              <input
+                type="text"
+                required
+                placeholder="Họ và tên quý khách *"
+                className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900"
+              />
+            </ScrollReveal>
+            <ScrollReveal direction="right" distance={20}>
+              <input
+                type="tel"
+                required
+                placeholder="Số điện thoại liên hệ *"
+                className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900"
+              />
+            </ScrollReveal>
+            <ScrollReveal direction="left" delay={0.05} distance={20}>
+              <input
+                type="date"
+                className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900"
+              />
+            </ScrollReveal>
+            <ScrollReveal direction="right" delay={0.05} distance={20}>
+              <select className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900">
+                <option>18:30 — Bữa tối sớm</option>
+                <option>19:30 — Khung giờ chính</option>
+                <option>20:30 — Bữa tối muộn</option>
+                <option>12:00 — Bữa trưa</option>
+              </select>
+            </ScrollReveal>
+            <ScrollReveal direction="left" delay={0.1} distance={20}>
+              <select className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900">
+                <option>02 Khách (Bàn đôi)</option>
+                <option>04 Khách (Gia đình)</option>
+                <option>06 – 10 Khách (Nhóm bạn)</option>
+                <option>Phòng VIP Riêng (10+ Khách)</option>
+              </select>
+            </ScrollReveal>
+            <ScrollReveal direction="right" delay={0.1} distance={20}>
+              <input
+                type="text"
+                placeholder="Ghi chú (Sinh nhật, ghế trẻ em, ăn chay...)"
+                className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900"
+              />
+            </ScrollReveal>
 
-            <button
+            <ShineButton
+              as="button"
               type="submit"
+              disabled={submitting}
               style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-              className="mt-2 rounded-xl py-3.5 text-sm font-bold shadow-lg transition-opacity hover:opacity-95 sm:col-span-2 cursor-pointer"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold shadow-lg disabled:opacity-80 sm:col-span-2 cursor-pointer"
             >
-              {submitLabel}
-            </button>
+              {submitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Đang gửi yêu cầu giữ bàn...</span>
+                </>
+              ) : (
+                <span>{submitLabel}</span>
+              )}
+            </ShineButton>
           </form>
         )}
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

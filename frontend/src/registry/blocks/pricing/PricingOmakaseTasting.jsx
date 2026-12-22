@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Crown, Wine, Sun, Moon, ArrowRight } from 'lucide-react';
 import {
   useCanvasCardList,
@@ -11,6 +12,15 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ScrollReveal,
+  ShineButton,
+  SPRING_SNAPPY,
+  StaggerContainer,
+  StaggerItem,
+  useBuilderMotionMode,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_COURSES = [
   {
@@ -171,6 +181,8 @@ export default function PricingOmakaseTasting(props) {
 
   const [shift, setShift] = useState('dinner');
   const [withWine, setWithWine] = useState(false);
+  const shiftSwitchId = useId();
+  const { canHover } = useBuilderMotionMode();
 
   const isDinner = shift === 'dinner';
   const activePrice = isDinner ? dinnerPrice : lunchPrice;
@@ -191,28 +203,39 @@ export default function PricingOmakaseTasting(props) {
         {/* Header & Bộ công tắc chuyển Ca Trưa / Ca Tối */}
         <div className="text-center space-y-4">
           {eyebrow && (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
-              style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-            >
-              <Crown className="h-3.5 w-3.5" />
-              {eyebrow}
-            </span>
+            <ScrollReveal direction="up" delay={0.04}>
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+                style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+              >
+                <Crown className="h-3.5 w-3.5" />
+                {eyebrow}
+              </span>
+            </ScrollReveal>
           )}
-          <h2
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.12}
             className="font-serif text-balance text-2xl font-bold sm:text-4xl"
             style={{ color: theme.titleColor }}
           >
             {heading}
-          </h2>
+          </ScrollReveal>
           {subtitle && (
-            <p className="mx-auto max-w-2xl text-sm sm:text-base" style={{ color: theme.subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.2}
+              className="mx-auto max-w-2xl text-sm sm:text-base"
+              style={{ color: theme.subtitleColor }}
+            >
               {subtitle}
-            </p>
+            </ScrollReveal>
           )}
 
-          {/* Switch Ca Trưa <-> Ca Tối */}
-          <div className="pt-2">
+          {/* Switch Ca Trưa <-> Ca Tối với active pill trượt mượt */}
+          <ScrollReveal direction="up" delay={0.26} className="pt-2">
             <div
               className="grid w-full grid-cols-1 gap-1.5 rounded-2xl border p-1.5 sm:inline-grid sm:w-auto sm:grid-cols-2"
               style={{
@@ -223,157 +246,179 @@ export default function PricingOmakaseTasting(props) {
               <button
                 type="button"
                 onClick={() => setShift('lunch')}
-                className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all sm:text-sm cursor-pointer"
+                className="relative inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer"
                 style={{
-                  backgroundColor: !isDinner ? theme.buttonBgColor : 'transparent',
+                  backgroundColor: !isDinner ? (canHover ? 'transparent' : theme.buttonBgColor) : 'transparent',
                   color: !isDinner ? theme.buttonTextColor : theme.cardTitleColor,
                 }}
               >
-                <Sun className="h-4 w-4 shrink-0" />
-                <span>Ca Trưa · {lunchPrice}</span>
+                {!isDinner && canHover && (
+                  <motion.span
+                    layoutId={`omakase-shift-${shiftSwitchId}`}
+                    transition={SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-xl shadow"
+                    style={{ backgroundColor: theme.buttonBgColor }}
+                  />
+                )}
+                <Sun className="relative z-10 h-4 w-4 shrink-0" />
+                <span className="relative z-10">Ca Trưa · {lunchPrice}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setShift('dinner')}
-                className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all sm:text-sm cursor-pointer"
+                className="relative inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer"
                 style={{
-                  backgroundColor: isDinner ? theme.buttonBgColor : 'transparent',
+                  backgroundColor: isDinner ? (canHover ? 'transparent' : theme.buttonBgColor) : 'transparent',
                   color: isDinner ? theme.buttonTextColor : theme.cardTitleColor,
                 }}
               >
-                <Moon className="h-4 w-4 shrink-0" />
-                <span>Ca Tối · {dinnerPrice}</span>
+                {isDinner && canHover && (
+                  <motion.span
+                    layoutId={`omakase-shift-${shiftSwitchId}`}
+                    transition={SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-xl shadow"
+                    style={{ backgroundColor: theme.buttonBgColor }}
+                  />
+                )}
+                <Moon className="relative z-10 h-4 w-4 shrink-0" />
+                <span className="relative z-10">Ca Tối · {dinnerPrice}</span>
               </button>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
-        {/* Tờ Thực Đơn Fine Dining đóng khung viền đôi đối xứng */}
-        <div
-          className="rounded-3xl border-2 p-6 shadow-2xl sm:p-10"
-          style={{
-            backgroundColor: theme.cardBgColor,
-            borderColor: theme.accentColor,
-          }}
-        >
-          {/* Đầu tờ Menu */}
-          <div
-            className="flex flex-col items-center justify-between gap-4 border-b pb-6 text-center sm:flex-row sm:text-left"
-            style={{ borderColor: theme.cardBorderColor }}
+        {/* Tờ Thực Đơn Fine Dining đóng khung viền đôi đối xứng + Shimmer tinh tế */}
+        <ScrollReveal direction="up" delay={0.18}>
+          <HoverLiftCard
+            lift={5}
+            className="agy-featured-shimmer rounded-3xl border-2 p-6 shadow-2xl sm:p-10"
+            style={{
+              backgroundColor: theme.cardBgColor,
+              borderColor: theme.accentColor,
+              '--featured-glow': theme.accentColor,
+            }}
           >
-            <div>
-              <div
-                className="text-xs font-extrabold uppercase tracking-widest"
-                style={{ color: theme.priceColor }}
-              >
-                {activeTime}
+            {/* Đầu tờ Menu */}
+            <div
+              key={shift}
+              className="agy-tab-swap flex flex-col items-center justify-between gap-4 border-b pb-6 text-center sm:flex-row sm:text-left"
+              style={{ borderColor: theme.cardBorderColor }}
+            >
+              <div>
+                <div
+                  className="text-xs font-extrabold uppercase tracking-widest"
+                  style={{ color: theme.priceColor }}
+                >
+                  {activeTime}
+                </div>
+                <h3
+                  className="mt-1 font-serif text-xl font-bold sm:text-2xl"
+                  style={{ color: theme.cardTitleColor }}
+                >
+                  {activeLabel}
+                </h3>
               </div>
-              <h3
-                className="mt-1 font-serif text-xl font-bold sm:text-2xl"
-                style={{ color: theme.cardTitleColor }}
-              >
-                {activeLabel}
-              </h3>
+
+              <div className="text-center sm:text-right">
+                <div className="font-serif text-3xl font-black" style={{ color: theme.priceColor }}>
+                  {activePrice}
+                </div>
+                <div className="text-xs font-medium" style={{ color: theme.cardTextColor }}>
+                  / Thực khách {withWine ? '(+ Wine Pairing)' : '(Chưa gồm VAT)'}
+                </div>
+              </div>
             </div>
 
-            <div className="text-center sm:text-right">
-              <div className="font-serif text-3xl font-black" style={{ color: theme.priceColor }}>
-                {activePrice}
-              </div>
-              <div className="text-xs font-medium" style={{ color: theme.cardTextColor }}>
-                / Thực khách {withWine ? '(+ Wine Pairing)' : '(Chưa gồm VAT)'}
-              </div>
-            </div>
-          </div>
+            {/* Tiến trình từng chương món ăn */}
+            <StaggerContainer stagger={0.075} className="divide-y py-4" style={{ borderColor: theme.cardBorderColor }}>
+              {courses.map((course, idx) => (
+                <StaggerItem
+                  key={idx}
+                  className="group relative flex flex-col justify-between gap-2 py-5 transition-colors duration-200 sm:flex-row sm:items-start sm:gap-6"
+                  style={{ borderColor: theme.cardBorderColor }}
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá ${course.step || idx + 1}`}
+                    onClick={() => removeCard(idx)}
+                  />
 
-          {/* Tiến trình từng chương món ăn */}
-          <div className="divide-y py-4" style={{ borderColor: theme.cardBorderColor }}>
-            {courses.map((course, idx) => (
-              <div
-                key={idx}
-                className="relative flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-start sm:gap-6"
-                style={{ borderColor: theme.cardBorderColor }}
-              >
-                <CanvasCardDeleteButton
-                  title={`Xoá ${course.step || idx + 1}`}
-                  onClick={() => removeCard(idx)}
-                />
-
-                <div className="sm:w-48 shrink-0">
-                  <div
-                    className="font-mono text-xs font-extrabold uppercase tracking-wider"
-                    style={{ color: theme.priceColor }}
-                  >
-                    {course.step}
-                  </div>
-                  {course.tierTag && (
+                  <div className="sm:w-48 shrink-0">
                     <div
-                      className="mt-1 text-[11px] font-medium"
-                      style={{ color: theme.cardTextColor }}
+                      className="font-mono text-xs font-extrabold uppercase tracking-wider"
+                      style={{ color: theme.priceColor }}
                     >
-                      {course.tierTag}
+                      {course.step}
                     </div>
-                  )}
-                </div>
-
-                <div className="flex-1">
-                  <div
-                    className="font-serif text-lg font-bold"
-                    style={{ color: theme.cardTitleColor }}
-                  >
-                    {course.dishName}
+                    {course.tierTag && (
+                      <div
+                        className="mt-1 text-[11px] font-medium"
+                        style={{ color: theme.cardTextColor }}
+                      >
+                        {course.tierTag}
+                      </div>
+                    )}
                   </div>
-                  {course.desc && (
-                    <p className="mt-1 text-xs leading-relaxed sm:text-sm" style={{ color: theme.cardTextColor }}>
-                      {course.desc}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
 
-          <CanvasAddCardBar
-            label="Thêm chương món vào Tờ Tasting Menu"
-            isEmpty={courses.length === 0}
-            dark={theme.isDarkCardBg}
-            onClick={() => addCard()}
-          />
+                  <div className="flex-1">
+                    <div
+                      className="font-serif text-lg font-bold transition-transform duration-200 group-hover:translate-x-0.5"
+                      style={{ color: theme.cardTitleColor }}
+                    >
+                      {course.dishName}
+                    </div>
+                    {course.desc && (
+                      <p className="mt-1 text-xs leading-relaxed sm:text-sm" style={{ color: theme.cardTextColor }}>
+                        {course.desc}
+                      </p>
+                    )}
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
 
-          {/* Tuỳ chọn Wine Pairing & Nút Đặt Bàn */}
-          <div
-            className="mt-4 flex flex-col items-stretch justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center"
-            style={{ borderColor: theme.cardBorderColor }}
-          >
-            {winePairingLabel && (
-              <button
-                type="button"
-                onClick={() => setWithWine((v) => !v)}
-                className="inline-flex items-center gap-2.5 rounded-xl border px-4 py-2.5 text-left text-xs font-bold transition-all cursor-pointer"
-                style={{
-                  borderColor: withWine ? theme.accentColor : theme.cardBorderColor,
-                  backgroundColor: withWine ? theme.badgeBgColor : 'transparent',
-                  color: withWine ? theme.badgeTextColor : theme.cardTitleColor,
-                }}
-              >
-                <Wine className="h-4 w-4 shrink-0" />
-                <span>{winePairingLabel}</span>
-              </button>
-            )}
+            <CanvasAddCardBar
+              label="Thêm chương món vào Tờ Tasting Menu"
+              isEmpty={courses.length === 0}
+              dark={theme.isDarkCardBg}
+              onClick={() => addCard()}
+            />
 
-            {ctaLabel && (
-              <a
-                href={ctaHref}
-                onClick={handleAnchorClick}
-                className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold shadow-lg transition-transform hover:scale-[1.02] no-underline"
-                style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
-              >
-                <span>{ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            )}
-          </div>
-        </div>
+            {/* Tuỳ chọn Wine Pairing & Nút Đặt Bàn */}
+            <div
+              className="mt-4 flex flex-col items-stretch justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center"
+              style={{ borderColor: theme.cardBorderColor }}
+            >
+              {winePairingLabel && (
+                <button
+                  type="button"
+                  onClick={() => setWithWine((v) => !v)}
+                  className="group inline-flex items-center gap-2.5 rounded-xl border px-4 py-2.5 text-left text-xs font-bold transition-all cursor-pointer"
+                  style={{
+                    borderColor: withWine ? theme.accentColor : theme.cardBorderColor,
+                    backgroundColor: withWine ? theme.badgeBgColor : 'transparent',
+                    color: withWine ? theme.badgeTextColor : theme.cardTitleColor,
+                  }}
+                >
+                  <Wine className="agy-icon-micro h-4 w-4 shrink-0" />
+                  <span>{winePairingLabel}</span>
+                </button>
+              )}
+
+              {ctaLabel && (
+                <ShineButton
+                  href={ctaHref}
+                  onClick={handleAnchorClick}
+                  periodic
+                  className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold shadow-lg no-underline"
+                  style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
+                >
+                  <span>{ctaLabel}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </ShineButton>
+              )}
+            </div>
+          </HoverLiftCard>
+        </ScrollReveal>
       </div>
     </section>
   );

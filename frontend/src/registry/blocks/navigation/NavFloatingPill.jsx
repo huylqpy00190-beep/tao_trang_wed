@@ -130,17 +130,27 @@ export default function NavFloatingPill({
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const allMenuItems = [...leftMenu, ...rightMenu];
+  const isDenseMenu = allMenuItems.length >= 5;
   const { isEditMode, canReveal, canInteract } = useMotionMode();
   // Header dính + phản hồi theo hướng cuộn (kiểu Nav Pill của Kusinera) — chỉ ở Preview / Live Site
   const isLive = !isEditMode;
   const { scrolled, hidden } = useNavScrollState({ threshold: 18, hideAfter: 300, enabled: isLive });
   const navHidden = canReveal && hidden && !mobileOpen;
 
+  React.useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
+
   return (
     <header
       id={__sectionId || undefined}
       className={`w-full px-3 py-3 transition-colors duration-300 sm:px-4 sm:py-3.5 ${
-        isLive ? 'sticky z-40 pointer-events-none' : ''
+        isLive ? 'sticky z-40 pointer-events-none' : 'relative'
       }`}
       style={{
         backgroundColor: scrolled ? withAlpha(wrapperBg, 0) : wrapperBg,
@@ -158,43 +168,60 @@ export default function NavFloatingPill({
               }
             : undefined
         }
-        className={`pointer-events-auto mx-auto max-w-6xl rounded-2xl border px-3.5 py-3 transition-[background-color,border-color,box-shadow] duration-300 sm:px-5 lg:rounded-full lg:px-6 ${
+        className={`pointer-events-auto mx-auto max-w-7xl rounded-2xl border px-3.5 transition-[background-color,border-color,box-shadow,padding] duration-300 sm:px-5 ${
+          isDenseMenu ? 'xl:rounded-full xl:px-6' : 'lg:rounded-full lg:px-6'
+        } ${
           scrolled
-            ? 'border-white/15 shadow-[0_20px_48px_-18px_rgba(0,0,0,0.72)] backdrop-blur-xl'
-            : 'border-white/10 shadow-xl'
+            ? 'border-white/15 py-2.5 shadow-[0_20px_48px_-18px_rgba(0,0,0,0.72)] backdrop-blur-xl'
+            : 'border-white/10 py-3 shadow-xl'
         }`}
         style={{ backgroundColor: scrolled ? withAlpha(pillBg, 0.84) : pillBg, color: textColor }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          {/* Nhóm menu trái (Desktop lg+) */}
-          <nav className="hidden items-center gap-5 text-xs font-semibold uppercase tracking-wider lg:flex xl:gap-6">
+        <div
+          className={`flex flex-nowrap items-center justify-between gap-2.5 sm:gap-3 ${
+            isDenseMenu
+              ? 'xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center xl:gap-4'
+              : 'lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4'
+          }`}
+        >
+          {/* Nhóm menu trái (Desktop) */}
+          <nav
+            className={`hidden min-w-0 items-center gap-3.5 text-[11px] font-semibold uppercase tracking-wider 2xl:gap-5 2xl:text-xs ${
+              isDenseMenu ? 'xl:flex' : 'lg:flex'
+            }`}
+          >
             {leftMenu.map((item, i) => (
               <a
                 key={i}
                 href={item.href || '#'}
                 className="motion-underline shrink-0 whitespace-nowrap opacity-85 transition-opacity duration-300 hover:opacity-100 no-underline"
                 style={{ color: textColor, '--underline-color': accentColor }}
-               onClick={handleAnchorClick}>
+                onClick={handleAnchorClick}
+              >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          {/* Logo thương hiệu */}
+          {/* Logo thương hiệu (luôn chính tâm trên Desktop, không bao giờ ngắt giữa từ trên Mobile) */}
           <a
             href="/"
-            className="flex min-w-0 flex-1 flex-col items-start no-underline lg:flex-initial lg:shrink-0 lg:items-center lg:text-center"
+            className={`group flex min-w-0 flex-1 flex-col items-start no-underline ${
+              isDenseMenu
+                ? 'xl:flex-initial xl:shrink-0 xl:items-center xl:px-2 xl:text-center'
+                : 'lg:flex-initial lg:shrink-0 lg:items-center lg:px-2 lg:text-center'
+            }`}
             style={{ color: textColor }}
           >
-            <div className="flex max-w-full items-center gap-1.5 text-base font-black leading-tight tracking-wide sm:text-lg">
-              <UtensilsCrossed className="h-4 w-4 shrink-0" style={{ color: accentColor }} />
-              <span className="min-w-0 break-words [text-wrap:balance] lg:whitespace-nowrap">
+            <div className="flex max-w-full items-center gap-1.5 text-[15px] font-black leading-tight tracking-wide sm:text-lg">
+              <UtensilsCrossed className="agy-icon-micro h-4 w-4 shrink-0" style={{ color: accentColor }} />
+              <span className="truncate whitespace-nowrap">
                 {brandName}
               </span>
             </div>
             {tagline && (
               <span
-                className="mt-0.5 max-w-full break-words text-[8px] font-bold leading-snug tracking-[0.18em] sm:text-[9px] sm:tracking-[0.25em] lg:whitespace-nowrap"
+                className="mt-0.5 max-w-full truncate whitespace-nowrap text-[8px] font-bold leading-snug tracking-[0.16em] sm:text-[9px] sm:tracking-[0.22em]"
                 style={{ color: accentColor }}
               >
                 {tagline}
@@ -202,16 +229,21 @@ export default function NavFloatingPill({
             )}
           </a>
 
-          {/* Nhóm menu phải + CTA (Desktop lg+) & Hamburger (Mobile/Tablet < lg) */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-5">
-            <nav className="hidden items-center gap-5 text-xs font-semibold uppercase tracking-wider lg:flex xl:gap-6">
+          {/* Nhóm menu phải + CTA (Desktop) & Hamburger (Mobile/Tablet) */}
+          <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3 xl:gap-3.5 2xl:gap-5">
+            <nav
+              className={`hidden min-w-0 items-center gap-3.5 text-[11px] font-semibold uppercase tracking-wider 2xl:gap-5 2xl:text-xs ${
+                isDenseMenu ? 'xl:flex' : 'lg:flex'
+              }`}
+            >
               {rightMenu.map((item, i) => (
                 <a
                   key={i}
                   href={item.href || '#'}
                   className="motion-underline shrink-0 whitespace-nowrap opacity-85 transition-opacity duration-300 hover:opacity-100 no-underline"
                   style={{ color: textColor, '--underline-color': accentColor }}
-                 onClick={handleAnchorClick}>
+                  onClick={handleAnchorClick}
+                >
                   {item.label}
                 </a>
               ))}
@@ -219,11 +251,11 @@ export default function NavFloatingPill({
 
             <Pressable
               href={ctaHref}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold shadow transition-shadow duration-300 hover:shadow-lg no-underline sm:whitespace-nowrap sm:px-4 sm:py-2 sm:text-xs"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold shadow transition-shadow duration-300 hover:shadow-lg no-underline sm:px-4 sm:py-2 sm:text-xs"
               style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
               onClick={handleAnchorClick}
             >
-              <span className="max-w-[110px] text-center leading-tight [text-wrap:balance] sm:max-w-none">{ctaLabel}</span>
+              <span>{ctaLabel}</span>
               <DualArrow icon={ArrowRight} className="hidden h-3.5 w-3.5 sm:inline-flex" />
             </Pressable>
 
@@ -231,7 +263,9 @@ export default function NavFloatingPill({
               type="button"
               aria-label="Mở menu điều hướng"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer lg:hidden"
+              className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer ${
+                isDenseMenu ? 'xl:hidden' : 'lg:hidden'
+              }`}
               style={{ color: textColor }}
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -239,12 +273,14 @@ export default function NavFloatingPill({
           </div>
         </div>
 
-        {/* Mobile / Tablet Menu Panel (phong cách ngăn kéo Kusinera với danh mục viền mảnh & mũi tên ↗) */}
+        {/* Mobile / Tablet Menu Panel */}
         <AnimatePresence initial={false}>
           {mobileOpen && (
             <motion.nav
               key="mobile-nav"
-              className="mt-3 flex flex-col divide-y divide-white/10 border-t border-white/15 pt-2 lg:hidden"
+              className={`mt-3 flex flex-col divide-y divide-white/10 border-t border-white/15 pt-2 ${
+                isDenseMenu ? 'xl:hidden' : 'lg:hidden'
+              }`}
               initial={canInteract ? { opacity: 0, y: -10 } : false}
               animate={{ opacity: 1, y: 0 }}
               exit={canInteract ? { opacity: 0, y: -10 } : undefined}

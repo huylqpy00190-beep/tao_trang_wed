@@ -380,6 +380,9 @@ export const useBuilderStore = create(
         if (site.subdomain) state.subdomain = site.subdomain;
         if (site.status) state.websiteStatus = site.status;
         if (site.published_version) state.publishedVersion = site.published_version;
+        if (site.global_config && typeof site.global_config === 'object') {
+          state.globalConfig = { ...(state.globalConfig || {}), ...site.global_config };
+        }
 
         if (site.id && Array.isArray(state.websitesList)) {
           const existingIdx = state.websitesList.findIndex((w) => w.id === site.id);

@@ -20,6 +20,14 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  ImageMaskReveal,
+  HoverLiftCard,
+  ShineButton,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_SIDE_POSTS = [
   {
@@ -230,7 +238,7 @@ export default function NewsFeaturedSplit(props) {
     >
       <div className="mx-auto max-w-7xl space-y-10">
         {/* Header */}
-        <div className="mx-auto max-w-3xl text-center space-y-3">
+        <ScrollReveal direction="up" className="mx-auto max-w-3xl text-center space-y-3">
           {eyebrow && (
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
@@ -251,189 +259,200 @@ export default function NewsFeaturedSplit(props) {
               {subheading}
             </p>
           )}
-        </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
           {/* Cột trái (7 cột): Bài viết & Sự kiện tiêu điểm lớn kèm đầy đủ thông số */}
-          <article
-            className="group flex flex-col overflow-hidden rounded-3xl border shadow-sm transition-shadow hover:shadow-xl lg:col-span-7"
-            style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
-          >
-            <div className="relative h-64 w-full overflow-hidden bg-slate-900 sm:h-80">
-              {featuredImage && (
-                <img
-                  src={featuredImage}
-                  alt={featuredTitle}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              )}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-
-              {featuredBadge && (
-                <span
-                  className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-md"
-                  style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  {featuredBadge}
-                </span>
-              )}
-
-              {/* Thanh thông số thời gian, địa điểm & suất còn lại trên ảnh */}
-              <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-white">
-                {featuredDate && (
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-black/60 px-2.5 py-1 backdrop-blur-sm">
-                    <Clock className="h-3.5 w-3.5 text-amber-300" />
-                    {featuredDate}
-                  </span>
-                )}
-                {featuredVenue && (
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-black/60 px-2.5 py-1 backdrop-blur-sm">
-                    <MapPin className="h-3.5 w-3.5 text-amber-300" />
-                    {featuredVenue}
-                  </span>
-                )}
-                {featuredQuota && (
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500/90 px-2.5 py-1 font-extrabold text-slate-950">
-                    <Users className="h-3.5 w-3.5" />
-                    {featuredQuota}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-              <div className="space-y-4">
-                <h3
-                  className="text-balance text-xl font-extrabold leading-snug sm:text-2xl"
-                  style={{ color: theme.cardTitleColor }}
-                >
-                  {featuredTitle}
-                </h3>
-
-                {featuredExcerpt && (
-                  <p
-                    className="text-pretty text-xs leading-relaxed sm:text-sm"
-                    style={{ color: theme.cardTextColor }}
-                  >
-                    {featuredExcerpt}
-                  </p>
-                )}
-
-                {/* Các điểm nhấn trải nghiệm trong đêm sự kiện tiêu điểm */}
-                {highlightBullets.length > 0 && (
-                  <div
-                    className="space-y-2 rounded-2xl border p-4 text-xs"
-                    style={{
-                      borderColor: theme.cardBorderColor,
-                      backgroundColor: theme.isDarkBg
-                        ? 'rgba(255,255,255,0.03)'
-                        : 'rgba(15,23,42,0.02)',
-                    }}
-                  >
-                    {highlightBullets.map((bullet, idx) => (
-                      <div key={idx} className="flex items-start gap-2">
-                        <CheckCircle2
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                          style={{ color: theme.accentColor }}
-                        />
-                        <span className="font-medium" style={{ color: theme.cardTitleColor }}>
-                          {bullet}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {ctaLabel && (
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4" style={{ borderColor: theme.cardBorderColor }}>
-                  <a
-                    href={ctaHref}
-                    onClick={handleAnchorClick}
-                    style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
-                    className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold shadow-md transition-transform hover:scale-[1.02] sm:text-sm no-underline"
-                  >
-                    <span>{ctaLabel}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                  <span className="text-[11px] font-semibold" style={{ color: theme.cardTextColor }}>
-                    Xác nhận bàn ngay qua Lễ tân · Miễn phí giữ chỗ
-                  </span>
-                </div>
-              )}
-            </div>
-          </article>
-
-          {/* Cột phải (5 cột): Danh sách tin tức & ưu đãi kèm ảnh thumbnail */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
-            {sidePosts.map((post, idx) => (
-              <article
-                key={idx}
-                className="relative flex flex-1 items-start gap-4 rounded-2xl border p-4 shadow-sm transition-all hover:shadow-md sm:p-5"
-                style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
-              >
-                <CanvasCardDeleteButton
-                  title={`Xoá "${post.title || idx + 1}"`}
-                  onClick={() => removeCard(idx)}
-                />
-
-                {post.thumb && (
-                  <img
-                    src={post.thumb}
-                    alt={post.title}
-                    className="h-20 w-20 shrink-0 rounded-xl object-cover sm:h-24 sm:w-24"
+          <ScrollReveal direction="left" className="lg:col-span-7">
+            <HoverLiftCard
+              as="article"
+              className="group flex h-full flex-col overflow-hidden rounded-3xl border shadow-sm"
+              style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
+            >
+              <div className="relative h-64 w-full overflow-hidden bg-slate-900 sm:h-80">
+                {featuredImage && (
+                  <ImageMaskReveal
+                    src={featuredImage}
+                    alt={featuredTitle}
+                    direction="up"
+                    hoverZoom
+                    className="h-full w-full"
+                    imgClassName="h-full w-full object-cover"
                   />
                 )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
 
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                    {post.tag && (
-                      <span
-                        className="rounded-full px-2.5 py-0.5 font-extrabold"
-                        style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-                      >
-                        {post.tag}
-                      </span>
-                    )}
-                    {post.date && (
-                      <span
-                        className="inline-flex items-center gap-1 font-bold"
-                        style={{ color: theme.accentColor }}
-                      >
-                        <Calendar className="h-3 w-3 shrink-0" />
-                        <span>{post.date}</span>
-                      </span>
-                    )}
-                  </div>
+                {featuredBadge && (
+                  <span
+                    className="agy-badge-float absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-md"
+                    style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {featuredBadge}
+                  </span>
+                )}
 
-                  <h4
-                    className="pr-5 text-sm font-extrabold leading-snug sm:text-base"
+                {/* Thanh thông số thời gian, địa điểm & suất còn lại trên ảnh */}
+                <div className="agy-caption-slide absolute inset-x-4 bottom-4 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-white">
+                  {featuredDate && (
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-black/60 px-2.5 py-1 backdrop-blur-sm">
+                      <Clock className="h-3.5 w-3.5 text-amber-300" />
+                      {featuredDate}
+                    </span>
+                  )}
+                  {featuredVenue && (
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-black/60 px-2.5 py-1 backdrop-blur-sm">
+                      <MapPin className="h-3.5 w-3.5 text-amber-300" />
+                      {featuredVenue}
+                    </span>
+                  )}
+                  {featuredQuota && (
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-amber-500/90 px-2.5 py-1 font-extrabold text-slate-950">
+                      <Users className="h-3.5 w-3.5" />
+                      {featuredQuota}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                <div className="space-y-4">
+                  <h3
+                    className="text-balance text-xl font-extrabold leading-snug sm:text-2xl"
                     style={{ color: theme.cardTitleColor }}
                   >
-                    {post.title}
-                  </h4>
+                    {featuredTitle}
+                  </h3>
 
-                  {post.desc && (
+                  {featuredExcerpt && (
                     <p
-                      className="line-clamp-2 text-pretty text-xs leading-relaxed"
+                      className="text-pretty text-xs leading-relaxed sm:text-sm"
                       style={{ color: theme.cardTextColor }}
                     >
-                      {post.desc}
+                      {featuredExcerpt}
                     </p>
                   )}
 
-                  <a
-                    href={ctaHref}
-                    onClick={handleAnchorClick}
-                    className="inline-flex items-center gap-1 pt-0.5 text-xs font-bold transition-opacity hover:opacity-80 no-underline"
-                    style={{ color: theme.accentColor }}
-                  >
-                    <span>Đặt bàn áp dụng</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </a>
+                  {/* Các điểm nhấn trải nghiệm trong đêm sự kiện tiêu điểm */}
+                  {highlightBullets.length > 0 && (
+                    <div
+                      className="space-y-2 rounded-2xl border p-4 text-xs"
+                      style={{
+                        borderColor: theme.cardBorderColor,
+                        backgroundColor: theme.isDarkBg
+                          ? 'rgba(255,255,255,0.03)'
+                          : 'rgba(15,23,42,0.02)',
+                      }}
+                    >
+                      {highlightBullets.map((bullet, idx) => (
+                        <div key={idx} className="flex items-start gap-2">
+                          <CheckCircle2
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                            style={{ color: theme.accentColor }}
+                          />
+                          <span className="font-medium" style={{ color: theme.cardTitleColor }}>
+                            {bullet}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </article>
+
+                {ctaLabel && (
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4" style={{ borderColor: theme.cardBorderColor }}>
+                    <ShineButton
+                      href={ctaHref}
+                      onClick={handleAnchorClick}
+                      style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
+                      className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold shadow-md sm:text-sm no-underline"
+                    >
+                      <span>{ctaLabel}</span>
+                      <ArrowRight className="agy-arrow-slide h-4 w-4" />
+                    </ShineButton>
+                    <span className="text-[11px] font-semibold" style={{ color: theme.cardTextColor }}>
+                      Xác nhận bàn ngay qua Lễ tân · Miễn phí giữ chỗ
+                    </span>
+                  </div>
+                )}
+              </div>
+            </HoverLiftCard>
+          </ScrollReveal>
+
+          {/* Cột phải (5 cột): Danh sách tin tức & ưu đãi kèm ảnh thumbnail */}
+          <StaggerContainer stagger={0.1} className="flex flex-col justify-between gap-4 lg:col-span-5">
+            {sidePosts.map((post, idx) => (
+              <StaggerItem key={idx} className="flex flex-1">
+                <HoverLiftCard
+                  as="article"
+                  liftY={4}
+                  className="group relative flex flex-1 items-start gap-4 rounded-2xl border p-4 shadow-sm sm:p-5"
+                  style={{ backgroundColor: theme.cardBgColor, borderColor: theme.cardBorderColor }}
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá "${post.title || idx + 1}"`}
+                    onClick={() => removeCard(idx)}
+                  />
+
+                  {post.thumb && (
+                    <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-24">
+                      <img
+                        src={post.thumb}
+                        alt={post.title}
+                        className="agy-dish-img h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
+
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                      {post.tag && (
+                        <span
+                          className="agy-badge-float rounded-full px-2.5 py-0.5 font-extrabold"
+                          style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                        >
+                          {post.tag}
+                        </span>
+                      )}
+                      {post.date && (
+                        <span
+                          className="agy-badge-float inline-flex items-center gap-1 font-bold"
+                          style={{ color: theme.accentColor }}
+                        >
+                          <Calendar className="h-3 w-3 shrink-0" />
+                          <span>{post.date}</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <h4
+                      className="pr-5 text-sm font-extrabold leading-snug sm:text-base"
+                      style={{ color: theme.cardTitleColor }}
+                    >
+                      {post.title}
+                    </h4>
+
+                    {post.desc && (
+                      <p
+                        className="line-clamp-2 text-pretty text-xs leading-relaxed"
+                        style={{ color: theme.cardTextColor }}
+                      >
+                        {post.desc}
+                      </p>
+                    )}
+
+                    <a
+                      href={ctaHref}
+                      onClick={handleAnchorClick}
+                      className="inline-flex items-center gap-1 pt-0.5 text-xs font-bold transition-opacity hover:opacity-90 no-underline"
+                      style={{ color: theme.accentColor }}
+                    >
+                      <span>Đặt bàn áp dụng</span>
+                      <ArrowRight className="agy-arrow-slide h-3 w-3" />
+                    </a>
+                  </div>
+                </HoverLiftCard>
+              </StaggerItem>
             ))}
 
             <CanvasAddCardBar
@@ -442,7 +461,7 @@ export default function NewsFeaturedSplit(props) {
               dark={theme.isDarkBg}
               onClick={() => addCard()}
             />
-          </div>
+          </StaggerContainer>
         </div>
       </div>
     </section>

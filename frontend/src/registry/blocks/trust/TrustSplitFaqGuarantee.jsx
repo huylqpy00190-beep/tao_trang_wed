@@ -10,6 +10,13 @@ import {
   resolveSectionId,
   SECTION_SCROLL_MARGIN_TOP,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  HoverLiftCard,
+  ShineButton,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_PLEDGES = [
   {
@@ -149,7 +156,7 @@ export default function TrustSplitFaqGuarantee(props) {
     >
       <div className="mx-auto max-w-7xl space-y-10">
         {/* Tiêu đề */}
-        <div className="max-w-3xl space-y-3">
+        <ScrollReveal direction="up" className="max-w-3xl space-y-3">
           {eyebrow && (
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
@@ -165,116 +172,120 @@ export default function TrustSplitFaqGuarantee(props) {
           >
             {heading}
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* Cột trái: Hộ Chiếu An Toàn VSATTP (5 cột) | Cột phải: Lưới 2x2 Bảo Chứng Minh Bạch (7 cột) */}
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
-          <div
-            className="flex flex-col justify-between rounded-3xl p-7 shadow-2xl sm:p-8 lg:col-span-5"
-            style={{
-              backgroundColor: theme.featuredCardBgColor,
-              color: theme.featuredCardTextColor,
-            }}
-          >
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
-                  style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-                >
-                  <Award className="h-6 w-6" />
-                </span>
-                {certCode && (
-                  <div
-                    className="text-[11px] font-extrabold uppercase tracking-wider"
-                    style={{ color: theme.featuredPriceColor }}
+          <ScrollReveal direction="left" className="lg:col-span-5">
+            <HoverLiftCard
+              className="agy-featured-shimmer group flex h-full flex-col justify-between rounded-3xl p-7 shadow-2xl sm:p-8"
+              style={{
+                backgroundColor: theme.featuredCardBgColor,
+                color: theme.featuredCardTextColor,
+                '--featured-glow': theme.featuredPriceColor,
+              }}
+            >
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <span
+                    className="agy-icon-micro flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
+                    style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
                   >
-                    {certCode}
-                  </div>
-                )}
-              </div>
-
-              {certTitle && (
-                <h3
-                  className="font-serif text-2xl font-bold leading-snug"
-                  style={{ color: theme.featuredCardTitleColor }}
-                >
-                  {certTitle}
-                </h3>
-              )}
-
-              {certDesc && <p className="text-sm leading-relaxed">{certDesc}</p>}
-            </div>
-
-            {managerHotline && (
-              <div
-                className="mt-7 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/5 p-4"
-              >
-                <div>
-                  <div className="text-[11px] font-semibold opacity-80">{managerHotlineLabel}</div>
-                  <div
-                    className="mt-0.5 text-base font-black"
-                    style={{ color: theme.featuredPriceColor }}
-                  >
-                    {managerHotline}
-                  </div>
+                    <Award className="h-6 w-6" />
+                  </span>
+                  {certCode && (
+                    <div
+                      className="text-[11px] font-extrabold uppercase tracking-wider"
+                      style={{ color: theme.featuredPriceColor }}
+                    >
+                      {certCode}
+                    </div>
+                  )}
                 </div>
-                <a
-                  href={`tel:${String(managerHotline).replace(/\s+/g, '')}`}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl no-underline"
-                  style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
-                  aria-label="Gọi Quản lý Chất lượng"
-                >
-                  <PhoneCall className="h-4 w-4" />
-                </a>
+
+                {certTitle && (
+                  <h3
+                    className="font-serif text-2xl font-bold leading-snug"
+                    style={{ color: theme.featuredCardTitleColor }}
+                  >
+                    {certTitle}
+                  </h3>
+                )}
+
+                {certDesc && <p className="text-sm leading-relaxed">{certDesc}</p>}
               </div>
-            )}
-          </div>
+
+              {managerHotline && (
+                <div
+                  className="mt-7 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/5 p-4"
+                >
+                  <div>
+                    <div className="text-[11px] font-semibold opacity-80">{managerHotlineLabel}</div>
+                    <div
+                      className="mt-0.5 text-base font-black"
+                      style={{ color: theme.featuredPriceColor }}
+                    >
+                      {managerHotline}
+                    </div>
+                  </div>
+                  <ShineButton
+                    href={`tel:${String(managerHotline).replace(/\s+/g, '')}`}
+                    className="flex h-10 w-10 items-center justify-center rounded-xl no-underline"
+                    style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
+                    aria-label="Gọi Quản lý Chất lượng"
+                  >
+                    <PhoneCall className="h-4 w-4" />
+                  </ShineButton>
+                </div>
+              )}
+            </HoverLiftCard>
+          </ScrollReveal>
 
           {/* 4 Thẻ Cam Kết Bảo Vệ Thực Khách */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <StaggerContainer stagger={0.09} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {pledges.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="relative flex flex-col justify-between rounded-3xl border p-6 shadow-sm"
-                  style={{
-                    backgroundColor: theme.cardBgColor,
-                    borderColor: theme.cardBorderColor,
-                  }}
-                >
-                  <CanvasCardDeleteButton
-                    title={`Xoá cam kết "${item.title || idx + 1}"`}
-                    onClick={() => removeCard(idx)}
-                  />
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="font-mono text-[11px] font-black uppercase tracking-wider"
-                        style={{ color: theme.priceColor }}
+                <StaggerItem key={idx} className="h-full">
+                  <HoverLiftCard
+                    className="group relative flex h-full flex-col justify-between rounded-3xl border p-6 shadow-sm"
+                    style={{
+                      backgroundColor: theme.cardBgColor,
+                      borderColor: theme.cardBorderColor,
+                    }}
+                  >
+                    <CanvasCardDeleteButton
+                      title={`Xoá cam kết "${item.title || idx + 1}"`}
+                      onClick={() => removeCard(idx)}
+                    />
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className="font-mono text-[11px] font-black uppercase tracking-wider"
+                          style={{ color: theme.priceColor }}
+                        >
+                          {item.code}
+                        </span>
+                        <CheckCircle2 className="agy-icon-micro h-4 w-4" style={{ color: theme.accentColor }} />
+                      </div>
+                      <h3
+                        className="mt-2.5 text-base font-extrabold"
+                        style={{ color: theme.cardTitleColor }}
                       >
-                        {item.code}
-                      </span>
-                      <CheckCircle2 className="h-4 w-4" style={{ color: theme.accentColor }} />
+                        {item.title}
+                      </h3>
+                      {item.desc && (
+                        <p
+                          className="mt-2 text-xs leading-relaxed sm:text-sm"
+                          style={{ color: theme.cardTextColor }}
+                        >
+                          {item.desc}
+                        </p>
+                      )}
                     </div>
-                    <h3
-                      className="mt-2.5 text-base font-extrabold"
-                      style={{ color: theme.cardTitleColor }}
-                    >
-                      {item.title}
-                    </h3>
-                    {item.desc && (
-                      <p
-                        className="mt-2 text-xs leading-relaxed sm:text-sm"
-                        style={{ color: theme.cardTextColor }}
-                      >
-                        {item.desc}
-                      </p>
-                    )}
-                  </div>
-                </div>
+                  </HoverLiftCard>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
 
             <CanvasAddCardBar
               label="Thêm thẻ cam kết chất lượng"
@@ -287,7 +298,8 @@ export default function TrustSplitFaqGuarantee(props) {
 
         {/* Dải Chứng Nhận Nguồn Cung Ứng Liên Kết */}
         {partners.length > 0 && (
-          <div
+          <StaggerContainer
+            stagger={0.07}
             className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3.5"
             style={{
               backgroundColor: theme.cardBgColor,
@@ -295,16 +307,16 @@ export default function TrustSplitFaqGuarantee(props) {
             }}
           >
             {partners.map((partner, pIdx) => (
-              <div
+              <StaggerItem
                 key={pIdx}
                 className="flex items-center gap-2 text-xs font-bold"
                 style={{ color: theme.cardTitleColor }}
               >
                 <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: theme.accentColor }} />
                 <span>{partner}</span>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         )}
       </div>
     </section>

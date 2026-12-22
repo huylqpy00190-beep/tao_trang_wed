@@ -5,7 +5,14 @@ import {
   CanvasCardDeleteButton,
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
-import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP, handleAnchorClick } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ScrollReveal,
+  ShineButton,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 
 const DEFAULT_PLANS = [
@@ -195,60 +202,102 @@ export default function PricingBuffetTiers(props) {
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 text-center sm:mb-10">
-          <h2 className="text-balance text-2xl font-extrabold sm:text-4xl" style={{ color: titleColor }}>{heading}</h2>
-          {note && <p className="mt-2 text-pretty text-xs opacity-70 sm:text-sm" style={{ color: subtitleColor }}>{note}</p>}
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.05}
+            className="text-balance text-2xl font-extrabold sm:text-4xl"
+            style={{ color: titleColor }}
+          >
+            {heading}
+          </ScrollReveal>
+          {note && (
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.14}
+              className="mt-2 text-pretty text-xs opacity-70 sm:text-sm"
+              style={{ color: subtitleColor }}
+            >
+              {note}
+            </ScrollReveal>
+          )}
         </div>
 
         {plans.length > 0 && (
-          <div className="space-y-4 sm:space-y-5">
+          <StaggerContainer stagger={0.1} className="space-y-4 sm:space-y-5">
             {plans.map((plan, idx) => (
-              <div
-                key={idx}
-                className="relative flex flex-col items-start justify-between gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6 shadow-sm" style={{ backgroundColor: plan.vip ? featuredCardBgColor : cardBgColor, borderColor: plan.vip ? featuredPriceColor : cardBorderColor }}
-              >
-                <CanvasCardDeleteButton
-                  title={`Xoá "${plan.title || idx + 1}"`}
-                  onClick={() => removeCard(idx)}
-                />
+              <StaggerItem key={idx}>
+                <HoverLiftCard
+                  lift={5}
+                  className={`group relative flex flex-col items-start justify-between gap-4 rounded-2xl border p-5 shadow-sm sm:flex-row sm:items-center sm:gap-6 sm:p-6 ${
+                    plan.vip ? 'agy-featured-shimmer shadow-lg' : ''
+                  }`}
+                  style={{
+                    backgroundColor: plan.vip ? featuredCardBgColor : cardBgColor,
+                    borderColor: plan.vip ? featuredPriceColor : cardBorderColor,
+                    '--featured-glow': featuredPriceColor || accentColor,
+                  }}
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá "${plan.title || idx + 1}"`}
+                    onClick={() => removeCard(idx)}
+                  />
 
-                <div className="max-w-2xl space-y-1.5">
-                  {plan.vip && (
-                    <span
-                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase"
-                      style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
+                  <div className="max-w-2xl space-y-1.5">
+                    {plan.vip && (
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase"
+                        style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
+                      >
+                        <Sparkles className="agy-icon-micro h-3 w-3" /> Best Value
+                      </span>
+                    )}
+                    <h3
+                      className="text-base font-bold sm:text-lg"
+                      style={{ color: plan.vip ? featuredCardTitleColor : cardTitleColor }}
                     >
-                      <Sparkles className="h-3 w-3" /> Best Value
-                    </span>
-                  )}
-                  <h3 className="text-base font-bold sm:text-lg" style={{ color: plan.vip ? featuredCardTitleColor : cardTitleColor }}>{plan.title}</h3>
-                  {plan.desc && (
-                    <p className="text-pretty text-xs leading-relaxed opacity-75 sm:text-sm" style={{ color: plan.vip ? featuredCardTextColor : cardTextColor }}>
-                      {plan.desc}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex w-full shrink-0 items-center justify-between gap-4 border-t border-slate-200/80 pt-3 sm:w-auto sm:justify-end sm:border-0 sm:pt-0">
-                  <div className="text-left sm:text-right">
-                    <div
-                      className="whitespace-nowrap text-xl font-black sm:text-2xl"
-                      style={{ color: plan.vip ? featuredPriceColor : priceColor }}
-                    >
-                      {plan.price}
-                    </div>
-                    <div className="text-[11px] opacity-65" style={{ color: plan.vip ? featuredCardTextColor : cardTextColor }}>{plan.unit || '/ người lớn'}</div>
+                      {plan.title}
+                    </h3>
+                    {plan.desc && (
+                      <p
+                        className="text-pretty text-xs leading-relaxed opacity-75 sm:text-sm"
+                        style={{ color: plan.vip ? featuredCardTextColor : cardTextColor }}
+                      >
+                        {plan.desc}
+                      </p>
+                    )}
                   </div>
-                  <a
-                    href="#booking"
-                    style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-                    className="shrink-0 whitespace-nowrap rounded-xl px-5 py-2.5 text-xs font-bold shadow hover:opacity-90 no-underline"
-                  >
-                    Giữ chỗ
-                  </a>
-                </div>
-              </div>
+
+                  <div className="flex w-full shrink-0 items-center justify-between gap-4 border-t border-slate-200/80 pt-3 sm:w-auto sm:justify-end sm:border-0 sm:pt-0">
+                    <div className="text-left sm:text-right">
+                      <div
+                        className="whitespace-nowrap text-xl font-black transition-transform duration-300 group-hover:scale-105 sm:text-2xl"
+                        style={{ color: plan.vip ? featuredPriceColor : priceColor }}
+                      >
+                        {plan.price}
+                      </div>
+                      <div
+                        className="text-[11px] opacity-65"
+                        style={{ color: plan.vip ? featuredCardTextColor : cardTextColor }}
+                      >
+                        {plan.unit || '/ người lớn'}
+                      </div>
+                    </div>
+                    <ShineButton
+                      href="#booking"
+                      onClick={handleAnchorClick}
+                      periodic={Boolean(plan.vip)}
+                      style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
+                      className="shrink-0 whitespace-nowrap rounded-xl px-5 py-2.5 text-xs font-bold shadow no-underline"
+                    >
+                      <span>Giữ chỗ</span>
+                    </ShineButton>
+                  </div>
+                </HoverLiftCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

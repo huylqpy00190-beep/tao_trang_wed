@@ -126,8 +126,15 @@ export default function HeroBentoShowcase(props) {
         backgroundColor: theme.backgroundColor,
       }}
     >
-      {/* Lớp phủ màu nền (dùng màu chủ đề với độ trong suốt) giúp chữ dễ đọc trên ảnh */}
-      <div className="absolute inset-0" style={{ backgroundColor: `rgba(255, 255, 255, 0.62)` }} />
+      {/* Lớp phủ màu nền (tự thích ứng sáng/tối theo chủ đề) giúp chữ dễ đọc trên ảnh */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundColor: theme.isDarkBg
+            ? 'rgba(15, 23, 42, 0.72)'
+            : 'rgba(255, 255, 255, 0.68)',
+        }}
+      />
 
       <div className="relative z-10 mx-auto max-w-7xl space-y-10"
         style={{ paddingTop: responsivePy, paddingBottom: responsivePy }}>
@@ -143,7 +150,7 @@ export default function HeroBentoShowcase(props) {
             </span>
           )}
           <h1
-            className="font-serif text-balance text-3xl font-bold leading-[1.14] sm:text-5xl lg:text-6xl"
+            className="font-serif text-balance text-3xl font-bold leading-[1.2] sm:text-5xl lg:text-6xl"
             style={{ color: theme.titleColor }}
           >
             {heading}

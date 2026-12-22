@@ -2,6 +2,14 @@ import React from 'react';
 import { Leaf, Flame, HeartHandshake, ArrowRight } from 'lucide-react';
 import { useCanvasCardList, CanvasCardDeleteButton, CanvasAddCardBar } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ImageMaskReveal,
+  ScrollReveal,
+  ShineButton,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 const VALUE_ICONS = [Leaf, Flame, HeartHandshake];
 
@@ -156,61 +164,81 @@ export default function AboutEditorialCards(props) {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto mb-10 max-w-3xl text-center">
           {eyebrow && (
-            <span
-              className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
-              style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
-            >
-              {eyebrow}
-            </span>
+            <ScrollReveal direction="up" delay={0.04}>
+              <span
+                className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+                style={{ backgroundColor: badgeBgColor, color: badgeTextColor }}
+              >
+                {eyebrow}
+              </span>
+            </ScrollReveal>
           )}
-          <h2 className="mt-4 text-balance text-2xl font-extrabold leading-snug sm:text-4xl" style={{ color: titleColor }}>
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.12}
+            className="mt-4 text-balance text-2xl font-extrabold leading-snug sm:text-4xl"
+            style={{ color: titleColor }}
+          >
             {heading}
-          </h2>
+          </ScrollReveal>
           {intro && (
-            <p className="mt-4 text-pretty text-sm leading-relaxed opacity-85 sm:text-base" style={{ color: subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.2}
+              className="mt-4 text-pretty text-sm leading-relaxed opacity-85 sm:text-base"
+              style={{ color: subtitleColor }}
+            >
               {intro}
-            </p>
+            </ScrollReveal>
           )}
         </div>
 
         {heroImage && (
-          <div className="overflow-hidden rounded-3xl shadow-xl">
-            <img src={heroImage} alt={heading} className="h-64 w-full object-cover sm:h-[380px]" />
-          </div>
+          <ImageMaskReveal
+            src={heroImage}
+            alt={heading}
+            direction="center"
+            hoverZoom
+            className="rounded-3xl shadow-xl"
+            imgClassName="h-64 w-full object-cover sm:h-[380px]"
+          />
         )}
 
         {values.length > 0 && (
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <StaggerContainer stagger={0.1} className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {values.map((value, idx) => {
               const Icon = VALUE_ICONS[idx % VALUE_ICONS.length];
               return (
-                <div
-                  key={idx}
-                  className="relative rounded-2xl border p-6 shadow-sm sm:p-7"
-                  style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}
-                >
-                  <CanvasCardDeleteButton
-                    title={`Xoá thẻ giá trị "${value.title || idx + 1}"`}
-                    onClick={() => removeCard(idx)}
-                  />
-                  <div
-                    className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl shadow"
-                    style={{ backgroundColor: accentColor, color: badgeTextColor }}
+                <StaggerItem key={idx}>
+                  <HoverLiftCard
+                    className="group relative h-full rounded-2xl border p-6 shadow-sm sm:p-7"
+                    style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}
                   >
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-lg font-bold" style={{ color: cardTitleColor }}>
-                    {value.title}
-                  </h3>
-                  {value.desc && (
-                    <p className="mt-2 text-pretty text-sm leading-relaxed opacity-85" style={{ color: cardTextColor }}>
-                      {value.desc}
-                    </p>
-                  )}
-                </div>
+                    <CanvasCardDeleteButton
+                      title={`Xoá thẻ giá trị "${value.title || idx + 1}"`}
+                      onClick={() => removeCard(idx)}
+                    />
+                    <div
+                      className="agy-icon-micro mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl shadow"
+                      style={{ backgroundColor: accentColor, color: badgeTextColor }}
+                    >
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="text-lg font-bold" style={{ color: cardTitleColor }}>
+                      {value.title}
+                    </h3>
+                    {value.desc && (
+                      <p className="mt-2 text-pretty text-sm leading-relaxed opacity-85" style={{ color: cardTextColor }}>
+                        {value.desc}
+                      </p>
+                    )}
+                  </HoverLiftCard>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar
@@ -220,16 +248,16 @@ export default function AboutEditorialCards(props) {
         />
 
         {ctaLabel && (
-          <div className="mt-8 text-center">
-            <a
+          <ScrollReveal direction="up" delay={0.24} className="mt-8 text-center">
+            <ShineButton
               href={ctaHref}
               style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-              className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold shadow-lg transition-transform hover:scale-[1.02] no-underline"
+              className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold shadow-lg no-underline"
             >
-              {ctaLabel}
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
+              <span>{ctaLabel}</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </ShineButton>
+          </ScrollReveal>
         )}
       </div>
     </section>

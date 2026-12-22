@@ -30,6 +30,7 @@ import {
 import WebsiteCoverPicker, {
   WEBSITE_COVER_PRESETS,
 } from '../components/WebsiteCoverPicker.jsx';
+import { useModalEscape } from '../../../shared/hooks/useModalEscape.js';
 
 const TEMPLATE_GALLERY_ITEMS = RESTAURANT_FULL_PRESETS.map((preset) => ({
   id: preset.id,
@@ -117,6 +118,17 @@ export default function MyWebsites() {
   // Modal Xác nhận Xóa Website
   const [deletingSite, setDeletingSite] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  useModalEscape(
+    Boolean(showCreateModal || editingSite || deletingSite || openMenuId),
+    () => {
+      if (deletingSite) setDeletingSite(null);
+      else if (editingSite) setEditingSite(null);
+      else if (showCreateModal) setShowCreateModal(false);
+      else if (openMenuId) setOpenMenuId(null);
+    },
+    { lockScroll: Boolean(showCreateModal || editingSite || deletingSite) }
+  );
 
   const notify = (type, text) => {
     setFeedback({ type, text });
@@ -373,7 +385,7 @@ export default function MyWebsites() {
           className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-teal-950/50 transition-all hover:from-teal-400 hover:to-emerald-400 cursor-pointer"
         >
           <Plus className="h-4 w-4 stroke-[2.5]" />
-          <span>+ Tạo Website mới</span>
+          <span className="whitespace-nowrap">Tạo Website mới</span>
         </button>
       </div>
 
@@ -465,7 +477,7 @@ export default function MyWebsites() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {filteredWebsites.map((site) => {
             const isPublished = site.status === 'published';
             const isDuplicating = duplicatingId === site.id;
@@ -476,14 +488,14 @@ export default function MyWebsites() {
               <div
                 key={site.id}
                 onClick={() => setActiveWebsiteMeta?.(site)}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-slate-900/50 shadow-sm transition-all hover:shadow-xl cursor-pointer ${
+                className={`group relative flex flex-col justify-between rounded-2xl border bg-slate-900/50 shadow-sm transition-all hover:shadow-xl cursor-pointer ${
                   isSelectedSite
                     ? 'border-sky-500/80 ring-2 ring-sky-500/20'
                     : 'border-slate-800 hover:border-slate-700'
                 }`}
               >
                 {/* Ảnh Thumbnail + Badge Trạng thái, Phiên bản & Nút Đổi Hình Nhanh */}
-                <div className="relative h-44 w-full overflow-hidden bg-slate-800">
+                <div className="relative h-44 w-full overflow-hidden rounded-t-2xl bg-slate-800">
                   {site.thumbnail_url ? (
                     <img
                       src={site.thumbnail_url}
@@ -627,6 +639,7 @@ export default function MyWebsites() {
                       to={liveHref}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                       className="mt-1 inline-flex items-center gap-1 font-mono text-xs text-sky-400 hover:text-sky-300 no-underline"
                     >
                       <span>/site/{site.subdomain}</span>
@@ -651,11 +664,12 @@ export default function MyWebsites() {
                       type="button"
                       disabled={isDuplicating}
                       title="Mở Builder Studio"
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation();
                         setActiveWebsiteMeta?.(site);
                         navigate(`/builder/${site.id}`);
                       }}
-                      className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-semibold text-white shadow transition-colors hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
+                      className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-blue-600 px-2.5 py-2.5 text-xs font-semibold text-white shadow transition-colors hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
                     >
                       {isDuplicating ? (
                         <>
@@ -665,7 +679,7 @@ export default function MyWebsites() {
                       ) : (
                         <>
                           <Wand2 className="h-3.5 w-3.5 shrink-0" />
-                          <span className="truncate">Mở Builder Studio</span>
+                          <span>Mở Builder Studio</span>
                         </>
                       )}
                     </button>
@@ -675,7 +689,8 @@ export default function MyWebsites() {
                       target="_blank"
                       rel="noreferrer"
                       title="Xem trang"
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white no-underline"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white no-underline"
                     >
                       <ExternalLink className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                       <span>Xem trang</span>

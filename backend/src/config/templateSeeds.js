@@ -1,14 +1,13 @@
 /**
  * Hệ thống Mẫu Website Mặc định (is_system = true) nạp tự động vào MySQL khi khởi động Backend.
- * Bao gồm 9 Mẫu Nhà Hàng Chuyên Nghiệp (Mẫu 01 -> Mẫu 09, mỗi mẫu 11 khối Header -> Footer)
+ * Bao gồm 12 Mẫu Nhà Hàng Chuyên Nghiệp (Mẫu 01 -> Mẫu 12, mỗi mẫu 11 khối Header -> Footer, ánh xạ 1-1 đủ 12 Hero Banner)
  * và 2 Mẫu Đa Ngành (Salon & Spa, Doanh nghiệp & Agency).
- * Chỉ sử dụng các khối đã đăng ký trong COMPONENT_REGISTRY (không thêm khối mới).
  */
 export const SYSTEM_TEMPLATES_SEED = [
   {
     "id": "preset_bistro_classic",
     "name": "Mẫu 01 · Bistro Âu & Steakhouse Cổ Điển",
-    "description": "Phong cách Parisian Brasserie & Steakhouse cổ điển với nền ngà ấm luân phiên kem bơ và sắc đỏ rượu vang Bordeaux sang trọng, tôn vinh bò ủ khô Dry-Aged & hầm vang châu Âu.",
+    "description": "Phong cách Parisian Steakhouse cổ điển, bò ủ khô & hầm vang Pháp.",
     "industry": "restaurant",
     "theme_mode": "light",
     "thumbnail_url": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
@@ -38,7 +37,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": [
               "node_navdoublebar_1",
-              "node_herosplit_2",
+              "node_bannerwoodfire_2",
               "node_aboutsplitstory_3",
               "node_menugridcards_4",
               "node_highlightfeatures3_5",
@@ -96,24 +95,49 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": []
           },
-          "node_herosplit_2": {
-            "id": "node_herosplit_2",
-            "type": "HeroSplit",
+          "node_bannerwoodfire_2": {
+            "id": "node_bannerwoodfire_2",
+            "type": "BannerWoodFire",
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "badgeText": "EUROPEAN BRASSERIE & DRY-AGED STEAKHOUSE",
-              "title": "Nghệ thuật Steak ủ khô & hương vị Bistro Pháp nguyên bản tại {{business.name}}",
-              "subtitle": "Thưởng thức thăn bò Black Angus ủ khô 35 ngày nướng lửa gỗ sồi thơm lừng cùng danh mục rượu vang Bordeaux tuyển chọn ngay tại {{business.address}}.",
-              "primaryCta": "Đặt bàn tối nay",
-              "secondaryCta": "Khám phá thực đơn Steak",
-              "featureImage": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
-              "ratingScore": "4.9 / 5.0",
-              "ratingCaption": "2.800+ thực khách sành Steak bình chọn",
-              "textColor": "#1C1917",
-              "backgroundColor": "#FAF3E8",
-              "accentColor": "#9F1239",
-              "paddingY": 76
+              "eyebrow": "TỦ Ủ ĐÁ MUỐI 35 NGÀY • HẦM VANG BORDEAUX",
+              "titleLine1": "Nghệ Thuật Steak",
+              "titleAccent": "Ủ Khô Lửa Gỗ Sồi",
+              "titleLine3": "& Vang Pháp.",
+              "subtitle": "Thăn bò Black Angus ủ khô 35 ngày nướng lửa gỗ sồi cùng hơn 90 nhãn vang Bordeaux.",
+              "primaryCtaLabel": "Đặt bàn tối nay",
+              "secondaryCtaLabel": "Xem thực đơn Steak",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1300&q=85",
+              "tempValue": "493°C / 920°F",
+              "tempLabel": "Lõi Than Gỗ Sồi Trắng & Thảo Mộc",
+              "cutOriginTitle": "Bò Ủ Khô Đá Muối 35 Ngày",
+              "cutOriginMeta": "USDA Prime Black Angus & Sườn Cừu Pháp",
+              "hearthFooterLeft": "Quầy Lửa Gỗ Sồi & Phòng Salon VIP",
+              "hearthFooterRight": "Trưa 11:00 – 14:30 • Tối 17:30 – 22:30",
+              "backgroundColor": "#1C1014",
+              "textColor": "#FFFDF9",
+              "accentColor": "#E11D48",
+              "menuPreview": [
+                {
+                  "name": "45-Day Dry-Aged Bone-In Ribeye (650g)",
+                  "price": "$92",
+                  "desc": "Seared over seasoned white oak & Binchotan embers, smoked bone marrow butter, roasted garlic"
+                },
+                {
+                  "name": "A5 Miyazaki Striploin & Tare Glaze",
+                  "price": "$128",
+                  "desc": "Charcoal-kissed Japanese Wagyu, aged black garlic jus, charred king oyster mushrooms"
+                },
+                {
+                  "name": "Wood-Hearth Porterhouse for Two (1.1kg)",
+                  "price": "$164",
+                  "desc": "Tableside carving over warm cast-iron,chimichurri verde, triple-cooked beef tallow potatoes"
+                }
+              ]
             },
             "childrenIds": []
           },
@@ -439,7 +463,7 @@ export const SYSTEM_TEMPLATES_SEED = [
   {
     "id": "preset_fine_dining",
     "name": "Mẫu 02 · Fine Dining & Wine Lounge Thượng Lưu",
-    "description": "Không gian đêm tiệc thượng lưu đồng bộ sắc đen Obsidian đa tầng và ánh kim Champagne Gold, tích hợp thanh kiểm tra bàn trống, thực đơn Tasting và giải thưởng Michelin.",
+    "description": "Không gian đêm tiệc thượng lưu sắc đen Obsidian & vang Grand Cru.",
     "industry": "restaurant",
     "theme_mode": "dark",
     "thumbnail_url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80",
@@ -469,7 +493,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": [
               "node_navfloatingpill_1",
-              "node_heroluxurybooking_2",
+              "node_bannerfinedining_2",
               "node_aboutfullbleedstory_3",
               "node_menucategorytabs_4",
               "node_highlightchefstory_5",
@@ -525,19 +549,50 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": []
           },
-          "node_heroluxurybooking_2": {
-            "id": "node_heroluxurybooking_2",
-            "type": "HeroLuxuryBooking",
+          "node_bannerfinedining_2": {
+            "id": "node_bannerfinedining_2",
+            "type": "BannerFineDining",
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "eyebrow": "MICHELIN SELECTED · HAUTE GASTRONOMY & WINE LOUNGE",
-              "title": "Đêm Tiệc Ánh Nến & Giao Hưởng Vị Giác Tại {{business.name}}",
-              "subtitle": "Trải nghiệm thực đơn Degustation 7 món chế tác thủ công bởi Bếp trưởng Điều hành cùng hơn 160 nhãn rượu vang Grand Cru tại {{business.address}}.",
-              "backgroundImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80",
-              "textColor": "#FFFFFF",
-              "goldAccent": "#F59E0B",
-              "quickCtaLabel": "Kiểm tra bàn trống tối nay"
+              "eyebrow": "THỰC ĐƠN DEGUSTATION 7 MÓN • GRAND CRU WINE LOUNGE",
+              "titleLine1": "Đêm Tiệc Ánh Nến &",
+              "titleAccent": "Giao Hưởng Vị Giác",
+              "titleLine3": "Thượng Lưu.",
+              "subtitle": "Thực đơn Degustation chế tác thủ công cùng hơn 160 nhãn rượu vang Grand Cru quý hiếm.",
+              "primaryCtaLabel": "Đặt bàn VIP",
+              "secondaryCtaLabel": "Xem thực đơn tối",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=85",
+              "backdropImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85",
+              "plaqueLabel": "CHƯƠNG IV • TUYỆT PHẨM BẾP TRƯỞNG",
+              "plaqueDish": "Thăn Nội Wagyu A5 Kagoshima & Nấm Truffle Đen",
+              "plaquePairing": "Sommelier Ghép Vang • Grand Cru Classé",
+              "footerLeft": "{{business.address}}",
+              "footerCenter": "Michelin Selected • Fine Dining",
+              "footerRight": "Đón khách tối • 17:30 – 23:00",
+              "backgroundColor": "#090D16",
+              "textColor": "#F8F5EE",
+              "accentColor": "#D4AF37",
+              "menuPreview": [
+                {
+                  "name": "Canard Laqué & Truffe Noire",
+                  "price": "€115",
+                  "desc": "Dry-aged Challans duck, Périgord black truffle jus, parsnip silk"
+                },
+                {
+                  "name": "Homard Bleu de Bretagne",
+                  "price": "€135",
+                  "desc": "Poached Brittany blue lobster, champagne sabayon, Oscietra caviar"
+                },
+                {
+                  "name": "Soufflé Grand Marnier 24K",
+                  "price": "€48",
+                  "desc": "Caramelized citrus soufflé, 24k gold leaf, aged Grande Champagne cognac"
+                }
+              ]
             },
             "childrenIds": []
           },
@@ -838,7 +893,7 @@ export const SYSTEM_TEMPLATES_SEED = [
   {
     "id": "preset_family_buffet",
     "name": "Mẫu 03 · Đại Tiệc Gia Đình & Buffet Hải Sản",
-    "description": "Giao diện rực rỡ, thân thiện ba thế hệ với tông kem đào ấm luân phiên trắng sáng và sắc cam san hô kích thích vị giác — tối ưu cho đại tiệc gia đình, sinh nhật & vé Buffet 85+ món.",
+    "description": "Giao diện ấm áp cho đại tiệc gia đình, sinh nhật & Buffet 85+ món.",
     "industry": "restaurant",
     "theme_mode": "light",
     "thumbnail_url": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
@@ -868,7 +923,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": [
               "node_navclassic_1",
-              "node_herobanner_2",
+              "node_banneritalian_2",
               "node_abouteditorialcards_3",
               "node_menuclassiclist_4",
               "node_highlightstatscounter_5",
@@ -922,24 +977,49 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": []
           },
-          "node_herobanner_2": {
-            "id": "node_herobanner_2",
-            "type": "HeroBanner",
+          "node_banneritalian_2": {
+            "id": "node_banneritalian_2",
+            "type": "BannerItalian",
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "title": "Sum Họp Rộn Ràng Bên Đại Tiệc Buffet Hải Sản & Nướng 85+ Món Tại {{business.name}}",
-              "subtitle": "Sảnh tiệc rộng thoáng có khu vui chơi trẻ em miễn phí, quầy hải sản tươi sống lên món liên tục và ưu đãi hấp dẫn cho đại gia đình tại {{business.address}}.",
-              "backgroundImage": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1600&q=80",
-              "overlayOpacity": 55,
-              "ctaText": "Xem giá vé Buffet & Giữ bàn",
-              "ctaUrl": "#pricing",
-              "ctaColor": "#EA580C",
+              "eyebrow": "ĐẠI TIỆC BUFFET 85+ MÓN • SUM VẦY BA THẾ HỆ",
+              "titleLine1": "Bàn Tiệc Đầy Ắp,",
+              "titleAccent": "Hải Sản & Nướng Tảng",
+              "titleLine3": "Trọn Niềm Vui.",
+              "subtitle": "Đại tiệc 85+ món Á – Âu, quầy hải sản châm mới liên tục & khu vui chơi trẻ em riêng.",
+              "primaryCtaLabel": "Xem thực đơn 85+ món",
+              "secondaryCtaLabel": "Đặt bàn gia đình",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=85",
+              "insetImage": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=600&q=80",
+              "insetTitle": "Quầy Hải Sản & Bò Mỹ Nướng Tảng",
+              "insetSub": "Châm nóng liên tục • Không giới hạn",
+              "spineMetricTop": "85+ MÓN",
+              "spineMetricLabel": "4.500+ Gia Đình",
+              "stampText": "ĐẠI TIỆC GIA ĐÌNH • BUFFET HẢI SẢN •",
+              "backgroundColor": "#FFF7ED",
+              "textColor": "#1C1917",
               "accentColor": "#EA580C",
-              "textColor": "#FFFFFF",
-              "align": "center",
-              "paddingY": 116,
-              "paddingX": 32
+              "menuPreview": [
+                {
+                  "name": "Tagliolini al Tartufo Bianco",
+                  "price": "€38",
+                  "desc": "40-yolk hand-cut pasta, cultured Alpine butter, Alba white truffle"
+                },
+                {
+                  "name": "Pizza Burrata & Prosciutto 24M",
+                  "price": "€27",
+                  "desc": "72-hour sourdough crust, San Marzano DOP, creamy Puglia burrata"
+                },
+                {
+                  "name": "Tiramisù Classico della Nonna",
+                  "price": "€16",
+                  "desc": "Espresso-steeped savoiardi, organic mascarpone zabaglione, cacao"
+                }
+              ]
             },
             "childrenIds": []
           },
@@ -1238,7 +1318,7 @@ export const SYSTEM_TEMPLATES_SEED = [
   {
     "id": "preset_indochine_omakase",
     "name": "Mẫu 04 · Đông Dương Heritage & Mỹ Vị Việt",
-    "description": "Giao thoa kiến trúc Đông Dương hoài cổ trên nền đen sơn mài xen giấy Dó ngà và sắc vàng đồng thau — tôn vinh thực đơn mỹ vị Việt đương đại 5 chương và tiếp khách ngoại giao.",
+    "description": "Kiến trúc Đông Dương hoài cổ, tôn vinh thực đơn mỹ vị Việt tinh tế.",
     "industry": "restaurant",
     "theme_mode": "dark",
     "thumbnail_url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
@@ -1268,7 +1348,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": [
               "node_naveditorialsplit_1",
-              "node_heroeditorialarch_2",
+              "node_bannerasianfusion_2",
               "node_abouttimelineheritage_3",
               "node_menuchefspotlight_4",
               "node_highlightbentogrid_5",
@@ -1323,45 +1403,49 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": []
           },
-          "node_heroeditorialarch_2": {
-            "id": "node_heroeditorialarch_2",
-            "type": "HeroEditorialArch",
+          "node_bannerasianfusion_2": {
+            "id": "node_bannerasianfusion_2",
+            "type": "BannerAsianFusion",
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "slides": [
-                {
-                  "tag": "CHƯƠNG 01 · DI SẢN ẨM THỰC BA MIỀN",
-                  "title": "Nâng tầm mỹ vị truyền thống Việt trong không gian biệt thự Đông Dương {{business.name}}",
-                  "subtitle": "Từ nước mắm nhĩ ủ thùng gỗ Phú Quốc, hạt tiêu rừng Tây Nguyên đến hải sản biển đảo được chế tác tinh xảo trên bàn tiệc đương đại.",
-                  "dishName": "Tôm Càng Sông Nướng Mỡ Hành & Cốm Làng Vòng",
-                  "dishPrice": "680.000đ",
-                  "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80"
-                },
-                {
-                  "tag": "CHƯƠNG 02 · LỬA THAN & GIA VỊ BẢN ĐỊA",
-                  "title": "Đánh thức ký ức quê hương bằng kỹ thuật nấu chậm và trình bày nghệ thuật",
-                  "subtitle": "Thăn bò tơ nướng ống tre mắc khén, cá mú hấp lá sen non và canh súp bào ngư hầm táo đỏ thanh tao.",
-                  "dishName": "Bò Wagyu Nướng Thảo Mộc Tây Bắc & Sốt Tiêu Rừng",
-                  "dishPrice": "890.000đ",
-                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80"
-                },
-                {
-                  "tag": "CHƯƠNG 03 · PHÒNG KHÁCH NGOẠI GIAO",
-                  "title": "Không gian gỗ lim, gạch bông cổ điển & gốm Bát Tràng tiếp đãi khách quý quốc tế",
-                  "subtitle": "Hệ thống phòng riêng mang tên Hà Nội – Huế – Sài Gòn xưa với nghệ nhân đàn tranh biểu diễn trực tiếp mỗi tối.",
-                  "dishName": "Mâm Mỹ Vị Đông Dương Chiêu Đãi Thượng Khách",
-                  "dishPrice": "1.390.000đ",
-                  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=80"
-                }
-              ],
-              "primaryLabel": "Giữ bàn khu biệt thự",
-              "primaryHref": "#booking",
-              "secondaryLabel": "Xem thực đơn 5 chương",
-              "secondaryHref": "#pricing",
-              "backgroundColor": "#1C1613",
+              "verticalNote": "INDOCHINE HERITAGE • HÀ NỘI • HUẾ • SÀI GÒN",
+              "eyebrow": "DI SẢN MỸ VỊ ĐÔNG DƯƠNG & ẨM THỰC VIỆT ĐƯƠNG ĐẠI",
+              "titleLine1": "Hồn Cốt Di Sản,",
+              "titleAccent": "Dệt Trên Lụa Mềm",
+              "titleLine3": "& Khói Bếp Việt.",
+              "subtitle": "Mỹ vị Việt đương đại chế tác tinh xảo giữa không gian biệt thự Đông Dương hoài cổ.",
+              "primaryCtaLabel": "Đặt bàn Đông Dương",
+              "secondaryCtaLabel": "Xem thực đơn 5 chương",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=85",
+              "chefLabel": "TUYỆT PHẨM BẾP TRƯỞNG",
+              "chefDishName": "Thăn Bò Nướng Thảo Mộc Tây Bắc & Sốt Tiêu Phú Quốc",
+              "chefDishMeta": "Thực đơn 5 Chương Di Sản • Hòa tấu Đàn Tranh mỗi tối",
+              "footerLeft": "Biệt Thự Đông Dương • Phòng VIP Ngoại Giao",
+              "footerRight": "Trưa 11:00 – 14:30 • Tối 17:30 – 22:30",
+              "backgroundColor": "#14110F",
               "textColor": "#FAF5EE",
-              "accentColor": "#D97706"
+              "accentColor": "#D97706",
+              "menuPreview": [
+                {
+                  "name": "Charcoal-Grilled Mekong River Prawn & Green Rice",
+                  "price": "$38",
+                  "desc": "Hanoi young cốm crust, fermented Phu Quoc peppercorn emulsion, pomelo blossom oil"
+                },
+                {
+                  "name": "48-Hour Smoked Wagyu Short Rib Phở Jus",
+                  "price": "$46",
+                  "desc": "Star anise & charred ginger bone reduction, heirloom herbs, crispy rice paper mille-feuille"
+                },
+                {
+                  "name": "Lotus Seed, Pandan & Coconut Cloud Tart",
+                  "price": "$18",
+                  "desc": "Hue royal lake lotus, roasted black sesame praline, warm palm nectar glaze"
+                }
+              ]
             },
             "childrenIds": []
           },
@@ -1776,7 +1860,7 @@ export const SYSTEM_TEMPLATES_SEED = [
   {
     "id": "preset_garden_artisan",
     "name": "Mẫu 05 · Hải Sản Tươi Sống Bể Kính & Ocean Grill",
-    "description": "Thiết kế chuyên biệt cho nhà hàng hải sản tươi sống quy mô lớn với sắc xanh ngọc đại dương đồng bộ 100%, bảng niêm yết thời giá tại bể, dự toán chi phí đoàn & đa chi nhánh.",
+    "description": "Nhà hàng hải sản bể kính tươi sống kèm bảng thời giá & tiệc đoàn.",
     "industry": "restaurant",
     "theme_mode": "light",
     "thumbnail_url": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1200&q=80",
@@ -1806,7 +1890,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": [
               "node_navglassminimal_1",
-              "node_herobentoshowcase_2",
+              "node_bannerseafood_2",
               "node_aboutcollagesignature_3",
               "node_menubentotasting_4",
               "node_highlightprocesssteps_5",
@@ -1867,30 +1951,45 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": []
           },
-          "node_herobentoshowcase_2": {
-            "id": "node_herobentoshowcase_2",
-            "type": "HeroBentoShowcase",
+          "node_bannerseafood_2": {
+            "id": "node_bannerseafood_2",
+            "type": "BannerSeafood",
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "eyebrow": "LIVE SEAFOOD MARKET & OCEAN VIEW DINING",
-              "heading": "Từ 24 bể oxy hải sản bơi sống trực tiếp lên bàn tiệc nóng hổi tại {{business.name}}",
-              "subheading": "Tự tay chọn tôm hùm bông, cua Cà Mau, cá mú đỏ và bào ngư sống — cân điện tử trừ rổ minh bạch tại bàn và chế biến nóng theo 15 kiểu sốt trứ danh.",
-              "ribbonItems": "24 Bể kính nước biển tuần hoàn | Cân điện tử trừ rổ 100% | Miễn phí công chế biến kiểu đầu | Sảnh Sân vườn & 08 Phòng VIP",
-              "primaryLabel": "Xem thời giá bể sống hôm nay",
-              "primaryHref": "#menu",
-              "secondaryLabel": "Đặt bàn & Giữ phòng VIP",
-              "secondaryHref": "#booking",
-              "panoramaImage": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1600&q=80",
-              "strip1Label": "Mẻ lưới mới cập bể 06:00 AM",
-              "strip1Value": "Tôm Hùm Bông · Cá Mú Đỏ Phú Quốc · Ốc Hương Thiên Nhiên",
-              "strip2Label": "Giờ mở cửa đón khách",
-              "strip2Value": "10:00 – 23:00 xuyên suốt (Nhận đặt tiệc đoàn tới 250 khách)",
-              "strip3Label": "Cam kết vàng tại bàn",
-              "strip3Value": "Bao chắc thịt 1 đổi 1 ngay lập tức nếu cua ghẹ óp",
-              "backgroundColor": "#F0FDFA",
-              "textColor": "#0F172A",
-              "accentColor": "#0F766E"
+              "eyebrow": "CHỢ HẢI SẢN BƠI SỐNG 24 BỂ KÍNH & OCEAN GRILL",
+              "titleLine1": "Từ 24 Bể Hải Sản Sống",
+              "titleAccent": "Lên Bàn Tiệc Nóng Hổi.",
+              "subtitle": "Hải sản bơi sống bắt trực tiếp tại bể kính, cân minh bạch & chế biến 15 vị sốt nóng.",
+              "primaryCtaLabel": "Đặt bàn giữ hải sản",
+              "secondaryCtaLabel": "Xem bảng thời giá",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1400&q=85",
+              "rawBarPillText": "Ghe Cập Bể 06:00 Sáng • Tôm Hùm Bông • Cua Hoàng Đế • Cá Mú Đỏ",
+              "depthTag": "Bao Chắc Thịt 1 Đổi 1 • Cân Trừ Rổ Minh Bạch",
+              "backgroundColor": "#041B1A",
+              "textColor": "#F0FDFA",
+              "accentColor": "#14B8A6",
+              "aquaColor": "#2DD4BF",
+              "menuPreview": [
+                {
+                  "name": "Le Grand Plateau Royal sur Glace",
+                  "price": "€165",
+                  "desc": "Gillardeau N°2 oysters, Brittany blue lobster, Alaskan king crab, Hokkaido uni"
+                },
+                {
+                  "name": "Wild Turbot Dry-Aged on the Bone",
+                  "price": "€78",
+                  "desc": "14-day coastal dry-aged turbot, grower Champagne beurre blanc, sea samphire"
+                },
+                {
+                  "name": "Kristal Caviar & Buckwheat Blinis",
+                  "price": "€98",
+                  "desc": "30g artisanal caviar, smoked Normandy crème fraîche, Amalfi lemon zest"
+                }
+              ]
             },
             "childrenIds": []
           },
@@ -2351,7 +2450,7 @@ export const SYSTEM_TEMPLATES_SEED = [
   {
     "id": "preset_japanese_omakase",
     "name": "Mẫu 06 · Nhật Bản Sushi Omakase & Sake Bar",
-    "description": "Phong cách Wabi-Sabi tối giản tĩnh tại với nền đen than tre luân phiên xám đá Kyoto và sắc đỏ son Vermilion Nhật Bản — dành cho quầy Hinoki Sushi Omakase, Kaiseki & Sake Bar.",
+    "description": "Phong cách Wabi-Sabi tối giản cho quầy Sushi Omakase & Sake Bar.",
     "industry": "restaurant",
     "theme_mode": "dark",
     "thumbnail_url": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=80",
@@ -2381,7 +2480,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": [
               "node_navfloatingpill_1",
-              "node_heroeditorialarch_2",
+              "node_bannerjapanese_2",
               "node_aboutsplitstory_3",
               "node_menuchefspotlight_4",
               "node_highlightchefstory_5",
@@ -2437,45 +2536,47 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": []
           },
-          "node_heroeditorialarch_2": {
-            "id": "node_heroeditorialarch_2",
-            "type": "HeroEditorialArch",
+          "node_bannerjapanese_2": {
+            "id": "node_bannerjapanese_2",
+            "type": "BannerJapanese",
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "slides": [
+              "estText": "HINOKI • 14 GHẾ",
+              "verticalKanji": "鮨・旬の極み",
+              "sealChar": "鮨",
+              "eyebrow": "01 / 旬 SHUN — ĐẤU GIÁ TOYOSU & EDOMAE OMAKASE",
+              "titleLine1": "Tinh Hoa Sushi Edomae",
+              "titleLine2": "Bên Quầy Gỗ Hinoki.",
+              "subtitle": "Hải sản Hokkaido tuyển chọn theo mùa, Itamae nắm trực tiếp trên quầy gỗ Hinoki cổ.",
+              "primaryCtaLabel": "Đặt ghế Omakase",
+              "secondaryCtaLabel": "Xem lộ trình món",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=85",
+              "badgeCaption": "Quầy Gỗ Bách Hinoki 14 Ghế • Giấm Đỏ Akazu Ủ 3 Năm",
+              "seasonNote": "Mùa Đông • Otoro Honmaguro & Hokkaido Bafun Uni",
+              "backgroundColor": "#F4EFE6",
+              "textColor": "#191816",
+              "accentColor": "#B92E25",
+              "menuPreview": [
                 {
-                  "tag": "CHƯƠNG 01 · HẢI SẢN CHỢ CÁ TOYOSU TOKYO",
-                  "title": "Tinh hoa Sushi Edomae bay thẳng từ Tokyo tới quầy gỗ Hinoki {{business.name}}",
-                  "subtitle": "Cá ngừ vây xanh Honmaguro, nhím biển Bafun Uni Hokkaido và sò điệp sống được ủ chín Jukusei chuẩn xác trước khi nắm trực tiếp trên tay thực khách.",
-                  "dishName": "Otoro Aburi & Nhím Biển Hokkaido Bafun Uni",
-                  "dishPrice": "690.000đ",
-                  "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1400&q=80"
+                  "name": "Omakase 16-Course Shun Kaiseki",
+                  "price": "¥28,000",
+                  "desc": "Daily Toyosu auction seafood served piece-by-piece at the Hinoki counter"
                 },
                 {
-                  "tag": "CHƯƠNG 02 · QUẦY GỖ BÁCH HINOKI 14 GHẾ",
-                  "title": "Đối thoại tĩnh lặng giữa lưỡi dao Yanagiba và nghệ thuật cơm giấm đỏ Akazu",
-                  "subtitle": "Hạt gạo Koshihikari Niigata trộn giấm đỏ ủ bã rượu Sake 3 năm giữ ấm ở 37°C hòa quyện hoàn hảo cùng lát cá tươi mát.",
-                  "dishName": "Set Nigiri Tuyển Chọn 10 Khoảnh Khắc Theo Mùa",
-                  "dishPrice": "1.590.000đ",
-                  "image": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1400&q=80"
+                  "name": "Aged Hon-Maguro Otoro & Bafun Uni",
+                  "price": "¥5,200",
+                  "desc": "14-day aged bluefin belly, Hokkaido sea urchin, aged akazu shari"
                 },
                 {
-                  "tag": "CHƯƠNG 03 · YAKITORI THAN TRẮNG & SAKE QUÝ",
-                  "title": "Hơn 45 dòng Sake Junmai Daiginjo & Phòng Tatami riêng tư chuẩn Kyoto",
-                  "subtitle": "Khép lại buổi tối bằng bò Wagyu A5 Miyazaki nướng đá núi lửa và chén Sake ướp lạnh trong ly thủy tinh Edo Kiriko.",
-                  "dishName": "Wagyu A5 Miyazaki Nướng Than Binchotan & Sake Pairing",
-                  "dishPrice": "1.250.000đ",
-                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80"
+                  "name": "Uji Ceremonial Matcha Warabimochi",
+                  "price": "¥1,900",
+                  "desc": "Hand-kneaded bracken starch, roasted soybean kinako, kuromitsu"
                 }
-              ],
-              "primaryLabel": "Giữ ghế Quầy Hinoki",
-              "primaryHref": "#booking",
-              "secondaryLabel": "Xem thực đơn Omakase",
-              "secondaryHref": "#pricing",
-              "backgroundColor": "#13151C",
-              "textColor": "#F4F4F5",
-              "accentColor": "#DC2626"
+              ]
             },
             "childrenIds": []
           },
@@ -2787,7 +2888,7 @@ export const SYSTEM_TEMPLATES_SEED = [
   {
     "id": "preset_korean_bbq_hotpot",
     "name": "Mẫu 07 · Lẩu Nướng Không Khói BBQ & Hotpot",
-    "description": "Bố cục giàu năng lượng, kích thích thị giác với độ tương phản cao giữa than hồng đen ấm, kem sáng và đỏ ớt Gochujang — tối ưu chốt bàn nhóm bạn, văn phòng & săn voucher Đi 4 Tính 3.",
+    "description": "Bố cục giàu năng lượng cho Lẩu Nướng BBQ, chốt bàn nhóm & ưu đãi.",
     "industry": "restaurant",
     "theme_mode": "dark",
     "thumbnail_url": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80",
@@ -2817,7 +2918,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": [
               "node_navdoublebar_1",
-              "node_herobanner_2",
+              "node_bannerizakaya_2",
               "node_aboutcollagesignature_3",
               "node_menucategorytabs_4",
               "node_highlightbentogrid_5",
@@ -2875,24 +2976,48 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": []
           },
-          "node_herobanner_2": {
-            "id": "node_herobanner_2",
-            "type": "HeroBanner",
+          "node_bannerizakaya_2": {
+            "id": "node_bannerizakaya_2",
+            "type": "BannerIzakaya",
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "title": "Xèo Xèo Thịt Nướng Tảng & Lẩu 2 Ngăn Nghi Ngút Khói Tại {{business.name}}",
-              "subtitle": "Thỏa thích gắp 65+ món Dẻ sườn bò Mỹ ướp sốt lê Hàn Quốc, Ba chỉ cuộn nấm, Lẩu Mala – Collagen cùng quầy Panchan 25 món không giới hạn tại {{business.address}}!",
-              "backgroundImage": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1600&q=80",
-              "overlayOpacity": 60,
-              "ctaText": "Săn vé Buffet chỉ từ 269K",
-              "ctaUrl": "#pricing",
-              "ctaColor": "#E11D48",
+              "bgWatermark": "BBQ • HOTPOT • SOJU • BINCHOTAN",
+              "eyebrow": "NƯỚNG HÚT KHÓI ÂM BÀN • LẨU 2 NGĂN MALA & COLLAGEN",
+              "titleLine1": "XÈO XÈO LỬA ĐỎ,",
+              "titleAccent": "THỊT NƯỚNG SỐT LÊ",
+              "titleLine3": "& LẨU NÓNG HỔI.",
+              "subtitle": "Thả ga 65+ món sườn bò Mỹ nướng than hồng, hải sản tươi & lẩu uyên ương hai ngăn.",
+              "primaryCtaLabel": "Giữ bàn Đi 4 Tính 3",
+              "secondaryCtaLabel": "Xem menu thịt & lẩu",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1000&q=85",
+              "secondaryImage": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80",
+              "ratingScore": "4.9 ★ TOP 1 LẨU NƯỚNG",
+              "ratingCaption": "5.400+ Hội bạn & Văn phòng bình chọn",
+              "dishTag": "Buffet Chỉ Từ 269K • Đón Khách Tới 23:30",
+              "backgroundColor": "#161210",
+              "textColor": "#FAF5F0",
               "accentColor": "#E11D48",
-              "textColor": "#FFFFFF",
-              "align": "left",
-              "paddingY": 120,
-              "paddingX": 40
+              "menuPreview": [
+                {
+                  "name": "Binchotan Tare Chicken Thigh & Tsukune Set",
+                  "price": "$19",
+                  "desc": "Free-range yakitori glazed in 12-year master tare, cured organic egg yolk, sansho pepper"
+                },
+                {
+                  "name": "Crispy Wagyu Katsu Sando & Mustard Slaw",
+                  "price": "$28",
+                  "desc": "Panko-crusted A4 ribeye, toasted Hokkaido milk shokupan, house tonkatsu reduction"
+                },
+                {
+                  "name": "Yuzu Kosho Highball & Junmai Draft Flight",
+                  "price": "$16",
+                  "desc": "Ultra-carbonated Japanese whisky highball + seasonal unpasteurized nama-zake pour"
+                }
+              ]
             },
             "childrenIds": []
           },
@@ -3296,7 +3421,7 @@ export const SYSTEM_TEMPLATES_SEED = [
   {
     "id": "preset_vegetarian_zen",
     "name": "Mẫu 08 · Ẩm Thực Chay Thực Dưỡng & Zen Garden",
-    "description": "Không gian thanh tịnh, an yên với sắc xanh lá trà Matcha và nền vải lanh sáng tự nhiên — tôn vinh ẩm thực Chay hữu cơ thuần khiết từ nấm quý, hạt dinh dưỡng & trà đạo.",
+    "description": "Không gian Zen xanh Matcha thanh tịnh cho ẩm thực Chay & trà đạo.",
     "industry": "restaurant",
     "theme_mode": "light",
     "thumbnail_url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80",
@@ -3326,7 +3451,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": [
               "node_navclassic_1",
-              "node_herosplit_2",
+              "node_bannerzentea_2",
               "node_abouteditorialcards_3",
               "node_menugridcards_4",
               "node_highlightprocesssteps_5",
@@ -3380,24 +3505,48 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": []
           },
-          "node_herosplit_2": {
-            "id": "node_herosplit_2",
-            "type": "HeroSplit",
+          "node_bannerzentea_2": {
+            "id": "node_bannerzentea_2",
+            "type": "BannerZenTea",
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "badgeText": "PLANT-BASED GASTRONOMY · ORGANIC & MINDFUL DINING",
-              "title": "Nuôi dưỡng thân tâm bằng vị ngọt lành thuần khiết từ thiên nhiên tại {{business.name}}",
-              "subtitle": "Ốc đảo vườn thiền xanh mát giữa lòng phố thị — nơi từng món chay thực dưỡng được chế biến từ nấm quý, hạt dinh dưỡng và rau củ hữu cơ thu hoạch mỗi sớm mai tại {{business.address}}.",
-              "primaryCta": "Đặt bàn vườn thiền",
-              "secondaryCta": "Thưởng lãm thực đơn Chay",
-              "featureImage": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80",
-              "ratingScore": "4.95 / 5.0",
-              "ratingCaption": "Điểm hẹn Chay thanh tịnh được yêu mến nhất",
+              "eyebrow": "VƯỜN THIỀN THANH TỊNH • ẨM THỰC CHAY THỰC DƯỠNG & TRÀ ĐẠO",
+              "titleLine1": "An Yên Từng Vị,",
+              "titleAccent": "Thuần Khiết Thảo Mộc",
+              "titleLine3": "& Hương Trà Thiền.",
+              "subtitle": "Ẩm thực chay thuần khiết từ nấm quý, hạt dinh dưỡng và nông sản hữu cơ sớm mai.",
+              "primaryCtaLabel": "Đặt bàn an yên",
+              "secondaryCtaLabel": "Xem thực đơn chay",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85",
+              "teaBadgeTop": "100% Bếp Thuần Chay Tự Nhiên",
+              "teaBadgeBottom": "Không Bột Ngọt • Tùy Chọn Không Ngũ Vị Tân",
+              "pillar1": "Nấm Quý & Nông Sản Sạch",
+              "pillar2": "Trà Shan Tuyết Cổ Thụ",
+              "pillar3": "Phòng Trà & Vườn Sen",
+              "backgroundColor": "#EFF5EF",
               "textColor": "#14261C",
-              "backgroundColor": "#F0F7F1",
               "accentColor": "#15803D",
-              "paddingY": 76
+              "menuPreview": [
+                {
+                  "name": "First-Flush Uji Gyokuro & Lotus Blossom Pairing",
+                  "price": "$24",
+                  "desc": "Cold-brewed shade-grown green tea served in handmade stoneware with white bean wagashi"
+                },
+                {
+                  "name": "Steamed Bamboo Basket Botanical Tasting",
+                  "price": "$38",
+                  "desc": "Wild mountain mushrooms, ginkgo nut custard, heirloom roots, aged white miso broth"
+                },
+                {
+                  "name": "Roasted Oolong & Wild Honey Panna Silk",
+                  "price": "$16",
+                  "desc": "High-mountain charcoal-roasted oolong infusion, oat cream silk, toasted buckwheat crisp"
+                }
+              ]
             },
             "childrenIds": []
           },
@@ -3770,7 +3919,7 @@ export const SYSTEM_TEMPLATES_SEED = [
   {
     "id": "preset_garden_brunch",
     "name": "Mẫu 09 · Garden Bistro, Brunch Lò Củi & Sunset",
-    "description": "Cảm hứng khu vườn Địa Trung Hải ngập nắng với tông kem cát kết hợp cam đất nung Terracotta — phục vụ All-Day Brunch, Pizza lò củi Napoli buổi ngày & Acoustic Cocktail Garden lúc hoàng hôn.",
+    "description": "Khu vườn Địa Trung Hải ngập nắng cho Brunch, Pizza củi & Cocktail.",
     "industry": "restaurant",
     "theme_mode": "light",
     "thumbnail_url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
@@ -3800,7 +3949,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": [
               "node_navglassminimal_1",
-              "node_herobentoshowcase_2",
+              "node_bannerartisanbakery_2",
               "node_aboutfullbleedstory_3",
               "node_menuclassiclist_4",
               "node_highlightfeatures3_5",
@@ -3861,30 +4010,47 @@ export const SYSTEM_TEMPLATES_SEED = [
             },
             "childrenIds": []
           },
-          "node_herobentoshowcase_2": {
-            "id": "node_herobentoshowcase_2",
-            "type": "HeroBentoShowcase",
+          "node_bannerartisanbakery_2": {
+            "id": "node_bannerartisanbakery_2",
+            "type": "BannerArtisanBakery",
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "eyebrow": "MEDITERRANEAN GARDEN · WOOD-FIRED PIZZA & SUNSET COCKTAILS",
-              "heading": "Sớm mai ngập nắng bên tách cà phê Brunch, chiều buông lãng mạn dưới ánh đèn vườn {{business.name}}",
-              "subheading": "Khu vườn cây ô-liu và giàn hoa giấy thoáng đãng ngay {{business.address}} — nơi mùi bánh Sourdough, Pizza lò củi Napoli hòa quyện cùng giai điệu Indie Acoustic và rượu Sangria mát lạnh.",
-              "ribbonItems": "Lò nướng củi sồi 450°C chuẩn Napoli | All-Day Brunch & Specialty Coffee | Sân vườn Pet-Friendly | Tiệc Sinh nhật & Intimate Wedding",
-              "primaryLabel": "Đặt bàn dưới tán cây",
-              "primaryHref": "#booking",
-              "secondaryLabel": "Xem Menu Brunch & Dinner",
-              "secondaryHref": "#menu",
-              "panoramaImage": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80",
-              "strip1Label": "Khung giờ Sáng & Trưa (08:00 – 16:00)",
-              "strip1Value": "Sourdough Brunch · Eggs Benedict · Cold Brew Cam Quế",
-              "strip2Label": "Golden Hour Hoàng Hôn (16:30 – 19:00)",
-              "strip2Value": "Mua 1 Tặng 1 Aperol Spritz, Sangria & Tapas Địa Trung Hải",
-              "strip3Label": "Đêm Sân Vườn (19:00 – 23:00)",
-              "strip3Value": "Pizza Lò Củi · Handmade Pasta · Acoustic Dưới Ánh Đèn Dây",
-              "backgroundColor": "#FAF1E8",
+              "eyebrow": "GARDEN BISTRO • BÁNH SOURDOUGH LÒ CỦI 450°C & ALL-DAY BRUNCH",
+              "titleLine1": "Nắng Sớm Vườn Xanh,",
+              "titleAccent": "Brunch Lò Củi Sồi",
+              "titleLine3": "& Cà Phê Thủ Công.",
+              "subtitle": "Bánh Sourdough ủ 72 giờ, Pizza lò củi Napoli và cà phê rang mộc giữa vườn nắng.",
+              "primaryCtaLabel": "Xem menu Brunch",
+              "secondaryCtaLabel": "Giữ bàn sân vườn",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "leftImage": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85",
+              "leftCaption": "07:30 AM • Mẻ Sourdough & Pizza Lò Củi 450°C",
+              "featureImage": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85",
+              "rightCaption": "Specialty Pour-Over & Sunset Acoustic Garden",
+              "marqueeItemsText": "✦ BỘT CHUA SOURDOUGH Ủ 72 GIỜ | ✦ LÒ GẠCH CỦI SỒI NAPOLI 450°C | ✦ BƠ PHÁP NORMANDY AOP | ✦ SPECIALTY ARABICA RANG MỘC | ✦ SUNSET SANGRIA & ACOUSTIC JAZZ",
+              "backgroundColor": "#FDF8F0",
               "textColor": "#29201B",
-              "accentColor": "#C2410C"
+              "accentColor": "#C2410C",
+              "menuPreview": [
+                {
+                  "name": "27-Layer AOP Cultured Butter Croissant",
+                  "price": "$7.50",
+                  "desc": "Laminated with Normandy Charentes-Poitou butter, baked fresh every two hours from 06:30 AM"
+                },
+                {
+                  "name": "72h Country Levain & Whipped Ricotta Tartine",
+                  "price": "$18.50",
+                  "desc": "Stone-milled heirloom wheat sourdough, roasted figs, wildflower honeycomb, pistachio dukkah"
+                },
+                {
+                  "name": "Single-Origin Ethiopian Yirgacheffe Pour-Over",
+                  "price": "$8.00",
+                  "desc": "Light-roasted floral bergamot & white peach notes, hand-brewed to order at 93°C"
+                }
+              ]
             },
             "childrenIds": []
           },
@@ -4238,9 +4404,1515 @@ export const SYSTEM_TEMPLATES_SEED = [
     ]
   },
   {
+    "id": "preset_smash_burger_gastropub",
+    "name": "Mẫu 10 · Smash Burger, Craft Beer & Urban Gastropub",
+    "description": "Phong cách Street Diner cá tính cho Smash Burger & 16 vòi bia tươi.",
+    "industry": "restaurant",
+    "theme_mode": "dark",
+    "thumbnail_url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#F59E0B",
+      "secondaryColor": "#0D0D10",
+      "fontFamily": "Inter",
+      "themeMode": "dark",
+      "introEffect": "fade-up"
+    },
+    "pages_json": [
+      {
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#0D0D10",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_navdoublebar_1",
+              "node_bannerburger_2",
+              "node_aboutsplitstory_3",
+              "node_menucategorytabs_4",
+              "node_highlightstatscounter_5",
+              "node_pricingsetmenu3_6",
+              "node_mosaic5_7",
+              "node_trustfaqaccordion_8",
+              "node_bookingsplitmap_9",
+              "node_newspromocarousel_10",
+              "node_footersplitmapcta_11"
+            ]
+          },
+          "node_navdoublebar_1": {
+            "id": "node_navdoublebar_1",
+            "type": "NavDoubleBar",
+            "parentId": "root",
+            "props": {
+              "openHours": "🍺 16 VÒI BIA THỦ CÔNG TƯƠI 2°C · HAPPY HOUR 16:00–19:00 MUA 2 TẶNG 1",
+              "addressText": "{{business.address}}",
+              "hotline": "{{business.phone}}",
+              "brandName": "{{business.name}}",
+              "logoUrl": "{{business.logo_url}}",
+              "menuItems": [
+                {
+                  "label": "Kỹ nghệ Smash",
+                  "href": "#about"
+                },
+                {
+                  "label": "Burger & Taplist",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Chuẩn Gastropub",
+                  "href": "#highlights"
+                },
+                {
+                  "label": "Combo Hội Bạn",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Không gian",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Ưu đãi",
+                  "href": "#news"
+                }
+              ],
+              "ctaLabel": "Đặt bàn Taproom",
+              "ctaHref": "#booking",
+              "topBarBg": "#FFD000",
+              "topBarTextColor": "#0D0D10",
+              "backgroundColor": "#0D0D10",
+              "textColor": "#FAFAFA",
+              "accentColor": "#FFD000"
+            },
+            "childrenIds": []
+          },
+          "node_bannerburger_2": {
+            "id": "node_bannerburger_2",
+            "type": "BannerBurger",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "eyebrow": "BÀN GANG 260°C • ÉP GIÒN CẠNH NGAY KHI GỌI",
+              "titleLine1Left": "GIÒN RỤM",
+              "titleLine1Accent": "SMASH.",
+              "titleOutlineLine2": "BIA THỦ CÔNG.",
+              "subtitle": "Bò ủ khô ép giòn viền ren trên chảo gang 260°C, phô mai Cheddar & 16 vòi Craft Beer.",
+              "primaryCtaLabel": "Xem thực đơn Burger",
+              "secondaryCtaLabel": "Đặt bàn Taproom",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85",
+              "stickerTop": "100% DOUBLE DRY-AGED",
+              "stickerBottom": "SMASH + CRAFT IPA • 189K",
+              "marqueeItemsText": "★ 100% BÒ Ủ KHÔ XAY TƯƠI | ★ VIỀN REN MAILLARD GIÒN RỤM | ★ DOUBLE AGED CHEDDAR | ★ BÁNH BRIOCHE KHOAI TÂY TỰ NƯỚNG | ★ 16 VÒI BIA THỦ CÔNG 2°C",
+              "backgroundColor": "#0D0D10",
+              "textColor": "#FFFFFF",
+              "accentColor": "#FFD000",
+              "secondaryAccent": "#FF2A2A",
+              "menuPreview": [
+                {
+                  "name": "Double Chaos Lace-Edge Smash",
+                  "price": "$14.50",
+                  "desc": "Double dry-aged beef patties, crispy caramelized edges, American cheddar, smoky lab sauce"
+                },
+                {
+                  "name": "Hot Honey Nashville Crunch",
+                  "price": "$13.50",
+                  "desc": "24h buttermilk fried chicken thigh, fermented chili honey, house pickles, potato bun"
+                },
+                {
+                  "name": "Truffle Parm Crinkle Fries & Shake",
+                  "price": "$9.50",
+                  "desc": "Double-fried crinkle fries, hand-spun salted malt custard shake"
+                }
+              ]
+            },
+            "childrenIds": []
+          },
+          "node_aboutsplitstory_3": {
+            "id": "node_aboutsplitstory_3",
+            "type": "AboutSplitStory",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "NGHỆ THUẬT REACTION MAILLARD & PHÒNG LẠNH BIA TƯƠI",
+              "heading": "Không làm sẵn — Mỗi chiếc Burger được ép xèo xèo trên chảo gang 260°C trong 90 giây",
+              "paragraph1": "Khác với những miếng thịt dày nướng sẵn dễ bị khô, {{business.name}} phối trộn tỷ lệ vàng giữa ức bò Brisket, nạc vai Chuck và diềm thăn ủ khô, vo viên thoáng tay rồi ép mạnh xuống mặt gang rực nóng để tạo lớp vỏ caramel giòn rụm mà bên trong vẫn mọng nước.",
+              "paragraph2": "Kết hợp cùng phòng lạnh Cold-Room bảo quản 16 thùng keg bia thủ công ở đúng 2°C dẫn thẳng ra tháp vòi đồng tại quầy bar — mỗi ngụm Hazy IPA hay Stout đen mượt đều giữ trọn lớp bọt kem mịn màng.",
+              "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80",
+              "badgeValue": "16 Vòi Tươi",
+              "badgeLabel": "Craft Beer Cold-Room 2°C",
+              "facts": [
+                {
+                  "text": "Bánh Potato Brioche nhào bơ Pháp nướng mới mỗi sáng tại bếp bánh riêng"
+                },
+                {
+                  "text": "Khoai tây cắt tay chiên 2 lửa cùng mỡ bò thảo mộc & muối nấm Truffle"
+                },
+                {
+                  "text": "Màn chiếu lớn xem trực tiếp Ngoại Hạng Anh, F1 & đêm nhạc Vinyl Indie Rock"
+                }
+              ],
+              "ctaLabel": "Giữ bàn khu vực Taproom",
+              "ctaHref": "#booking",
+              "founderName": "Chef Alex Vũ & Brewmaster Duy",
+              "founderRole": "Đồng sáng lập & Bếp trưởng Gastropub",
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#141419",
+              "textColor": "#F4F4F5",
+              "cardBgColor": "#1D1D24"
+            },
+            "childrenIds": []
+          },
+          "node_menucategorytabs_4": {
+            "id": "node_menucategorytabs_4",
+            "type": "MenuCategoryTabs",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "heading": "Chạm chọn nhóm món yêu thích tại {{business.name}}",
+              "tab1Label": "Smash Burgers",
+              "startersItems": [
+                {
+                  "name": "Carpaccio Bò Wagyu Tươi",
+                  "price": "290.000đ",
+                  "desc": "Thịt bò thái lát mỏng, phô mai Parmigiano 24 tháng & dầu ô-liu ép lạnh.",
+                  "img": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80"
+                },
+                {
+                  "name": "Bruschetta Cà Chua Organic & Burrata",
+                  "price": "195.000đ",
+                  "desc": "Phô mai tươi Burrata béo ngậy trên bánh mì nướng giòn tỏi thơm.",
+                  "img": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=300&q=80"
+                }
+              ],
+              "tab2Label": "Món Nhắm & Fries",
+              "mainsItems": [
+                {
+                  "name": "Tomahawk Steak Nướng Than Hồng (1kg)",
+                  "price": "1.850.000đ",
+                  "desc": "Phục vụ tại bàn cho 2–3 thực khách kèm 3 loại sốt đặc chế.",
+                  "img": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=300&q=80"
+                },
+                {
+                  "name": "Risotto Nấm Rừng & Sò Điệp Nhật",
+                  "price": "395.000đ",
+                  "desc": "Gạo Arborio Ý nấu chậm cùng nước dùng hải sản cô đặc.",
+                  "img": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=300&q=80"
+                }
+              ],
+              "tab3Label": "16 Vòi Craft Beer",
+              "drinksItems": [
+                {
+                  "name": "Tiramisu Truyền Thống Ý",
+                  "price": "145.000đ",
+                  "desc": "Bánh Sampa thấm đẫm Espresso & rượu Marsala, kem Mascarpone tươi.",
+                  "img": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=300&q=80"
+                },
+                {
+                  "name": "Rượu Vang Đỏ Château Margaux (Ly)",
+                  "price": "320.000đ",
+                  "desc": "Hương trái cây chín đỏ tinh tế, hậu vị sâu lắng hoàn hảo cho món Steak.",
+                  "img": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=300&q=80"
+                }
+              ],
+              "ctaNote": "Đặt bàn trước qua {{business.phone}} để được tư vấn ghép rượu vang phù hợp.",
+              "textColor": "#FAFAFA",
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#0D0D10",
+              "eyebrow": "THỰC ĐƠN SMASH BURGER & 16 VÒI BIA THỦ CÔNG",
+              "starters": [
+                {
+                  "name": "Classic Double Cheddar Smash",
+                  "price": "165.000đ",
+                  "desc": "2 lớp bò ủ khô ép giòn cạnh, phô mai Mỹ Aged Cheddar đôi, hành tây caramel 4 giờ, dưa chuột muối nhà làm & sốt Secret House.",
+                  "img": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": "Black Truffle & Swiss Mushroom Smash",
+                  "price": "195.000đ",
+                  "desc": "2 lớp bò Smash, nấm mỡ nâu áp chảo bơ tỏi, phô mai Thụy Sĩ Gruyère tan chảy & sốt Aioli nấm Truffle đen.",
+                  "img": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": "Smoky Maple Bacon & Jalapeño Jam",
+                  "price": "189.000đ",
+                  "desc": "Ba rọi xông khói gỗ táo nướng si-rô lá phong giòn tan, mứt ớt Jalapeño cay ngọt & vòng hành chiên giòn bên trong.",
+                  "img": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": "Nashville Hot Crispy Chicken Brioche",
+                  "price": "155.000đ",
+                  "desc": "Đùi gà ướp buttermilk 24h chiên giòn sốt bơ ớt Nashville, bắp cải trộn Coleslaw táo xanh mát giòn.",
+                  "img": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=400&q=80"
+                }
+              ],
+              "mains": [
+                {
+                  "name": "Loaded Truffle Parmigiano Hand-Cut Fries",
+                  "price": "115.000đ",
+                  "desc": "Khoai tây cắt tay chiên giòn phủ dầu nấm Truffle trắng, phô mai Parmigiano bào tuyết & ngò tây.",
+                  "img": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": "Cánh Gà Xông Khói Sốt Hickory BBQ / Buffalo",
+                  "price": "159.000đ",
+                  "desc": "6 cánh gà hun khói gỗ Hickory mềm mọng chấm sốt phô mai xanh Blue Cheese mát lạnh.",
+                  "img": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": " Sườn Non Bò Mỹ Nấu Chậm & Nachos Phô Mai",
+                  "price": "185.000đ",
+                  "desc": "Bánh bắp giòn phủ bò hầm 12 giờ xé sợi, sốt Guacamole bơ tươi, kem chua & phô mai Nacho nóng.",
+                  "img": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=400&q=80"
+                }
+              ],
+              "drinks": [
+                {
+                  "name": "Khay Thử 4 Vị Bia Thủ Công (Tasting Flight 4 × 180ml)",
+                  "price": "195.000đ",
+                  "desc": "Tự chọn 4 dòng bia bất kỳ trên hệ thống 16 vòi: Passionfruit Wheat, Saigon Hazy IPA, Amber Ale & Cocoa Stout.",
+                  "img": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": "Tropical Hazy IPA (6.2% ABV · IBU 42)",
+                  "price": "95.000đ / Pint",
+                  "desc": "Hương hoa bia Citra & Mosaic bùng nổ nốt xoài chín, cam bưởi mọng nước, hậu vị đắng êm cực hợp bò Smash.",
+                  "img": "https://images.unsplash.com/photo-1566633806327-68e152aaf26d?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                  "name": "Salted Caramel Malt Milkshake Thủ Công",
+                  "price": "89.000đ",
+                  "desc": "Kem tươi đánh đặc kiểu Diner Mỹ cổ điển phủ sốt caramel muối biển & vụn bánh quy bơ.",
+                  "img": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80"
+                }
+              ],
+              "cardBgColor": "#17171D"
+            },
+            "childrenIds": []
+          },
+          "node_highlightstatscounter_5": {
+            "id": "node_highlightstatscounter_5",
+            "type": "HighlightStatsCounter",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "stats": [
+                {
+                  "num": "260°C",
+                  "label": "Chảo Gang Ép Viền Giòn Maillard"
+                },
+                {
+                  "num": "16 Vòi",
+                  "label": "Bia Thủ Công Tươi Lạnh 2°C"
+                },
+                {
+                  "num": "100%",
+                  "label": "Bò Ủ Khô Xay Tươi Trong Ngày"
+                },
+                {
+                  "num": "4.9 ★",
+                  "label": "3.100+ Tín Đồ Burger & Craft Beer"
+                }
+              ],
+              "backgroundColor": "#18181F",
+              "accentColor": "#FFD000",
+              "textColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_pricingsetmenu3_6": {
+            "id": "node_pricingsetmenu3_6",
+            "type": "PricingSetMenu3",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "heading": "Combo Smash Burger & Craft Beer Tiết Kiệm Cho Mọi Cuộc Vui",
+              "subheading": "Áp dụng cả ngày cho ăn tại quán và đặt bàn nhóm xem thể thao hoặc liên hoan cuối tuần.",
+              "tiers": [
+                {
+                  "name": "Solo Smash & Craft Pint",
+                  "price": "189.000đ",
+                  "unit": "/ 1 khách",
+                  "items": "01 Classic Double Smash Burger | 01 Phần khoai tây chiên cắt tay sốt Garlic Herb | 01 Ly bia tươi Pale Ale 330ml hoặc Nước ngọt thủ công",
+                  "featured": false
+                },
+                {
+                  "name": "Double Date & Tasting Flight",
+                  "price": "469.000đ",
+                  "unit": "/ 2 khách (Best Seller)",
+                  "items": "02 Smash Burger tự chọn (kể cả Truffle) | 01 Khay Cánh gà xông khói + Khoai Truffle Fries | 01 Khay thử 4 ly Craft Beer Flight",
+                  "featured": true
+                },
+                {
+                  "name": "Taproom Crew Feast",
+                  "price": "1.290.000đ",
+                  "unit": "/ 4–6 khách",
+                  "items": "05 Smash Burger & Gà Nashville | Đại tiệc Nachos bò hầm + 12 Cánh gà + 2 Khoai lớn | 01 Tháp Bia Thủ Công Tươi 3 Lít mát lạnh",
+                  "featured": false
+                }
+              ],
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#0D0D10",
+              "textColor": "#FAFAFA",
+              "cardBgColor": "#17171D",
+              "featuredCardBgColor": "#241B08"
+            },
+            "childrenIds": []
+          },
+          "node_mosaic5_7": {
+            "id": "node_mosaic5_7",
+            "type": "Mosaic5",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "heading": "Không Khí Sôi Động Bên Quầy Taproom & Bếp Mở {{business.name}}",
+              "subheading": "Ánh đèn neon ấm, nhạc Vinyl Rock/Hip-hop chất lừ và mùi thịt bò nướng bơ thơm nức mũi.",
+              "images": [
+                {
+                  "url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=80",
+                  "caption": "Double Aged Cheddar Smash vừa ra khỏi bàn gang 260°C"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Khay Tasting Flight 4 dòng bia thủ công tươi mới"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Khoai tây cắt tay phủ nấm Truffle & phô mai Ý"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Quầy Taproom 16 vòi đồng & ghế cao trực diện Bartender"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+                  "caption": "Sân hiên ngoài trời thoáng mát cho những đêm tụ tập"
+                }
+              ],
+              "gap": 16,
+              "borderRadius": 18,
+              "rowHeight": 210,
+              "backgroundColor": "#141419",
+              "textColor": "#FAFAFA"
+            },
+            "childrenIds": []
+          },
+          "node_trustfaqaccordion_8": {
+            "id": "node_trustfaqaccordion_8",
+            "type": "TrustFaqAccordion",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "heading": "Hỏi Đáp Nhanh Trước Khi Ghé Taproom {{business.name}}",
+              "faqs": [
+                {
+                  "q": "Smash Burger khác gì so với Burger miếng dày truyền thống?",
+                  "a": "Thịt bò tươi được ép dẹt trực tiếp lên mặt gang 260°C giúp diện tích tiếp xúc nhiệt tối đa, tạo viền ren giòn rụm đậm hương khói bò nướng (phản ứng Maillard) trong khi kẹp đôi 2 lát cùng phô mai giúp nhân vẫn cực kỳ mọng nước."
+                },
+                {
+                  "q": "Mình chưa rành bia thủ công thì có được nếm thử trước khi gọi không?",
+                  "a": "Chắc chắn có! Bartender luôn mời bạn nếm thử miễn phí 2–3 vị bia trên vòi để chọn đúng gu (thơm trái cây nhẹ nhàng, đắng sảng khoái hay bia đen hương cà phê cacao)."
+                },
+                {
+                  "q": "Quán có chiếu trực tiếp các trận cầu tâm điểm cuối tuần không?",
+                  "a": "Chúng tôi trang bị hệ thống 3 màn hình lớn 4K chiếu trực tiếp Ngoại Hạng Anh, Champions League và chặng đua F1 — bạn nên đặt giữ bàn sớm qua {{business.phone}} trước giờ bóng lăn."
+                },
+                {
+                  "q": "Có lựa chọn Burger chay hoặc cho trẻ em không cay không?",
+                  "a": "Thực đơn có sẵn Portobello Mushroom Smash cho khách ăn chay và Kids Mini Cheese Burger không cay kèm sữa lắc Milkshake cho các bé."
+                }
+              ],
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#0D0D10",
+              "textColor": "#FAFAFA",
+              "cardBgColor": "#17171D"
+            },
+            "childrenIds": []
+          },
+          "node_bookingsplitmap_9": {
+            "id": "node_bookingsplitmap_9",
+            "type": "BookingSplitMap",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "heading": "Giữ Bàn Taproom & Chỉ Đường Tới {{business.name}}",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "weekdayHours": "Thứ 2 – Thứ 5: 11:00 – 00:00 (Happy Hour Bia Tươi 16:00 – 19:00)",
+              "weekendHours": "Thứ 6 – Chủ Nhật: 11:00 – 01:30 Đêm (Live DJ & Thể Thao Cuối Tuần)",
+              "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=106.698%2C10.771%2C106.708%2C10.778&layer=mapnik",
+              "accentColor": "#F59E0B",
+              "backgroundColor": "#141419",
+              "textColor": "#FAFAFA",
+              "cardBgColor": "#1D1D25"
+            },
+            "childrenIds": []
+          },
+          "node_newspromocarousel_10": {
+            "id": "node_newspromocarousel_10",
+            "type": "NewsPromoCarousel",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "DEAL CỰC CHÁY TẠI TAPROOM TUẦN NÀY",
+              "heading": "Săn Mã Ưu Đãi Burger & Bia Tươi Độc Quyền Tại {{business.name}}",
+              "subtitle": "Sao chép mã coupon bên dưới và đọc cho nhân viên khi gọi món hoặc ghi chú vào đơn đặt bàn.",
+              "highlightNote": "Áp dụng đồng thời tích điểm thành viên · Hỗ trợ giữ ưu đãi trước tới 14 ngày",
+              "promos": [
+                {
+                  "discountBig": "MUA 2 TẶNG 1",
+                  "stubSub": "HAPPY HOUR IPA",
+                  "title": "Khung Giờ Vàng Tan Tầm — Mua 2 Tặng 1 Toàn Bộ 16 Vòi Craft Beer",
+                  "condition": "Áp dụng từ 16:00 – 19:00 Thứ Hai đến Thứ Sáu cho mọi dòng bia tươi rót trực tiếp tại vòi.",
+                  "expiry": "16:00 – 19:00 (T2 – T6) · Không giới hạn số lần",
+                  "audience": "Mọi bàn đặt trước",
+                  "locationTag": "Khu Quầy Bar & Sân Hiên",
+                  "code": "CRAFT2TANG1",
+                  "image": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=600&q=80"
+                },
+                {
+                  "discountBig": "CHỈ 149K",
+                  "stubSub": "BỮA TRƯA NHANH",
+                  "title": "Smash Lunch Express — Burger Bò Đôi + Khoai Tây Chiên + Nước Ngọt",
+                  "condition": "Ra món nóng hổi chỉ trong 7 phút cho dân văn phòng nạp năng lượng buổi trưa.",
+                  "expiry": "11:00 – 14:00 (Thứ 2 – Thứ 6)",
+                  "audience": "Khách ăn trưa tại quán",
+                  "locationTag": "Toàn bộ không gian quán",
+                  "code": "SMASH149",
+                  "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+                }
+              ],
+              "ctaLabel": "Giữ bàn áp mã ngay",
+              "ctaHref": "#booking",
+              "backgroundColor": "#0D0D10",
+              "textColor": "#FAFAFA",
+              "accentColor": "#F59E0B"
+            },
+            "childrenIds": []
+          },
+          "node_footersplitmapcta_11": {
+            "id": "node_footersplitmapcta_11",
+            "type": "FooterSplitMapCta",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "brandName": "{{business.name}}",
+              "brandBio": "Urban Smash Burger Diner & 16-Tap Craft Beer Gastropub — Thịt bò ủ khô ép giòn cạnh chuẩn Mỹ & bia thủ công tươi lạnh mỗi đêm.",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "openHours": "11:00 – 00:30 Hàng ngày (Thứ 6 – Thứ 7 mở đến 01:30 sáng)",
+              "amenitiesList": "Đỗ ô tô miễn phí | Xuất hóa đơn VAT điện tử | Phòng VIP cách âm | Wifi tốc độ cao | Ghế trẻ em",
+              "paymentMethods": "Visa · Mastercard · JCB · Apple Pay · VietQR Chuyển khoản",
+              "qrCardTitle": "Quét QR Xem Danh Sách 16 Vòi Bia Hôm Nay",
+              "qrCardSub": "Taplist bia mới được cập nhật theo mẻ ủ hàng tuần kèm mã giảm 15% cho lần ghé đầu tiên.",
+              "qrCodeText": "LIVE TAPLIST · MENU",
+              "qrCtaLabel": "Đặt bàn Taproom",
+              "qrCtaHref": "#booking",
+              "copyright": "© 2026 {{business.name}} Smash Burger & Craft Gastropub. Bảo lưu mọi quyền.",
+              "backgroundColor": "#08080A",
+              "textColor": "#F4F4F5",
+              "accentColor": "#F59E0B"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "preset_farm_to_table_organic",
+    "name": "Mẫu 11 · Nông Trại Hữu Cơ Farm-to-Table & Bếp Sinh Thái",
+    "description": "Bếp sinh thái mộc mạc phục vụ nông sản hữu cơ thu hoạch sớm mai.",
+    "industry": "restaurant",
+    "theme_mode": "light",
+    "thumbnail_url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#1D3729",
+      "secondaryColor": "#13241B",
+      "fontFamily": "Georgia",
+      "themeMode": "light",
+      "introEffect": "fade-up"
+    },
+    "pages_json": [
+      {
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#F3EFE6",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_naveditorialsplit_1",
+              "node_bannerorganic_2",
+              "node_abouteditorialcards_3",
+              "node_menugridcards_4",
+              "node_highlightprocesssteps_5",
+              "node_pricingsetmenu3_6",
+              "node_gallerylightboxgrid_7",
+              "node_trustsplitfaqguarantee_8",
+              "node_bookingtableform_9",
+              "node_newsevents3_10",
+              "node_footernewsletter_11"
+            ]
+          },
+          "node_naveditorialsplit_1": {
+            "id": "node_naveditorialsplit_1",
+            "type": "NavEditorialSplit",
+            "parentId": "root",
+            "props": {
+              "brandName": "{{business.name}}",
+              "brandTagline": "REGENERATIVE FARM-TO-TABLE KITCHEN & ARTISAN ROASTERY",
+              "serviceShiftText": "Thu hoạch sớm 05:30 AM · Bữa Trưa & Bữa Tối Theo Mùa 10:30–22:00",
+              "phone": "{{business.phone}}",
+              "menuItems": [
+                {
+                  "label": "Vườn & Đất sống",
+                  "href": "#about"
+                },
+                {
+                  "label": "Thực đơn Mùa gặt",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Truy xuất 4km",
+                  "href": "#highlights"
+                },
+                {
+                  "label": "Gói Farm Dinner",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Nông trại",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Phiên chợ Xanh",
+                  "href": "#news"
+                }
+              ],
+              "ctaLabel": "Đặt bàn Nhà Vườn",
+              "ctaHref": "#booking",
+              "backgroundColor": "#F3EFE6",
+              "textColor": "#1D3729",
+              "accentColor": "#B47B2B"
+            },
+            "childrenIds": []
+          },
+          "node_bannerorganic_2": {
+            "id": "node_bannerorganic_2",
+            "type": "BannerOrganic",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "eyebrow": "BẾP NÔNG TRẠI TÁI SINH • THU HOẠCH BÌNH MINH",
+              "titleLine1": "Ươm Từ Đất Lành,",
+              "titleAccent": "Trọn Vị Nguyên Bản.",
+              "subtitle": "Rau củ hữu cơ hái sớm cách bếp 4km, cá tầm suối lạnh và hương vị bếp củi ấm áp.",
+              "primaryCtaLabel": "Đặt bàn nhà vườn",
+              "secondaryCtaLabel": "Xem thực đơn mùa gặt",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=85",
+              "provenanceBadge": "Thu hoạch cách bếp 4km • 100% Nông trại Hữu cơ Chứng nhận",
+              "stat1Val": "05:30 AM",
+              "stat1Label": "Hái rau đẫm sương sớm",
+              "stat2Val": "100%",
+              "stat2Label": "Canh tác không hóa chất",
+              "stat3Val": "4.0 KM",
+              "stat3Label": "Từ nông trại về thẳng bếp",
+              "backgroundColor": "#F3EFE6",
+              "textColor": "#1D3729",
+              "accentColor": "#D49A42",
+              "earthColor": "#8C583A",
+              "menuPreview": [
+                {
+                  "name": "Dawn Heirloom Harvest Bowl",
+                  "price": "$26",
+                  "desc": "Morning-picked greens, ember-roasted heirloom carrots, sprouted grains, tahini silk"
+                },
+                {
+                  "name": "Oak-Roasted Wild Maitake",
+                  "price": "$32",
+                  "desc": "Foraged forest mushrooms, smoked pine nut emulsion, cold-pressed thyme oil"
+                },
+                {
+                  "name": "Raw Honeycomb & Black Fig Tart",
+                  "price": "$15",
+                  "desc": "Estate apiary wildflower honey, wood-roasted figs, stone-milled buckwheat pastry"
+                }
+              ]
+            },
+            "childrenIds": []
+          },
+          "node_abouteditorialcards_3": {
+            "id": "node_abouteditorialcards_3",
+            "type": "AboutEditorialCards",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "TRIẾT LÝ TỪ HẠT GIỐNG TỚI BÀN ĂN",
+              "heading": "Khi người Đầu bếp và người Nông dân cùng viết nên thực đơn mỗi sớm mai",
+              "intro": "Tại {{business.name}}, chúng tôi sở hữu khu vườn canh tác hữu cơ rộng 3,5 hecta ngay ngoại ô. Thực đơn không cố định quanh năm mà xoay chuyển tự nhiên theo những gì đất mẹ ban tặng tươi ngon nhất trong tuần.",
+              "heroImage": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=80",
+              "values": [
+                {
+                  "title": "Dưới 4 Giờ Từ Lúc Hái Tới Khi Lên Đĩa",
+                  "desc": "Cà chua heirloom, măng tây xanh, cải xoăn Kale và thảo mộc giữ trọn độ giòn ngọt cùng lượng vitamin tự nhiên cao nhất."
+                },
+                {
+                  "title": "Đặc Sản Chăn Thả Tự Nhiên & Phô Mai Thủ Công",
+                  "desc": "Gà đồi ăn bắp thảo mộc, cá tầm nuôi nước suối đầu nguồn lạnh quanh năm và phô mai Ricotta làm mới từ sữa trang trại."
+                },
+                {
+                  "title": "Tuần Hoàn Xanh & Lên Men Tự Nhiên Kombucha",
+                  "desc": "Không rác thải nhựa dùng một lần; vỏ trái cây và bã cà phê được ủ compost quay lại nuôi dưỡng khu vườn rau."
+                }
+              ],
+              "ctaLabel": "Xem món ngon mùa gặt tuần này",
+              "ctaHref": "#menu",
+              "accentColor": "#2D5A3C",
+              "backgroundColor": "#FAF8F3",
+              "textColor": "#1D3729",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_menugridcards_4": {
+            "id": "node_menugridcards_4",
+            "type": "MenuGridCards",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "THỰC ĐƠN MÙA GẶT HÔM NAY",
+              "heading": "Hương Vị Thuần Khiết Của Nông Trại & Bếp Lửa Hồng — {{business.name}}",
+              "subheading": "Mỗi món ăn đều ghi rõ nông trại thành viên cung ứng nguyên liệu trong ngày.",
+              "dishes": [
+                {
+                  "name": "Gà Đồi Thảo Mộc Nướng Lò Đất & Mật Ong Hoa Cà Phê",
+                  "price": "365.000đ",
+                  "badge": "Signature Nông trại",
+                  "desc": "Gà thả đồi da giòn óng mật ong rừng, dùng kèm khoai lang mật nướng than và lá hương thảo tươi hái tại vườn.",
+                  "image": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Cá Tầm Suối Lạnh Áp Chảo Sốt Chanh Vàng & Thì Là Vườn",
+                  "price": "390.000đ",
+                  "badge": "Đánh bắt trong ngày",
+                  "desc": "Thịt cá tầm săn ngọt tự nhiên, măng tây non hữu cơ nướng bơ lạt và sốt chanh vàng ủ muối.",
+                  "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Salad 12 Loại Rau Mầm Sương Sớm & Phô Mai Ricotta Nhà Làm",
+                  "price": "175.000đ",
+                  "badge": "Hái lúc 05:30 AM",
+                  "desc": "Cà chua cổ truyền đủ sắc, quả sung tươi, hạt óc chó rang và sốt giấm táo ủ mật ong hoa dã quỳ.",
+                  "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Sườn Bò Ăn Cỏ Hầm Rượu Vang Đỏ & Củ Quả Nướng Củi",
+                  "price": "460.000đ",
+                  "badge": "Hầm chậm 14 giờ",
+                  "desc": "Mềm tan trên đầu lưỡi cùng cà rốt baby cầu vồng, củ dền đỏ nướng ngọt lịm và bánh mì lúa mạch nguyên cám.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Súp Nấm Rừng Thông & Kem Hạt Dẻ Rang Bơ",
+                  "price": "145.000đ",
+                  "badge": "Ấm áp cao nguyên",
+                  "desc": "Hương nấm thông thơm nồng quyện vị bùi béo của hạt dẻ rang và dầu ô-liu ép lạnh.",
+                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Bánh Tart Dâu Tằm Rừng & Trà Kombucha Hoa Hồng Ủ Chum",
+                  "price": "135.000đ",
+                  "badge": "Lên men tự nhiên",
+                  "desc": "Vỏ bánh bơ hạt hạnh nhân giòn thơm, kem sữa chua trang trại thanh mát và ly Kombucha giàu lợi khuẩn.",
+                  "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "textColor": "#1D3729",
+              "accentColor": "#B47B2B",
+              "backgroundColor": "#F3EFE6",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_highlightprocesssteps_5": {
+            "id": "node_highlightprocesssteps_5",
+            "type": "HighlightProcessSteps",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "eyebrow": "MINH BẠCH NGUỒN GỐC NÔNG SẢN",
+              "heading": "Chuẩn mực Farm-to-Table thật sự tại {{business.name}}",
+              "subtitle": "Mọi gia đình dẫn con nhỏ tới dùng bữa đều có thể ghé thăm luống rau và khu ủ men ngay bên hiên nhà hàng.",
+              "ourColumnTitle": "Nông Trại Sinh Thái {{business.name}}",
+              "otherColumnTitle": "Chuỗi nhà hàng đại trà",
+              "criteria": [
+                {
+                  "topic": "Thời gian từ thu hoạch tới bàn ăn",
+                  "ourStandard": "Dưới 4 giờ — hái lúc 05:30 sáng cho ca phục vụ trưa và chiều cùng ngày",
+                  "commonPractice": "Qua nhiều khâu trung gian bảo quản kho lạnh từ 3 – 7 ngày"
+                },
+                {
+                  "topic": "Đất trồng & Phân bón",
+                  "ourStandard": "Đất hữu cơ tái sinh 100% không thuốc trừ sâu hóa học, tưới nước suối sạch",
+                  "commonPractice": "Rau thương phẩm canh tác đại trà khó kiểm soát dư lượng"
+                },
+                {
+                  "topic": "Gia vị & Nước uống đi kèm",
+                  "ourStandard": "Muối biển hầm niêu đất, mật ong rừng nguyên tổ & Kombucha lên men trái cây tươi",
+                  "commonPractice": "Sốt đóng chai công nghiệp và si-rô hương liệu tổng hợp"
+                }
+              ],
+              "sealBadge": "CHỨNG NHẬN ORGANIC & TRUY XUẤT QR",
+              "sealTitle": "Tặng kèm giỏ rau thơm nhỏ mới cắt cho bàn gia đình cuối tuần",
+              "sealText": "Mỗi cuối tuần, các bé đi cùng bố mẹ được trải nghiệm tự tay thu hoạch dâu tây & rau mầm tại khu nhà kính sinh thái.",
+              "sealMetric": "Liên kết trực tiếp 12 hộ nông dân canh tác thuận tự nhiên",
+              "ctaLabel": "Đặt bàn & Tham quan khu vườn",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FAF8F3",
+              "textColor": "#1D3729",
+              "accentColor": "#2D5A3C",
+              "featuredCardBgColor": "#162B20"
+            },
+            "childrenIds": []
+          },
+          "node_pricingsetmenu3_6": {
+            "id": "node_pricingsetmenu3_6",
+            "type": "PricingSetMenu3",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "heading": "Thực Đơn Trải Nghiệm Nông Trại & Bàn Tiệc Gia Đình Xanh",
+              "subheading": "Thiết kế trọn gói từ món khai vị vườn sớm, món chính nướng củi đến trà thảo mộc ấm.",
+              "tiers": [
+                {
+                  "name": "Harvest Lunch Set",
+                  "price": "340.000đ",
+                  "unit": "/ khách",
+                  "items": "Súp nấm rừng hạt dẻ | Salad 12 loại rau mầm Ricotta | Cá tầm suối áp chảo hoặc Gà đồi nướng mật ong | Trà Kombucha hoa cúc",
+                  "featured": false
+                },
+                {
+                  "name": "Mâm Sum Vầy Nhà Vườn (4 Khách)",
+                  "price": "1.450.000đ",
+                  "unit": "/ bàn 4 khách",
+                  "items": "Bánh mì lúa mạch bơ thảo mộc & Salad vườn | Nguyên con Gà đồi nướng lò đất + Cá tầm suối sốt chanh | Củ quả nướng củi | Ấm trà Ô Long & Bánh Tart dâu tằm",
+                  "featured": true
+                },
+                {
+                  "name": "Farm Tour & Sunset Harvest Dinner",
+                  "price": "790.000đ",
+                  "unit": "/ khách (Từ 4 khách)",
+                  "items": "30 phút dạo vườn hái rau cùng kỹ sư nông nghiệp | Thực đơn 6 món Farm-to-Table theo mùa | 02 Ly vang hữu cơ Biodynamic bên bếp lửa ngoài trời",
+                  "featured": false
+                }
+              ],
+              "accentColor": "#B47B2B",
+              "backgroundColor": "#F3EFE6",
+              "textColor": "#1D3729",
+              "cardBgColor": "#FFFFFF",
+              "featuredCardBgColor": "#162B20"
+            },
+            "childrenIds": []
+          },
+          "node_gallerylightboxgrid_7": {
+            "id": "node_gallerylightboxgrid_7",
+            "type": "GalleryLightboxGrid",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "eyebrow": "NHẬT KÝ KHU VƯỜN & BÀN ĂN GỖ MỘC",
+              "heading": "Hơi thở thiên nhiên trong từng góc nhỏ tại {{business.name}}",
+              "subtitle": "Chạm vào từng khung hình để ngắm khu vườn hữu cơ, nhà gỗ thông và những đĩa thức ăn rực rỡ sắc màu tự nhiên.",
+              "photos": [
+                {
+                  "title": "Luống rau hữu cơ đẫm sương sớm lúc bình minh",
+                  "category": "Nông trại 4km",
+                  "aspect": "tall",
+                  "image": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Rổ rau củ giống cổ truyền vừa thu hoạch đưa thẳng vào bếp",
+                  "category": "Món mùa gặt",
+                  "aspect": "normal",
+                  "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Bàn ăn gỗ sồi mộc bên khung cửa kính nhìn ra vườn cây xanh mát",
+                  "category": "Không gian",
+                  "aspect": "tall",
+                  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Cá tầm suối áp chảo thảo mộc tươi vừa cắt ngoài hiên",
+                  "category": "Món mùa gặt",
+                  "aspect": "normal",
+                  "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Góc rang cà phê Arabica Cầu Đất & kệ chum ủ Kombucha trái cây",
+                  "category": "Không gian",
+                  "aspect": "normal",
+                  "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "title": "Bàn tiệc tối ấm áp ánh nến sáp ong tự nhiên cho gia đình",
+                  "category": "Không gian",
+                  "aspect": "tall",
+                  "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+                }
+              ],
+              "backgroundColor": "#FAF8F3",
+              "textColor": "#1D3729",
+              "accentColor": "#2D5A3C"
+            },
+            "childrenIds": []
+          },
+          "node_trustsplitfaqguarantee_8": {
+            "id": "node_trustsplitfaqguarantee_8",
+            "type": "TrustSplitFaqGuarantee",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "eyebrow": "BẢO CHỨNG NÔNG SẢN SẠCH & BỀN VỮNG",
+              "heading": "Cam kết minh bạch từ nông trại tới bàn ăn gia đình bạn tại {{business.name}}",
+              "certCode": "CHỨNG NHẬN CANH TÁC HỮU CƠ & BẾP XANH KHÔNG HÓA CHẤT",
+              "certTitle": "Kiểm định mẫu đất, nước tưới và độ tươi nguyên liệu định kỳ hàng tuần",
+              "certDesc": "Chúng tôi công khai nhật ký gieo trồng và danh sách nông trại đối tác ngay trên bảng gỗ đầu sảnh để thực khách hoàn toàn yên tâm khi dùng bữa cùng trẻ nhỏ và ông bà.",
+              "managerHotlineLabel": "Liên hệ Quản lý Nông trại & Đặt tiệc",
+              "managerHotline": "{{business.phone}}",
+              "partnersRibbon": "Vườn Hữu Cơ Cầu Đất | Trại Cá Tầm Suối Lạnh | Mật Ong Rừng Nguyên Tổ | Phô Mai Trang Trại Thủ Công",
+              "pledges": [
+                {
+                  "code": "CAM KẾT 01",
+                  "title": "Cân điện tử minh bạch tại bàn",
+                  "desc": "Khách hàng trực tiếp kiểm tra hải sản bơi sống và trọng lượng thực tế đã trừ rổ trước khi bếp chế biến."
+                },
+                {
+                  "code": "CAM KẾT 02",
+                  "title": "Đổi món mới 100% không tính phí",
+                  "desc": "Sẵn sàng chế biến lại hoặc đổi món ngay lập tức nếu độ chín hay hương vị chưa đúng yêu cầu của thực khách."
+                },
+                {
+                  "code": "CAM KẾT 03",
+                  "title": "Giá niêm yết rõ ràng · Không phí ẩn",
+                  "desc": "Miễn phí khăn lạnh, trà thảo mộc chào mừng và không thu phụ phí phòng riêng với đoàn đặt bàn trước."
+                },
+                {
+                  "code": "CAM KẾT 04",
+                  "title": "Lưu mẫu kiểm định VSATTP 24 giờ",
+                  "desc": "Tuân thủ nghiêm ngặt quy chuẩn bếp một chiều, nguồn nước lọc RO và lưu mẫu thực phẩm mỗi ca phục vụ."
+                }
+              ],
+              "backgroundColor": "#F3EFE6",
+              "textColor": "#1D3729",
+              "accentColor": "#2D5A3C",
+              "featuredCardBgColor": "#162B20"
+            },
+            "childrenIds": []
+          },
+          "node_bookingtableform_9": {
+            "id": "node_bookingtableform_9",
+            "type": "BookingTableForm",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "heading": "Đặt Bàn Giữa Khu Vườn Xanh {{business.name}}",
+              "subheading": "Ghi chú nếu gia đình bạn muốn đăng ký cho bé tham quan vườn rau 30 phút trước bữa trưa cuối tuần (hoàn toàn miễn phí) — hoặc gọi {{business.phone}}.",
+              "submitLabel": "Xác Nhận Giữ Bàn Nhà Vườn",
+              "accentColor": "#2D5A3C",
+              "backgroundColor": "#FAF8F3",
+              "textColor": "#1D3729"
+            },
+            "childrenIds": []
+          },
+          "node_newsevents3_10": {
+            "id": "node_newsevents3_10",
+            "type": "NewsEvents3",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "LỊCH HOẠT ĐỘNG NÔNG TRẠI & MÙA GẶT",
+              "heading": "Phiên Chợ Nông Sản Sạch & Workshop Cuối Tuần Tại {{business.name}}",
+              "subheading": "Kết nối gần hơn với thiên nhiên qua những buổi sáng thu hoạch rau và thưởng thức ẩm thực mùa mới.",
+              "posts": [
+                {
+                  "category": "Phiên Chợ Xanh",
+                  "date": "Sáng Thứ Bảy & Chủ Nhật · 07:30 – 11:00",
+                  "venue": "Sân cỏ trước Nhà kính",
+                  "title": "Phiên Chợ Nông Sản Hữu Cơ Cuối Tuần — Rau Tươi, Mật Ong & Bánh Lúa Mạch",
+                  "excerpt": "Mua trực tiếp các loại rau củ vừa hái, trứng gà đồi, mứt dâu tằm nấu thủ công và bánh mì men tự nhiên từ các nông trại địa phương.",
+                  "perk": "Tặng túi vải Canvas sinh thái cho thực khách dùng bữa trưa tại nhà hàng",
+                  "details": "Hoạt động hoàn toàn miễn phí vé vào cổng, có quầy cà phê Arabica rang củi phục vụ sáng sớm.",
+                  "img": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "category": "Workshop Gia Đình",
+                  "date": "Chiều Thứ Bảy · 15:00 – 17:00",
+                  "venue": "Khu Vườn Thảo Mộc",
+                  "title": "Bé Làm Nông Dân Nhí: Tự Tay Trồng Cây Thảo Mộc & Làm Bánh Phô Mai Tươi",
+                  "excerpt": "Trải nghiệm gắn kết gia đình đầy ý nghĩa giúp trẻ hiểu và trân trọng hành trình tạo nên bữa ăn lành mạnh.",
+                  "perk": "Miễn phí cho các bé khi gia đình đặt Mâm Sum Vầy Nhà Vườn tối Thứ Bảy",
+                  "details": "Mỗi bé được mang chậu cây hương thảo/bạc hà tự trồng có gắn bảng tên riêng về nhà.",
+                  "img": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "category": "Bàn Tiệc Mùa Gặt",
+                  "date": "Đêm Trăng Rằm Hàng Tháng · 18:30",
+                  "venue": "Bàn Dài Gỗ Thông Ngoài Trời",
+                  "title": "Harvest Long-Table Dinner — Đêm Tiệc Bàn Dài Dưới Ánh Đèn Vườn & Rượu Vang Tự Nhiên",
+                  "excerpt": "Thưởng thức thực đơn 6 món đặc biệt chỉ phục vụ duy nhất một đêm mỗi tháng cùng câu chuyện của người trồng trọt.",
+                  "perk": "Giới hạn 24 ghế · Ưu đãi 15% cho khách đặt chỗ sớm trước 5 ngày",
+                  "details": "Bao gồm hòa tấu Guitar Acoustic mộc mạc bên bếp lửa củi ấm áp.",
+                  "img": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "ctaLabel": "Đăng ký tham dự",
+              "ctaHref": "#booking",
+              "accentColor": "#B47B2B",
+              "backgroundColor": "#F3EFE6",
+              "textColor": "#1D3729",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
+          },
+          "node_footernewsletter_11": {
+            "id": "node_footernewsletter_11",
+            "type": "FooterNewsletter",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "brandName": "{{business.name}}",
+              "tagline": "Regenerative Farm-to-Table Kitchen — Tôn vinh đất lành, nông sản thu hoạch sớm mai và bữa ăn nuôi dưỡng sự sống.",
+              "newsletterTitle": "Nhận Thông Báo Mùa Nông Sản Mới & Quà Tặng Từ Khu Vườn",
+              "newsletterDesc": "Đăng ký email để biết tuần này khu vườn {{business.name}} vào mùa trái ngọt nào và nhận voucher giảm 15% bữa tối nhà vườn.",
+              "buttonLabel": "Kết Nối Khu Vườn",
+              "address": "{{business.address}}",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "facebookUrl": "https://facebook.com",
+              "instagramUrl": "https://instagram.com",
+              "copyright": "© 2026 {{business.name}} Farm-to-Table Botanical Kitchen. Bảo lưu mọi quyền.",
+              "accentColor": "#D49A42",
+              "backgroundColor": "#13241B",
+              "textColor": "#EAE5D9"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "preset_rooftop_sky_lounge",
+    "name": "Mẫu 12 · Rooftop Sky Lounge, Tapas & Mixology Bar",
+    "description": "Penthouse tầng 38 kính mờ sang trọng cho Mixology, Tapas & Vinyl.",
+    "industry": "restaurant",
+    "theme_mode": "dark",
+    "thumbnail_url": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80",
+    "is_system": true,
+    "global_config": {
+      "primaryColor": "#E2A856",
+      "secondaryColor": "#090B14",
+      "fontFamily": "Georgia",
+      "themeMode": "dark",
+      "introEffect": "fade-up"
+    },
+    "pages_json": [
+      {
+        "name": "Home",
+        "slug": "/",
+        "root_node_id": "root",
+        "nodes_json": {
+          "root": {
+            "id": "root",
+            "type": "Container",
+            "parentId": null,
+            "props": {
+              "paddingY": 0,
+              "paddingX": 0,
+              "backgroundColor": "#090B14",
+              "maxWidth": "100%"
+            },
+            "childrenIds": [
+              "node_navfloatingpill_1",
+              "node_bannerrooftoplounge_2",
+              "node_aboutfullbleedstory_3",
+              "node_menuchefspotlight_4",
+              "node_highlightbentogrid_5",
+              "node_pricingprivateevent_6",
+              "node_galleryfilmstrip_7",
+              "node_trustreviewsummary_8",
+              "node_bookingconciergesplit_9",
+              "node_newseventschedule_10",
+              "node_footerluxurycentered_11"
+            ]
+          },
+          "node_navfloatingpill_1": {
+            "id": "node_navfloatingpill_1",
+            "type": "NavFloatingPill",
+            "parentId": "root",
+            "props": {
+              "brandName": "{{business.name}}",
+              "tagline": "PENTHOUSE 38 • SKY MIXOLOGY & TAPAS SALON",
+              "leftMenu": [
+                {
+                  "label": "Tầm nhìn 360°",
+                  "href": "#about"
+                },
+                {
+                  "label": "Mixology & Tapas",
+                  "href": "#menu"
+                },
+                {
+                  "label": "Không gian",
+                  "href": "#highlights"
+                }
+              ],
+              "rightMenu": [
+                {
+                  "label": "Sofa & Private Party",
+                  "href": "#pricing"
+                },
+                {
+                  "label": "Kiến trúc đêm",
+                  "href": "#gallery"
+                },
+                {
+                  "label": "Lịch DJ & Jazz",
+                  "href": "#news"
+                }
+              ],
+              "ctaLabel": "Giữ Sofa Skyline",
+              "ctaHref": "#booking",
+              "textColor": "#F3F0FA",
+              "wrapperBg": "#090B14",
+              "pillBg": "#131728",
+              "accentColor": "#E2A856"
+            },
+            "childrenIds": []
+          },
+          "node_bannerrooftoplounge_2": {
+            "id": "node_bannerrooftoplounge_2",
+            "type": "BannerRooftopLounge",
+            "parentId": "root",
+            "props": {
+              "sectionId": "hero",
+              "verticalRailText": "PENTHOUSE 38 • MIXOLOGY & RARE VINTAGES",
+              "eyebrow": "PENTHOUSE TẦNG 38 • COCKTAIL ĐỘC BẢN & SKYLINE TAPAS",
+              "titleLine1": "Đêm Giả Kim",
+              "titleAccent": "Trên Đỉnh Chân Trời",
+              "titleLine3": "Thành Phố.",
+              "subtitle": "Ngắm trọn chân trời tầng 38 cùng Cocktail thảo mộc chưng cất, Tapas & nhạc Vinyl.",
+              "primaryCtaLabel": "Giữ chỗ Rooftop",
+              "secondaryCtaLabel": "Xem thực đơn Cocktail",
+              "primaryCtaHref": "#booking",
+              "secondaryCtaHref": "#menu",
+              "ctaBehavior": "anchor",
+              "featureImage": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=85",
+              "backdropImage": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&w=1600&q=85",
+              "drinkBadge": "SIGNATURE POUR • NO. 08",
+              "drinkTitle": "Smoked Saffron & Blood Orange Negroni",
+              "drinkNotes": "24% ABV • Đá Pha Lê Khắc Tay • Khói Gỗ Tuyết Tùng",
+              "openHoursText": "Mỗi đêm • 17:00 – 02:00 Khuya",
+              "musicLineupText": "Tối nay • Analog Vinyl & Nu-Jazz Set • 21:00",
+              "loungeFloorText": "Sân Thượng Tầng 38 • Thang Máy Riêng Sảnh VIP",
+              "backgroundColor": "#090B14",
+              "textColor": "#F3F0FA",
+              "accentColor": "#E2A856",
+              "menuPreview": [
+                {
+                  "name": "Velvet Horizon Smoked Negroni",
+                  "price": "$24",
+                  "desc": "Barrel-aged botanical gin, saffron vermouth, Sicilian blood orange mist, crystal sphere ice"
+                },
+                {
+                  "name": "Dom Pérignon Vintage 2013 (By the Flute)",
+                  "price": "$58",
+                  "desc": "Chilled to 8°C, served with Oscietra caviar brioche toast & roasted hazelnuts"
+                },
+                {
+                  "name": "Yuzu & Champagne Clarified Milk Punch",
+                  "price": "$26",
+                  "desc": "Kochi yuzu peel, aged white rum, jasmine green tea clarification, edible gold prism"
+                }
+              ]
+            },
+            "childrenIds": []
+          },
+          "node_aboutfullbleedstory_3": {
+            "id": "node_aboutfullbleedstory_3",
+            "type": "AboutFullBleedStory",
+            "parentId": "root",
+            "props": {
+              "sectionId": "about",
+              "eyebrow": "NGHỆ THUẬT PHA CHẾ ĐƯƠNG ĐẠI GIỮA TẦNG MÂY",
+              "heading": "Khi hoàng hôn vừa tắt, một thế giới của hương khói, pha lê và âm thanh Hi-Fi thức giấc",
+              "quote": "Tại tầng 38 của {{business.name}}, mỗi ly Cocktail là một tác phẩm giả kim kết hợp thảo mộc bản địa chưng cất chân không Rotary Evaporator cùng kỹ thuật chạm khắc đá nguyên khối tinh khiết không bọt khí.",
+              "founderName": "Head Mixologist Julian Trần",
+              "founderRole": "Quán quân Cocktail Đông Nam Á & Giám đốc Sáng tạo Đồ uống",
+              "backgroundImage": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&w=1800&q=80",
+              "primaryCtaLabel": "Khám phá bộ sưu tập Signature Pour",
+              "primaryCtaHref": "#menu",
+              "secondaryCtaLabel": "Tư vấn Private Cocktail Party",
+              "secondaryCtaHref": "#pricing",
+              "stats": [
+                {
+                  "value": "Tầng 38",
+                  "label": "Tầm Nhìn Panorama 360°"
+                },
+                {
+                  "value": "32 Công Thức",
+                  "label": "Bespoke Cocktail & Rare Spirits"
+                },
+                {
+                  "value": "02:00 AM",
+                  "label": "Vinyl Lounge & Late-Night Tapas"
+                }
+              ],
+              "accentColor": "#E2A856",
+              "backgroundColor": "#090B14",
+              "textColor": "#F3F0FA"
+            },
+            "childrenIds": []
+          },
+          "node_menuchefspotlight_4": {
+            "id": "node_menuchefspotlight_4",
+            "type": "MenuChefSpotlight",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "SIGNATURE MIXOLOGY & IBERIAN SKY TAPAS",
+              "heading": "Chạm để thưởng lãm 4 tuyệt phẩm Cocktail & Tapas đêm tại {{business.name}}",
+              "subtitle": "Cân bằng hoàn hảo giữa những ly Cocktail thủ công đa tầng hương và đĩa Tapas nóng hổi từ bếp mở.",
+              "signatures": [
+                {
+                  "name": "Smoked Saffron & Blood Orange Negroni",
+                  "tag": "Signature Cocktail #08",
+                  "origin": "Botanical Gin • Campari Ủ Vỏ Cam Đỏ • Khói Gỗ Tuyết Tùng",
+                  "price": "290.000đ",
+                  "pairing": "Tuyệt hảo cùng Đùi heo muối Iberico Bellota 48 tháng",
+                  "desc": "Phục vụ trong lồng kính ngập khói gỗ tuyết tùng thơm trầm ấm, đánh thức khứu giác trước khi chạm tới vị đắng ngọt quyến rũ.",
+                  "image": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Clarified Yuzu & Shan Tuyết Tea Gimlet",
+                  "tag": "Pha lê trong suốt",
+                  "origin": "Trà Shan Tuyết Cổ Thụ • Trái Yuzu Nhật • Milk-Washed Gin",
+                  "price": "275.000đ",
+                  "pairing": "Tuyệt hảo cùng Sò điệp Hokkaido áp chảo bọt Champagne",
+                  "desc": "Lọc trong suốt tuyệt đối qua kỹ thuật Milk-Clarification tạo kết cấu mượt như nhung lụa cùng hương chanh Yuzu thanh tao kéo dài.",
+                  "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Khay Đùi Heo Muối Jamón Ibérico 48 Tháng & Trứng Cá Tầm",
+                  "tag": "Skyline Tapas",
+                  "origin": "Tây Ban Nha • Cắt lát thủ công tại quầy • Bánh Brioche nướng bơ",
+                  "price": "680.000đ",
+                  "pairing": "Dùng kèm Champagne Brut Réserve hoặc Sherry Khô",
+                  "desc": "Lát thịt Jamón Ibérico vân mỡ béo bùi vị hạt dẻ sồi tan ngay trên đầu lưỡi, đi kèm ô-liu Manzanilla và phô mai Manchego ủ lâu năm.",
+                  "image": "https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Thăn Bò Wagyu Tataki Khò Lửa & Sốt Ponzu Nấm Truffle",
+                  "tag": "Late-Night Bite",
+                  "origin": "Wagyu MB9+ • Lá tía tô Nhật • Tỏi đen lên men",
+                  "price": "540.000đ",
+                  "pairing": "Dùng kèm Single Malt Whisky Highball hoặc Pinot Noir",
+                  "desc": "Món nhắm đêm hoàn hảo phục vụ tới 01:00 sáng — bên ngoài xém lửa thơm nồng, bên trong đỏ hồng mềm mọng chấm sốt Ponzu Truffle.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+                }
+              ],
+              "ctaLabel": "Giữ bàn thưởng thức tối nay",
+              "ctaHref": "#booking",
+              "backgroundColor": "#101423",
+              "textColor": "#F3F0FA",
+              "accentColor": "#E2A856"
+            },
+            "childrenIds": []
+          },
+          "node_highlightbentogrid_5": {
+            "id": "node_highlightbentogrid_5",
+            "type": "HighlightBentoGrid",
+            "parentId": "root",
+            "props": {
+              "sectionId": "highlights",
+              "eyebrow": "BỐN DẤU ẤN TRÊN ĐỈNH SKYLINE",
+              "heading": "Trải nghiệm đêm tiệc đa giác quan chỉ có tại tầng 38 {{business.name}}",
+              "subtitle": "Từ ghế Sofa sát vách kính không điểm mù lúc hoàng hôn đến phòng nghe nhạc Vinyl Hi-Fi tinh tuyển.",
+              "tiles": [
+                {
+                  "badge": "NGHỆ THUẬT LỬA · 750°C",
+                  "metric": "Than trắng Binchotan Nhật Bản",
+                  "title": "Khóa trọn độ mọng ngọt bên trong lớp vỏ nướng thơm giòn",
+                  "desc": "Không khói độc, tỏa bức xạ hồng ngoại giúp thớ thịt bò và hải sản chín đều từ tâm mà vẫn mọng nước.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "badge": "NGUỒN TƯƠI · 05:30 SÁNG",
+                  "metric": "24 Bể oxy tuần hoàn nước biển",
+                  "title": "Hải sản bơi sống tuyển chọn trực tiếp từ ghe lưới ngày",
+                  "desc": "Kiểm soát độ mặn và nhiệt độ nước biển chuẩn tự nhiên cho từng loài.",
+                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "badge": "NƯỚC SỐT · 36 GIỜ",
+                  "metric": "100% Thảo mộc & xương hầm tự nhiên",
+                  "title": "Nói không với bột ngọt công nghiệp và phụ gia tạo màu",
+                  "desc": "Vị ngọt hậu thanh tao chiết xuất từ xương ống, rau củ nướng và rượu vang.",
+                  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "badge": "HẦM VANG · 14°C CHUẨN",
+                  "metric": "120+ Nhãn vang Cựu & Tân Thế Giới",
+                  "title": "Sommelier tư vấn kết hợp hương vị nâng tầm từng món ăn",
+                  "desc": "Từ Sauvignon Blanc thanh mát cho hải sản đến Bordeaux cổ điển cho món nướng.",
+                  "image": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80"
+                }
+              ],
+              "backgroundColor": "#090B14",
+              "textColor": "#F3F0FA",
+              "accentColor": "#E2A856"
+            },
+            "childrenIds": []
+          },
+          "node_pricingprivateevent_6": {
+            "id": "node_pricingprivateevent_6",
+            "type": "PricingPrivateEvent",
+            "parentId": "root",
+            "props": {
+              "sectionId": "pricing",
+              "heading": "Đặt bàn kỷ niệm, tiệc sinh nhật thượng lưu hoặc sự kiện thương hiệu trên tầng 38",
+              "description": "Sở hữu phòng tiệc riêng sức chứa 10 – 80 khách tại {{business.name}} với kịch bản trang trí cá nhân hóa.",
+              "startingPrice": "Từ 4.500.000đ / Bàn 10 Khách",
+              "ctaLabel": "Liên hệ Concierge giữ vị trí VIP",
+              "eventImage": "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=80",
+              "accentColor": "#E2A856",
+              "backgroundColor": "#101423",
+              "textColor": "#F3F0FA",
+              "eyebrow": "GÓI BÀN SOFA VIP & BAO TRỌN SÂN THƯỢNG",
+              "subtitle": "Tất cả gói đặt trước đều có lối đi thang máy VIP riêng không cần chờ đợi tại sảnh tầng trệt.",
+              "packages": [
+                {
+                  "name": "Sunset Balcony Table (2–4 Khách)",
+                  "badge": "Ngắm Hoàng Hôn 17:30",
+                  "price": "1.590.000đ",
+                  "unit": "/ gói trọn bàn",
+                  "capacity": "Bàn đôi hoặc nhóm 4 sát lan can kính hướng Tây",
+                  "includes": "04 Ly Signature Cocktail tự chọn | 01 Khay Tapas Địa Trung Hải & Bánh Focaccia nóng | Setup nến pha lê & hoa tươi cho dịp hẹn hò kỷ niệm"
+                },
+                {
+                  "name": "Skyline VIP Sofa & Champagne (6–10 Khách)",
+                  "badge": "Vị Trí Đẹp Nhất Đêm",
+                  "price": "4.800.000đ",
+                  "unit": "/ khu Sofa trung tâm",
+                  "capacity": "Sofa vòng cung trực diện DJ Booth & Skyline",
+                  "includes": "01 Chai Champagne Pháp ướp lạnh pháo sáng hoặc Single Malt 12Y | Khay Jamón Ibérico + Wagyu Tataki + Hàu Pháp | Quản gia phục vụ riêng suốt buổi tối"
+                },
+                {
+                  "name": "Private Penthouse Exclusive Gala (40–120 Khách)",
+                  "badge": "Sự Kiện Thương Hiệu & Countdown",
+                  "price": "Từ 850.000đ",
+                  "unit": "/ khách",
+                  "capacity": "Bao trọn phân khu Sân thượng hoặc Toàn bộ Tầng 38",
+                  "includes": "Tiệc Canapé & Free-flow Signature Cocktails 3 giờ | Hệ thống âm thanh DJ, ánh sáng trình chiếu Logo thương hiệu | Xuất hóa đơn VAT doanh nghiệp"
+                }
+              ],
+              "ctaHref": "#booking",
+              "cardBgColor": "#171C30"
+            },
+            "childrenIds": []
+          },
+          "node_galleryfilmstrip_7": {
+            "id": "node_galleryfilmstrip_7",
+            "type": "GalleryFilmstrip",
+            "parentId": "root",
+            "props": {
+              "sectionId": "gallery",
+              "heading": "Kiến Trúc Kính Ánh Xạ, Đá Cẩm Thạch Xuyên Sáng & Biển Đèn Thành Phố",
+              "frames": [
+                {
+                  "url": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&w=800&q=80",
+                  "cap": "Ban công kính không viền tầng 38 ôm trọn hoàng hôn & ánh đèn đêm"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80",
+                  "cap": "Quầy Mixology đá Onyx xuyên sáng — nơi Bartender pha chế theo tâm trạng riêng"
+                },
+                {
+                  "url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80",
+                  "cap": "Phòng kính Cigar & Rare Vintage Cellar cách âm riêng tư tiếp đãi đối tác"
+                }
+              ],
+              "backgroundColor": "#090B14",
+              "textColor": "#F3F0FA",
+              "accentColor": "#E2A856",
+              "cardBorderColor": "rgba(226, 168, 86, 0.35)"
+            },
+            "childrenIds": []
+          },
+          "node_trustreviewsummary_8": {
+            "id": "node_trustreviewsummary_8",
+            "type": "TrustReviewSummary",
+            "parentId": "root",
+            "props": {
+              "sectionId": "reviews",
+              "eyebrow": "ĐIỂM ĐẾN VỀ ĐÊM ĐƯỢC YÊU THÍCH NHẤT",
+              "heading": "4.9★ Từ Hơn 2.450+ Thực Khách Sành Cocktail & Du Khách Quốc Tế",
+              "overallScore": "4.9",
+              "totalReviewsText": "Dựa trên 2.480+ đánh giá xác thực trên Google Maps, TripAdvisor & Nightlife Guide",
+              "highlightBadge": "Top Rooftop Cocktail & Skyline View đáng trải nghiệm nhất năm",
+              "reviews": [
+                {
+                  "author": "Anh Marcus Lê · Kiến trúc sư",
+                  "platform": "Google Maps · 5.0★",
+                  "dishOrdered": "Smoked Saffron Negroni & Sofa Ban Công",
+                  "comment": "View tầng 38 lúc 18:00 khi thành phố vừa lên đèn đẹp ngoạn mục. Bartender hỏi rất kỹ gu vị chua – khói của mình để pha riêng một ly ngoài menu cực kỳ tinh tế."
+                },
+                {
+                  "author": "Chị Hạ Vi · Giám đốc Marketing",
+                  "platform": "TripAdvisor · 5.0★",
+                  "dishOrdered": "Tiệc sinh nhật VIP Sofa 10 khách",
+                  "comment": "Nhạc Vinyl Nu-Jazz sang và vừa đủ độ chill để cả nhóm vẫn trò chuyện thoải mái chứ không bị ồn chói tai. Khay đùi heo muối Iberico và Wagyu Tataki ngon chuẩn Fine Dining!"
+                },
+                {
+                  "author": "Daniel & Sophie · Du khách Paris",
+                  "platform": "TripAdvisor · 5.0★",
+                  "dishOrdered": "Clarified Shan Tea Gimlet & Sunset Tapas",
+                  "comment": "Một trong những quầy Cocktail ấn tượng nhất chuyến đi châu Á của chúng tôi. Cách họ đưa trà cổ thụ Việt Nam vào ly Gimlet trong suốt thật sự đẳng cấp."
+                }
+              ],
+              "backgroundColor": "#101423",
+              "textColor": "#F3F0FA",
+              "accentColor": "#E2A856",
+              "cardBgColor": "#171C30",
+              "featuredCardBgColor": "#1B2038"
+            },
+            "childrenIds": []
+          },
+          "node_bookingconciergesplit_9": {
+            "id": "node_bookingconciergesplit_9",
+            "type": "BookingConciergeSplit",
+            "parentId": "root",
+            "props": {
+              "sectionId": "booking",
+              "eyebrow": "GIỮ BÀN BAN CÔNG HOÀNG HÔN & SOFA ĐÊM NHẠC",
+              "heading": "Chọn khung giờ & vị trí ngắm cảnh đẹp nhất trên tầng 38 {{business.name}}",
+              "subtitle": "Dãy bàn sát lan can kính lúc hoàng hôn (17:30 – 19:00) và Sofa trực diện Vinyl DJ sau 21:00 thường kín chỗ sớm — hãy khóa vị trí của bạn ngay.",
+              "seatingZones": "Ban Công Kính Panorama 360° | Quầy Mixology Trực Diện Bartender | Sofa VIP Skyline Lounge | Phòng Kính Private Wine & Cigar",
+              "conciergePerk": "Lối đi thang máy tốc độ cao riêng tại sảnh VIP · Tặng Welcome Shot thảo mộc & pháo sáng bàn sinh nhật",
+              "hotline": "{{business.phone}}",
+              "submitLabel": "Xác nhận giữ vị trí Rooftop",
+              "backgroundColor": "#090B14",
+              "textColor": "#F3F0FA",
+              "accentColor": "#E2A856",
+              "cardBgColor": "#131728"
+            },
+            "childrenIds": []
+          },
+          "node_newseventschedule_10": {
+            "id": "node_newseventschedule_10",
+            "type": "NewsEventSchedule",
+            "parentId": "root",
+            "props": {
+              "sectionId": "news",
+              "eyebrow": "LỊCH GUEST SHIFT BARTENDER & ĐÊM NHẠC TẦNG 38",
+              "heading": "Nhịp Đêm Rực Rỡ Hàng Tuần Tại {{business.name}}",
+              "subheading": "Không thu phụ phí vé vào cửa cho thực khách có mã đặt bàn trước qua Website hoặc Hotline {{business.phone}}.",
+              "events": [
+                {
+                  "day": "20",
+                  "month": "TH12",
+                  "weekday": "THỨ SÁU",
+                  "time": "20:30 – 00:30",
+                  "tag": "Asia Top 50 Guest Shift",
+                  "venue": "Quầy Chính Onyx Mixology Bar",
+                  "host": "Guest Mixologist từ Tokyo & Bangkok",
+                  "seatStatus": "Chỉ còn 05 ghế quầy bar",
+                  "title": "Đêm Giao Lưu Pha Chế: 04 Công Thức Cocktail Giới Hạn Duy Nhất Một Đêm",
+                  "desc": "Thưởng thức bộ sưu tập Cocktail sáng tạo độc quyền kết hợp rượu chưng cất thủ công Nhật Bản và thảo mộc nhiệt đới.",
+                  "perk": "Ưu tiên giữ ghế trực diện quầy pha chế cho khách đặt trước 19:00",
+                  "image": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=500&q=80"
+                },
+                {
+                  "day": "21",
+                  "month": "TH12",
+                  "weekday": "THỨ BẢY",
+                  "time": "17:30 – 23:30",
+                  "tag": "Sunset Saxophone & Vinyl",
+                  "venue": "Ban Công Sân Thượng Panorama",
+                  "host": "Live Saxophonist & Analog Vinyl Selector",
+                  "seatStatus": "Còn 04 bàn ban công",
+                  "title": "Golden Hour Trên Tầng 38: Hòa Tấu Saxophone Hoàng Hôn & Champagne Ướp Lạnh",
+                  "desc": "Đón khoảnh khắc mặt trời lặn nhuộm vàng toàn thành phố cùng ưu đãi đặc biệt cho dòng Champagne & Sparkling Wine.",
+                  "perk": "Mua 1 Tặng 1 Sunset Aperitivo Cocktail từ 17:00 – 19:00",
+                  "image": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&w=500&q=80"
+                }
+              ],
+              "ctaLabel": "Giữ Bàn Đêm Sự Kiện",
+              "ctaHref": "#booking",
+              "accentColor": "#E2A856",
+              "backgroundColor": "#101423",
+              "textColor": "#F3F0FA",
+              "cardBgColor": "#171C30"
+            },
+            "childrenIds": []
+          },
+          "node_footerluxurycentered_11": {
+            "id": "node_footerluxurycentered_11",
+            "type": "FooterLuxuryCentered",
+            "parentId": "root",
+            "props": {
+              "sectionId": "footer",
+              "ctaEyebrow": "SKYLINE RESERVATIONS & VIP CONCIERGE",
+              "ctaHeading": "Hẹn Gặp Bạn Trên Tầng 38 Đầy Mê Hoặc Của {{business.name}} Tối Nay",
+              "ctaButtonLabel": "Giữ Chỗ Rooftop Ngay",
+              "ctaButtonHref": "#booking",
+              "brandName": "{{business.name}}",
+              "brandTagline": "PENTHOUSE 38 • BESPOKE MIXOLOGY • SKYLINE TAPAS & VINYL",
+              "address": "Tầng 38 Penthouse — {{business.address}}",
+              "openHours": "Đón khách mỗi tối: 17:00 – 02:00 (Dress code: Smart Casual / Chic)",
+              "phone": "{{business.phone}}",
+              "email": "{{business.email}}",
+              "copyright": "© 2026 {{business.name}} Rooftop Sky Lounge & Mixology Bar. Bảo lưu mọi quyền.",
+              "backgroundColor": "#05070D",
+              "textColor": "#E6E2F2",
+              "accentColor": "#E2A856"
+            },
+            "childrenIds": []
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "tpl-salon-spa-luxury",
     "name": "Salon & Spa Cao cấp",
-    "description": "Thiết kế thanh nhã với sắc hồng phấn – trắng tinh khôi cho Hair Salon, Clinic & Wellness Spa, tích hợp bảng giá liệu trình, thư viện Lookbook và đặt lịch hẹn.",
+    "description": "Thiết kế thanh nhã cho Hair Salon & Spa, tích hợp đặt lịch nhanh.",
     "industry": "salon",
     "theme_mode": "light",
     "thumbnail_url": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
@@ -4318,7 +5990,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "type": "HeroBanner",
             "props": {
               "title": "Đánh Thức Vẻ Đẹp Tự Nhiên & Thư Giãn Trọn Vẹn Tại {{business.name}}",
-              "subtitle": "Trải nghiệm liệu trình chăm sóc da, tóc & trị liệu thảo mộc chuẩn quốc tế tại {{business.address}}.",
+              "subtitle": "Liệu trình chăm sóc da, tạo mẫu tóc và trị liệu thảo mộc chuẩn quốc tế.",
               "backgroundImage": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80",
               "overlayOpacity": 50,
               "ctaText": "Đặt lịch hẹn chuyên viên",
@@ -4483,7 +6155,7 @@ export const SYSTEM_TEMPLATES_SEED = [
   {
     "id": "tpl-business-agency-modern",
     "name": "Doanh nghiệp & Agency Hiện đại",
-    "description": "Bố cục chuẩn B2B Corporate & Creative Agency với tông màu xanh Navy công nghệ, trình bày giải pháp, số liệu năng lực, hình ảnh dự án và kết nối đối tác.",
+    "description": "Bố cục chuẩn B2B Corporate trình bày giải pháp và hồ sơ năng lực.",
     "industry": "business",
     "theme_mode": "dark",
     "thumbnail_url": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
@@ -4560,7 +6232,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "type": "HeroBanner",
             "props": {
               "title": "Kiến Tạo Chuyển Đổi Số & Tăng Trưởng Bền Vững Cùng {{business.name}}",
-              "subtitle": "Đối tác chiến lược cung cấp giải pháp công nghệ, vận hành và phát triển thương hiệu toàn diện — Trụ sở: {{business.address}}.",
+              "subtitle": "Đối tác chiến lược cung cấp giải pháp công nghệ, vận hành và thương hiệu B2B.",
               "backgroundImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
               "overlayOpacity": 68,
               "ctaText": "Nhận hồ sơ năng lực & Báo giá",

@@ -6,7 +6,9 @@
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "sync:templates": "node scripts/sync-12-templates.js",
+    "sync:media": "node scripts/sync-dedupe-media.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

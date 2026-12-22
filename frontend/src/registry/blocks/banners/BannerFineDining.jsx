@@ -29,7 +29,7 @@ export const BannerFineDiningConfig = {
     titleAccent: 'Gastronomic',
     titleLine3: 'Silence.',
     subtitle:
-      'An intimate twelve-course journey through rare French terroir, sculpted by fire, aged cellar vintages, and candlelight at Place Vendôme.',
+      'An intimate twelve-course tasting journey sculpted by fire, aged vintages, and candlelight.',
     primaryCtaLabel: 'Book a Table',
     secondaryCtaLabel: 'View Menu',
     primaryCtaHref: '#booking',
@@ -171,10 +171,10 @@ export default function BannerFineDining(props) {
           }}
         />
 
-        {/* 3. Gold Frame Drawing: Animated SVG Gold Perimeter + Corner Diamond Filigree (Strictly z-1 behind text) */}
+        {/* 3. Gold Frame Drawing: Animated SVG Gold Perimeter + Corner Diamond Filigree (Strictly z-0 behind text) */}
         <svg
           key={`frame-${motionKey}`}
-          className="banner-decor-layer absolute inset-0 h-full w-full"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full"
           viewBox="0 0 1280 720"
           preserveAspectRatio="none"
         >
@@ -185,19 +185,19 @@ export default function BannerFineDining(props) {
             height="692"
             fill="none"
             stroke={goldCol}
-            strokeOpacity="0.42"
-            strokeWidth="1.4"
+            strokeOpacity="0.28"
+            strokeWidth="1.2"
             className="leclat-frame-draw"
           />
-          <polygon points="14,38 38,14 14,14" fill={goldCol} fillOpacity="0.38" className="leclat-corner-ornament" />
-          <polygon points="1266,38 1242,14 1266,14" fill={goldCol} fillOpacity="0.38" className="leclat-corner-ornament" />
-          <polygon points="14,682 38,706 14,706" fill={goldCol} fillOpacity="0.38" className="leclat-corner-ornament" />
-          <polygon points="1266,682 1242,706 1266,706" fill={goldCol} fillOpacity="0.38" className="leclat-corner-ornament" />
+          <polygon points="14,38 38,14 14,14" fill={goldCol} fillOpacity="0.28" className="leclat-corner-ornament" />
+          <polygon points="1266,38 1242,14 1266,14" fill={goldCol} fillOpacity="0.28" className="leclat-corner-ornament" />
+          <polygon points="14,682 38,706 14,706" fill={goldCol} fillOpacity="0.28" className="leclat-corner-ornament" />
+          <polygon points="1266,682 1242,706 1266,706" fill={goldCol} fillOpacity="0.28" className="leclat-corner-ornament" />
         </svg>
 
-        {/* 4. Inner Couture Stage (Centered max-w-1240px, No Header, No Logo) */}
-        <div key={motionKey} className="banner-stage-inner banner-stage-pad flex flex-1 flex-col justify-center gap-6">
-          <div className="layout-leclat-grid">
+        {/* 4. Inner Couture Stage (Full-Screen Vertical Balance, No Header, No Logo) */}
+        <div key={motionKey} className="banner-stage-inner banner-stage-pad flex flex-1 flex-col justify-between gap-6">
+          <div className="layout-leclat-grid my-auto py-3">
             {/* Left Couture Column: Anti-Clipping Luxury 3D Masked Typography Reveal */}
             <div className="space-y-4">
               <div className="banner-block-mask">
@@ -304,7 +304,7 @@ export default function BannerFineDining(props) {
 
             {/* Right Pedestal Dish Gallery: Enlarged Focal Dish + Cinematic Gold Curtains + 3D Entrance */}
             <div className="flex flex-col items-center justify-center">
-              <div className="banner-parallax-leclat leclat-pedestal-stage w-full max-w-[575px]">
+              <div className="banner-parallax-leclat leclat-pedestal-stage w-full max-w-[610px]">
                 <div
                   className="group relative aspect-[16/10] w-full border bg-[#13110F] p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.85)]"
                   style={{ borderColor: `${goldCol}80` }}

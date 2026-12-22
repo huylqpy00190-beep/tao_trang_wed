@@ -5,6 +5,12 @@ import {
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 
 const LEFT_COL = [
@@ -181,65 +187,92 @@ export default function MenuClassicList(props) {
     newItemTemplate: NEW_MENU_ROW,
   });
 
-  const renderColumn = (groupTitle, cardCtrl) => (
-    <div className="rounded-2xl border p-5 shadow-sm sm:p-7" style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
-      <h3
-        className="mb-5 border-b pb-3 font-serif text-lg font-bold sm:mb-6 sm:text-xl"
-        style={{ color: accentColor, borderColor: `${accentColor}33` }}
+  const renderColumn = (groupTitle, cardCtrl, revealDir) => (
+    <ScrollReveal direction={revealDir} delay={0.1}>
+      <HoverLiftCard
+        lift={4}
+        className="h-full rounded-2xl border p-5 shadow-sm sm:p-7"
+        style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}
       >
-        {groupTitle}
-      </h3>
-      <div className="space-y-4 sm:space-y-5">
-        {cardCtrl.items.map((item, idx) => (
-          <div key={idx} className="relative pr-7 sm:pr-8">
-            <CanvasCardDeleteButton
-              title={`Xoá "${item.name || idx + 1}"`}
-              className="top-0 right-0"
-              onClick={() => cardCtrl.removeCard(idx)}
-            />
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="font-bold" style={{ color: cardTitleColor }}>
-                {item.name}
-              </span>
-              <span className="hidden flex-1 border-b border-dotted border-slate-300 sm:block" />
-              <span className="shrink-0 whitespace-nowrap font-extrabold" style={{ color: priceColor }}>
-                {item.price}
-              </span>
-            </div>
-            {item.detail && (
-              <p className="mt-1 text-xs leading-relaxed opacity-70" style={{ color: cardTextColor }}>
-                {item.detail}
-              </p>
-            )}
-          </div>
-        ))}
-      </div>
+        <h3
+          className="mb-5 border-b pb-3 font-serif text-lg font-bold sm:mb-6 sm:text-xl"
+          style={{ color: accentColor, borderColor: `${accentColor}33` }}
+        >
+          {groupTitle}
+        </h3>
+        <StaggerContainer stagger={0.065} className="space-y-4 sm:space-y-5">
+          {cardCtrl.items.map((item, idx) => (
+            <StaggerItem
+              key={idx}
+              className="group relative -mx-2 rounded-xl px-2 py-1.5 pr-7 transition-colors duration-200 hover:bg-black/[0.025] sm:pr-8"
+            >
+              <CanvasCardDeleteButton
+                title={`Xoá "${item.name || idx + 1}"`}
+                className="top-1 right-1"
+                onClick={() => cardCtrl.removeCard(idx)}
+              />
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-bold transition-transform duration-200 group-hover:translate-x-0.5" style={{ color: cardTitleColor }}>
+                  {item.name}
+                </span>
+                <span
+                  className="hidden flex-1 border-b border-dotted border-slate-300 transition-colors duration-200 sm:block"
+                  style={{ borderColor: `${accentColor}45` }}
+                />
+                <span
+                  className="shrink-0 whitespace-nowrap font-extrabold transition-transform duration-200 group-hover:scale-105"
+                  style={{ color: priceColor }}
+                >
+                  {item.price}
+                </span>
+              </div>
+              {item.detail && (
+                <p className="mt-1 text-xs leading-relaxed opacity-70" style={{ color: cardTextColor }}>
+                  {item.detail}
+                </p>
+              )}
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
 
-      <CanvasAddCardBar
-        label="Thêm món vào cột này"
-        isEmpty={cardCtrl.items.length === 0}
-        onClick={() => cardCtrl.addCard()}
-      />
-    </div>
+        <CanvasAddCardBar
+          label="Thêm món vào cột này"
+          isEmpty={cardCtrl.items.length === 0}
+          onClick={() => cardCtrl.addCard()}
+        />
+      </HoverLiftCard>
+    </ScrollReveal>
   );
 
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 text-center sm:mb-10">
-          <h2 className="text-balance font-serif text-2xl font-bold sm:text-4xl" style={{ color: titleColor }}>
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.05}
+            className="text-balance font-serif text-2xl font-bold sm:text-4xl"
+            style={{ color: titleColor }}
+          >
             {heading}
-          </h2>
+          </ScrollReveal>
           {subheading && (
-            <p className="mx-auto mt-2 max-w-xl text-pretty text-xs opacity-75" style={{ color: subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.14}
+              className="mx-auto mt-2 max-w-xl text-pretty text-xs opacity-75"
+              style={{ color: subtitleColor }}
+            >
               {subheading}
-            </p>
+            </ScrollReveal>
           )}
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {renderColumn(leftGroupTitle, leftList)}
-          {renderColumn(rightGroupTitle, rightList)}
+          {renderColumn(leftGroupTitle, leftList, 'left')}
+          {renderColumn(rightGroupTitle, rightList, 'right')}
         </div>
       </div>
     </section>

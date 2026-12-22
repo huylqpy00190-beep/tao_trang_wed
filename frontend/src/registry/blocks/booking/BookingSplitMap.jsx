@@ -2,6 +2,7 @@ import React from 'react';
 import { MapPin, Phone, Clock, Mail } from 'lucide-react';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import MapEmbed from '../../../shared/MapEmbed.jsx';
+import { ScrollReveal, HoverLiftCard } from '../../../components/motion/index.js';
 
 
 export const BookingSplitMapConfig = {
@@ -119,48 +120,57 @@ export default function BookingSplitMap({
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
-        <div className="flex flex-col justify-center space-y-5 rounded-3xl border p-5 sm:p-8 lg:col-span-5" style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}>
-          <h2 className="text-balance text-2xl font-extrabold" style={{ color: cardTitleColor }}>{heading}</h2>
+        <ScrollReveal direction="left" className="lg:col-span-5">
+          <HoverLiftCard
+            liftY={4}
+            className="group flex h-full flex-col justify-center space-y-5 rounded-3xl border p-5 sm:p-8"
+            style={{ backgroundColor: cardBgColor, borderColor: cardBorderColor }}
+          >
+            <h2 className="text-balance text-2xl font-extrabold" style={{ color: cardTitleColor }}>{heading}</h2>
 
-          <div className="space-y-4 text-sm" style={{ color: cardTextColor }}>
-            <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
-              <div>
-                <div className="font-bold">Địa chỉ</div>
-                <div className="text-pretty opacity-80">{address}</div>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
-              <div>
-                <div className="font-bold">Hotline đặt bàn</div>
-                <div className="opacity-80">{phone}</div>
-              </div>
-            </div>
-
-            {email && (
+            <div className="space-y-4 text-sm" style={{ color: cardTextColor }}>
               <div className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
-                <div className="min-w-0">
-                  <div className="font-bold">Email</div>
-                  <div className="break-all opacity-80">{email}</div>
+                <MapPin className="agy-icon-micro mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
+                <div>
+                  <div className="font-bold">Địa chỉ</div>
+                  <div className="text-pretty opacity-80">{address}</div>
                 </div>
               </div>
-            )}
 
-            <div className="flex items-start gap-3">
-              <Clock className="mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
-              <div>
-                <div className="font-bold">Khung giờ phục vụ</div>
-                <div className="text-xs leading-relaxed opacity-75">{weekdayHours}</div>
-                <div className="text-xs leading-relaxed opacity-75">{weekendHours}</div>
+              <div className="flex items-start gap-3">
+                <Phone className="agy-icon-micro mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
+                <div>
+                  <div className="font-bold">Hotline đặt bàn</div>
+                  <div className="opacity-80">{phone}</div>
+                </div>
+              </div>
+
+              {email && (
+                <div className="flex items-start gap-3">
+                  <Mail className="agy-icon-micro mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
+                  <div className="min-w-0">
+                    <div className="font-bold">Email</div>
+                    <div className="break-all opacity-80">{email}</div>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex items-start gap-3">
+                <Clock className="agy-icon-micro mt-0.5 h-5 w-5 shrink-0" style={{ color: accentColor }} />
+                <div>
+                  <div className="font-bold">Khung giờ phục vụ</div>
+                  <div className="text-xs leading-relaxed opacity-75">{weekdayHours}</div>
+                  <div className="text-xs leading-relaxed opacity-75">{weekendHours}</div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          </HoverLiftCard>
+        </ScrollReveal>
 
-        <div className="relative h-72 w-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 shadow-md sm:h-96 lg:col-span-7 lg:h-auto lg:min-h-[380px]">
+        <ScrollReveal
+          direction="right"
+          className="relative h-72 w-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 shadow-md sm:h-96 lg:col-span-7 lg:h-auto lg:min-h-[380px]"
+        >
           <MapEmbed
             src={mapEmbedUrl}
             title="Bản đồ nhà hàng"
@@ -171,7 +181,7 @@ export default function BookingSplitMap({
                 : undefined
             }
           />
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

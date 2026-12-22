@@ -5,7 +5,13 @@ import {
   CanvasAddCardBar,
 } from '../../../renderer/BlockEditContext.jsx';
 import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
-import { ImageSettleFrame, Reveal, Stagger, StaggerItem } from '../../../shared/motion/MotionPrimitives.jsx';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  ImageMaskReveal,
+  HoverLiftCard,
+} from '../../../components/motion/index.js';
 
 
 const DEFAULT_FRAMES = [
@@ -157,27 +163,22 @@ export default function GalleryFilmstrip(props) {
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-6xl">
         {heading && (
-          <Reveal
+          <ScrollReveal
             as="h2"
+            direction="up"
             className="mb-8 text-balance text-center font-serif text-2xl font-bold sm:mb-12 sm:text-4xl"
             style={{ color: titleColor }}
           >
             {heading}
-          </Reveal>
+          </ScrollReveal>
         )}
 
         {frames.length > 0 && (
-          <Stagger stagger={0.13} className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 md:grid-cols-3">
-            {frames.map((frame, i) => {
-              // Góc xoè quạt nhẹ kiểu Gallery Fan của Kusinera (-2.2°, 0°, +2.2°) rồi hạ cánh thẳng hàng
-              const fanTilt = ((i % 3) - 1) * 2.2;
-              return (
+          <StaggerContainer stagger={0.13} className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 md:grid-cols-3">
+            {frames.map((frame, i) => (
               <StaggerItem
                 as="figure"
                 key={i}
-                y={34}
-                rotate={fanTilt}
-                scale={0.97}
                 className="group relative m-0 flex flex-col items-center text-center"
               >
                 <CanvasCardDeleteButton
@@ -185,30 +186,40 @@ export default function GalleryFilmstrip(props) {
                   className="top-3 right-3"
                   onClick={() => removeCard(i)}
                 />
-                {frame.url ? (
-                  <ImageSettleFrame
-                    src={frame.url}
-                    alt={frame.cap}
-                    parallax={12}
-                    frameClassName="motion-lift h-72 w-full rounded-t-full rounded-b-2xl border-4 shadow-lg sm:h-96"
-                    frameStyle={{ borderColor: __theme.isDarkBg ? cardBorderColor : '#ffffff' }}
-                    imgClassName="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div
-                    className="motion-lift h-72 w-full overflow-hidden rounded-t-full rounded-b-2xl border-4 shadow-lg sm:h-96"
-                    style={{ borderColor: __theme.isDarkBg ? cardBorderColor : '#ffffff' }}
-                  />
-                )}
+                <HoverLiftCard
+                  className="relative h-72 w-full overflow-hidden rounded-t-full rounded-b-2xl border-4 shadow-lg sm:h-96"
+                  style={{ borderColor: __theme.isDarkBg ? cardBorderColor : '#ffffff' }}
+                >
+                  {frame.url && (
+                    <ImageMaskReveal
+                      src={frame.url}
+                      alt={frame.cap}
+                      direction="up"
+                      delay={i * 0.1}
+                      hoverZoom
+                      className="h-full w-full"
+                      imgClassName="h-full w-full object-cover"
+                    />
+                  )}
+                  {frame.cap && (
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent px-4 py-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <span className="agy-caption-slide block text-xs font-semibold text-white">
+                        {frame.cap}
+                      </span>
+                    </div>
+                  )}
+                </HoverLiftCard>
                 {frame.cap && (
-                  <figcaption className="mt-3.5 text-sm font-semibold opacity-85 transition-opacity duration-300 group-hover:opacity-100" style={{ color: subtitleColor }}>
+                  <figcaption
+                    className="mt-3.5 text-sm font-semibold opacity-85 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                    style={{ color: subtitleColor }}
+                  >
                     {frame.cap}
                   </figcaption>
                 )}
               </StaggerItem>
-              );
-            })}
-          </Stagger>
+            ))}
+          </StaggerContainer>
         )}
 
         <CanvasAddCardBar

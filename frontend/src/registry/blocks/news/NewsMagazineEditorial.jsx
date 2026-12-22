@@ -20,6 +20,14 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  ImageMaskReveal,
+  HoverLiftCard,
+  ShineButton,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_PRESS_MENTIONS = [
   {
@@ -258,7 +266,7 @@ export default function NewsMagazineEditorial(props) {
     >
       <div className="mx-auto max-w-6xl space-y-8">
         {/* Header căn giữa */}
-        <div className="mx-auto max-w-3xl text-center space-y-3">
+        <ScrollReveal direction="up" className="mx-auto max-w-3xl text-center space-y-3">
           {eyebrow && (
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
@@ -279,44 +287,46 @@ export default function NewsMagazineEditorial(props) {
               {subtitle}
             </p>
           )}
-        </div>
+        </ScrollReveal>
 
         {/* Thanh Logo Masthead các Tờ Báo / Ấn Phẩm Chuyên Đề */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <StaggerContainer stagger={0.08} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {mentions.map((item, idx) => {
             const isSelected = idx === safeIdx;
             return (
-              <div
-                key={idx}
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelectedIdx(idx)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') setSelectedIdx(idx);
-                }}
-                className="relative flex flex-col items-center justify-center rounded-2xl border px-4 py-3 text-center transition-all cursor-pointer"
-                style={{
-                  backgroundColor: isSelected ? theme.badgeBgColor : theme.cardBgColor,
-                  borderColor: isSelected ? theme.accentColor : theme.cardBorderColor,
-                  color: isSelected ? theme.badgeTextColor : theme.cardTitleColor,
-                }}
-              >
-                <CanvasCardDeleteButton
-                  title={`Xoá chuyên đề ${item.outlet || idx + 1}`}
-                  onClick={() => removeCard(idx)}
-                />
-                <span className="font-serif text-xs font-black tracking-[0.16em] uppercase sm:text-sm">
-                  {item.outlet}
-                </span>
-                {item.issueDate && (
-                  <span className="mt-1 text-[10px] font-medium leading-snug opacity-80">
-                    {item.issueDate}
+              <StaggerItem key={idx} className="h-full">
+                <HoverLiftCard
+                  liftY={3}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedIdx(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') setSelectedIdx(idx);
+                  }}
+                  className="group relative flex h-full flex-col items-center justify-center rounded-2xl border px-4 py-3 text-center transition-all cursor-pointer"
+                  style={{
+                    backgroundColor: isSelected ? theme.badgeBgColor : theme.cardBgColor,
+                    borderColor: isSelected ? theme.accentColor : theme.cardBorderColor,
+                    color: isSelected ? theme.badgeTextColor : theme.cardTitleColor,
+                  }}
+                >
+                  <CanvasCardDeleteButton
+                    title={`Xoá chuyên đề ${item.outlet || idx + 1}`}
+                    onClick={() => removeCard(idx)}
+                  />
+                  <span className="agy-badge-float font-serif text-xs font-black tracking-[0.16em] uppercase sm:text-sm">
+                    {item.outlet}
                   </span>
-                )}
-              </div>
+                  {item.issueDate && (
+                    <span className="mt-1 text-[10px] font-medium leading-snug opacity-80">
+                      {item.issueDate}
+                    </span>
+                  )}
+                </HoverLiftCard>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
 
         <CanvasAddCardBar
           label="Thêm bài chuyên đề / trích dẫn báo chí"
@@ -327,20 +337,21 @@ export default function NewsMagazineEditorial(props) {
 
         {/* Trang Tạp Chí Đôi (Editorial Spread): Nội dung chuyên sâu 7 cột + Ảnh tư liệu 5 cột */}
         {activePress && (
-          <div
-            className="grid grid-cols-1 overflow-hidden rounded-3xl border shadow-xl lg:grid-cols-12"
+          <ScrollReveal
+            direction="up"
+            className="group grid grid-cols-1 overflow-hidden rounded-3xl border shadow-xl lg:grid-cols-12"
             style={{
               backgroundColor: theme.cardBgColor,
               borderColor: theme.cardBorderColor,
             }}
           >
-            <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-7">
+            <div key={safeIdx} className="agy-tab-swap flex flex-col justify-between p-6 sm:p-9 lg:col-span-7">
               <div className="space-y-4">
                 {/* Hàng Nhãn bình chọn & Ngày phát hành */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   {activePress.verdictBadge && (
                     <span
-                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold"
+                      className="agy-badge-float inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold"
                       style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
                     >
                       <Sparkles className="h-3.5 w-3.5" />
@@ -349,7 +360,7 @@ export default function NewsMagazineEditorial(props) {
                   )}
                   {activePress.issueDate && (
                     <span
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold"
+                      className="agy-badge-float inline-flex items-center gap-1.5 text-xs font-semibold"
                       style={{ color: theme.cardTextColor }}
                     >
                       <Calendar className="h-3.5 w-3.5" style={{ color: theme.accentColor }} />
@@ -443,28 +454,32 @@ export default function NewsMagazineEditorial(props) {
                 </span>
 
                 {effectiveCtaLabel && (
-                  <a
+                  <ShineButton
                     href={ctaHref}
                     onClick={handleAnchorClick}
-                    className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold shadow-sm transition-transform hover:scale-[1.02] no-underline"
+                    className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold shadow-sm no-underline"
                     style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
                   >
                     <span>{effectiveCtaLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </a>
+                    <ArrowRight className="agy-arrow-slide h-3.5 w-3.5" />
+                  </ShineButton>
                 )}
               </div>
             </div>
 
             {/* Cột phải (5 cột): Ảnh tư liệu sắc nét kèm chú thích */}
             <div className="relative h-64 overflow-hidden bg-stone-900 sm:h-80 lg:col-span-5 lg:h-auto lg:min-h-[360px]">
-              <img
+              <ImageMaskReveal
+                key={safeIdx}
                 src={activePress.image}
                 alt={activePress.headline || activePress.outlet}
-                className="absolute inset-0 h-full w-full object-cover"
+                direction="right"
+                hoverZoom
+                className="absolute inset-0 h-full w-full"
+                imgClassName="h-full w-full object-cover"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-              <div className="absolute inset-x-5 bottom-5 space-y-1 text-white">
+              <div className="agy-caption-slide absolute inset-x-5 bottom-5 space-y-1 text-white">
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">
                   {activePress.outlet} · {safeIdx + 1}/{mentions.length}
                 </span>
@@ -473,7 +488,7 @@ export default function NewsMagazineEditorial(props) {
                 </p>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         )}
       </div>
     </section>

@@ -11,6 +11,11 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
 } from '../../../shared/blockTheme.js';
 import MapEmbed from '../../../shared/MapEmbed.jsx';
+import {
+  ScrollReveal,
+  ImageMaskReveal,
+  ShineButton,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_BRANCHES = [
   {
@@ -199,7 +204,7 @@ export default function BookingMultiBranchMap(props) {
     >
       <div className="mx-auto max-w-7xl space-y-8">
         {/* Header căn giữa */}
-        <div className="mx-auto max-w-3xl text-center space-y-3">
+        <ScrollReveal direction="up" className="mx-auto max-w-3xl text-center space-y-3">
           {eyebrow && (
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
@@ -220,10 +225,10 @@ export default function BookingMultiBranchMap(props) {
               {effectiveSubtitle}
             </p>
           )}
-        </div>
+        </ScrollReveal>
 
         {/* Thanh Tab Ngang Chuyển Đổi Chi Nhánh */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <ScrollReveal direction="up" delay={0.08} className="flex flex-wrap items-center justify-center gap-3">
           {branches.map((b, idx) => {
             const isSelected = idx === safeIdx;
             return (
@@ -235,11 +240,12 @@ export default function BookingMultiBranchMap(props) {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') setActiveTab(idx);
                 }}
-                className="relative flex items-center gap-2.5 rounded-full border px-5 py-2.5 text-xs font-extrabold transition-all sm:text-sm cursor-pointer"
+                className="relative flex items-center gap-2.5 rounded-full border px-5 py-2.5 text-xs font-extrabold transition-all hover:-translate-y-0.5 sm:text-sm cursor-pointer"
                 style={{
                   backgroundColor: isSelected ? theme.buttonBgColor : theme.cardBgColor,
                   borderColor: isSelected ? theme.accentColor : theme.cardBorderColor,
                   color: isSelected ? theme.buttonTextColor : theme.cardTitleColor,
+                  boxShadow: isSelected ? `0 8px 20px -8px ${theme.accentColor}` : 'none',
                 }}
               >
                 <CanvasCardDeleteButton
@@ -250,7 +256,7 @@ export default function BookingMultiBranchMap(props) {
               </div>
             );
           })}
-        </div>
+        </ScrollReveal>
 
         <CanvasAddCardBar
           label="Thêm cơ sở / chi nhánh mới"
@@ -269,22 +275,29 @@ export default function BookingMultiBranchMap(props) {
             }}
           >
             {/* Phần 1: Ảnh mặt tiền nhận diện cơ sở + Chú thích sức chứa */}
-            <div className="relative h-64 overflow-hidden bg-slate-800 sm:h-80 lg:col-span-4 lg:h-auto lg:min-h-[340px]">
-              <img
+            <ScrollReveal
+              direction="left"
+              className="group relative h-64 overflow-hidden bg-slate-800 sm:h-80 lg:col-span-4 lg:h-auto lg:min-h-[340px]"
+            >
+              <ImageMaskReveal
+                key={safeIdx}
                 src={branch.facadeImage}
                 alt={branch.name}
-                className="absolute inset-0 h-full w-full object-cover"
+                direction="left"
+                hoverZoom
+                className="absolute inset-0 h-full w-full"
+                imgClassName="h-full w-full object-cover"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
               {branch.badge && (
                 <span
-                  className="absolute left-4 top-4 rounded-full px-3.5 py-1 text-[11px] font-extrabold shadow-md"
+                  className="agy-badge-float absolute left-4 top-4 rounded-full px-3.5 py-1 text-[11px] font-extrabold shadow-md"
                   style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
                 >
                   {branch.badge}
                 </span>
               )}
-              <div className="absolute inset-x-4 bottom-4 space-y-1 text-white">
+              <div className="agy-caption-slide absolute inset-x-4 bottom-4 space-y-1 text-white">
                 {branch.capacity && (
                   <div className="inline-flex items-center gap-1.5 rounded-lg bg-black/55 px-2.5 py-1 text-[11px] font-bold backdrop-blur-sm">
                     <Users className="h-3.5 w-3.5 text-amber-300" />
@@ -297,10 +310,10 @@ export default function BookingMultiBranchMap(props) {
                   </p>
                 )}
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Phần 2: Thông tin mặt tiền, bãi đỗ ô tô & liên hệ */}
-            <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-4">
+            <div key={safeIdx} className="agy-tab-swap flex flex-col justify-between p-6 sm:p-7 lg:col-span-4">
               <div className="space-y-4">
                 <div className="space-y-1">
                   <span
@@ -353,21 +366,21 @@ export default function BookingMultiBranchMap(props) {
               </div>
 
               <div className="mt-6 grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                <a
+                <ShineButton
                   href={mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-bold shadow-sm transition-transform hover:scale-[1.01] no-underline"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-bold shadow-sm no-underline"
                   style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
                 >
                   <span>{directionsLabel}</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                </a>
+                </ShineButton>
 
                 {callCtaLabel && (
                   <a
                     href={cleanTel ? `tel:${cleanTel}` : '#booking'}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-opacity hover:opacity-85 no-underline"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all hover:-translate-y-0.5 hover:opacity-90 no-underline"
                     style={{
                       borderColor: theme.accentColor,
                       color: theme.cardTitleColor,
@@ -381,13 +394,16 @@ export default function BookingMultiBranchMap(props) {
             </div>
 
             {/* Phần 3: Bản đồ định vị chi nhánh */}
-            <div className="relative h-72 w-full overflow-hidden bg-slate-200 sm:h-80 lg:col-span-4 lg:h-auto lg:min-h-[340px]">
+            <ScrollReveal
+              direction="right"
+              className="relative h-72 w-full overflow-hidden bg-slate-200 sm:h-80 lg:col-span-4 lg:h-auto lg:min-h-[340px]"
+            >
               <MapEmbed
                 src={branch.mapEmbedUrl}
                 title={`Bản đồ ${branch.name}`}
                 accentColor={theme.accentColor}
               />
-            </div>
+            </ScrollReveal>
           </div>
         )}
       </div>

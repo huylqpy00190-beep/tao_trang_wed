@@ -11,6 +11,13 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  ShineButton,
+  StaggerContainer,
+  StaggerItem,
+  withAlpha,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_MARKET_ITEMS = [
   {
@@ -190,24 +197,31 @@ export default function MenuBentoTasting(props) {
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">
             {eyebrow && (
-              <span
-                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
-                style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-              >
-                <Scale className="h-3.5 w-3.5" />
-                {eyebrow}
-              </span>
+              <ScrollReveal direction="up" delay={0.04}>
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+                  style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                >
+                  <Scale className="h-3.5 w-3.5" />
+                  {eyebrow}
+                </span>
+              </ScrollReveal>
             )}
-            <h2
+            <ScrollReveal
+              as="h2"
+              direction="up"
+              delay={0.12}
               className="font-serif text-balance text-2xl font-bold sm:text-4xl"
               style={{ color: theme.titleColor }}
             >
               {heading}
-            </h2>
+            </ScrollReveal>
           </div>
 
           {noteText && (
-            <div
+            <ScrollReveal
+              direction="right"
+              delay={0.18}
               className="max-w-md rounded-2xl border px-4 py-3 text-xs leading-relaxed"
               style={{
                 backgroundColor: theme.cardBgColor,
@@ -220,7 +234,7 @@ export default function MenuBentoTasting(props) {
                 style={{ color: theme.accentColor }}
               />
               {noteText}
-            </div>
+            </ScrollReveal>
           )}
         </div>
 
@@ -250,7 +264,7 @@ export default function MenuBentoTasting(props) {
           </div>
 
           {/* Các dòng hải sản / nguyên liệu */}
-          <div className="divide-y" style={{ borderColor: theme.cardBorderColor }}>
+          <StaggerContainer stagger={0.07} className="divide-y" style={{ borderColor: theme.cardBorderColor }}>
             {items.map((item, idx) => {
               const styleOptions = String(item.styles || '')
                 .split('|')
@@ -260,10 +274,13 @@ export default function MenuBentoTasting(props) {
               const isPicked = Boolean(pickedRows[idx]);
 
               return (
-                <div
+                <StaggerItem
                   key={idx}
-                  className="relative grid grid-cols-1 items-center gap-3.5 p-4 transition-colors sm:grid-cols-12 sm:gap-4 sm:p-5 lg:px-6"
-                  style={{ borderColor: theme.cardBorderColor }}
+                  className="group relative grid grid-cols-1 items-center gap-3.5 p-4 transition-colors duration-200 hover:bg-black/[0.02] sm:grid-cols-12 sm:gap-4 sm:p-5 lg:px-6"
+                  style={{
+                    borderColor: theme.cardBorderColor,
+                    backgroundColor: isPicked ? withAlpha(theme.accentColor, 0.06) : undefined,
+                  }}
                 >
                   <CanvasCardDeleteButton
                     title={`Xoá mặt hàng ${item.name || idx + 1}`}
@@ -273,11 +290,13 @@ export default function MenuBentoTasting(props) {
                   {/* Cột 1: Ảnh + Tên + Nhãn Bể */}
                   <div className="flex items-center gap-3.5 sm:col-span-8 lg:col-span-4">
                     {item.image && (
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="h-14 w-14 shrink-0 rounded-2xl object-cover shadow-sm sm:h-16 sm:w-16"
-                      />
+                      <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl shadow-sm sm:h-16 sm:w-16">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="agy-dish-img h-full w-full object-cover"
+                        />
+                      </div>
                     )}
                     <div className="min-w-0">
                       <div
@@ -294,7 +313,7 @@ export default function MenuBentoTasting(props) {
                             color: theme.badgeTextColor,
                           }}
                         >
-                          <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" />
                           {item.status}
                         </span>
                       )}
@@ -346,10 +365,10 @@ export default function MenuBentoTasting(props) {
                       <span>{isPicked ? 'Đã chọn' : 'Giữ món'}</span>
                     </button>
                   </div>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         </div>
 
         <CanvasAddCardBar
@@ -360,7 +379,9 @@ export default function MenuBentoTasting(props) {
         />
 
         {/* Thanh tóm tắt đặt giữ món */}
-        <div
+        <ScrollReveal
+          direction="up"
+          delay={0.14}
           className="flex flex-col items-stretch justify-between gap-4 rounded-2xl border px-5 py-4 sm:flex-row sm:items-center"
           style={{
             backgroundColor: theme.cardBgColor,
@@ -383,19 +404,19 @@ export default function MenuBentoTasting(props) {
           </div>
 
           {ctaLabel && (
-            <a
+            <ShineButton
               href={ctaHref}
               onClick={handleAnchorClick}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold shadow-sm transition-transform hover:scale-[1.02] sm:text-sm no-underline"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold shadow-sm sm:text-sm no-underline"
               style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
             >
               <span>
                 {ctaLabel} {pickedCount > 0 ? `(${pickedCount})` : ''}
               </span>
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </a>
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+            </ShineButton>
           )}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

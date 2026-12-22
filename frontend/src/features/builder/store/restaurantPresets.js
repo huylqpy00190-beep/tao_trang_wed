@@ -1,6 +1,7 @@
 import { getBlockDefinition } from '../../../registry/index.js';
 import { RESTAURANT_PRESETS_1_TO_5 } from './presets1to5.js';
 import { RESTAURANT_PRESETS_6_TO_9 } from './presets6to9.js';
+import { RESTAURANT_PRESETS_10_TO_12 } from './presets10to12.js';
 
 function cloneDeep(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -80,13 +81,13 @@ export function buildPresetPageAst(presetOrId) {
 }
 
 /**
- * 9 Bộ Mẫu Trang Web Nhà Hàng Chuyên Nghiệp Chuẩn UX từ Header (01) đến Footer (11)
- * Không thêm khối mới — tái sử dụng 100% các khối trong COMPONENT_REGISTRY với 9 concept ẩm thực,
- * hệ màu sắc, nhịp nền luân phiên và tổ hợp khối hoàn toàn khác biệt.
+ * 12 Bộ Mẫu Trang Web Nhà Hàng Chuyên Nghiệp Chuẩn UX từ Header (01) đến Footer (11)
+ * Ánh xạ 1-1 đủ 12 Hero Banner chuyển động chuyên biệt (không có 2 mẫu nào dùng trùng 1 loại banner).
  */
 export const RESTAURANT_FULL_PRESETS = [
   ...RESTAURANT_PRESETS_1_TO_5,
   ...RESTAURANT_PRESETS_6_TO_9,
+  ...RESTAURANT_PRESETS_10_TO_12,
 ].map((preset) => ({
   ...preset,
   blockTypes: preset.blocks.map((b) => (typeof b === 'string' ? b : b.type)),

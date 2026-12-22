@@ -6,13 +6,19 @@ import NavFloatingPill, { NavFloatingPillConfig } from './blocks/navigation/NavF
 import NavGlassMinimal, { NavGlassMinimalConfig } from './blocks/navigation/NavGlassMinimal.jsx';
 import NavEditorialSplit, { NavEditorialSplitConfig } from './blocks/navigation/NavEditorialSplit.jsx';
 
-// 02 · Banner đầu (6 hệ thống chuyển động ẩm thực chuyên biệt)
+// 02 · Banner đầu (12 hệ thống chuyển động ẩm thực chuyên biệt)
 import BannerFineDining, { BannerFineDiningConfig } from './blocks/banners/BannerFineDining.jsx';
 import BannerItalian, { BannerItalianConfig } from './blocks/banners/BannerItalian.jsx';
 import BannerJapanese, { BannerJapaneseConfig } from './blocks/banners/BannerJapanese.jsx';
 import BannerBurger, { BannerBurgerConfig } from './blocks/banners/BannerBurger.jsx';
 import BannerOrganic, { BannerOrganicConfig } from './blocks/banners/BannerOrganic.jsx';
 import BannerSeafood, { BannerSeafoodConfig } from './blocks/banners/BannerSeafood.jsx';
+import BannerWoodFire, { BannerWoodFireConfig } from './blocks/banners/BannerWoodFire.jsx';
+import BannerRooftopLounge, { BannerRooftopLoungeConfig } from './blocks/banners/BannerRooftopLounge.jsx';
+import BannerArtisanBakery, { BannerArtisanBakeryConfig } from './blocks/banners/BannerArtisanBakery.jsx';
+import BannerAsianFusion, { BannerAsianFusionConfig } from './blocks/banners/BannerAsianFusion.jsx';
+import BannerIzakaya, { BannerIzakayaConfig } from './blocks/banners/BannerIzakaya.jsx';
+import BannerZenTea, { BannerZenTeaConfig } from './blocks/banners/BannerZenTea.jsx';
 
 // Legacy Banner (giữ tương thích ngược cho các trang đã lưu trong DB / preset cũ)
 import HeroBanner from './blocks/banners/HeroBanner.jsx';
@@ -164,7 +170,7 @@ export const COMPONENT_REGISTRY = {
   }),
 
   // =========================================================================
-  // 02 · BANNER ĐẦU (6 MẪU)
+  // 02 · BANNER ĐẦU (12 MẪU)
   // =========================================================================
   BannerFineDining: createRegistryItem(BannerFineDiningConfig, BannerFineDining, {
     category: '02_banners',
@@ -182,6 +188,24 @@ export const COMPONENT_REGISTRY = {
     category: '02_banners',
   }),
   BannerSeafood: createRegistryItem(BannerSeafoodConfig, BannerSeafood, {
+    category: '02_banners',
+  }),
+  BannerWoodFire: createRegistryItem(BannerWoodFireConfig, BannerWoodFire, {
+    category: '02_banners',
+  }),
+  BannerRooftopLounge: createRegistryItem(BannerRooftopLoungeConfig, BannerRooftopLounge, {
+    category: '02_banners',
+  }),
+  BannerArtisanBakery: createRegistryItem(BannerArtisanBakeryConfig, BannerArtisanBakery, {
+    category: '02_banners',
+  }),
+  BannerAsianFusion: createRegistryItem(BannerAsianFusionConfig, BannerAsianFusion, {
+    category: '02_banners',
+  }),
+  BannerIzakaya: createRegistryItem(BannerIzakayaConfig, BannerIzakaya, {
+    category: '02_banners',
+  }),
+  BannerZenTea: createRegistryItem(BannerZenTeaConfig, BannerZenTea, {
     category: '02_banners',
   }),
 
@@ -435,6 +459,12 @@ export const HERO_BANNER_TYPES = [
   'BannerBurger',
   'BannerOrganic',
   'BannerSeafood',
+  'BannerWoodFire',
+  'BannerRooftopLounge',
+  'BannerArtisanBakery',
+  'BannerAsianFusion',
+  'BannerIzakaya',
+  'BannerZenTea',
 ];
 
 export const LEGACY_HERO_BANNER_TYPES = [

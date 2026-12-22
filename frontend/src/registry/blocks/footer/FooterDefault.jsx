@@ -1,5 +1,7 @@
 import React from 'react';
-import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
+import { ArrowUp } from 'lucide-react';
+import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP, handleAnchorClick } from '../../../shared/blockTheme.js';
+import { StaggerContainer, StaggerItem } from '../../../components/motion/index.js';
 
 
 export default function FooterDefault({
@@ -66,12 +68,58 @@ export default function FooterDefault({
   if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
   const __sectionId = resolveSectionId(sectionId, 'footer');
 
+  const scrollToTop = () => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <footer id={__sectionId}
-      className="w-full px-4 py-7 text-center text-xs sm:px-6 sm:py-8 sm:text-sm"
-      style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}
+    <footer
+      id={__sectionId}
+      className="w-full px-4 py-7 text-xs sm:px-6 sm:py-8 sm:text-sm"
+      style={{
+        scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,
+        backgroundColor,
+        color: textColor,
+        '--footer-accent': accentColor,
+      }}
     >
-      <div className="mx-auto max-w-7xl">{copyright}</div>
+      <StaggerContainer
+        stagger={0.08}
+        threshold={0.01}
+        rootMargin="0px"
+        className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row"
+      >
+        <StaggerItem className="text-center sm:text-left">{copyright}</StaggerItem>
+        <StaggerItem className="flex items-center gap-4">
+          <a
+            href="#menu"
+            onClick={handleAnchorClick}
+            style={{ color: textColor }}
+            className="agy-footer-link text-xs opacity-75 no-underline"
+          >
+            Thực đơn
+          </a>
+          <a
+            href="#booking"
+            onClick={handleAnchorClick}
+            style={{ color: textColor }}
+            className="agy-footer-link text-xs opacity-75 no-underline"
+          >
+            Đặt bàn
+          </a>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Lên đầu trang"
+            className="agy-social-lift inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 cursor-pointer"
+            style={{ color: accentColor || textColor }}
+          >
+            <ArrowUp className="h-3.5 w-3.5" />
+          </button>
+        </StaggerItem>
+      </StaggerContainer>
     </footer>
   );
 }

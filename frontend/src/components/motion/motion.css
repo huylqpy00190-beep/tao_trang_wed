@@ -1,0 +1,674 @@
+/* ==========================================================================
+ * SHARED GPU MOTION SYSTEM — Web Builder Culinary Architecture
+ * - Animates ONLY compositor-friendly properties: transform, opacity, clip-path
+ * - Builder Studio Safe: [data-motion-edit="true"] never hides or offsets nodes
+ * - @dnd-kit Safe: Isolated from SelectionOverlay sortable container transforms
+ * - Accessible: Full @media (prefers-reduced-motion: reduce) support
+ * ========================================================================== */
+
+:root {
+  --agy-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --agy-ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --agy-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+ * 1. GPU Keyframes (Reusable declarative keyframes)
+ * -------------------------------------------------------------------------- */
+@keyframes agyRevealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--sr-distance, 28px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes agyRevealDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--sr-distance, 28px) * -1), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes agyRevealLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--sr-distance, 32px) * -1), 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes agyRevealRight {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--sr-distance, 32px), 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes agyRevealScale {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale3d(0.93, 0.93, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes agyRevealClip {
+  from {
+    opacity: 0.01;
+    clip-path: inset(100% -8% 0% -8%);
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-15% -15% -22% -15%);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes agyShineSweep {
+  0% {
+    transform: translate3d(-195%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(340%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes agyShinePeriodic {
+  0%,
+  74% {
+    transform: translate3d(-195%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(340%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 2. ScrollReveal & StaggerItem Transitions
+ *    Resting state uses transform: none so revealed containers never trap
+ *    position: fixed modals/lightboxes inside a transformed containing block.
+ * -------------------------------------------------------------------------- */
+.agy-reveal {
+  transition-property: opacity, transform, clip-path;
+  transition-duration: var(--sr-duration, 0.72s);
+  transition-timing-function: var(--sr-ease, var(--agy-ease-out));
+  transition-delay: var(--sr-delay, 0s);
+}
+
+.agy-reveal[data-inview='false'] {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.agy-reveal[data-inview='false'][data-dir='up'] {
+  transform: translate3d(0, var(--sr-distance, 28px), 0);
+}
+
+.agy-reveal[data-inview='false'][data-dir='down'] {
+  transform: translate3d(0, calc(var(--sr-distance, 28px) * -1), 0);
+}
+
+.agy-reveal[data-inview='false'][data-dir='left'] {
+  transform: translate3d(calc(var(--sr-distance, 32px) * -1), 0, 0);
+}
+
+.agy-reveal[data-inview='false'][data-dir='right'] {
+  transform: translate3d(var(--sr-distance, 32px), 0, 0);
+}
+
+.agy-reveal[data-inview='false'][data-dir='scale'] {
+  transform: translate3d(0, 14px, 0) scale3d(0.93, 0.93, 1);
+}
+
+.agy-reveal[data-inview='false'][data-dir='clip'] {
+  opacity: 0.01;
+  clip-path: inset(100% -8% 0% -8%);
+  transform: translate3d(0, 16px, 0);
+  will-change: transform, opacity, clip-path;
+}
+
+.agy-reveal[data-inview='false'][data-dir='fade'] {
+  transform: translate3d(0, 0, 0);
+}
+
+.agy-reveal[data-inview='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.agy-reveal[data-inview='true'][data-dir='clip'] {
+  clip-path: inset(-18% -18% -24% -18%);
+}
+
+/* --------------------------------------------------------------------------
+ * 3. ImageMaskReveal (Smooth GPU clip-path + inner image scale settle)
+ * -------------------------------------------------------------------------- */
+.agy-img-mask {
+  position: relative;
+  overflow: hidden;
+  transition:
+    clip-path var(--im-duration, 0.95s) var(--agy-ease-cinematic) var(--im-delay, 0s),
+    opacity calc(var(--im-duration, 0.95s) * 0.55) ease-out var(--im-delay, 0s);
+}
+
+.agy-img-mask[data-inview='false'] {
+  opacity: 0.01;
+  will-change: clip-path, opacity;
+}
+
+.agy-img-mask[data-inview='false'][data-mask='up'] {
+  clip-path: inset(100% 0% 0% 0%);
+}
+
+.agy-img-mask[data-inview='false'][data-mask='down'] {
+  clip-path: inset(0% 0% 100% 0%);
+}
+
+.agy-img-mask[data-inview='false'][data-mask='left'] {
+  clip-path: inset(0% 100% 0% 0%);
+}
+
+.agy-img-mask[data-inview='false'][data-mask='right'] {
+  clip-path: inset(0% 0% 0% 100%);
+}
+
+.agy-img-mask[data-inview='false'][data-mask='center'] {
+  clip-path: inset(14% 14% 14% 14% round 16px);
+}
+
+.agy-img-mask[data-inview='true'] {
+  opacity: 1;
+  clip-path: inset(0% 0% 0% 0% round 0px);
+}
+
+.agy-img-mask__inner {
+  width: 100%;
+  height: 100%;
+  transition: transform calc(var(--im-duration, 0.95s) * 1.2) var(--agy-ease-out) var(--im-delay, 0s);
+}
+
+.agy-img-mask[data-inview='false'] .agy-img-mask__inner {
+  transform: scale3d(var(--im-from-scale, 1.12), var(--im-from-scale, 1.12), 1);
+  will-change: transform;
+}
+
+.agy-img-mask[data-inview='true'] .agy-img-mask__inner {
+  transform: scale3d(1, 1, 1);
+}
+
+.agy-img-mask__media {
+  transition: transform 0.72s var(--agy-ease-out);
+}
+
+.agy-img-mask--zoom:hover .agy-img-mask__media,
+.group:hover .agy-img-mask--zoom .agy-img-mask__media {
+  transform: scale3d(1.045, 1.045, 1);
+}
+
+/* --------------------------------------------------------------------------
+ * 4. HoverLiftCard (3D GPU elevation + soft ambient shadow + subtle sheen)
+ * -------------------------------------------------------------------------- */
+.agy-hover-lift {
+  transition:
+    transform 0.46s var(--agy-ease-out),
+    box-shadow 0.46s var(--agy-ease-out),
+    border-color 0.35s ease;
+}
+
+.agy-hover-lift:hover {
+  transform: translate3d(0, calc(var(--lift-y, 6px) * -1), 0)
+    scale3d(var(--lift-scale, 1.008), var(--lift-scale, 1.008), 1);
+  box-shadow: var(
+    --lift-shadow,
+    0 22px 46px -18px rgba(15, 23, 42, 0.32),
+    0 8px 20px -10px rgba(15, 23, 42, 0.16)
+  );
+}
+
+/* --------------------------------------------------------------------------
+ * 5. ShineButton (Specular light streak + micro-lift + tactile press)
+ * -------------------------------------------------------------------------- */
+.agy-shine-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.34s var(--agy-ease-out),
+    box-shadow 0.34s var(--agy-ease-out),
+    filter 0.28s ease;
+}
+
+.agy-shine-btn::after {
+  content: '';
+  position: absolute;
+  top: -22%;
+  bottom: -22%;
+  left: 0;
+  width: 44%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--shine-color, rgba(255, 255, 255, 0.36)) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-195%, 0, 0) skewX(-24deg);
+  opacity: 0;
+}
+
+.agy-shine-btn:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.agy-shine-btn:active {
+  transform: translate3d(0, 0, 0) scale3d(0.978, 0.978, 1);
+}
+
+.agy-shine-btn:hover::after,
+.agy-shine-btn:focus-visible::after {
+  animation: agyShineSweep 0.78s var(--agy-ease-out) forwards;
+}
+
+.agy-shine-btn--periodic::after {
+  animation: agyShinePeriodic 5.6s var(--agy-ease-out) 1.8s infinite;
+}
+
+.agy-shine-btn--periodic:hover::after {
+  animation: agyShineSweep 0.78s var(--agy-ease-out) forwards;
+}
+
+.agy-shine-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Tabular numerals prevent horizontal jitter during AnimatedCounter ticks */
+.agy-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+ * 5B. Block Micro-Interactions (Nav underline, Mobile Drawer, Icon micro,
+ *     Menu Dish Card, Featured Pricing Shimmer, Tab Swap)
+ * -------------------------------------------------------------------------- */
+.agy-nav-link {
+  position: relative;
+}
+.agy-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--underline-color, currentColor);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.38s var(--agy-ease-out);
+  pointer-events: none;
+}
+.agy-nav-link:hover::after,
+.agy-nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.agy-nav-link--center {
+  position: relative;
+}
+.agy-nav-link--center::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--underline-color, currentColor);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.36s var(--agy-ease-out);
+  pointer-events: none;
+}
+.agy-nav-link--center:hover::after,
+.agy-nav-link--center:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@keyframes agyDrawerSlideDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes agyDrawerItemStagger {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.agy-drawer-slide {
+  animation: agyDrawerSlideDown 0.32s var(--agy-ease-out) both;
+}
+.agy-drawer-item {
+  animation: agyDrawerItemStagger 0.34s var(--agy-ease-out) var(--item-delay, 0s) both;
+}
+
+@keyframes agyTabSwapIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.agy-tab-swap {
+  animation: agyTabSwapIn 0.42s var(--agy-ease-out) both;
+}
+
+.agy-icon-micro {
+  transition:
+    transform 0.38s var(--agy-ease-spring),
+    box-shadow 0.38s ease;
+}
+.group:hover .agy-icon-micro,
+.agy-hover-lift:hover .agy-icon-micro {
+  transform: translate3d(0, -2px, 0) scale3d(1.08, 1.08, 1) rotate(-4deg);
+}
+
+.agy-dish-img {
+  transition: transform 0.68s var(--agy-ease-out);
+}
+.group:hover .agy-dish-img,
+.agy-hover-lift:hover .agy-dish-img {
+  transform: scale3d(1.055, 1.055, 1);
+}
+
+@keyframes agyFeaturedBorderRun {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+.agy-featured-shimmer {
+  position: relative;
+}
+.agy-featured-shimmer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.75px;
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    var(--featured-glow, rgba(245, 158, 11, 0.85)) 48%,
+    rgba(255, 255, 255, 0.7) 52%,
+    var(--featured-glow, rgba(245, 158, 11, 0.85)) 56%,
+    transparent 85%
+  );
+  background-size: 220% 100%;
+  animation: agyFeaturedBorderRun 4.6s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+ * 5C. Step 5 Micro-Interactions (Gallery Overlay, Play Ripple, Lightbox,
+ *     Sequential Stars, CSS Grid FAQ Accordion, Input Glow, News & Footer)
+ * -------------------------------------------------------------------------- */
+
+/* Gallery caption overlay sliding up smoothly on card hover */
+.agy-caption-slide {
+  transform: translate3d(0, 7px, 0);
+  opacity: 0.9;
+  transition:
+    transform 0.44s var(--agy-ease-out),
+    opacity 0.36s ease;
+}
+.group:hover .agy-caption-slide,
+.agy-hover-lift:hover .agy-caption-slide {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Video Play button expanding wave ripple pulse */
+@keyframes agyPlayRippleWave {
+  0% {
+    transform: scale3d(1, 1, 1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale3d(1.72, 1.72, 1);
+    opacity: 0;
+  }
+}
+.agy-play-ripple {
+  position: relative;
+  isolation: isolate;
+}
+.agy-play-ripple::before,
+.agy-play-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ripple-color, currentColor);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: agyPlayRippleWave 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.agy-play-ripple::after {
+  animation-delay: 1.2s;
+}
+
+/* Sequential star rating cluster illumination */
+@keyframes agyStarIlluminate {
+  0% {
+    opacity: 0.25;
+    transform: scale3d(0.68, 0.68, 1);
+  }
+  65% {
+    opacity: 1;
+    transform: scale3d(1.16, 1.16, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+.agy-star-seq {
+  animation: agyStarIlluminate 0.52s var(--agy-ease-spring) var(--star-delay, 0s) both;
+}
+
+/* Smooth CSS Grid FAQ Accordion (grid-template-rows: 0fr -> 1fr) */
+.agy-accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s var(--agy-ease-out),
+    opacity 0.28s ease;
+}
+.agy-accordion-grid[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.agy-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Booking & Newsletter input focus ring + warm glow */
+.agy-input-glow {
+  transition:
+    border-color 0.26s ease,
+    box-shadow 0.26s ease,
+    background-color 0.24s ease;
+}
+.agy-input-glow:focus {
+  border-color: var(--input-accent, #f59e0b) !important;
+  box-shadow: 0 0 0 3.5px var(--input-glow, rgba(245, 158, 11, 0.2));
+  outline: none;
+}
+
+/* News card floating badge & sliding "Xem thêm" arrow */
+.agy-badge-float {
+  transition: transform 0.36s var(--agy-ease-out), box-shadow 0.36s ease;
+}
+.group:hover .agy-badge-float,
+.agy-hover-lift:hover .agy-badge-float {
+  transform: translate3d(0, -2px, 0);
+}
+
+.agy-arrow-slide {
+  transition: transform 0.32s var(--agy-ease-out);
+}
+.group:hover .agy-arrow-slide,
+a:hover .agy-arrow-slide,
+button:hover .agy-arrow-slide {
+  transform: translate3d(4px, 0, 0);
+}
+
+/* Footer nav link right-nudge + accent shift & social icon lift (-3px) */
+.agy-footer-link {
+  display: inline-flex;
+  align-items: center;
+  transition:
+    transform 0.28s var(--agy-ease-out),
+    color 0.24s ease,
+    opacity 0.24s ease;
+}
+.agy-footer-link:hover,
+.agy-footer-link:focus-visible {
+  transform: translate3d(4px, 0, 0);
+  color: var(--footer-accent, currentColor) !important;
+  opacity: 1 !important;
+}
+
+.agy-social-lift {
+  transition:
+    transform 0.32s var(--agy-ease-spring),
+    box-shadow 0.32s ease,
+    border-color 0.26s ease,
+    opacity 0.26s ease;
+}
+.agy-social-lift:hover,
+.agy-social-lift:focus-visible {
+  transform: translate3d(0, -3px, 0);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Builder Studio Safety & Reduced Motion Accessibility
+ * -------------------------------------------------------------------------- */
+[data-motion-edit='true'] .agy-reveal,
+[data-motion-edit='true'].agy-reveal,
+[data-motion-edit='true'] .agy-img-mask,
+[data-motion-edit='true'].agy-img-mask,
+[data-motion-edit='true'] .agy-img-mask__inner,
+[data-motion-edit='true'] .agy-star-seq {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agy-reveal,
+  .agy-reveal[data-inview='false'],
+  .agy-reveal[data-inview='true'],
+  .agy-img-mask,
+  .agy-img-mask[data-inview='false'],
+  .agy-img-mask[data-inview='true'],
+  .agy-img-mask__inner,
+  .agy-img-mask__media,
+  .agy-hover-lift,
+  .agy-shine-btn,
+  .agy-drawer-slide,
+  .agy-drawer-item,
+  .agy-tab-swap,
+  .agy-icon-micro,
+  .agy-dish-img,
+  .agy-caption-slide,
+  .agy-star-seq,
+  .agy-badge-float,
+  .agy-arrow-slide,
+  .agy-footer-link,
+  .agy-social-lift {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .agy-accordion-grid,
+  .agy-input-glow {
+    transition: none !important;
+  }
+
+  .agy-shine-btn::after,
+  .agy-featured-shimmer::before,
+  .agy-nav-link::after,
+  .agy-nav-link--center::after,
+  .agy-play-ripple::before,
+  .agy-play-ripple::after {
+    display: none !important;
+    animation: none !important;
+  }
+}

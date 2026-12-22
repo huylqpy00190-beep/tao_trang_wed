@@ -210,7 +210,7 @@ export default function WebsiteCoverPicker({
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {WEBSITE_COVER_PRESETS.map((preset) => {
               const isSelected = currentUrl === preset.url;
               return (
@@ -232,7 +232,7 @@ export default function WebsiteCoverPicker({
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
-                  <span className="absolute inset-x-1 bottom-1 truncate text-[9px] font-bold text-white">
+                  <span className="absolute inset-x-1.5 bottom-1 truncate text-[10px] font-bold text-white">
                     {preset.label}
                   </span>
                   {isSelected && (

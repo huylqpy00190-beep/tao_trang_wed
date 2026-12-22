@@ -210,6 +210,9 @@ export async function runAutoMigrations() {
       { id: 'web-preset-07-bbq', subdomain: 'lau-nuong-bbq-hotpot', tplId: 'preset_korean_bbq_hotpot' },
       { id: 'web-preset-08-chay-zen', subdomain: 'am-thuc-chay-zen', tplId: 'preset_vegetarian_zen' },
       { id: 'web-preset-09-garden-brunch', subdomain: 'garden-bistro-brunch', tplId: 'preset_garden_brunch' },
+      { id: 'web-preset-10-smash-burger', subdomain: 'smash-burger-gastropub', tplId: 'preset_smash_burger_gastropub' },
+      { id: 'web-preset-11-farm-organic', subdomain: 'farm-to-table-botanical', tplId: 'preset_farm_to_table_organic' },
+      { id: 'web-preset-12-rooftop-lounge', subdomain: 'rooftop-sky-lounge', tplId: 'preset_rooftop_sky_lounge' },
     ];
 
     for (let idx = 0; idx < starterDefinitions.length; idx += 1) {

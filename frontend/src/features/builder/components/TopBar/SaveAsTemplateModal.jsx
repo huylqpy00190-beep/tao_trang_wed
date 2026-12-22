@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useModalEscape } from '../../../../shared/hooks/useModalEscape.js';
 import { X, BookmarkPlus, FolderOpen, Loader2, Image as ImageIcon } from 'lucide-react';
 import { templatesApi } from '../../../../api/templatesApi.js';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
@@ -102,6 +103,8 @@ export default function SaveAsTemplateModal({ isOpen, onClose, onSaved }) {
     }
   };
 
+  useModalEscape(true, onClose);
+
   return createPortal(
     <>
       <div
@@ -165,7 +168,7 @@ export default function SaveAsTemplateModal({ isOpen, onClose, onSaved }) {
               />
             </label>
 
-            <div className="grid grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <label className="flex flex-col gap-1.5 text-xs">
                 <span className="font-semibold text-slate-200">Ngành nghề</span>
                 <select

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ChefHat, Flame, Wine, ArrowRight, Sparkles } from 'lucide-react';
 import {
   useCanvasCardList,
@@ -11,6 +12,16 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ImageMaskReveal,
+  ScrollReveal,
+  ShineButton,
+  SPRING_SNAPPY,
+  StaggerContainer,
+  StaggerItem,
+  useBuilderMotionMode,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_SIGNATURES = [
   {
@@ -152,6 +163,8 @@ export default function MenuChefSpotlight(props) {
   });
 
   const [activeIdx, setActiveIdx] = useState(0);
+  const spotlightLayoutId = useId();
+  const { canHover } = useBuilderMotionMode();
   const safeIdx = signatures.length > 0 ? Math.min(activeIdx, signatures.length - 1) : 0;
   const activeDish = signatures[safeIdx] || DEFAULT_SIGNATURES[0];
 
@@ -169,96 +182,119 @@ export default function MenuChefSpotlight(props) {
         {/* Header */}
         <div className="max-w-3xl space-y-3">
           {eyebrow && (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
-              style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-            >
-              <ChefHat className="h-3.5 w-3.5" />
-              {eyebrow}
-            </span>
+            <ScrollReveal direction="up" delay={0.04}>
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+                style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+              >
+                <ChefHat className="h-3.5 w-3.5" />
+                {eyebrow}
+              </span>
+            </ScrollReveal>
           )}
-          <h2
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.12}
             className="font-serif text-balance text-2xl font-bold sm:text-4xl"
             style={{ color: theme.titleColor }}
           >
             {heading}
-          </h2>
+          </ScrollReveal>
           {subtitle && (
-            <p className="text-sm leading-relaxed sm:text-base" style={{ color: theme.subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.2}
+              className="text-sm leading-relaxed sm:text-base"
+              style={{ color: theme.subtitleColor }}
+            >
               {subtitle}
-            </p>
+            </ScrollReveal>
           )}
         </div>
 
         {/* Bố cục Master–Detail: Cột trái danh sách chọn món đánh số | Cột phải Sân khấu chi tiết món */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           {/* Cột trái: Danh sách chọn món tương tác */}
-          <div className="space-y-3 lg:col-span-5">
-            {signatures.map((dish, idx) => {
-              const isSelected = idx === safeIdx;
-              return (
-                <div
-                  key={idx}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setActiveIdx(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') setActiveIdx(idx);
-                  }}
-                  className="relative flex items-center justify-between gap-4 rounded-2xl border p-4 transition-all cursor-pointer"
-                  style={{
-                    backgroundColor: theme.cardBgColor,
-                    borderColor: isSelected ? theme.accentColor : theme.cardBorderColor,
-                    boxShadow: isSelected ? `0 0 0 2px ${theme.accentColor}` : 'none',
-                  }}
-                >
-                  <CanvasCardDeleteButton
-                    title={`Xoá món ${dish.name || idx + 1}`}
-                    onClick={() => removeCard(idx)}
-                  />
-                  <div className="flex min-w-0 items-start gap-3.5">
-                    <span
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-black"
+          <div className="lg:col-span-5">
+            <StaggerContainer stagger={0.075} className="space-y-3">
+              {signatures.map((dish, idx) => {
+                const isSelected = idx === safeIdx;
+                return (
+                  <StaggerItem key={idx}>
+                    <HoverLiftCard
+                      lift={3}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveIdx(idx)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') setActiveIdx(idx);
+                      }}
+                      className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl border p-4 transition-all cursor-pointer"
                       style={{
-                        backgroundColor: isSelected
-                          ? theme.badgeBgColor
-                          : theme.isDarkCardBg
-                            ? 'rgba(255,255,255,0.06)'
-                            : '#f1f5f9',
-                        color: isSelected ? theme.badgeTextColor : theme.cardTitleColor,
+                        backgroundColor: theme.cardBgColor,
+                        borderColor: isSelected ? theme.accentColor : theme.cardBorderColor,
+                        boxShadow: isSelected ? `0 0 0 2px ${theme.accentColor}` : undefined,
                       }}
                     >
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <div className="min-w-0">
-                      {dish.tag && (
+                      {isSelected && canHover && (
+                        <motion.span
+                          layoutId={`chef-spotlight-bar-${spotlightLayoutId}`}
+                          transition={SPRING_SNAPPY}
+                          className="pointer-events-none absolute inset-y-2 left-1 w-1 rounded-full"
+                          style={{ backgroundColor: theme.accentColor }}
+                        />
+                      )}
+                      <CanvasCardDeleteButton
+                        title={`Xoá món ${dish.name || idx + 1}`}
+                        onClick={() => removeCard(idx)}
+                      />
+                      <div className="flex min-w-0 items-start gap-3.5">
+                        <span
+                          className="agy-icon-micro flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-black"
+                          style={{
+                            backgroundColor: isSelected
+                              ? theme.badgeBgColor
+                              : theme.isDarkCardBg
+                                ? 'rgba(255,255,255,0.06)'
+                                : '#f1f5f9',
+                            color: isSelected ? theme.badgeTextColor : theme.cardTitleColor,
+                          }}
+                        >
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <div className="min-w-0">
+                          {dish.tag && (
+                            <div
+                              className="text-[10px] font-bold uppercase tracking-wider"
+                              style={{ color: theme.priceColor }}
+                            >
+                              {dish.tag}
+                            </div>
+                          )}
+                          <div
+                            className="mt-0.5 text-sm font-extrabold leading-snug sm:text-base"
+                            style={{ color: theme.cardTitleColor }}
+                          >
+                            {dish.name}
+                          </div>
+                        </div>
+                      </div>
+
+                      {dish.price && (
                         <div
-                          className="text-[10px] font-bold uppercase tracking-wider"
+                          className="shrink-0 text-sm font-black transition-transform duration-200 group-hover:scale-105"
                           style={{ color: theme.priceColor }}
                         >
-                          {dish.tag}
+                          {dish.price}
                         </div>
                       )}
-                      <div
-                        className="mt-0.5 text-sm font-extrabold leading-snug sm:text-base"
-                        style={{ color: theme.cardTitleColor }}
-                      >
-                        {dish.name}
-                      </div>
-                    </div>
-                  </div>
-
-                  {dish.price && (
-                    <div
-                      className="shrink-0 text-sm font-black"
-                      style={{ color: theme.priceColor }}
-                    >
-                      {dish.price}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                    </HoverLiftCard>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerContainer>
 
             <CanvasAddCardBar
               label="Thêm món đinh Bếp trưởng"
@@ -270,106 +306,113 @@ export default function MenuChefSpotlight(props) {
 
           {/* Cột phải: Sân khấu trưng bày cận cảnh món đang chọn */}
           {activeDish && (
-            <div
+            <ScrollReveal
+              direction="right"
+              delay={0.14}
               className="overflow-hidden rounded-3xl border shadow-2xl lg:col-span-7"
               style={{
                 backgroundColor: theme.cardBgColor,
                 borderColor: theme.cardBorderColor,
               }}
             >
-              {activeDish.image && (
-                <div className="relative h-72 w-full sm:h-96">
-                  <img
-                    src={activeDish.image}
-                    alt={activeDish.name}
-                    className="h-full w-full object-cover"
-                  />
-                  {activeDish.tag && (
-                    <span
-                      className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-lg"
-                      style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-                    >
-                      <Sparkles className="h-3.5 w-3.5" />
-                      {activeDish.tag}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              <div className="space-y-5 p-6 sm:p-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3
-                    className="font-serif text-2xl font-bold sm:text-3xl"
-                    style={{ color: theme.cardTitleColor }}
-                  >
-                    {activeDish.name}
-                  </h3>
-                  {activeDish.price && (
-                    <span
-                      className="text-xl font-black sm:text-2xl"
-                      style={{ color: theme.priceColor }}
-                    >
-                      {activeDish.price}
-                    </span>
-                  )}
-                </div>
-
-                {activeDish.desc && (
-                  <p className="text-sm leading-relaxed sm:text-base" style={{ color: theme.cardTextColor }}>
-                    {activeDish.desc}
-                  </p>
-                )}
-
-                <div
-                  className="grid grid-cols-1 gap-3 border-t pt-4 sm:grid-cols-2"
-                  style={{ borderColor: theme.cardBorderColor }}
-                >
-                  {activeDish.origin && (
-                    <div className="flex items-start gap-2.5 text-xs sm:text-sm">
-                      <Flame
-                        className="mt-0.5 h-4 w-4 shrink-0"
-                        style={{ color: theme.accentColor }}
-                      />
-                      <div>
-                        <div className="font-bold" style={{ color: theme.cardTitleColor }}>
-                          Nguyên liệu & Lửa bếp
-                        </div>
-                        <div style={{ color: theme.cardTextColor }}>{activeDish.origin}</div>
-                      </div>
-                    </div>
-                  )}
-
-                  {activeDish.pairing && (
-                    <div className="flex items-start gap-2.5 text-xs sm:text-sm">
-                      <Wine
-                        className="mt-0.5 h-4 w-4 shrink-0"
-                        style={{ color: theme.accentColor }}
-                      />
-                      <div>
-                        <div className="font-bold" style={{ color: theme.cardTitleColor }}>
-                          Gợi ý Pairing
-                        </div>
-                        <div style={{ color: theme.cardTextColor }}>{activeDish.pairing}</div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {ctaLabel && (
-                  <div className="pt-2">
-                    <a
-                      href={ctaHref}
-                      onClick={handleAnchorClick}
-                      className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold shadow-md transition-transform hover:scale-[1.02] no-underline"
-                      style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
-                    >
-                      <span>{ctaLabel}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
+              <div key={safeIdx} className="agy-tab-swap">
+                {activeDish.image && (
+                  <div className="relative h-72 w-full sm:h-96">
+                    <ImageMaskReveal
+                      src={activeDish.image}
+                      alt={activeDish.name}
+                      direction="up"
+                      hoverZoom
+                      className="h-full w-full"
+                      imgClassName="h-full w-full object-cover"
+                    />
+                    {activeDish.tag && (
+                      <span
+                        className="absolute left-5 top-5 z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-lg"
+                        style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+                      >
+                        <Sparkles className="h-3.5 w-3.5" />
+                        {activeDish.tag}
+                      </span>
+                    )}
                   </div>
                 )}
+
+                <div className="space-y-5 p-6 sm:p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <h3
+                      className="font-serif text-2xl font-bold sm:text-3xl"
+                      style={{ color: theme.cardTitleColor }}
+                    >
+                      {activeDish.name}
+                    </h3>
+                    {activeDish.price && (
+                      <span
+                        className="text-xl font-black sm:text-2xl"
+                        style={{ color: theme.priceColor }}
+                      >
+                        {activeDish.price}
+                      </span>
+                    )}
+                  </div>
+
+                  {activeDish.desc && (
+                    <p className="text-sm leading-relaxed sm:text-base" style={{ color: theme.cardTextColor }}>
+                      {activeDish.desc}
+                    </p>
+                  )}
+
+                  <div
+                    className="grid grid-cols-1 gap-3 border-t pt-4 sm:grid-cols-2"
+                    style={{ borderColor: theme.cardBorderColor }}
+                  >
+                    {activeDish.origin && (
+                      <div className="group flex items-start gap-2.5 text-xs sm:text-sm">
+                        <Flame
+                          className="agy-icon-micro mt-0.5 h-4 w-4 shrink-0"
+                          style={{ color: theme.accentColor }}
+                        />
+                        <div>
+                          <div className="font-bold" style={{ color: theme.cardTitleColor }}>
+                            Nguyên liệu & Lửa bếp
+                          </div>
+                          <div style={{ color: theme.cardTextColor }}>{activeDish.origin}</div>
+                        </div>
+                      </div>
+                    )}
+
+                    {activeDish.pairing && (
+                      <div className="group flex items-start gap-2.5 text-xs sm:text-sm">
+                        <Wine
+                          className="agy-icon-micro mt-0.5 h-4 w-4 shrink-0"
+                          style={{ color: theme.accentColor }}
+                        />
+                        <div>
+                          <div className="font-bold" style={{ color: theme.cardTitleColor }}>
+                            Gợi ý Pairing
+                          </div>
+                          <div style={{ color: theme.cardTextColor }}>{activeDish.pairing}</div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {ctaLabel && (
+                    <div className="pt-2">
+                      <ShineButton
+                        href={ctaHref}
+                        onClick={handleAnchorClick}
+                        className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold shadow-md no-underline"
+                        style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
+                      >
+                        <span>{ctaLabel}</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </ShineButton>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            </ScrollReveal>
           )}
         </div>
       </div>

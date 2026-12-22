@@ -28,7 +28,7 @@ export const BannerOrganicConfig = {
     titleLine1: 'Rooted in Soil,',
     titleAccent: 'Plated with Grace.',
     subtitle:
-      'Heirloom vegetables harvested at dawn just four kilometers away, wild-foraged botanicals, and wood-hearth cooking honoring living soil and pure seasonal flavor.',
+      'Dawn-harvested heirloom produce from 4km away, wild botanicals, and warm wood-hearth cooking.',
     primaryCtaLabel: 'Book a Table',
     secondaryCtaLabel: 'View Menu',
     primaryCtaHref: '#booking',
@@ -142,11 +142,11 @@ export default function BannerOrganic(props) {
         }}
         className="culinary-banner select-none"
       >
-        {/* 1. Sun Ray Sweep: Morning Greenhouse Sunbeams Fanning Across Background (z-1) */}
+        {/* 1. Sun Ray Sweep: Morning Greenhouse Sunbeams Fanning Across Background (z-0) */}
         <div
-          className="verdure-sunray-sweep banner-decor-layer absolute -inset-y-28 left-1/4 w-[440px]"
+          className="verdure-sunray-sweep pointer-events-none absolute -inset-y-28 left-[14%] z-0 w-[400px]"
           style={{
-            background: `linear-gradient(90deg, transparent, ${wheatCol}45, rgba(255,250,235,0.3), transparent)`,
+            background: `linear-gradient(90deg, transparent, ${wheatCol}32, rgba(255,250,235,0.22), transparent)`,
           }}
         />
         <div
@@ -154,10 +154,10 @@ export default function BannerOrganic(props) {
           style={{ backgroundColor: `${forestCol}14` }}
         />
 
-        {/* 2. Growing Leaf Animation: Subtle Corner SVG Vine strictly behind foreground text (z-1) */}
+        {/* 2. Growing Leaf Animation: Subtle Corner SVG Vine strictly at z-0 behind foreground text */}
         <svg
           key={`vine-${motionKey}`}
-          className="banner-decor-layer absolute right-0 bottom-0 h-60 w-60 opacity-25"
+          className="pointer-events-none absolute -right-4 -bottom-4 z-0 h-52 w-52 opacity-[0.13]"
           style={{ transform: 'translate3d(0, calc(var(--scroll-y, 0px) * -0.4), 0)' }}
           viewBox="0 0 260 260"
           fill="none"
@@ -209,13 +209,13 @@ export default function BannerOrganic(props) {
           style={{ backgroundColor: wheatCol, animationDelay: '-3s' }}
         />
 
-        {/* 4. Main Sanctuary Container (Centered max-w-1180px, Harmonized Gap & Vertical Rhythm, No Header, No Logo) */}
-        <div key={motionKey} className="banner-stage-inner banner-stage-pad flex max-w-[1180px] flex-1 flex-col justify-center">
+        {/* 4. Main Sanctuary Container (Centered max-w-1300px Stage, No Header, No Logo) */}
+        <div key={motionKey} className="banner-stage-inner banner-stage-pad flex max-w-[1300px] flex-1 flex-col justify-center">
           <div className="layout-verdure-sanctuary">
             {/* Left Visual Zone: Enlarged Focal Harvest Dish + Organic Shape Morphing + Foliage Canopy Opening */}
             <div className="layout-verdure-visual flex flex-col items-center justify-center">
-              <div className="banner-parallax-verdure verdure-blob-stage flex w-full max-w-[465px] flex-col items-center">
-                <div className="relative aspect-[11/10] w-full max-w-[440px]">
+              <div className="banner-parallax-verdure verdure-blob-stage flex w-full max-w-[495px] flex-col items-center">
+                <div className="relative aspect-[11/10] w-full max-w-[475px]">
                   <div
                     className="verdure-blob-morph pointer-events-none absolute -inset-3 border-2 border-dashed opacity-45"
                     style={{ borderColor: terracottaCol, animationDelay: '-2.5s' }}

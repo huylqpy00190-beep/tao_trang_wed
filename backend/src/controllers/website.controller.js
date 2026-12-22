@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { pool, parseJsonColumn } from '../config/database.js';
+import { syncObjectImagesToMedia } from '../utils/mediaUtils.js';
 
 /**
  * Chuẩn hóa slug trang từ URL param:
@@ -396,6 +397,14 @@ export const websiteController = {
 
       await connection.commit();
 
+      await syncObjectImagesToMedia(
+        pool,
+        resolvedBusinessId,
+        { thumbnail_url: resolvedThumb, pages: pagesToInsert },
+        'restaurant',
+        resolvedName
+      ).catch(() => {});
+
       const [createdRows] = await connection.query(
         `SELECT w.*, (SELECT COUNT(*) FROM pages p WHERE p.website_id = w.id) AS page_count
          FROM websites w WHERE w.id = ? LIMIT 1`,
@@ -476,6 +485,14 @@ export const websiteController = {
       }
 
       await connection.commit();
+
+      await syncObjectImagesToMedia(
+        pool,
+        resolvedBusinessId,
+        { thumbnail_url: resolvedThumb, pages: pagesToInsert },
+        'restaurant',
+        resolvedName
+      ).catch(() => {});
 
       const [createdRows] = await connection.query(
         `SELECT w.*, (SELECT COUNT(*) FROM pages p WHERE p.website_id = w.id) AS page_count
@@ -585,6 +602,16 @@ export const websiteController = {
       // Nếu chuyển trạng thái sang published qua PATCH, đồng bộ luôn các trang sang is_published = TRUE
       if (nextStatus === 'published' && current.status !== 'published') {
         await pool.query('UPDATE pages SET is_published = TRUE WHERE website_id = ?', [id]);
+      }
+
+      if (nextThumbnail) {
+        await syncObjectImagesToMedia(
+          pool,
+          current.business_id || 'biz-default',
+          { thumbnail_url: nextThumbnail },
+          'restaurant',
+          `Ảnh đại diện ${nextName}`
+        ).catch(() => {});
       }
 
       const [updatedRows] = await pool.query(
@@ -716,6 +743,14 @@ export const websiteController = {
 
       // Chạm updated_at của bảng websites để danh sách "Website của tôi" luôn sắp xếp đúng website vừa chỉnh sửa lên đầu
       await pool.query('UPDATE websites SET updated_at = CURRENT_TIMESTAMP WHERE id = ?', [websiteId]);
+
+      await syncObjectImagesToMedia(
+        pool,
+        'biz-default',
+        nodesPayload,
+        'restaurant',
+        insertName
+      ).catch(() => {});
 
       const [savedRows] = await pool.query(
         'SELECT id, website_id, name, slug, nodes_json, root_node_id, is_published, updated_at FROM pages WHERE website_id = ? AND slug = ? LIMIT 1',

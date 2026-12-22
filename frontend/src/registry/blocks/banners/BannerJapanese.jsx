@@ -38,7 +38,7 @@ export const BannerJapaneseConfig = {
     titleLine1: 'Stillness in',
     titleLine2: 'Every Season.',
     subtitle:
-      'Eight intimate seats carved from 200-year-old Hinoki cypress. Experience Edomae sushi and Kyoto kaiseki guided by quiet precision and nature’s fleeting rhythm.',
+      'Eight Hinoki cypress seats serving seasonal Edomae sushi and Kyoto kaiseki in stillness.',
     primaryCtaLabel: 'Book a Table',
     secondaryCtaLabel: 'View Menu',
     primaryCtaHref: '#booking',
@@ -97,7 +97,7 @@ export default function BannerJapanese(props) {
     menuPreview = DEFAULT_MENU_PREVIEW,
   } = props;
 
-  const { sectionRef, motionKey, handleMouseMove, handleMouseLeave } = useBannerMotionStage();
+  const { sectionRef, motionKey, isEditMode, handleMouseMove, handleMouseLeave } = useBannerMotionStage();
   const palette = resolveBannerPalette(props, {
     backgroundColor: '#F4EFE6',
     textColor: '#191816',
@@ -136,90 +136,96 @@ export default function BannerJapanese(props) {
         }}
         className="culinary-banner select-none"
       >
-        {/* 1. Ink Bloom Effect: Subtle Sumi ink spreading into Washi paper in upper-right zone (z-1) */}
+        {/* 1. Ink Bloom Effect: Subtle Sumi ink spreading into Washi paper in upper-right zone (z-0) */}
         <div
           key={`bloom-a-${motionKey}`}
-          className="kaze-ink-bloom banner-decor-layer absolute top-[10%] right-[14%] h-[380px] w-[380px] rounded-full blur-2xl"
+          className="kaze-ink-bloom pointer-events-none absolute top-[8%] right-[10%] z-0 h-[360px] w-[360px] rounded-full blur-2xl"
           style={{
-            background: 'radial-gradient(circle, rgba(25,24,22,0.22) 0%, rgba(140,130,117,0.08) 52%, transparent 74%)',
+            background: 'radial-gradient(circle, rgba(25,24,22,0.15) 0%, rgba(140,130,117,0.06) 52%, transparent 74%)',
           }}
         />
         <div
           key={`bloom-b-${motionKey}`}
-          className="kaze-ink-bloom banner-decor-layer cq-particle-extra absolute bottom-[6%] right-[6%] h-[260px] w-[260px] rounded-full blur-2xl"
+          className="kaze-ink-bloom cq-particle-extra pointer-events-none absolute bottom-[5%] right-[5%] z-0 h-[240px] w-[240px] rounded-full blur-2xl"
           style={{
             animationDelay: '0.55s',
-            background: 'radial-gradient(circle, rgba(25,24,22,0.14) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(25,24,22,0.1) 0%, transparent 70%)',
           }}
         />
 
-        {/* 2. Ink Brush Reveal: SVG Sumi-e Brush Stroke + Zen Enso in Upper Atmospheric Zone (100% clear of Haiku headline!) */}
+        {/* 2. Ink Brush Reveal: SVG Sumi-e Brush Stroke + Zen Enso tucked in Upper-Right Atmospheric Zone (z-0, zero text overlap) */}
         <svg
           key={`brush-${motionKey}`}
-          className="banner-decor-layer absolute inset-0 h-full w-full"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-70"
           style={{ transform: 'translate3d(0, calc(var(--scroll-y, 0px) * -0.35), 0)' }}
           viewBox="0 0 1280 720"
           preserveAspectRatio="none"
         >
           <path
-            d="M 470 150 C 660 82, 875 175, 1215 80"
+            d="M 640 112 C 810 64, 995 138, 1240 62"
             fill="none"
             stroke={txtCol}
-            strokeWidth="16"
+            strokeWidth="13"
             strokeLinecap="round"
             className="kaze-ink-brush-draw"
           />
           <circle
-            cx="1040"
-            cy="178"
-            r="116"
+            cx="1095"
+            cy="152"
+            r="102"
             fill="none"
             stroke={redCol}
-            strokeWidth="2.8"
+            strokeWidth="2.2"
             strokeLinecap="round"
             className="kaze-enso-draw"
           />
         </svg>
 
-        {/* 3. Sakura Particle Motion: Soft Background Petals strictly behind text (z-2) */}
+        {/* 3. Sakura Particle Motion: Soft Background Petals strictly at z-0 behind foreground typography */}
         {SAKURA_PETALS.map((p, idx) => (
           <svg
             key={idx}
-            width="15"
-            height="15"
+            width="14"
+            height="14"
             viewBox="0 0 20 20"
-            className={`kaze-sakura-drift pointer-events-none absolute z-[2] ${p.extra ? 'cq-particle-extra' : ''}`}
+            className={`kaze-sakura-drift pointer-events-none absolute z-0 ${p.extra ? 'cq-particle-extra' : ''}`}
             style={{ top: p.top, left: p.left, '--dur': p.dur, '--delay': p.delay }}
           >
-            <path d="M10 2 C14.5 4, 18 10, 10 18 C2 10, 5.5 4, 10 2 Z" fill="#E4979E" fillOpacity="0.6" />
+            <path d="M10 2 C14.5 4, 18 10, 10 18 C2 10, 5.5 4, 10 2 Z" fill="#E4979E" fillOpacity="0.4" />
           </svg>
         ))}
 
-        {/* 4. Shoji Door Opening: Translucent Kumiko Lattice Doors with Wooden Handle Stiles */}
-        <div
-          key={`shoji-l-${motionKey}`}
-          className="kaze-shoji-left absolute inset-y-0 left-0 z-40 w-1/2 border-r-[6px] border-[#6E6355]"
-          style={{
-            backgroundColor: 'rgba(244, 239, 230, 0.97)',
-            backgroundImage:
-              'linear-gradient(to right, rgba(120,108,94,0.26) 1.5px, transparent 1.5px), linear-gradient(to bottom, rgba(120,108,94,0.26) 1.5px, transparent 1.5px)',
-            backgroundSize: '58px 58px',
-          }}
-        >
-          <span className="absolute top-1/2 right-3 h-16 w-1.5 -translate-y-1/2 rounded-full bg-[#4A4137]" />
-        </div>
-        <div
-          key={`shoji-r-${motionKey}`}
-          className="kaze-shoji-right absolute inset-y-0 right-0 z-40 w-1/2 border-l-[6px] border-[#6E6355]"
-          style={{
-            backgroundColor: 'rgba(244, 239, 230, 0.97)',
-            backgroundImage:
-              'linear-gradient(to right, rgba(120,108,94,0.26) 1.5px, transparent 1.5px), linear-gradient(to bottom, rgba(120,108,94,0.26) 1.5px, transparent 1.5px)',
-            backgroundSize: '58px 58px',
-          }}
-        >
-          <span className="absolute top-1/2 left-3 h-16 w-1.5 -translate-y-1/2 rounded-full bg-[#4A4137]" />
-        </div>
+        {/* 4. Shoji Door Opening: Translucent Kumiko Lattice Doors (chỉ chạy trên trang Live/Preview, không che chữ trong Studio) */}
+        {!isEditMode && (
+          <>
+            <div
+              key={`shoji-l-${motionKey}`}
+              className="kaze-shoji-left pointer-events-none absolute inset-y-0 left-0 z-40 w-1/2 border-r-[5px] border-[#6E6355]"
+              style={{
+                backgroundColor: bgCol,
+                opacity: 0.96,
+                backgroundImage:
+                  'linear-gradient(to right, rgba(120,108,94,0.22) 1.5px, transparent 1.5px), linear-gradient(to bottom, rgba(120,108,94,0.22) 1.5px, transparent 1.5px)',
+                backgroundSize: '58px 58px',
+              }}
+            >
+              <span className="absolute top-1/2 right-3 h-16 w-1.5 -translate-y-1/2 rounded-full bg-[#4A4137]" />
+            </div>
+            <div
+              key={`shoji-r-${motionKey}`}
+              className="kaze-shoji-right pointer-events-none absolute inset-y-0 right-0 z-40 w-1/2 border-l-[5px] border-[#6E6355]"
+              style={{
+                backgroundColor: bgCol,
+                opacity: 0.96,
+                backgroundImage:
+                  'linear-gradient(to right, rgba(120,108,94,0.22) 1.5px, transparent 1.5px), linear-gradient(to bottom, rgba(120,108,94,0.22) 1.5px, transparent 1.5px)',
+                backgroundSize: '58px 58px',
+              }}
+            >
+              <span className="absolute top-1/2 left-3 h-16 w-1.5 -translate-y-1/2 rounded-full bg-[#4A4137]" />
+            </div>
+          </>
+        )}
 
         {/* 5. Asymmetric Zen Tatami Layout (z-20 above all background ink/petals, No Header, No Brand Logo) */}
         <div key={motionKey} className="layout-kaze-tatami relative z-20">
@@ -247,9 +253,9 @@ export default function BannerJapanese(props) {
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: redCol }} />
           </aside>
 
-          {/* Main Right Tatami Sanctuary (Centered max-w-1180px) */}
-          <div className="mx-auto flex w-full max-w-[1180px] flex-1 flex-col justify-center banner-stage-pad">
-            <div className="flex flex-col justify-center gap-6">
+          {/* Main Right Tatami Sanctuary (Centered max-w-1280px Balanced Stage) */}
+          <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center banner-stage-pad">
+            <div className="flex flex-col justify-center gap-7">
               {/* Upper Tokonoma Panoramic Horizontal Scroll Stage + Seasonal Hanko Stamp Impact */}
               <div className="layout-kaze-top">
                 <div className="space-y-3 max-w-[265px]">
@@ -289,9 +295,9 @@ export default function BannerJapanese(props) {
                 </div>
 
                 {/* Enlarged Image Mask Transition with Sliding Japanese Scroll Bar */}
-                <div className="banner-parallax-kaze kaze-tokonoma-stage w-full max-w-[690px]">
+                <div className="banner-parallax-kaze kaze-tokonoma-stage w-full max-w-[750px]">
                   <div
-                    className="group relative aspect-[16/7.4] min-h-[215px] w-full border p-1.5 shadow-sm"
+                    className="group relative aspect-[16/7.5] min-h-[230px] w-full border p-1.5 shadow-sm"
                     style={{ borderColor: `${txtCol}2E`, backgroundColor: '#EAE3D6' }}
                   >
                     <div className="relative h-full w-full overflow-hidden">

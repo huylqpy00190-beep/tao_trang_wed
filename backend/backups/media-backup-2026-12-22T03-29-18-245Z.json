@@ -1,0 +1,666 @@
+{
+  "exportedAt": "2026-12-22T03:29:18.245Z",
+  "totalCount": 66,
+  "items": [
+    {
+      "id": "media-seed-5",
+      "business_id": "biz-default",
+      "title": "Liệu Trình Chăm Sóc & Thư Giãn Spa",
+      "category": "salon",
+      "url": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-13T20:23:39.000Z"
+    },
+    {
+      "id": "07862c42-af52-48c1-99d9-b4c086330043",
+      "business_id": "biz-default",
+      "title": "Không gian sân vườn ánh đèn dây & Bàn tiệc tối",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "179e714d-8685-494a-a8dc-8a4a5340b18d",
+      "business_id": "biz-default",
+      "title": "Tôm hùm bông & Hải sản bơi sống chế biến tại bàn",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "1b1f06cb-3c10-4b9c-a1fc-d7e9f8405cf6",
+      "business_id": "biz-default",
+      "title": "Bánh Lava Sô-cô-la Bỉ 70% Tan Chảy",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "275615bc-0c28-4205-b840-3215c46997ce",
+      "business_id": "biz-default",
+      "title": "Private Dining Salon — Phòng Tiệc Khép Kín & Tiệc Ký Kết Thượng Lưu",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "29e5bf53-4738-4350-b97d-099de51e1999",
+      "business_id": "biz-default",
+      "title": "Sảnh đại tiệc gia đình & Quầy Buffet ấm cúng",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "2adfe9a3-8739-4e5a-80b9-8e1128ff6d7a",
+      "business_id": "biz-default",
+      "title": "Tuyệt phẩm Nigiri Sushi Edomae trên quầy gỗ Hinoki",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1400&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "2d98a45f-fc32-492f-9b5b-16a99907842d",
+      "business_id": "biz-default",
+      "title": "Miến Trộn Japchae, Gà Rán Sốt Mật Ong & Bánh Xèo Hải Sản",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1300&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "2f14ed48-8e5b-42f8-98a6-e8d6eab2e0ca",
+      "business_id": "biz-default",
+      "title": "Đội ngũ chuyên gia tư vấn doanh nghiệp cấp cao",
+      "category": "business",
+      "url": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "38a97c9a-2c65-4476-937d-39abd6aa8634",
+      "business_id": "biz-default",
+      "title": "Bào Ngư Hàn Quốc Sống",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=1200&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "39f79cc7-010d-4fb7-a360-ae2dc7744784",
+      "business_id": "biz-default",
+      "title": "Không gian Garden Bistro ngập nắng & Brunch cuối tuần",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "484e3967-2b80-4dee-8995-5d64f364f7c6",
+      "business_id": "biz-default",
+      "title": "Workshop chuyển đổi số & Đào tạo doanh nghiệp",
+      "category": "business",
+      "url": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "52a63041-e09b-43f1-983e-534ddec2abf6",
+      "business_id": "biz-default",
+      "title": "Sashimi & Nhím biển Uni Hokkaido tươi theo mùa",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1400&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "546e1974-f1bc-4b02-8018-c4978831c282",
+      "business_id": "biz-default",
+      "title": "Sườn Cừu Pháp Nướng Hương Thảo",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "554b03cd-101e-4b01-bcf8-16e5824b0797",
+      "business_id": "biz-default",
+      "title": "Quả Cầu Vàng Valrhona 72% & Rượu Grand Marnier",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "6429d056-5579-49a1-a43f-4074e1ab60a7",
+      "business_id": "biz-default",
+      "title": "Chả Cá Lăng Sông Đà Nướng Nghệ & Thì Là Non",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "674ba92a-7dfc-4d8a-8052-2921929b88e0",
+      "business_id": "biz-default",
+      "title": "Đậu Hũ Non Thủ Công Áp Chảo Sốt Nấm Truffle Đen",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "812bd833-6df9-4a7e-a55a-3a5cfbf2bf4a",
+      "business_id": "biz-default",
+      "title": "Tòa nhà văn phòng trung tâm tài chính",
+      "category": "business",
+      "url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "a3b38cb7-8a66-4dd2-bfbb-c78e2921930b",
+      "business_id": "biz-default",
+      "title": "Chef Henri Vũ — Executive Chef & Culinary Director",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "a4719e22-710b-4eb9-894f-6f6676fa8456",
+      "business_id": "biz-default",
+      "title": "Trang điểm & Tạo mẫu Salon chuyên nghiệp",
+      "category": "salon",
+      "url": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "cc39086b-08fa-4c99-9a94-5ff4e664da19",
+      "business_id": "biz-default",
+      "title": "Tinh chất dưỡng da Organic thuần chay",
+      "category": "salon",
+      "url": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "ce9eb9b0-e8a1-48c5-a402-a9fb300dcae9",
+      "business_id": "biz-default",
+      "title": "Cơm Chiên Cua Cà Mau Nấu Nồi Đất & Trứng Cá Chuồn",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "d269829d-9cf6-4d0f-b8d9-53af5a26ee7a",
+      "business_id": "biz-default",
+      "title": "Gan Ngỗng Pháp Áp Chảo & Sung Tươi Rượu Port",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=300&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "ff2a3c5e-9bfe-495b-bc21-595f91fbb309",
+      "business_id": "biz-default",
+      "title": "Liệu pháp hương thơm tinh dầu Aromatherapy",
+      "category": "salon",
+      "url": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:45:00.000Z"
+    },
+    {
+      "id": "0ef5e278-e9d8-4d5f-ad73-8a6898247265",
+      "business_id": "biz-default",
+      "title": "Hầm rượu vang Pháp – Ý 14°C",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:51:02.000Z"
+    },
+    {
+      "id": "6f6af371-0b73-4ae5-93d0-93673968bef2",
+      "business_id": "biz-default",
+      "title": "Tomahawk Steak & Thịt bò ủ khô nướng than hồng",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:51:02.000Z"
+    },
+    {
+      "id": "7453774c-5364-449d-8c9e-be3cfe2da4d5",
+      "business_id": "biz-default",
+      "title": "Súp Hành Tây Pháp Đút Lò Phô Mai",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=1000&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:51:02.000Z"
+    },
+    {
+      "id": "98d06b36-03a9-49c4-a854-8c3902062643",
+      "business_id": "biz-default",
+      "title": "Cá Hồi Na Uy Áp Chảo Sốt Bơ Chanh",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:51:02.000Z"
+    },
+    {
+      "id": "c469375e-890b-468b-baf5-9d4295f50619",
+      "business_id": "biz-default",
+      "title": "Rau củ hữu cơ tươi sớm mai & Salad nông trại",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:51:02.000Z"
+    },
+    {
+      "id": "dc3f7fd6-bfdb-40b5-892d-0b5534f9df18",
+      "business_id": "biz-default",
+      "title": "Soju Hoa Quả Đá Tuyết & Tháp Bia Tươi Lạnh 3 Lít",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1300&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:51:02.000Z"
+    },
+    {
+      "id": "e6acce5b-2d1d-402a-807c-99ee93024da9",
+      "business_id": "biz-default",
+      "title": "Bàn tiệc Fine Dining ánh nến & Rượu vang Pháp",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T21:51:02.000Z"
+    },
+    {
+      "id": "d4fd59b4-d343-408b-9acd-9b99765f7d8c",
+      "business_id": "biz-default",
+      "title": "Họp Chiến Lược & Tư Vấn Đối Tác",
+      "category": "business",
+      "url": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T22:01:15.000Z"
+    },
+    {
+      "id": "f4cb48c3-cea7-4280-b72f-59246daef5d9",
+      "business_id": "biz-default",
+      "title": "Mâm món Chay thực dưỡng & Rau hạt hữu cơ thanh lành",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-17T22:01:15.000Z"
+    },
+    {
+      "id": "43f1a70a-5ce5-43c9-8131-f13f4399e580",
+      "business_id": "biz-default",
+      "title": "Văn Phòng Doanh Nghiệp Hiện Đại",
+      "category": "business",
+      "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:52:20.000Z"
+    },
+    {
+      "id": "1d1aea12-3fc3-4f01-8f88-8bf1dfef04de",
+      "business_id": "biz-default",
+      "title": "Không gian Nhà hàng Bistro Ấm Cúng",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:55:33.000Z"
+    },
+    {
+      "id": "96471c7d-4284-40f3-ae7d-0f7bcd08d02f",
+      "business_id": "biz-default",
+      "title": "Thăn Ngoại Bò Wagyu Nướng Than Hoa",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:55:33.000Z"
+    },
+    {
+      "id": "9e535eb5-9a5e-407c-b7de-a68a8b9e55a4",
+      "business_id": "biz-default",
+      "title": "Không gian Salon & Spa Cao Cấp",
+      "category": "salon",
+      "url": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:55:33.000Z"
+    },
+    {
+      "id": "dd0ba589-e34e-4feb-81d8-e8159a1bee54",
+      "business_id": "biz-default",
+      "title": "Quầy Rượu Vang & Cocktail Thủ Công",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:55:33.000Z"
+    },
+    {
+      "id": "0bc2296f-d969-435a-ad36-99fbebf0c3e1",
+      "business_id": "biz-default",
+      "title": "Salted Caramel Malt Milkshake Thủ Công",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "14168666-5ef5-4a5f-9d48-1923cef3499d",
+      "business_id": "biz-default",
+      "title": "Nashville Hot Crispy Chicken Brioche",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=400&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "20758d90-1ba7-40ef-8217-8db4c74af780",
+      "business_id": "biz-default",
+      "title": "Double Cheddar Smash Burger bò ủ khô ép giòn cạnh",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "251d5fea-fa9a-4ebe-a3cd-7d7222d5af91",
+      "business_id": "biz-default",
+      "title": "Sân thượng Rooftop Sky Lounge ngắm chân trời về đêm",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&w=1800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "2f3e012a-b148-459f-a66d-7eae96de09e3",
+      "business_id": "biz-default",
+      "title": "Khay Thử 4 Vị Bia Thủ Công (Tasting Flight 4 × 180ml)",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "46c237f3-50c6-4cb0-818e-11d49d7aa8b0",
+      "business_id": "biz-default",
+      "title": "Khoai tây cắt tay phủ nấm Truffle & phô mai Ý",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "4d4ae26b-a6b4-4672-b079-b9eb9c449fa7",
+      "business_id": "biz-default",
+      "title": "Khay Đùi Heo Muối Jamón Ibérico 48 Tháng & Trứng Cá Tầm",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=1200&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "52a53ea2-87a8-4304-b0ac-536cc80707e7",
+      "business_id": "biz-default",
+      "title": "Burger bò nướng phô mai & Bánh Potato Brioche",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "53349f7d-aaf2-4e89-ba0e-82850f5c378e",
+      "business_id": "biz-default",
+      "title": "Cocktail Negroni xông khói nghệ thuật tại Sky Bar",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "7dfe3554-ca97-4728-80ed-1c96bb6433e1",
+      "business_id": "biz-default",
+      "title": "Cà phê Specialty Pour-Over & All-Day Brunch",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "91766bb3-9de2-496f-8002-3815eb90c31d",
+      "business_id": "biz-default",
+      "title": "Bánh Tart Dâu Tằm Rừng & Trà Kombucha Hoa Hồng Ủ Chum",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "9be9cf80-019c-4a82-ae32-3b13bdb7ade6",
+      "business_id": "biz-default",
+      "title": "Nông trại rau hữu cơ Farm-to-Table thu hoạch bình minh",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "9de5e9d6-9d55-4740-90a5-6251c7dc544d",
+      "business_id": "biz-default",
+      "title": "Sườn Non Bò Mỹ Nấu Chậm & Nachos Phô Mai",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=400&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "a583617a-bffa-42c6-b19c-fe90a87e5e9f",
+      "business_id": "biz-default",
+      "title": "Gà Đồi Thảo Mộc Nướng Lò Đất & Mật Ong Hoa Cà Phê",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "a58ef21b-bb28-418e-92d3-a4b3edef915e",
+      "business_id": "biz-default",
+      "title": "Tropical Hazy IPA (6.2% ABV · IBU 42)",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1566633806327-68e152aaf26d?auto=format&fit=crop&w=400&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "d01f53d5-57ed-403c-9f1a-68063baf7312",
+      "business_id": "biz-default",
+      "title": "Bánh mì Sourdough ủ men tự nhiên 72 giờ nướng lò củi",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "e025a839-5b76-403b-86cc-fcb38bf58be5",
+      "business_id": "biz-default",
+      "title": "Cánh Gà Xông Khói Sốt Hickory BBQ / Buffalo",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=400&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "f1f0d332-e823-44ee-94a2-e36381ee9bb6",
+      "business_id": "biz-default",
+      "title": "Smoky Maple Bacon & Jalapeño Jam",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=400&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "fb4dfad8-d69c-4140-9829-f7c9915c1523",
+      "business_id": "biz-default",
+      "title": "Phiên Chợ Nông Sản Hữu Cơ Cuối Tuần — Rau Tươi, Mật Ong & Bánh Lúa Mạch",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "fbff7980-dd68-403f-b894-2ca28f0481f7",
+      "business_id": "biz-default",
+      "title": "Thăn Bò Nướng Thảo Mộc Tây Bắc & Sốt Tiêu Phú Quốc",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=85",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T19:56:04.000Z"
+    },
+    {
+      "id": "1a336b2a-8276-4bef-8245-20eee6593f4b",
+      "business_id": "biz-default",
+      "title": "Sảnh tiệc Bistro ánh đèn đồng cổ điển",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1100&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T20:29:18.000Z"
+    },
+    {
+      "id": "629b4a9e-47fe-49bb-a495-3285eadbbcbf",
+      "business_id": "biz-default",
+      "title": "Mỳ Ý Hải Sản Sốt Cà Chua Nướng",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=800&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T20:29:18.000Z"
+    },
+    {
+      "id": "69367631-eaec-41d2-bfb3-060951a8113c",
+      "business_id": "biz-default",
+      "title": "Mỳ Ý Pasta tươi cán tay thủ công & Sốt San Marzano",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1000&q=85",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T20:29:18.000Z"
+    },
+    {
+      "id": "955904a9-c20d-4687-8c85-757149c4f0c1",
+      "business_id": "biz-default",
+      "title": "Bàn tiệc Izakaya đêm & Bia thủ công Highball",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=700&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T20:29:18.000Z"
+    },
+    {
+      "id": "95ddb151-54f6-4280-8775-eb39548b25d8",
+      "business_id": "biz-default",
+      "title": "Pizza Neapolitan nướng lò củi sồi 485°C",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T20:29:18.000Z"
+    },
+    {
+      "id": "a7c24aa6-e525-4ec7-90da-f011612d35cb",
+      "business_id": "biz-default",
+      "title": "Xiên nướng than trắng Binchotan & Mì Nhật Izakaya",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1526318896980-cf78c088247c?auto=format&fit=crop&w=1000&q=85",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T20:29:18.000Z"
+    },
+    {
+      "id": "af536e0a-53cd-4c15-9ceb-8a1df9987e01",
+      "business_id": "biz-default",
+      "title": "Trà đạo ấm gốm thủ công & Không gian Zen tĩnh lặng",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1000&q=85",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T20:29:18.000Z"
+    },
+    {
+      "id": "c30ce73a-43bf-42bc-ac68-369b545e014e",
+      "business_id": "biz-default",
+      "title": "Bàn tiệc ẩm thực đương đại & Món đặc sản Bếp trưởng",
+      "category": "restaurant",
+      "url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80",
+      "file_name": null,
+      "source_type": "url",
+      "created_at": "2026-12-21T20:29:18.000Z"
+    }
+  ]
+}

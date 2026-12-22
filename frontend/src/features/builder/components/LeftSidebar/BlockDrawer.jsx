@@ -199,9 +199,9 @@ export default function BlockDrawer({ mode = 'sections' }) {
     <div className="flex flex-1 flex-col overflow-hidden bg-[#0e1726]">
       {/* Header & Ô tìm kiếm */}
       <div className="border-b border-slate-800/80 px-3.5 pt-3.5 pb-3">
-        <div className="mb-2.5 flex items-center justify-between">
-          <span className="text-xs font-bold tracking-wide text-slate-100">{drawerTitle}</span>
-          <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-300">
+        <div className="mb-2.5 flex items-center justify-between gap-2 pr-7 xl:pr-0">
+          <span className="truncate text-xs font-bold tracking-wide text-slate-100">{drawerTitle}</span>
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-300">
             Header → Footer
           </span>
         </div>

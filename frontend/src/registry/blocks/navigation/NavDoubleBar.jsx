@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 import { Phone, MapPin, Clock, Menu, X } from 'lucide-react';
-import { resolveBlockColors, resolveSectionId, SECTION_SCROLL_MARGIN_TOP, handleAnchorClick } from '../../../shared/blockTheme.js';
-
+import {
+  resolveBlockColors,
+  resolveSectionId,
+  handleAnchorClick,
+} from '../../../shared/blockTheme.js';
+import {
+  ShineButton,
+  useBuilderMotionMode,
+  useNavScrollState,
+  withAlpha,
+} from '../../../components/motion/index.js';
 
 export const NavDoubleBarConfig = {
   type: 'NavDoubleBar',
@@ -45,54 +54,72 @@ export const NavDoubleBarConfig = {
     { key: 'topBarBg', label: 'Màu nền Tầng trên', type: 'color' },
     { key: 'backgroundColor', label: 'Màu nền Tầng chính', type: 'color' },
     { key: 'accentColor', label: 'Màu điểm nhấn', type: 'color' },
-  
+
     { key: 'buttonBgColor', label: 'Nền nút bấm chính', type: 'color', group: 'featuredButton' },
     { key: 'buttonTextColor', label: 'Chữ nút bấm chính', type: 'color', group: 'featuredButton' },
   ],
 };
 
 export default function NavDoubleBar({
-    openHours = 'Mở cửa: 10:00 – 22:30',
-    addressText = '{{business.address}}',
-    hotline = '{{business.phone}}',
-    brandName = '{{business.name}}',
-    logoUrl = '',
-    menuItems = [],
-    ctaLabel = 'Đặt bàn ngay',
-    ctaHref = '#booking',
-    topBarBg = '#0f172a',
-    topBarTextColor = '#e2e8f0',
-    backgroundColor,
-    textColor,
-    accentColor,
-    sectionId,
-    primaryColor,
-    bgColor,
-    titleColor,
-    subtitleColor,
-    badgeBgColor,
-    badgeTextColor,
-    cardBgColor,
-    cardBorderColor,
-    cardTitleColor,
-    cardTextColor,
-    priceColor,
-    featuredCardBgColor,
-    featuredCardTitleColor,
-    featuredCardTextColor,
-    featuredPriceColor,
-    buttonBgColor,
-    buttonTextColor,
-    secondaryButtonBgColor,
-    secondaryButtonTextColor,
-  }) {
+  openHours = 'Mở cửa: 10:00 – 22:30',
+  addressText = '{{business.address}}',
+  hotline = '{{business.phone}}',
+  brandName = '{{business.name}}',
+  logoUrl = '',
+  menuItems = [],
+  ctaLabel = 'Đặt bàn ngay',
+  ctaHref = '#booking',
+  topBarBg = '#0f172a',
+  topBarTextColor = '#e2e8f0',
+  backgroundColor,
+  textColor,
+  accentColor,
+  sectionId,
+  primaryColor,
+  bgColor,
+  titleColor,
+  subtitleColor,
+  badgeBgColor,
+  badgeTextColor,
+  cardBgColor,
+  cardBorderColor,
+  cardTitleColor,
+  cardTextColor,
+  priceColor,
+  featuredCardBgColor,
+  featuredCardTitleColor,
+  featuredCardTextColor,
+  featuredPriceColor,
+  buttonBgColor,
+  buttonTextColor,
+  secondaryButtonBgColor,
+  secondaryButtonTextColor,
+}) {
   const __theme = resolveBlockColors(
     {
-      sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
-      titleColor, subtitleColor, badgeBgColor, badgeTextColor,
-      cardBgColor, cardBorderColor, cardTitleColor, cardTextColor, priceColor,
-      featuredCardBgColor, featuredCardTitleColor, featuredCardTextColor, featuredPriceColor,
-      buttonBgColor, buttonTextColor, secondaryButtonBgColor, secondaryButtonTextColor,
+      sectionId,
+      primaryColor,
+      accentColor,
+      backgroundColor,
+      bgColor,
+      textColor,
+      titleColor,
+      subtitleColor,
+      badgeBgColor,
+      badgeTextColor,
+      cardBgColor,
+      cardBorderColor,
+      cardTitleColor,
+      cardTextColor,
+      priceColor,
+      featuredCardBgColor,
+      featuredCardTitleColor,
+      featuredCardTextColor,
+      featuredPriceColor,
+      buttonBgColor,
+      buttonTextColor,
+      secondaryButtonBgColor,
+      secondaryButtonTextColor,
       ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
       goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
     },
@@ -125,13 +152,32 @@ export default function NavDoubleBar({
   const __sectionId = resolveSectionId(sectionId, '');
 
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { isEditMode } = useBuilderMotionMode();
+  const { scrolled } = useNavScrollState({ threshold: 28, enabled: !isEditMode });
   const hasLogo = Boolean(logoUrl && !logoUrl.includes('{{'));
 
+  React.useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
+
   return (
-    <header id={__sectionId || undefined} className="w-full shadow-sm">
-      {/* Tầng 1: Thanh thông tin nhà hàng */}
+    <header
+      id={__sectionId || undefined}
+      className={`w-full transition-shadow duration-300 ${
+        !isEditMode ? 'sticky z-30' : ''
+      } ${scrolled ? 'shadow-xl' : 'shadow-sm'}`}
+      style={!isEditMode ? { top: 'var(--site-sticky-top, 0px)' } : undefined}
+    >
+      {/* Tầng 1: Thanh thông tin nhà hàng — tự thu gọn mượt khi cuộn xuống sâu */}
       <div
-        className="w-full px-4 py-1.5 text-[11px] sm:px-6 sm:py-2 sm:text-xs"
+        className={`w-full overflow-hidden px-4 text-[11px] transition-all duration-300 sm:px-6 sm:text-xs ${
+          scrolled ? 'max-h-0 py-0 opacity-0' : 'max-h-12 py-1.5 opacity-100 sm:py-2'
+        }`}
         style={{ backgroundColor: topBarBg, color: topBarTextColor }}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 overflow-hidden sm:gap-4">
@@ -154,75 +200,89 @@ export default function NavDoubleBar({
         </div>
       </div>
 
-      {/* Tầng 2: Điều hướng chính */}
+      {/* Tầng 2: Điều hướng chính kích hoạt Glassmorphism khi cuộn */}
       <div
-        className="w-full border-b border-slate-200/80 px-4 py-3 sm:px-6 sm:py-4"
-        style={{ backgroundColor, color: textColor }}
+        className={`w-full border-b px-4 transition-all duration-300 sm:px-6 ${
+          scrolled ? 'py-2.5 backdrop-blur-xl sm:py-3' : 'py-3 sm:py-4'
+        }`}
+        style={{
+          backgroundColor: scrolled ? withAlpha(backgroundColor, 0.9) : backgroundColor,
+          color: textColor,
+          borderColor: __theme.isDarkBg ? 'rgba(255,255,255,0.12)' : 'rgba(226,232,240,0.85)',
+        }}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <a
             href="/"
-            className="flex min-w-0 items-center gap-2.5 text-base font-extrabold tracking-tight no-underline sm:gap-3 sm:text-xl"
+            className="group flex min-w-0 items-center gap-2.5 text-base font-extrabold tracking-tight no-underline sm:gap-3 sm:text-xl"
             style={{ color: textColor }}
           >
             {hasLogo && (
               <img
                 src={logoUrl}
                 alt={brandName}
-                className="h-8 w-auto max-w-[100px] shrink-0 rounded object-contain sm:h-9 sm:max-w-[140px]"
+                className="h-8 w-auto max-w-[100px] shrink-0 rounded object-contain transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:max-w-[140px]"
               />
             )}
-            <span className="min-w-0 break-words leading-tight [text-wrap:balance] lg:max-w-[260px] xl:max-w-none">
+            <span className="truncate whitespace-nowrap leading-tight">
               {brandName}
             </span>
           </a>
 
-          {/* Desktop Menu */}
+          {/* Desktop Menu with Center-Outward Sliding Underline */}
           <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
             {menuItems.map((item, idx) => (
               <a
                 key={`${item.label}-${idx}`}
                 href={item.href || '#'}
-                className="shrink-0 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100 no-underline"
-                style={{ color: textColor }}
-               onClick={handleAnchorClick}>
+                className="agy-nav-link--center shrink-0 whitespace-nowrap opacity-85 transition-opacity duration-200 hover:opacity-100 no-underline"
+                style={{ color: textColor, '--underline-color': accentColor }}
+                onClick={handleAnchorClick}
+              >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          {/* Desktop CTA */}
-          <a
+          {/* Desktop CTA with Sheen Sweep */}
+          <ShineButton
             href={ctaHref}
-            className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-semibold shadow-sm transition-transform hover:scale-[1.02] no-underline lg:inline-flex"
+            className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-semibold shadow-sm no-underline lg:inline-flex"
             style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-           onClick={handleAnchorClick}>
-            {ctaLabel}
-          </a>
+            onClick={handleAnchorClick}
+          >
+            <span>{ctaLabel}</span>
+          </ShineButton>
 
           {/* Mobile / Tablet Hamburger Button */}
           <button
             type="button"
             aria-label="Mở menu điều hướng"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300/60 p-1.5 transition-colors hover:bg-black/5 cursor-pointer lg:hidden"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300/60 p-1.5 transition-all hover:bg-black/5 active:scale-95 cursor-pointer lg:hidden"
             style={{ color: textColor }}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        {/* Mobile / Tablet Collapsible Menu */}
+        {/* Mobile / Tablet Collapsible Menu with Slide & Stagger */}
         {mobileOpen && (
-          <div className="mt-3 border-t border-slate-200/60 pt-3 pb-1 lg:hidden">
+          <div className="agy-drawer-slide mt-3 border-t border-slate-200/60 pt-3 pb-1 lg:hidden">
             <nav className="flex flex-col space-y-1">
               {menuItems.map((item, idx) => (
                 <a
                   key={`${item.label}-mobile-${idx}`}
                   href={item.href || '#'}
-                  onClick={(e) => { setMobileOpen(false); handleAnchorClick(e); }}
-                  className="rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-black/5 no-underline"
-                  style={{ color: textColor }}
+                  onClick={(e) => {
+                    setMobileOpen(false);
+                    handleAnchorClick(e);
+                  }}
+                  className="agy-drawer-item rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-black/5 no-underline"
+                  style={{
+                    color: textColor,
+                    '--item-delay': `${idx * 0.04}s`,
+                  }}
                 >
                   {item.label}
                 </a>
@@ -231,22 +291,32 @@ export default function NavDoubleBar({
 
             {addressText && (
               <div
-                className="mt-2 flex items-start gap-2 rounded-lg bg-black/[0.04] px-3 py-2 text-xs opacity-80 md:hidden"
-                style={{ color: textColor }}
+                className="agy-drawer-item mt-2 flex items-start gap-2 rounded-lg bg-black/[0.04] px-3 py-2 text-xs opacity-80 md:hidden"
+                style={{
+                  color: textColor,
+                  '--item-delay': `${menuItems.length * 0.04}s`,
+                }}
               >
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: accentColor }} />
                 <span className="leading-snug">{addressText}</span>
               </div>
             )}
 
-            <a
+            <ShineButton
               href={ctaHref}
-              onClick={(e) => { setMobileOpen(false); handleAnchorClick(e); }}
-              className="mt-3 flex w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-bold shadow-sm no-underline"
-              style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
+              onClick={(e) => {
+                setMobileOpen(false);
+                handleAnchorClick(e);
+              }}
+              className="agy-drawer-item mt-3 flex w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-bold shadow-sm no-underline"
+              style={{
+                backgroundColor: buttonBgColor,
+                color: buttonTextColor,
+                '--item-delay': `${(menuItems.length + 1) * 0.04}s`,
+              }}
             >
-              {ctaLabel}
-            </a>
+              <span>{ctaLabel}</span>
+            </ShineButton>
           </div>
         )}
       </div>

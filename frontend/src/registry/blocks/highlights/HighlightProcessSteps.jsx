@@ -11,6 +11,13 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ScrollReveal,
+  ShineButton,
+  StaggerContainer,
+  StaggerItem,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_CRITERIA = [
   {
@@ -153,24 +160,35 @@ export default function HighlightProcessSteps(props) {
         {/* Header */}
         <div className="max-w-3xl space-y-3">
           {eyebrow && (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
-              style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              {eyebrow}
-            </span>
+            <ScrollReveal direction="up" delay={0.04}>
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+                style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                {eyebrow}
+              </span>
+            </ScrollReveal>
           )}
-          <h2
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.12}
             className="font-serif text-balance text-2xl font-bold sm:text-4xl"
             style={{ color: theme.titleColor }}
           >
             {heading}
-          </h2>
+          </ScrollReveal>
           {subtitle && (
-            <p className="text-sm leading-relaxed sm:text-base" style={{ color: theme.subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.2}
+              className="text-sm leading-relaxed sm:text-base"
+              style={{ color: theme.subtitleColor }}
+            >
               {subtitle}
-            </p>
+            </ScrollReveal>
           )}
         </div>
 
@@ -200,11 +218,11 @@ export default function HighlightProcessSteps(props) {
                 </div>
               </div>
 
-              <div className="divide-y" style={{ borderColor: theme.cardBorderColor }}>
+              <StaggerContainer stagger={0.075} className="divide-y" style={{ borderColor: theme.cardBorderColor }}>
                 {criteria.map((row, idx) => (
-                  <div
+                  <StaggerItem
                     key={idx}
-                    className="relative grid grid-cols-1 gap-3 p-5 md:grid-cols-12 md:items-start md:gap-4 md:px-6"
+                    className="group relative grid grid-cols-1 gap-3 p-5 transition-colors duration-200 hover:bg-black/[0.02] md:grid-cols-12 md:items-start md:gap-4 md:px-6"
                     style={{ borderColor: theme.cardBorderColor }}
                   >
                     <CanvasCardDeleteButton
@@ -219,7 +237,7 @@ export default function HighlightProcessSteps(props) {
                     </div>
                     <div className="flex items-start gap-2 text-xs leading-relaxed md:col-span-5 sm:text-sm">
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0"
+                        className="agy-icon-micro mt-0.5 h-4 w-4 shrink-0"
                         style={{ color: theme.accentColor }}
                       />
                       <div>
@@ -249,9 +267,9 @@ export default function HighlightProcessSteps(props) {
                         <span style={{ color: theme.cardTextColor }}>{row.commonPractice}</span>
                       </div>
                     </div>
-                  </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
             </div>
 
             <CanvasAddCardBar
@@ -263,70 +281,74 @@ export default function HighlightProcessSteps(props) {
           </div>
 
           {/* Cột phải: Thẻ Chứng Nhận Kiểm Định & Bảo Chứng */}
-          <div
-            className="flex flex-col justify-between rounded-3xl p-7 shadow-2xl lg:col-span-4"
-            style={{
-              backgroundColor: theme.featuredCardBgColor,
-              color: theme.featuredCardTextColor,
-            }}
-          >
-            <div className="space-y-4">
-              <div className="flex items-center gap-2.5">
-                <span
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl"
-                  style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-                >
-                  <Award className="h-5 w-5" />
-                </span>
-                {sealBadge && (
+          <ScrollReveal direction="right" delay={0.16} className="lg:col-span-4">
+            <HoverLiftCard
+              lift={6}
+              className="group agy-featured-shimmer flex flex-col justify-between rounded-3xl p-7 shadow-2xl"
+              style={{
+                backgroundColor: theme.featuredCardBgColor,
+                color: theme.featuredCardTextColor,
+                '--featured-glow': theme.accentColor,
+              }}
+            >
+              <div className="space-y-4">
+                <div className="flex items-center gap-2.5">
                   <span
-                    className="text-[11px] font-extrabold uppercase tracking-wider"
-                    style={{ color: theme.featuredPriceColor }}
+                    className="agy-icon-micro flex h-11 w-11 items-center justify-center rounded-2xl"
+                    style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
                   >
-                    {sealBadge}
+                    <Award className="h-5 w-5" />
                   </span>
+                  {sealBadge && (
+                    <span
+                      className="text-[11px] font-extrabold uppercase tracking-wider"
+                      style={{ color: theme.featuredPriceColor }}
+                    >
+                      {sealBadge}
+                    </span>
+                  )}
+                </div>
+
+                {sealTitle && (
+                  <h3
+                    className="font-serif text-2xl font-bold leading-snug"
+                    style={{ color: theme.featuredCardTitleColor }}
+                  >
+                    {sealTitle}
+                  </h3>
+                )}
+
+                {sealText && <p className="text-sm leading-relaxed">{sealText}</p>}
+
+                {sealMetric && (
+                  <div
+                    className="rounded-2xl border p-4 text-xs font-bold leading-relaxed"
+                    style={{
+                      borderColor: 'rgba(255,255,255,0.16)',
+                      backgroundColor: 'rgba(255,255,255,0.06)',
+                      color: theme.featuredCardTitleColor,
+                    }}
+                  >
+                    ✓ {sealMetric}
+                  </div>
                 )}
               </div>
 
-              {sealTitle && (
-                <h3
-                  className="font-serif text-2xl font-bold leading-snug"
-                  style={{ color: theme.featuredCardTitleColor }}
-                >
-                  {sealTitle}
-                </h3>
-              )}
-
-              {sealText && <p className="text-sm leading-relaxed">{sealText}</p>}
-
-              {sealMetric && (
-                <div
-                  className="rounded-2xl border p-4 text-xs font-bold leading-relaxed"
-                  style={{
-                    borderColor: 'rgba(255,255,255,0.16)',
-                    backgroundColor: 'rgba(255,255,255,0.06)',
-                    color: theme.featuredCardTitleColor,
-                  }}
-                >
-                  ✓ {sealMetric}
+              {ctaLabel && (
+                <div className="mt-7">
+                  <ShineButton
+                    href={ctaHref}
+                    onClick={handleAnchorClick}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-lg no-underline"
+                    style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
+                  >
+                    <span>{ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </ShineButton>
                 </div>
               )}
-            </div>
-
-            {ctaLabel && (
-              <div className="mt-7">
-                <a
-                  href={ctaHref}
-                  onClick={handleAnchorClick}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold shadow-lg transition-transform hover:scale-[1.02] no-underline"
-                  style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
-                >
-                  <span>{ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-            )}
-          </div>
+            </HoverLiftCard>
+          </ScrollReveal>
         </div>
       </div>
     </section>

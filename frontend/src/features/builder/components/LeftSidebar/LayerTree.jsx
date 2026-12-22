@@ -78,8 +78,10 @@ export default function LayerTree() {
                 e.stopPropagation();
                 deleteNode(node.id);
               }}
-              className={`rounded p-1 opacity-0 transition-opacity group-hover:opacity-100 cursor-pointer ${
-                isSelected ? 'hover:bg-blue-700 text-white' : 'hover:bg-red-500/20 text-red-400'
+              className={`rounded p-1 transition-opacity focus-visible:opacity-100 cursor-pointer ${
+                isSelected
+                  ? 'opacity-100 hover:bg-blue-700 text-white'
+                  : 'opacity-70 xl:opacity-0 group-hover:opacity-100 hover:bg-red-500/20 text-red-400'
               }`}
             >
               <Trash2 className="h-3 w-3" />
@@ -98,7 +100,7 @@ export default function LayerTree() {
 
   return (
     <div className="flex-1 overflow-y-auto p-2.5">
-      <div className="mb-2 px-2 text-[11px] font-medium text-slate-500">
+      <div className="mb-2 px-2 pr-8 text-[11px] font-medium text-slate-400 xl:pr-2">
         Cấu trúc cây Normalized AST ({Object.keys(nodes).length} nodes)
       </div>
       {renderBranch(rootNodeId)}

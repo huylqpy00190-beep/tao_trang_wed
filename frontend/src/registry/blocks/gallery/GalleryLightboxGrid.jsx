@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Camera, Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   useCanvasCardList,
@@ -10,6 +11,13 @@ import {
   resolveSectionId,
   SECTION_SCROLL_MARGIN_TOP,
 } from '../../../shared/blockTheme.js';
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+  ImageMaskReveal,
+  useBuilderMotionMode,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_PHOTOS = [
   {
@@ -129,6 +137,8 @@ export default function GalleryLightboxGrid(props) {
 
   const [activeCat, setActiveCat] = useState('Tất cả');
   const [lightboxPos, setLightboxPos] = useState(null);
+  const tabGroupId = useId();
+  const { shouldAnimate } = useBuilderMotionMode();
 
   const uniqueCats = [
     'Tất cả',
@@ -157,7 +167,7 @@ export default function GalleryLightboxGrid(props) {
       <div className="mx-auto max-w-7xl space-y-8">
         {/* Header & Bộ nút lọc kèm số lượng ảnh */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div className="max-w-2xl space-y-3">
+          <ScrollReveal direction="up" className="max-w-2xl space-y-3">
             {eyebrow && (
               <span
                 className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
@@ -178,9 +188,9 @@ export default function GalleryLightboxGrid(props) {
                 {subtitle}
               </p>
             )}
-          </div>
+          </ScrollReveal>
 
-          <div className="flex flex-wrap gap-2">
+          <ScrollReveal direction="up" delay={0.1} className="flex flex-wrap gap-2">
             {uniqueCats.map((cat) => {
               const isSelected = activeCat === cat;
               const count =
@@ -195,30 +205,43 @@ export default function GalleryLightboxGrid(props) {
                     setActiveCat(cat);
                     setLightboxPos(null);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold transition-all cursor-pointer"
+                  className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border px-4 py-2 text-xs font-bold transition-all cursor-pointer"
                   style={{
                     borderColor: isSelected ? theme.accentColor : theme.cardBorderColor,
-                    backgroundColor: isSelected ? theme.buttonBgColor : theme.cardBgColor,
+                    backgroundColor: isSelected && !shouldAnimate ? theme.buttonBgColor : theme.cardBgColor,
                     color: isSelected ? theme.buttonTextColor : theme.cardTitleColor,
                   }}
                 >
-                  <span>{cat}</span>
-                  <span className="opacity-75">({count})</span>
+                  {isSelected && shouldAnimate && (
+                    <motion.span
+                      layoutId={`lookbook-pill-${tabGroupId}`}
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full"
+                      style={{ backgroundColor: theme.buttonBgColor }}
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                  <span className="relative z-10 opacity-75">({count})</span>
                 </button>
               );
             })}
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* Lưới Lookbook Masonry sole chiều cao (Staggered Columns) */}
-        <div className="columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
+        <StaggerContainer
+          key={activeCat}
+          stagger={0.08}
+          className="agy-tab-swap columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3"
+        >
           {filteredPhotos.map((photo, fIdx) => {
             const isTall = photo.aspect === 'tall' || photo.realIdx % 2 === 0;
             return (
-              <figure
+              <StaggerItem
+                as="figure"
                 key={photo.realIdx}
                 onClick={() => setLightboxPos(fIdx)}
-                className="group relative break-inside-avoid overflow-hidden rounded-3xl shadow-md transition-shadow hover:shadow-xl cursor-pointer"
+                className="group relative break-inside-avoid overflow-hidden rounded-3xl shadow-md transition-shadow duration-500 hover:shadow-xl cursor-pointer"
               >
                 <CanvasCardDeleteButton
                   title={`Xoá ảnh "${photo.title || photo.realIdx + 1}"`}
@@ -226,21 +249,23 @@ export default function GalleryLightboxGrid(props) {
                 />
 
                 {photo.image && (
-                  <img
+                  <ImageMaskReveal
                     src={photo.image}
                     alt={photo.title}
-                    className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                      isTall ? 'h-80 sm:h-96' : 'h-56 sm:h-64'
-                    }`}
+                    direction="up"
+                    delay={(fIdx % 6) * 0.06}
+                    hoverZoom
+                    className={`w-full ${isTall ? 'h-80 sm:h-96' : 'h-56 sm:h-64'}`}
+                    imgClassName="h-full w-full object-cover"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent opacity-90" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
 
-                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
-                  <div>
+                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                  <div className="agy-caption-slide">
                     {photo.category && (
                       <span
-                        className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
+                        className="agy-badge-float inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
                         style={{
                           backgroundColor: theme.badgeBgColor,
                           color: theme.badgeTextColor,
@@ -253,14 +278,14 @@ export default function GalleryLightboxGrid(props) {
                       {photo.title}
                     </div>
                   </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md">
+                  <span className="agy-icon-micro flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md">
                     <Maximize2 className="h-4 w-4" />
                   </span>
                 </figcaption>
-              </figure>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
 
         <CanvasAddCardBar
           label="Thêm ảnh mới vào Lookbook"
@@ -270,69 +295,83 @@ export default function GalleryLightboxGrid(props) {
         />
       </div>
 
-      {/* Modal Lightbox toàn màn hình có điều hướng Trước / Tiếp */}
-      {activeLightboxItem && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setLightboxPos(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-md"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full overflow-hidden rounded-3xl bg-slate-900 shadow-2xl"
+      {/* Modal Lightbox toàn màn hình có điều hướng Trước / Tiếp & hiệu ứng đóng mở mượt */}
+      <AnimatePresence>
+        {activeLightboxItem && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            onClick={() => setLightboxPos(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-md"
           >
-            <button
-              type="button"
-              onClick={() => setLightboxPos(null)}
-              aria-label="Đóng ảnh phóng to"
-              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 cursor-pointer"
+            <motion.div
+              initial={{ opacity: 0, scale: 0.93, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-slate-900 shadow-2xl"
             >
-              <X className="h-5 w-5" />
-            </button>
+              <button
+                type="button"
+                onClick={() => setLightboxPos(null)}
+                aria-label="Đóng ảnh phóng to"
+                className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white transition-transform hover:scale-105 hover:bg-black/80 cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
 
-            <img
-              src={activeLightboxItem.image}
-              alt={activeLightboxItem.title}
-              className="max-h-[75vh] w-full object-contain bg-black"
-            />
+              <motion.img
+                key={activeLightboxItem.image + '-' + lightboxPos}
+                initial={{ opacity: 0.35, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                src={activeLightboxItem.image}
+                alt={activeLightboxItem.title}
+                className="max-h-[75vh] w-full bg-black object-contain"
+              />
 
-            <div className="flex items-center justify-between gap-4 px-6 py-4 text-white">
-              <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
-                  {activeLightboxItem.category} · {lightboxPos + 1}/{filteredPhotos.length}
+              <div className="flex items-center justify-between gap-4 px-6 py-4 text-white">
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    {activeLightboxItem.category} · {lightboxPos + 1}/{filteredPhotos.length}
+                  </div>
+                  <div className="mt-0.5 text-sm font-bold sm:text-base">
+                    {activeLightboxItem.title}
+                  </div>
                 </div>
-                <div className="mt-0.5 text-sm font-bold sm:text-base">
-                  {activeLightboxItem.title}
-                </div>
+
+                {filteredPhotos.length > 1 && (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxPos(
+                          (p) => (p - 1 + filteredPhotos.length) % filteredPhotos.length
+                        )
+                      }
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 transition-colors hover:bg-white/20 cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxPos((p) => (p + 1) % filteredPhotos.length)}
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 transition-colors hover:bg-white/20 cursor-pointer"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
               </div>
-
-              {filteredPhotos.length > 1 && (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxPos(
-                        (p) => (p - 1 + filteredPhotos.length) % filteredPhotos.length
-                      )
-                    }
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 hover:bg-white/20 cursor-pointer"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLightboxPos((p) => (p + 1) % filteredPhotos.length)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 hover:bg-white/20 cursor-pointer"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -11,6 +11,11 @@ import {
   SECTION_SCROLL_MARGIN_TOP,
   handleAnchorClick,
 } from '../../../shared/blockTheme.js';
+import {
+  HoverLiftCard,
+  ScrollReveal,
+  ShineButton,
+} from '../../../components/motion/index.js';
 
 const DEFAULT_MATRIX_ROWS = [
   {
@@ -205,29 +210,42 @@ export default function PricingComboComparison(props) {
         {/* Header */}
         <div className="max-w-3xl space-y-3">
           {eyebrow && (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
-              style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
-            >
-              <Table2 className="h-3.5 w-3.5" />
-              {eyebrow}
-            </span>
+            <ScrollReveal direction="up" delay={0.04}>
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+                style={{ backgroundColor: theme.badgeBgColor, color: theme.badgeTextColor }}
+              >
+                <Table2 className="h-3.5 w-3.5" />
+                {eyebrow}
+              </span>
+            </ScrollReveal>
           )}
-          <h2
+          <ScrollReveal
+            as="h2"
+            direction="up"
+            delay={0.12}
             className="font-serif text-balance text-2xl font-bold sm:text-4xl"
             style={{ color: theme.titleColor }}
           >
             {heading}
-          </h2>
+          </ScrollReveal>
           {subtitle && (
-            <p className="text-sm sm:text-base" style={{ color: theme.subtitleColor }}>
+            <ScrollReveal
+              as="p"
+              direction="up"
+              delay={0.2}
+              className="text-sm sm:text-base"
+              style={{ color: theme.subtitleColor }}
+            >
               {subtitle}
-            </p>
+            </ScrollReveal>
           )}
         </div>
 
         {/* Hộp Công Cụ Ước Tính Ngân Sách Bàn Tiệc Tương Tác */}
-        <div
+        <ScrollReveal
+          direction="up"
+          delay={0.14}
           className="grid grid-cols-1 items-center gap-6 rounded-3xl border p-6 shadow-lg lg:grid-cols-12"
           style={{
             backgroundColor: theme.cardBgColor,
@@ -312,17 +330,19 @@ export default function PricingComboComparison(props) {
           </div>
 
           {/* Kết quả ước tính tổng ngân sách */}
-          <div
-            className="rounded-2xl border p-5 lg:col-span-4"
+          <HoverLiftCard
+            lift={5}
+            className="agy-featured-shimmer rounded-2xl border p-5 lg:col-span-4"
             style={{
               borderColor: theme.accentColor,
               backgroundColor: theme.isDarkCardBg ? 'rgba(255,255,255,0.04)' : '#fffbeb',
+              '--featured-glow': theme.accentColor,
             }}
           >
             <div className="text-xs font-bold uppercase tracking-wider" style={{ color: theme.cardTextColor }}>
               Dự toán trọn gói ({guestCount} khách · {activeTier.name})
             </div>
-            <div className="mt-1 font-serif text-3xl font-black" style={{ color: theme.priceColor }}>
+            <div className="agy-tabular-nums mt-1 font-serif text-3xl font-black" style={{ color: theme.priceColor }}>
               {formatVnd(estimatedTotal)}
             </div>
             {bonusThresholdNote && guestCount >= 10 && (
@@ -332,18 +352,19 @@ export default function PricingComboComparison(props) {
               </div>
             )}
             {ctaLabel && (
-              <a
+              <ShineButton
                 href={ctaHref}
                 onClick={handleAnchorClick}
+                periodic
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold shadow-sm sm:text-sm no-underline"
                 style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
               >
                 <span>{ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </ShineButton>
             )}
-          </div>
-        </div>
+          </HoverLiftCard>
+        </ScrollReveal>
 
         {/* Mobile (< md): Tab chọn gói + danh sách 1 cột — không cần cuộn ngang, không lặp lại 3 gói ở mỗi dòng */}
         <div
@@ -417,7 +438,9 @@ export default function PricingComboComparison(props) {
         </div>
 
         {/* Bảng Ma Trận Đối Chiếu Quyền Lợi 3 Gói Tiệc (Tablet md+ & Desktop) */}
-        <div
+        <ScrollReveal
+          direction="up"
+          delay={0.2}
           className="hidden overflow-x-auto rounded-3xl border shadow-md md:block"
           style={{
             backgroundColor: theme.cardBgColor,
@@ -457,7 +480,7 @@ export default function PricingComboComparison(props) {
               {rows.map((row, idx) => (
                 <tr
                   key={idx}
-                  className="relative border-b last:border-b-0"
+                  className="relative border-b transition-colors duration-200 hover:bg-black/[0.02] last:border-b-0"
                   style={{ borderColor: theme.cardBorderColor }}
                 >
                   <td className="relative p-4 font-bold" style={{ color: theme.cardTitleColor }}>
@@ -488,7 +511,7 @@ export default function PricingComboComparison(props) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollReveal>
 
         <CanvasAddCardBar
           label="Thêm dòng hạng mục vào bảng so sánh"
