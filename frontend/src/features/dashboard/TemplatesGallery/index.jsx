@@ -30,6 +30,7 @@ import { useBuilderStore } from '../../builder/store/useBuilderStore.js';
 import NodeRenderer from '../../../renderer/NodeRenderer.jsx';
 import WebsiteCoverPicker from '../components/WebsiteCoverPicker.jsx';
 import { useModalEscape } from '../../../shared/hooks/useModalEscape.js';
+import { useTranslation } from '../../../i18n/index.js';
 
 function slugifySubdomain(input = '') {
   return input
@@ -45,6 +46,7 @@ function slugifySubdomain(input = '') {
 export default function TemplatesGallery() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const { t } = useTranslation();
 
   const businessId = useBuilderStore((s) => s.businessId);
   const business = useBuilderStore((s) => s.business);
@@ -190,7 +192,7 @@ export default function TemplatesGallery() {
     if (applyMode === 'create_new') {
       const cleanSub = slugifySubdomain(newSubdomain || newSiteName);
       if (!newSiteName.trim() || !cleanSub) {
-        notify('error', 'Vui lòng nhập đầy đủ Tên Website và Subdomain.');
+        notify('error', t('dashboard.templates.messages.missingNameSub'));
         return;
       }
     }
@@ -226,7 +228,7 @@ export default function TemplatesGallery() {
       setPreviewTemplate(null);
       navigate(`/builder/${nextWebsiteId}`);
     } catch (err) {
-      notify('error', err?.message || 'Không thể áp dụng mẫu giao diện (kiểm tra trùng Subdomain hoặc kết nối Backend).');
+      notify('error', err?.message || t('dashboard.templates.messages.applyError'));
     } finally {
       setIsSubmittingApply(false);
     }
@@ -239,9 +241,9 @@ export default function TemplatesGallery() {
       await templatesApi.remove(tpl.id);
       setTemplates((prev) => prev.filter((item) => item.id !== tpl.id));
       setConfirmDeleteId(null);
-      notify('success', `Đã xóa mẫu "${tpl.name}" khỏi Mẫu của tôi.`);
+      notify('success', t('dashboard.templates.messages.deleteSuccess', { name: tpl.name }));
     } catch (err) {
-      notify('error', err?.message || 'Không thể xóa mẫu giao diện.');
+      notify('error', err?.message || t('dashboard.templates.messages.deleteError'));
     } finally {
       setDeletingId(null);
     }
@@ -255,14 +257,19 @@ export default function TemplatesGallery() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-white">Kho Mẫu Website</h1>
-            <span className="rounded-full bg-teal-500/15 px-2.5 py-0.5 text-xs font-bold text-teal-300">
-              {templates.length} mẫu ({tabCounts.restaurant} mẫu Nhà hàng)
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-2xl font-bold tracking-tight text-white">
+              {t('dashboard.templates.title')}
+            </h1>
+            <span className="whitespace-nowrap rounded-full bg-teal-500/15 px-2.5 py-0.5 text-xs font-bold text-teal-300">
+              {t('dashboard.templates.countBadge', {
+                total: templates.length,
+                restaurant: tabCounts.restaurant,
+              })}
             </span>
           </div>
           <p className="mt-1 text-sm text-slate-400">
-            Chọn mẫu dựng sẵn chuẩn ngành để khởi tạo Website chỉ với 1 cú click — tự động đổ thông tin thương hiệu{' '}
+            {t('dashboard.templates.subtitlePrefix')}{' '}
             <code className="text-sky-400">{business?.name || '{{business.name}}'}</code>.
           </p>
         </div>
@@ -291,18 +298,19 @@ export default function TemplatesGallery() {
           {TEMPLATE_FILTER_TABS.map((tab) => {
             const active = activeTabId === tab.id;
             const countVal = tabCounts[tab.id] ?? 0;
+            const tabLabel = t(`common.industries.${tab.id}`);
             return (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => handleSelectTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
                   active
                     ? 'bg-blue-600 text-white shadow-sm'
                     : 'bg-slate-950/60 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
                 }`}
               >
-                <span>{tab.label}</span>
+                <span>{tabLabel}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                     active ? 'bg-white/20 text-white' : 'bg-slate-800 text-sky-400'
@@ -321,7 +329,7 @@ export default function TemplatesGallery() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Tìm mẫu giao diện..."
+            placeholder={t('dashboard.templates.searchPlaceholder')}
             className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2 pl-9 pr-8 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
           />
           {searchQuery && (
@@ -340,24 +348,24 @@ export default function TemplatesGallery() {
       {loading ? (
         <div className="flex h-64 items-center justify-center gap-2 text-sm text-slate-400">
           <Loader2 className="h-5 w-5 animate-spin text-sky-400" />
-          <span>Đang tải Kho Mẫu từ MySQL...</span>
+          <span>{t('dashboard.templates.loading')}</span>
         </div>
       ) : filteredTemplates.length === 0 ? (
         <div className="flex h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-slate-900/30 p-8 text-center">
           <LayoutTemplate className="h-11 w-11 text-slate-600" />
           <p className="mt-3 text-base font-bold text-slate-200">
             {activeTabId === 'custom'
-              ? 'Bạn chưa lưu mẫu cá nhân nào'
-              : 'Không tìm thấy mẫu giao diện phù hợp'}
+              ? t('dashboard.templates.emptyCustomTitle')
+              : t('dashboard.templates.emptySearchTitle')}
           </p>
           <p className="mt-1 max-w-md text-xs text-slate-500">
             {activeTabId === 'custom'
-              ? 'Mở bất kỳ website nào trong Builder Studio và nhấn nút "Lưu thành Mẫu" trên thanh TopBar để lưu bố cục của riêng bạn vào đây.'
-              : 'Thử đổi từ khóa tìm kiếm hoặc chuyển sang nhóm ngành nghề khác.'}
+              ? t('dashboard.templates.emptyCustomDesc')
+              : t('dashboard.templates.emptySearchDesc')}
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 min-[1340px]:grid-cols-3">
           {filteredTemplates.map((tpl) => {
             const industryBadge = INDUSTRY_BADGES[tpl.industry] || INDUSTRY_BADGES.restaurant;
             const isDarkTheme = tpl.theme_mode === 'dark';
@@ -397,12 +405,12 @@ export default function TemplatesGallery() {
                       <span
                         className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-bold backdrop-blur-md ${industryBadge.className}`}
                       >
-                        {industryBadge.label}
+                        {t(`common.industries.${tpl.industry || 'restaurant'}`)}
                       </span>
 
                       {!tpl.is_system && (
-                        <span className="rounded-full border border-teal-400/40 bg-teal-500/20 px-2.5 py-1 text-[11px] font-bold text-teal-300 backdrop-blur-md">
-                          Mẫu của tôi
+                        <span className="whitespace-nowrap rounded-full border border-teal-400/40 bg-teal-500/20 px-2.5 py-1 text-[11px] font-bold text-teal-300 backdrop-blur-md">
+                          {t('dashboard.templates.myTemplateBadge')}
                         </span>
                       )}
                     </div>
@@ -416,13 +424,13 @@ export default function TemplatesGallery() {
                     >
                       {isDarkTheme ? (
                         <>
-                          <Moon className="h-3 w-3 text-indigo-400" />
-                          <span>Tông tối</span>
+                          <Moon className="h-3 w-3 shrink-0 text-indigo-400" />
+                          <span>{t('common.darkTheme')}</span>
                         </>
                       ) : (
                         <>
-                          <Sun className="h-3 w-3 text-amber-500" />
-                          <span>Tông sáng</span>
+                          <Sun className="h-3 w-3 shrink-0 text-amber-500" />
+                          <span>{t('common.lightTheme')}</span>
                         </>
                       )}
                     </span>
@@ -431,8 +439,8 @@ export default function TemplatesGallery() {
                   {/* Metadata chân ảnh: Số khối + Tông màu chủ đạo + Font */}
                   <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between text-[11px]">
                     {blockCount > 0 && (
-                      <span className="rounded-md border border-slate-700/80 bg-slate-950/80 px-2 py-0.5 font-semibold text-slate-200 backdrop-blur-md">
-                        {blockCount} Khối chuẩn UX
+                      <span className="whitespace-nowrap rounded-md border border-slate-700/80 bg-slate-950/80 px-2 py-0.5 font-semibold text-slate-200 backdrop-blur-md">
+                        {t('dashboard.templates.uxBlocksCount', { count: blockCount })}
                       </span>
                     )}
                     <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-950/80 px-2 py-0.5 font-medium text-slate-300 backdrop-blur-md">
@@ -454,7 +462,7 @@ export default function TemplatesGallery() {
                       {!tpl.is_system && !isConfirmingDelete && (
                         <button
                           type="button"
-                          title="Xóa mẫu của tôi"
+                          title={t('dashboard.templates.deleteMyTemplateTooltip')}
                           onClick={() => setConfirmDeleteId(tpl.id)}
                           className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-red-950/50 hover:text-red-400 cursor-pointer"
                         >
@@ -464,20 +472,22 @@ export default function TemplatesGallery() {
                     </div>
 
                     <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-400">
-                      {tpl.description || 'Mẫu giao diện chuẩn Normalized AST sẵn sàng tùy biến kéo-thả.'}
+                      {tpl.description || t('dashboard.templates.fallbackDesc')}
                     </p>
                   </div>
 
                   {isConfirmingDelete ? (
-                    <div className="mt-4 flex items-center justify-between rounded-xl border border-red-500/40 bg-red-950/40 px-3.5 py-2.5 text-xs">
-                      <span className="font-medium text-red-200">Xóa mẫu cá nhân này?</span>
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-500/40 bg-red-950/40 px-3.5 py-2.5 text-xs">
+                      <span className="font-medium text-red-200">
+                        {t('dashboard.templates.confirmDeleteInline')}
+                      </span>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
                           className="rounded-lg bg-slate-800 px-3 py-1 text-slate-300 hover:bg-slate-700 cursor-pointer"
                         >
-                          Hủy
+                          {t('common.cancel')}
                         </button>
                         <button
                           type="button"
@@ -485,7 +495,7 @@ export default function TemplatesGallery() {
                           onClick={() => handleDeleteCustomTemplate(tpl)}
                           className="rounded-lg bg-red-600 px-3 py-1 font-bold text-white hover:bg-red-500 cursor-pointer"
                         >
-                          {deletingId === tpl.id ? 'Đang xóa...' : 'Xóa'}
+                          {deletingId === tpl.id ? t('common.deleting') : t('common.delete')}
                         </button>
                       </div>
                     </div>
@@ -494,19 +504,19 @@ export default function TemplatesGallery() {
                       <button
                         type="button"
                         onClick={() => openFullPreview(tpl)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-sky-500 hover:text-white cursor-pointer"
+                        className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-sky-500 hover:text-white cursor-pointer"
                       >
                         <Eye className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-                        <span>Xem trước</span>
+                        <span className="truncate">{t('dashboard.templates.previewBtn')}</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => openApplyModal(tpl)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 px-3 py-2.5 text-xs font-bold text-slate-950 shadow transition-all hover:from-teal-400 hover:to-emerald-400 cursor-pointer"
+                        className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 px-3 py-2.5 text-xs font-bold text-slate-950 shadow transition-all hover:from-teal-400 hover:to-emerald-400 cursor-pointer"
                       >
                         <Wand2 className="h-3.5 w-3.5 shrink-0" />
-                        <span>Dùng mẫu này</span>
+                        <span className="truncate">{t('dashboard.templates.useTemplateBtn')}</span>
                       </button>
                     </div>
                   )}
@@ -529,7 +539,7 @@ export default function TemplatesGallery() {
               <div className="min-w-0">
                 <div className="truncate text-xs font-bold text-white sm:text-sm">{previewTemplate.name}</div>
                 <div className="hidden truncate text-[11px] text-slate-400 md:block">
-                  Xem trước trực tiếp với dữ liệu thương hiệu: <strong>{business?.name}</strong>
+                  {t('dashboard.templates.previewModal.liveWithBrand')} <strong>{business?.name}</strong>
                 </div>
               </div>
             </div>
@@ -566,7 +576,7 @@ export default function TemplatesGallery() {
                   }`}
                 >
                   <Monitor className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Desktop</span>
+                  <span className="hidden sm:inline">{t('studio.topBar.viewportDesktop')}</span>
                 </button>
                 <button
                   type="button"
@@ -578,7 +588,7 @@ export default function TemplatesGallery() {
                   }`}
                 >
                   <Tablet className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Tablet</span>
+                  <span className="hidden sm:inline">{t('studio.topBar.viewportTablet')}</span>
                 </button>
                 <button
                   type="button"
@@ -590,7 +600,7 @@ export default function TemplatesGallery() {
                   }`}
                 >
                   <Smartphone className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Mobile</span>
+                  <span className="hidden sm:inline">{t('studio.topBar.viewportMobile')}</span>
                 </button>
               </div>
             </div>
@@ -600,10 +610,10 @@ export default function TemplatesGallery() {
               <button
                 type="button"
                 onClick={() => openApplyModal(previewTemplate)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500 px-3 py-2 text-xs font-bold text-slate-950 shadow hover:bg-teal-400 sm:px-4 cursor-pointer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal-500 px-3 py-2 text-xs font-bold text-slate-950 shadow hover:bg-teal-400 sm:px-4 cursor-pointer"
               >
-                <Wand2 className="h-3.5 w-3.5" />
-                <span>Dùng mẫu này</span>
+                <Wand2 className="h-3.5 w-3.5 shrink-0" />
+                <span>{t('dashboard.templates.useTemplateBtn')}</span>
               </button>
 
               <button
@@ -665,7 +675,7 @@ export default function TemplatesGallery() {
                 />
               ) : (
                 <div className="p-12 text-center text-sm text-slate-500">
-                  Mẫu này chưa có dữ liệu trang.
+                  {t('dashboard.templates.previewModal.emptyPage')}
                 </div>
               )}
             </div>
@@ -689,10 +699,10 @@ export default function TemplatesGallery() {
             <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
               <div>
                 <h3 className="m-0 text-base font-bold text-white">
-                  Sử dụng mẫu: {applyingTemplate.name}
+                  {t('dashboard.templates.applyModal.title', { name: applyingTemplate.name })}
                 </h3>
                 <p className="m-0 mt-0.5 text-xs text-slate-400">
-                  Chọn cách áp dụng mẫu giao diện này và mở ngay trong Builder Studio
+                  {t('dashboard.templates.applyModal.subtitle')}
                 </p>
               </div>
               <button
@@ -718,9 +728,11 @@ export default function TemplatesGallery() {
                 >
                   <PlusCircle className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />
                   <div>
-                    <div className="text-xs font-bold text-white">Tạo Website mới</div>
+                    <div className="text-xs font-bold text-white">
+                      {t('dashboard.templates.applyModal.createNewTitle')}
+                    </div>
                     <div className="mt-0.5 text-[11px] text-slate-400">
-                      Khởi tạo dự án độc lập với Subdomain mới.
+                      {t('dashboard.templates.applyModal.createNewDesc')}
                     </div>
                   </div>
                 </button>
@@ -736,9 +748,11 @@ export default function TemplatesGallery() {
                 >
                   <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                   <div>
-                    <div className="text-xs font-bold text-white">Áp dụng vào Website hiện tại</div>
+                    <div className="text-xs font-bold text-white">
+                      {t('dashboard.templates.applyModal.overwriteTitle')}
+                    </div>
                     <div className="mt-0.5 text-[11px] text-slate-400">
-                      Ghi đè bố cục mẫu lên website đã có.
+                      {t('dashboard.templates.applyModal.overwriteDesc')}
                     </div>
                   </div>
                 </button>
@@ -748,7 +762,9 @@ export default function TemplatesGallery() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     <label className="flex flex-col gap-1.5 text-xs">
-                      <span className="font-semibold text-slate-200">Tên Website mới *</span>
+                      <span className="font-semibold text-slate-200">
+                        {t('dashboard.templates.applyModal.newNameLabel')}
+                      </span>
                       <input
                         type="text"
                         required
@@ -759,13 +775,15 @@ export default function TemplatesGallery() {
                             setNewSubdomain(slugifySubdomain(e.target.value));
                           }
                         }}
-                        placeholder="Ví dụ: La Maison Bistro — Chi nhánh Quận 1"
+                        placeholder={t('dashboard.templates.applyModal.newNamePlaceholder')}
                         className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-teal-400 focus:outline-none"
                       />
                     </label>
 
                     <label className="flex flex-col gap-1.5 text-xs">
-                      <span className="font-semibold text-slate-200">Subdomain định danh *</span>
+                      <span className="font-semibold text-slate-200">
+                        {t('dashboard.templates.applyModal.newSubdomainLabel')}
+                      </span>
                       <input
                         type="text"
                         required
@@ -778,7 +796,8 @@ export default function TemplatesGallery() {
                         className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 font-mono text-sm text-sky-300 focus:border-teal-400 focus:outline-none"
                       />
                       <span className="text-[11px] text-slate-500">
-                        URL xuất bản: <code className="text-sky-400">/site/{newSubdomain || 'subdomain'}</code>
+                        {t('dashboard.templates.applyModal.publishedUrl')}{' '}
+                        <code className="text-sky-400">/site/{newSubdomain || 'subdomain'}</code>
                       </span>
                     </label>
                   </div>
@@ -793,7 +812,9 @@ export default function TemplatesGallery() {
               ) : (
                 <div className="space-y-3">
                   <label className="flex flex-col gap-1.5 text-xs">
-                    <span className="font-semibold text-slate-200">Chọn Website sẽ áp dụng mẫu</span>
+                    <span className="font-semibold text-slate-200">
+                      {t('dashboard.templates.applyModal.targetSiteLabel')}
+                    </span>
                     <select
                       value={targetWebsiteId}
                       onChange={(e) => setTargetWebsiteId(e.target.value)}
@@ -807,14 +828,16 @@ export default function TemplatesGallery() {
                         ))
                       ) : (
                         <option value={currentWebsiteId || 'web-default'}>
-                          Website hiện tại ({currentWebsiteId || 'web-default'})
+                          {t('dashboard.templates.applyModal.currentSiteFallback', {
+                            id: currentWebsiteId || 'web-default',
+                          })}
                         </option>
                       )}
                     </select>
                   </label>
 
                   <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-200">
-                    Lưu ý: Các trang hiện có của website được chọn sẽ được thay thế hoàn toàn bằng cấu trúc trang của mẫu{' '}
+                    {t('dashboard.templates.applyModal.overwriteWarningPrefix')}{' '}
                     <strong>{applyingTemplate.name}</strong>.
                   </div>
                 </div>
@@ -827,20 +850,20 @@ export default function TemplatesGallery() {
                 onClick={() => setApplyingTemplate(null)}
                 className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 cursor-pointer"
               >
-                Hủy
+                {t('common.cancel')}
               </button>
               <button
                 type="submit"
                 disabled={isSubmittingApply}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500 px-5 py-2.5 text-xs font-bold text-slate-950 shadow hover:bg-teal-400 disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal-500 px-5 py-2.5 text-xs font-bold text-slate-950 shadow hover:bg-teal-400 disabled:opacity-50 cursor-pointer"
               >
                 {isSubmittingApply && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 <span>
                   {isSubmittingApply
-                    ? 'Đang xử lý...'
+                    ? t('common.processing')
                     : applyMode === 'create_new'
-                      ? 'Tạo Website & Mở Studio'
-                      : 'Ghi đè & Mở Studio'}
+                      ? t('dashboard.templates.applyModal.submitCreate')
+                      : t('dashboard.templates.applyModal.submitOverwrite')}
                 </span>
               </button>
             </div>

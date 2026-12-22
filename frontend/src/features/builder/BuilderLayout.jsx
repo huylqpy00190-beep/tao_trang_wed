@@ -20,10 +20,12 @@ import { useBuilderStore } from './store/useBuilderStore.js';
 import { buildPageAstFromBlockTypes } from './store/restaurantPresets.js';
 import { businessApi } from '../../api/businessApi.js';
 import { builderApi } from '../../api/builderApi.js';
+import { useTranslation } from '../../i18n/index.js';
 
 export default function BuilderLayout() {
   useShortcuts();
   useAutoSave();
+  const { t, tBlock } = useTranslation();
 
   const { websiteId: urlWebsiteId } = useParams();
   const navigate = useNavigate();
@@ -257,7 +259,7 @@ export default function BuilderLayout() {
       {resolvingWebsite ? (
         <div className="flex flex-1 items-center justify-center gap-2 text-sm text-slate-400">
           <Loader2 className="h-5 w-5 animate-spin text-sky-400" />
-          <span>Đang mở Website gần nhất...</span>
+          <span>{t('studio.loadingWebsite')}</span>
         </div>
       ) : (
         <DndContext
@@ -292,7 +294,11 @@ export default function BuilderLayout() {
             {activeDragData ? (
               <div className="flex items-center gap-2.5 rounded-xl border border-blue-500 bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-white shadow-2xl ring-2 ring-blue-500/30">
                 <Layers className="h-4 w-4 text-sky-400" />
-                <span>{activeDragData.label || activeDragData.blockType || 'Đang di chuyển khối'}</span>
+                <span>
+                  {(activeDragData.blockType
+                    ? tBlock(activeDragData.blockType, activeDragData).label
+                    : activeDragData.label) || t('studio.movingBlock')}
+                </span>
               </div>
             ) : null}
           </DragOverlay>

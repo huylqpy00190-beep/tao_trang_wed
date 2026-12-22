@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_SPLIT_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -24,6 +25,7 @@ export const BannerFineDiningConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'left',
     eyebrow: 'AUTUMN – WINTER TASTING SYMPHONY',
     titleLine1: 'The Art of',
     titleAccent: 'Gastronomic',
@@ -51,6 +53,7 @@ export const BannerFineDiningConfig = {
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
+    BANNER_SPLIT_POSITION_FIELD,
     { key: 'eyebrow', label: 'Nhãn bộ sưu tập (Eyebrow)', type: 'text' },
     { key: 'titleLine1', label: 'Tiêu đề dòng 1', type: 'text' },
     { key: 'titleAccent', label: 'Tiêu đề dòng 2 (In nghiêng ánh vàng)', type: 'text' },
@@ -197,7 +200,7 @@ export default function BannerFineDining(props) {
 
         {/* 4. Inner Couture Stage (Full-Screen Vertical Balance, No Header, No Logo) */}
         <div key={motionKey} className="banner-stage-inner banner-stage-pad flex flex-1 flex-col justify-between gap-6">
-          <div className="layout-leclat-grid my-auto py-3">
+          <div className="layout-leclat-grid my-auto py-3" data-content-pos={props.contentPosition || 'left'}>
             {/* Left Couture Column: Anti-Clipping Luxury 3D Masked Typography Reveal */}
             <div className="space-y-4">
               <div className="banner-block-mask">

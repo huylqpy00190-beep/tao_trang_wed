@@ -230,7 +230,7 @@ export default function NavDoubleBar({
           </a>
 
           {/* Desktop Menu with Center-Outward Sliding Underline */}
-          <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
+          <nav className="hidden items-center gap-2.5 text-[13px] font-medium lg:flex xl:gap-5 xl:text-sm">
             {menuItems.map((item, idx) => (
               <a
                 key={`${item.label}-${idx}`}
@@ -247,7 +247,7 @@ export default function NavDoubleBar({
           {/* Desktop CTA with Sheen Sweep */}
           <ShineButton
             href={ctaHref}
-            className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-semibold shadow-sm no-underline lg:inline-flex"
+            className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold shadow-sm no-underline lg:inline-flex xl:px-5 xl:py-2.5 xl:text-sm"
             style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
             onClick={handleAnchorClick}
           >

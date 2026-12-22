@@ -31,6 +31,7 @@ import WebsiteCoverPicker, {
   WEBSITE_COVER_PRESETS,
 } from '../components/WebsiteCoverPicker.jsx';
 import { useModalEscape } from '../../../shared/hooks/useModalEscape.js';
+import { useTranslation } from '../../../i18n/index.js';
 
 const TEMPLATE_GALLERY_ITEMS = RESTAURANT_FULL_PRESETS.map((preset) => ({
   id: preset.id,
@@ -66,21 +67,9 @@ function slugifySubdomain(input = '') {
     .slice(0, 48);
 }
 
-function formatUpdatedTime(isoStr) {
-  if (!isoStr) return 'Vừa cập nhật';
-  const date = new Date(isoStr);
-  if (Number.isNaN(date.getTime())) return 'Vừa cập nhật';
-  return date.toLocaleString('vi-VN', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
 export default function MyWebsites() {
   const navigate = useNavigate();
+  const { t, formatDateTime } = useTranslation();
   const businessId = useBuilderStore((s) => s.businessId);
   const activeWebsiteId = useBuilderStore((s) => s.websiteId);
   const setActiveWebsiteMeta = useBuilderStore((s) => s.setActiveWebsiteMeta);
@@ -223,7 +212,7 @@ export default function MyWebsites() {
     const cleanSub = slugifySubdomain(newSubdomain || cleanName);
 
     if (!cleanName || !cleanSub) {
-      notify('error', 'Vui lòng nhập đầy đủ Tên website và Subdomain hợp lệ.');
+      notify('error', t('dashboard.websites.messages.missingNameSub'));
       return;
     }
 
@@ -268,7 +257,7 @@ export default function MyWebsites() {
         await fetchWebsites();
       }
     } catch (err) {
-      notify('error', err?.message || 'Không thể tạo website mới (kiểm tra trùng Subdomain).');
+      notify('error', err?.message || t('dashboard.websites.messages.createError'));
     } finally {
       setIsCreating(false);
     }
@@ -284,10 +273,10 @@ export default function MyWebsites() {
         const nextList = [res.data, ...websites];
         setWebsites(nextList);
         setWebsitesList?.(nextList);
-        notify('success', res.message || `Đã nhân bản "${site.name}" thành công!`);
+        notify('success', t('dashboard.websites.messages.duplicateSuccess', { name: site.name }));
       }
     } catch (err) {
-      notify('error', err?.message || 'Không thể nhân bản website.');
+      notify('error', err?.message || t('dashboard.websites.messages.duplicateError'));
     } finally {
       setDuplicatingId(null);
     }
@@ -310,7 +299,7 @@ export default function MyWebsites() {
     if (!editingSite) return;
     const cleanSub = slugifySubdomain(editForm.subdomain);
     if (!editForm.name.trim() || !cleanSub) {
-      notify('error', 'Tên website và Subdomain không được để trống.');
+      notify('error', t('dashboard.websites.messages.emptyNameSub'));
       return;
     }
 
@@ -332,9 +321,9 @@ export default function MyWebsites() {
         }
       }
       setEditingSite(null);
-      notify('success', 'Đã cập nhật hình đại diện & cài đặt website thành công.');
+      notify('success', t('dashboard.websites.messages.updateSuccess'));
     } catch (err) {
-      notify('error', err?.message || 'Không thể cập nhật thông tin website.');
+      notify('error', err?.message || t('dashboard.websites.messages.updateError'));
     } finally {
       setIsSavingEdit(false);
     }
@@ -354,10 +343,10 @@ export default function MyWebsites() {
         setActiveWebsiteMeta?.(remaining[0]);
       }
 
-      notify('success', `Đã xóa website "${deletingSite.name}".`);
+      notify('success', t('dashboard.websites.messages.deleteSuccess', { name: deletingSite.name }));
       setDeletingSite(null);
     } catch (err) {
-      notify('error', err?.message || 'Không thể xóa website.');
+      notify('error', err?.message || t('dashboard.websites.messages.deleteError'));
     } finally {
       setIsDeleting(false);
     }
@@ -369,23 +358,25 @@ export default function MyWebsites() {
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-white">Website của tôi</h1>
-            <span className="rounded-full bg-blue-600/20 px-2.5 py-0.5 text-xs font-bold text-sky-400">
-              {websites.length} dự án
+            <h1 className="text-2xl font-bold tracking-tight text-white">
+              {t('dashboard.websites.title')}
+            </h1>
+            <span className="whitespace-nowrap rounded-full bg-blue-600/20 px-2.5 py-0.5 text-xs font-bold text-sky-400">
+              {t('dashboard.websites.projectCount', { count: websites.length })}
             </span>
           </div>
           <p className="mt-1 text-sm text-slate-400">
-            Quản lý, nhân bản, cấu hình Subdomain và mở trình thiết kế kéo-thả riêng biệt cho từng Website lưu trong MySQL.
+            {t('dashboard.websites.subtitle')}
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleOpenCreateModal}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-teal-950/50 transition-all hover:from-teal-400 hover:to-emerald-400 cursor-pointer"
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-teal-950/50 transition-all hover:from-teal-400 hover:to-emerald-400 cursor-pointer"
         >
-          <Plus className="h-4 w-4 stroke-[2.5]" />
-          <span className="whitespace-nowrap">Tạo Website mới</span>
+          <Plus className="h-4 w-4 shrink-0 stroke-[2.5]" />
+          <span className="whitespace-nowrap">{t('dashboard.websites.createBtn')}</span>
         </button>
       </div>
 
@@ -411,9 +402,9 @@ export default function MyWebsites() {
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800/90 bg-slate-900/50 p-3.5">
         <div className="flex flex-wrap items-center gap-1.5">
           {[
-            { id: 'all', label: 'Tất cả Website' },
-            { id: 'published', label: 'Đã xuất bản' },
-            { id: 'draft', label: 'Bản nháp' },
+            { id: 'all', label: t('dashboard.websites.filterAll') },
+            { id: 'published', label: t('dashboard.websites.filterPublished') },
+            { id: 'draft', label: t('dashboard.websites.filterDraft') },
           ].map((tab) => {
             const active = statusFilter === tab.id;
             return (
@@ -421,7 +412,7 @@ export default function MyWebsites() {
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                className={`whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
                   active
                     ? 'bg-blue-600 text-white shadow-sm'
                     : 'bg-slate-950/60 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
@@ -439,7 +430,7 @@ export default function MyWebsites() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Tìm tên website hoặc subdomain..."
+            placeholder={t('dashboard.websites.searchPlaceholder')}
             className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2 pl-9 pr-8 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
           />
           {searchQuery && (
@@ -458,26 +449,26 @@ export default function MyWebsites() {
       {loading ? (
         <div className="flex h-64 items-center justify-center gap-2 text-sm text-slate-400">
           <Loader2 className="h-5 w-5 animate-spin text-sky-400" />
-          <span>Đang tải danh sách Website từ MySQL...</span>
+          <span>{t('dashboard.websites.loading')}</span>
         </div>
       ) : filteredWebsites.length === 0 ? (
         <div className="flex h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-slate-900/30 p-8 text-center">
           <Globe className="h-11 w-11 text-slate-600" />
-          <p className="mt-3 text-base font-bold text-slate-200">Chưa có website nào phù hợp</p>
+          <p className="mt-3 text-base font-bold text-slate-200">{t('dashboard.websites.emptyTitle')}</p>
           <p className="mt-1 max-w-md text-xs text-slate-500">
-            Bắt đầu tạo website đầu tiên của bạn từ Trang trắng hoặc chọn từ Kho Mẫu Giao Diện có sẵn.
+            {t('dashboard.websites.emptyDesc')}
           </p>
           <button
             type="button"
             onClick={handleOpenCreateModal}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-teal-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-teal-400 cursor-pointer"
+            className="mt-4 inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-teal-400 cursor-pointer"
           >
-            <Plus className="h-4 w-4" />
-            <span>Tạo Website mới ngay</span>
+            <Plus className="h-4 w-4 shrink-0" />
+            <span>{t('dashboard.websites.createNowBtn')}</span>
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 min-[1340px]:grid-cols-3">
           {filteredWebsites.map((site) => {
             const isPublished = site.status === 'published';
             const isDuplicating = duplicatingId === site.id;
@@ -525,17 +516,19 @@ export default function MyWebsites() {
                         }`}
                       >
                         <span
-                          className={`h-1.5 w-1.5 rounded-full ${
+                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                             isPublished ? 'bg-teal-400' : 'bg-amber-400'
                           }`}
                         />
-                        {isPublished ? 'Đã xuất bản' : 'Bản nháp'}
+                        <span className="whitespace-nowrap">
+                          {isPublished ? t('common.published') : t('common.draft')}
+                        </span>
                       </span>
 
                       {isSelectedSite && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/50 bg-sky-500/25 px-2.5 py-1 text-[10px] font-bold text-sky-200 backdrop-blur-md">
-                          <CheckCircle2 className="h-3 w-3 text-sky-300" />
-                          <span>Đang chọn</span>
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-sky-400/50 bg-sky-500/25 px-2.5 py-1 text-[10px] font-bold text-sky-200 backdrop-blur-md">
+                          <CheckCircle2 className="h-3 w-3 shrink-0 text-sky-300" />
+                          <span>{t('dashboard.websites.activeBadge')}</span>
                         </span>
                       )}
                     </div>
@@ -548,15 +541,15 @@ export default function MyWebsites() {
                   {/* Nút Đổi Hình Đại Diện 1 Chạm trực tiếp trên ảnh bìa */}
                   <button
                     type="button"
-                    title="Đổi hình đại diện để dễ nhận biết"
+                    title={t('dashboard.websites.changeCoverTooltip')}
                     onClick={(e) => {
                       e.stopPropagation();
                       openQuickSettings(site);
                     }}
-                    className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-slate-950/80 px-2.5 py-1.5 text-[11px] font-bold text-slate-100 opacity-95 backdrop-blur-md transition-all hover:border-teal-400 hover:bg-slate-900 hover:text-teal-300 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
+                    className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 bg-slate-950/80 px-2.5 py-1.5 text-[11px] font-bold text-slate-100 opacity-95 backdrop-blur-md transition-all hover:border-teal-400 hover:bg-slate-900 hover:text-teal-300 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
                   >
-                    <Camera className="h-3.5 w-3.5 text-teal-400" />
-                    <span>Đổi hình</span>
+                    <Camera className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                    <span>{t('dashboard.websites.changeCoverBtn')}</span>
                   </button>
                 </div>
 
@@ -575,7 +568,7 @@ export default function MyWebsites() {
                       <div className="relative shrink-0">
                         <button
                           type="button"
-                          title="Tùy chọn khác"
+                          title={t('dashboard.websites.moreOptions')}
                           onClick={(e) => {
                             e.stopPropagation();
                             setOpenMenuId((prev) => (prev === site.id ? null : site.id));
@@ -588,15 +581,15 @@ export default function MyWebsites() {
                         {openMenuId === site.id && (
                           <div
                             onClick={(e) => e.stopPropagation()}
-                            className="absolute right-0 top-8 z-30 w-56 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 py-1.5 shadow-2xl"
+                            className="absolute right-0 top-8 z-30 w-60 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 py-1.5 shadow-2xl"
                           >
                             <button
                               type="button"
                               onClick={() => openQuickSettings(site)}
                               className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800 cursor-pointer"
                             >
-                              <Camera className="h-3.5 w-3.5 text-teal-400" />
-                              <span>Đổi hình đại diện & Tên</span>
+                              <Camera className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                              <span>{t('dashboard.websites.menuChangeCoverName')}</span>
                             </button>
 
                             <button
@@ -604,8 +597,8 @@ export default function MyWebsites() {
                               onClick={() => handleDuplicate(site)}
                               className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800 cursor-pointer"
                             >
-                              <Copy className="h-3.5 w-3.5 text-sky-400" />
-                              <span>Nhân bản Website</span>
+                              <Copy className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+                              <span>{t('dashboard.websites.menuDuplicate')}</span>
                             </button>
 
                             <button
@@ -613,8 +606,8 @@ export default function MyWebsites() {
                               onClick={() => openQuickSettings(site)}
                               className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-slate-200 hover:bg-slate-800 cursor-pointer"
                             >
-                              <Settings2 className="h-3.5 w-3.5 text-amber-400" />
-                              <span>Cài đặt Subdomain / Trạng thái</span>
+                              <Settings2 className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                              <span>{t('dashboard.websites.menuSubdomainStatus')}</span>
                             </button>
 
                             <div className="my-1 border-t border-slate-800" />
@@ -627,8 +620,12 @@ export default function MyWebsites() {
                               }}
                               className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-red-400 hover:bg-red-950/50 cursor-pointer"
                             >
-                              <Trash2 className="h-3.5 w-3.5" />
-                              <span>{isPublished ? 'Xóa Website' : 'Xóa bản nháp'}</span>
+                              <Trash2 className="h-3.5 w-3.5 shrink-0" />
+                              <span>
+                                {isPublished
+                                  ? t('dashboard.websites.menuDeleteSite')
+                                  : t('dashboard.websites.menuDeleteDraft')}
+                              </span>
                             </button>
                           </div>
                         )}
@@ -649,11 +646,11 @@ export default function MyWebsites() {
                     <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-400">
                       <span className="inline-flex items-center gap-1">
                         <FileText className="h-3.5 w-3.5 text-slate-500" />
-                        <span>{site.page_count ?? 1} trang</span>
+                        <span>{t('dashboard.websites.pageCount', { count: site.page_count ?? 1 })}</span>
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="h-3.5 w-3.5 text-slate-500" />
-                        <span>{formatUpdatedTime(site.updated_at)}</span>
+                        <span>{formatDateTime(site.updated_at)}</span>
                       </span>
                     </div>
                   </div>
@@ -663,7 +660,7 @@ export default function MyWebsites() {
                     <button
                       type="button"
                       disabled={isDuplicating}
-                      title="Mở Builder Studio"
+                      title={t('dashboard.websites.openStudio')}
                       onClick={(e) => {
                         e.stopPropagation();
                         setActiveWebsiteMeta?.(site);
@@ -674,12 +671,12 @@ export default function MyWebsites() {
                       {isDuplicating ? (
                         <>
                           <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
-                          <span className="truncate">Đang nhân bản...</span>
+                          <span className="truncate">{t('dashboard.websites.duplicating')}</span>
                         </>
                       ) : (
                         <>
                           <Wand2 className="h-3.5 w-3.5 shrink-0" />
-                          <span>Mở Builder Studio</span>
+                          <span className="truncate">{t('dashboard.websites.openStudio')}</span>
                         </>
                       )}
                     </button>
@@ -688,18 +685,26 @@ export default function MyWebsites() {
                       to={liveHref}
                       target="_blank"
                       rel="noreferrer"
-                      title="Xem trang"
+                      title={t('dashboard.websites.viewPage')}
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white no-underline"
                     >
                       <ExternalLink className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                      <span>Xem trang</span>
+                      <span>{t('dashboard.websites.viewPage')}</span>
                     </Link>
 
                     <button
                       type="button"
-                      title={isPublished ? 'Xóa website đã xuất bản' : 'Xóa bản nháp này'}
-                      aria-label={isPublished ? 'Xóa website đã xuất bản' : 'Xóa bản nháp này'}
+                      title={
+                        isPublished
+                          ? t('dashboard.websites.deletePublishedTooltip')
+                          : t('dashboard.websites.deleteDraftTooltip')
+                      }
+                      aria-label={
+                        isPublished
+                          ? t('dashboard.websites.deletePublishedTooltip')
+                          : t('dashboard.websites.deleteDraftTooltip')
+                      }
                       onClick={(e) => {
                         e.stopPropagation();
                         setDeletingSite(site);
@@ -731,9 +736,11 @@ export default function MyWebsites() {
           >
             <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
               <div>
-                <h3 className="m-0 text-base font-bold text-white">Tạo Website Mới</h3>
+                <h3 className="m-0 text-base font-bold text-white">
+                  {t('dashboard.websites.createModal.title')}
+                </h3>
                 <p className="m-0 mt-0.5 text-xs text-slate-400">
-                  Khởi tạo dự án độc lập với Subdomain, hình đại diện nhận biết và hệ thống trang riêng trong MySQL
+                  {t('dashboard.websites.createModal.subtitle')}
                 </p>
               </div>
               <button
@@ -750,21 +757,21 @@ export default function MyWebsites() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-1.5 text-xs">
                   <span className="font-semibold text-slate-200">
-                    Tên Website <span className="text-rose-400">*</span>
+                    {t('dashboard.websites.createModal.nameLabel')} <span className="text-rose-400">*</span>
                   </span>
                   <input
                     type="text"
                     required
                     value={newSiteName}
                     onChange={(e) => handleNameInput(e.target.value)}
-                    placeholder="Ví dụ: Nhà hàng Hải Sản Biển Đông"
+                    placeholder={t('dashboard.websites.createModal.namePlaceholder')}
                     className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-teal-400 focus:outline-none"
                   />
                 </label>
 
                 <label className="flex flex-col gap-1.5 text-xs">
                   <span className="font-semibold text-slate-200">
-                    Subdomain định danh <span className="text-rose-400">*</span>
+                    {t('dashboard.websites.createModal.subdomainLabel')} <span className="text-rose-400">*</span>
                   </span>
                   <input
                     type="text"
@@ -778,7 +785,8 @@ export default function MyWebsites() {
                     className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 font-mono text-sm text-sky-300 placeholder-slate-500 focus:border-teal-400 focus:outline-none"
                   />
                   <span className="text-[11px] text-slate-500">
-                    Đường dẫn: <code className="text-sky-400">/site/{newSubdomain || 'subdomain'}</code>
+                    {t('dashboard.websites.createModal.pathLabel')}{' '}
+                    <code className="text-sky-400">/site/{newSubdomain || 'subdomain'}</code>
                   </span>
                 </label>
               </div>
@@ -797,7 +805,7 @@ export default function MyWebsites() {
               {/* Chọn Phương thức Khởi tạo: Trang trắng vs Kho Mẫu Giao diện */}
               <div className="space-y-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                  Phương thức khởi tạo
+                  {t('dashboard.websites.createModal.initMethod')}
                 </span>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -812,9 +820,11 @@ export default function MyWebsites() {
                   >
                     <FilePlus2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-400" />
                     <div>
-                      <div className="text-xs font-bold text-white">Tạo từ Trang trắng</div>
+                      <div className="text-xs font-bold text-white">
+                        {t('dashboard.websites.createModal.blankTitle')}
+                      </div>
                       <div className="mt-1 text-[11px] leading-relaxed text-slate-400">
-                        Khung Canvas rỗng để bạn tự kéo-thả từng khối từ đầu.
+                        {t('dashboard.websites.createModal.blankDesc')}
                       </div>
                     </div>
                   </button>
@@ -830,9 +840,11 @@ export default function MyWebsites() {
                   >
                     <LayoutTemplate className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" />
                     <div>
-                      <div className="text-xs font-bold text-white">Kho Mẫu Giao diện có sẵn</div>
+                      <div className="text-xs font-bold text-white">
+                        {t('dashboard.websites.createModal.templateTitle')}
+                      </div>
                       <div className="mt-1 text-[11px] leading-relaxed text-slate-400">
-                        Nhân bản trọn bộ bố cục từ Header đến Footer chuẩn ngành.
+                        {t('dashboard.websites.createModal.templateDesc')}
                       </div>
                     </div>
                   </button>
@@ -842,10 +854,14 @@ export default function MyWebsites() {
               {/* Danh sách Kho Mẫu Giao Diện khi chọn mode = 'template' */}
               {createMode === 'template' && (
                 <div className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5 text-xs font-bold text-sky-400">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      <span>Chọn Mẫu Giao Diện Khởi Tạo ({TEMPLATE_GALLERY_ITEMS.length} bộ mẫu)</span>
+                      <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                      <span>
+                        {t('dashboard.websites.createModal.pickTemplateCount', {
+                          count: TEMPLATE_GALLERY_ITEMS.length,
+                        })}
+                      </span>
                     </span>
                     <button
                       type="button"
@@ -855,13 +871,14 @@ export default function MyWebsites() {
                       }}
                       className="text-[11px] font-medium text-sky-400 underline hover:text-sky-300 cursor-pointer"
                     >
-                      Mở Kho Mẫu Website đầy đủ →
+                      {t('dashboard.websites.createModal.openFullGallery')}
                     </button>
                   </div>
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {TEMPLATE_GALLERY_ITEMS.map((tpl) => {
                       const active = selectedTemplateId === tpl.id;
+                      const blockLen = Array.isArray(tpl.preset?.blocks) ? tpl.preset.blocks.length : 9;
                       return (
                         <div
                           key={tpl.id}
@@ -878,7 +895,10 @@ export default function MyWebsites() {
                             className="h-20 w-full object-cover"
                           />
                           <div className="p-2.5">
-                            <div className="text-[10px] font-semibold text-sky-400">{tpl.category}</div>
+                            <div className="text-[10px] font-semibold text-sky-400">
+                              {t('common.industries.restaurant')} ·{' '}
+                              {t('dashboard.templates.uxBlocksCount', { count: blockLen })}
+                            </div>
                             <div className="mt-0.5 line-clamp-1 text-xs font-bold text-white">
                               {tpl.title}
                             </div>
@@ -897,15 +917,19 @@ export default function MyWebsites() {
                 onClick={() => setShowCreateModal(false)}
                 className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 cursor-pointer"
               >
-                Hủy
+                {t('common.cancel')}
               </button>
               <button
                 type="submit"
                 disabled={isCreating}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500 px-5 py-2.5 text-xs font-bold text-slate-950 shadow hover:bg-teal-400 disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal-500 px-5 py-2.5 text-xs font-bold text-slate-950 shadow hover:bg-teal-400 disabled:opacity-50 cursor-pointer"
               >
                 {isCreating && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>{isCreating ? 'Đang khởi tạo...' : 'Tạo & Mở Builder Studio'}</span>
+                <span>
+                  {isCreating
+                    ? t('dashboard.websites.createModal.creating')
+                    : t('dashboard.websites.createModal.submitBtn')}
+                </span>
               </button>
             </div>
           </form>
@@ -928,10 +952,10 @@ export default function MyWebsites() {
             <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
               <div>
                 <h3 className="m-0 text-base font-bold text-white">
-                  Đổi hình đại diện & Cài đặt Website
+                  {t('dashboard.websites.editModal.title')}
                 </h3>
                 <p className="m-0 mt-0.5 text-xs text-slate-400">
-                  Cập nhật hình bìa nhận diện, tên dự án và Subdomain cho &ldquo;{editingSite.name}&rdquo;
+                  {t('dashboard.websites.editModal.subtitle', { name: editingSite.name })}
                 </p>
               </div>
               <button
@@ -954,7 +978,9 @@ export default function MyWebsites() {
               />
 
               <label className="flex flex-col gap-1.5 text-xs">
-                <span className="font-medium text-slate-300">Tên Website *</span>
+                <span className="font-medium text-slate-300">
+                  {t('dashboard.websites.editModal.nameLabel')}
+                </span>
                 <input
                   type="text"
                   required
@@ -966,7 +992,9 @@ export default function MyWebsites() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-1.5 text-xs">
-                  <span className="font-medium text-slate-300">Subdomain *</span>
+                  <span className="font-medium text-slate-300">
+                    {t('dashboard.websites.editModal.subdomainLabel')}
+                  </span>
                   <input
                     type="text"
                     required
@@ -979,14 +1007,16 @@ export default function MyWebsites() {
                 </label>
 
                 <label className="flex flex-col gap-1.5 text-xs">
-                  <span className="font-medium text-slate-300">Trạng thái</span>
+                  <span className="font-medium text-slate-300">
+                    {t('dashboard.websites.editModal.statusLabel')}
+                  </span>
                   <select
                     value={editForm.status}
                     onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}
                     className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
                   >
-                    <option value="draft">Bản nháp (Draft)</option>
-                    <option value="published">Đã xuất bản (Published)</option>
+                    <option value="draft">{t('dashboard.websites.editModal.statusDraft')}</option>
+                    <option value="published">{t('dashboard.websites.editModal.statusPublished')}</option>
                   </select>
                 </label>
               </div>
@@ -998,15 +1028,15 @@ export default function MyWebsites() {
                 onClick={() => setEditingSite(null)}
                 className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 cursor-pointer"
               >
-                Hủy
+                {t('common.cancel')}
               </button>
               <button
                 type="submit"
                 disabled={isSavingEdit}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
               >
                 {isSavingEdit && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>Lưu thay đổi</span>
+                <span>{t('dashboard.websites.editModal.saveChanges')}</span>
               </button>
             </div>
           </form>
@@ -1026,19 +1056,23 @@ export default function MyWebsites() {
             className="w-full max-w-md rounded-2xl border border-red-500/30 bg-slate-950 p-6 shadow-2xl"
           >
             <div className="flex items-center gap-3 text-red-400">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/15">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500/15">
                 <Trash2 className="h-5 w-5" />
               </div>
               <h3 className="m-0 text-base font-bold text-white">
-                {deletingSite.status === 'published' ? 'Xóa vĩnh viễn Website?' : 'Xóa bản nháp?'}
+                {deletingSite.status === 'published'
+                  ? t('dashboard.websites.deleteModal.titlePublished')
+                  : t('dashboard.websites.deleteModal.titleDraft')}
               </h3>
             </div>
 
             <p className="mt-3 text-xs leading-relaxed text-slate-300">
-              {deletingSite.status === 'published' ? 'Bạn có chắc chắn muốn xóa website ' : 'Bạn có chắc chắn muốn xóa bản nháp '}
+              {deletingSite.status === 'published'
+                ? t('dashboard.websites.deleteModal.leadPublished')
+                : t('dashboard.websites.deleteModal.leadDraft')}
               <strong className="text-white">&ldquo;{deletingSite.name}&rdquo;</strong> (
-              <code className="text-sky-400">/site/{deletingSite.subdomain}</code>)? Toàn bộ{' '}
-              <strong>{deletingSite.page_count ?? 1} trang</strong> thiết kế bên trong sẽ bị xóa hoàn toàn khỏi MySQL và không thể khôi phục.
+              <code className="text-sky-400">/site/{deletingSite.subdomain}</code>)?{' '}
+              {t('dashboard.websites.deleteModal.bodyTail', { count: deletingSite.page_count ?? 1 })}
             </p>
 
             <div className="mt-6 flex items-center justify-end gap-2.5">
@@ -1047,16 +1081,16 @@ export default function MyWebsites() {
                 onClick={() => setDeletingSite(null)}
                 className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 cursor-pointer"
               >
-                Giữ lại
+                {t('common.keep')}
               </button>
               <button
                 type="button"
                 disabled={isDeleting}
                 onClick={handleConfirmDelete}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-5 py-2 text-xs font-bold text-white hover:bg-red-500 disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-red-600 px-5 py-2 text-xs font-bold text-white hover:bg-red-500 disabled:opacity-50 cursor-pointer"
               >
                 {isDeleting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>{isDeleting ? 'Đang xóa...' : 'Xác nhận Xóa'}</span>
+                <span>{isDeleting ? t('common.deleting') : t('common.confirmDelete')}</span>
               </button>
             </div>
           </div>

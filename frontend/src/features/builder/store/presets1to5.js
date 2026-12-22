@@ -399,7 +399,7 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         type: 'BannerFineDining',
         props: {
           sectionId: 'hero',
-          eyebrow: 'THỰC ĐƠN DEGUSTATION 7 MÓN • GRAND CRU WINE LOUNGE',
+          eyebrow: 'DEGUSTATION 7 MÓN • GRAND CRU LOUNGE',
           titleLine1: 'Đêm Tiệc Ánh Nến &',
           titleAccent: 'Giao Hưởng Vị Giác',
           titleLine3: 'Thượng Lưu.',
@@ -850,7 +850,7 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         type: 'VideoEmbed',
         props: {
           sectionId: 'gallery',
-          heading: 'Toàn Cảnh Quầy Line Hải Sản Nóng Sốt & Không Gian Tiệc Gia Đình {{business.name}}',
+          heading: 'Toàn Cảnh Quầy Hải Sản Nóng Sốt & Không Gian {{business.name}}',
           videoUrl: 'https://www.youtube.com/embed/xPPLbEFbCAo',
           borderRadius: 20,
           aspectRatio: '16/9',
@@ -976,7 +976,7 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         type: 'NavEditorialSplit',
         props: {
           brandName: '{{business.name}}',
-          brandTagline: 'INDOCHINE HERITAGE & MODERN VIETNAMESE CUISINE',
+          brandTagline: 'INDOCHINE HERITAGE & VIETNAMESE CUISINE',
           serviceShiftText: 'Trưa Di Sản 11:00–14:30 · Tối Mỹ Vị 17:30–22:30',
           phone: '{{business.phone}}',
           menuItems: [
@@ -999,7 +999,7 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         props: {
           sectionId: 'hero',
           verticalNote: 'INDOCHINE HERITAGE • HÀ NỘI • HUẾ • SÀI GÒN',
-          eyebrow: 'DI SẢN MỸ VỊ ĐÔNG DƯƠNG & ẨM THỰC VIỆT ĐƯƠNG ĐẠI',
+          eyebrow: 'DI SẢN ĐÔNG DƯƠNG • MỸ VỊ VIỆT ĐƯƠNG ĐẠI',
           titleLine1: 'Hồn Cốt Di Sản,',
           titleAccent: 'Dệt Trên Lụa Mềm',
           titleLine3: '& Khói Bếp Việt.',
@@ -1027,7 +1027,7 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         props: {
           sectionId: 'about',
           eyebrow: 'BIÊN NIÊN SỬ ĐÔNG DƯƠNG',
-          heading: 'Hành trình gìn giữ hồn cốt ẩm thực Việt qua từng cột mốc của {{business.name}}',
+          heading: 'Hành trình gìn giữ hồn cốt ẩm thực Việt tại {{business.name}}',
           intro:
             'Chạm vào từng mốc năm để theo dõi chặng đường sưu tầm công thức cổ truyền ba miền và kiến tạo không gian văn hóa ẩm thực Đông Dương.',
           backgroundColor: '#FBF6EC',
@@ -1146,7 +1146,7 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         props: {
           sectionId: 'reviews',
           eyebrow: 'HIẾN CHƯƠNG NGUYÊN LIỆU BẢN ĐỊA & TIẾP ĐÓN',
-          heading: 'Cam kết chuẩn mực dành cho thực khách & đoàn khách ngoại giao tại {{business.name}}',
+          heading: 'Cam kết chuẩn mực phục vụ & đón tiếp tại {{business.name}}',
           certCode: 'CHỨNG NHẬN BẾP DI SẢN SẠCH & TRUY XUẤT VÙNG MIỀN',
           certTitle: '100% Gia vị & đặc sản vùng miền tuyển chọn chính gốc từ nghệ nhân địa phương',
           certDesc:
@@ -1429,7 +1429,7 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         props: {
           sectionId: 'booking',
           eyebrow: 'HỆ THỐNG CƠ SỞ & BÃI ĐỖ Ô TÔ RỘNG RÃI',
-          heading: 'Chọn chi nhánh {{business.name}} gần bạn nhất để giữ bàn & đặt trước hải sản',
+          heading: 'Chọn chi nhánh {{business.name}} gần nhất để giữ bàn & hải sản',
           subtitle:
             'Xem mặt tiền nhận diện, số phòng VIP trống và bản đồ chỉ đường tới từng cơ sở.',
           backgroundColor: '#FFFFFF',

@@ -21,17 +21,19 @@ import { useBuilderStore } from '../builder/store/useBuilderStore.js';
 import { getIndustryStrategy } from './IndustryConfig/industryStrategies.js';
 import { businessApi } from '../../api/businessApi.js';
 import { builderApi } from '../../api/builderApi.js';
+import { LanguageSwitcher, useTranslation } from '../../i18n/index.js';
 
 const CORE_NAV_ITEMS = [
-  { to: '/dashboard/websites', label: 'Website của tôi', icon: LayoutGrid },
-  { to: '/dashboard/templates', label: 'Kho Mẫu Website', icon: LayoutTemplate },
-  { to: '/dashboard/profile', label: 'Hồ sơ Doanh nghiệp', icon: Building2 },
-  { to: '/dashboard/industry', label: 'Chiến lược Ngành nghề', icon: Briefcase },
-  { to: '/dashboard/media', label: 'Thư viện Media', icon: ImageIcon },
-  { to: '/dashboard/settings', label: 'Cài đặt Website & Domain', icon: Settings },
+  { to: '/dashboard/websites', labelKey: 'dashboard.sidebar.navWebsites', icon: LayoutGrid },
+  { to: '/dashboard/templates', labelKey: 'dashboard.sidebar.navTemplates', icon: LayoutTemplate },
+  { to: '/dashboard/profile', labelKey: 'dashboard.sidebar.navProfile', icon: Building2 },
+  { to: '/dashboard/industry', labelKey: 'dashboard.sidebar.navIndustry', icon: Briefcase },
+  { to: '/dashboard/media', labelKey: 'dashboard.sidebar.navMedia', icon: ImageIcon },
+  { to: '/dashboard/settings', labelKey: 'dashboard.sidebar.navSettings', icon: Settings },
 ];
 
 export default function DashboardLayout() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const switcherRef = useRef(null);
@@ -119,6 +121,9 @@ export default function DashboardLayout() {
   }, [switcherOpen]);
 
   const strategy = getIndustryStrategy(business?.industry);
+  const strategyShortLabel = t(
+    `dashboard.industry.strategies.${strategy.id}.shortLabel`
+  );
   const activeSite =
     websitesList.find((w) => w.id === websiteId) || {
       id: websiteId || 'web-default',
@@ -134,8 +139,8 @@ export default function DashboardLayout() {
     setSwitcherOpen(false);
   };
 
-  const handleOpenSuggestedPage = (menuItem) => {
-    ensurePageBySlug?.(menuItem.slug, menuItem.label);
+  const handleOpenSuggestedPage = (menuItem, localizedLabel) => {
+    ensurePageBySlug?.(menuItem.slug, localizedLabel || menuItem.label);
     setMobileSidebarOpen(false);
     navigate(builderTargetUrl);
   };
@@ -143,12 +148,12 @@ export default function DashboardLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100 lg:flex-row">
       {/* Thanh Header Gọn trên Mobile & Tablet (< lg) */}
-      <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-800/90 bg-slate-950/95 px-4 backdrop-blur-md lg:hidden">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2.5 border-b border-slate-800/90 bg-slate-950/95 px-3.5 backdrop-blur-md sm:px-4 lg:hidden">
+        <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileSidebarOpen((v) => !v)}
-            aria-label="Mở menu quản trị"
+            aria-label={t('dashboard.sidebar.openAdminMenu')}
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-200 hover:bg-slate-800 cursor-pointer"
           >
             {mobileSidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -161,22 +166,23 @@ export default function DashboardLayout() {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <LanguageSwitcher variant="toolbar" />
           <Link
             to={liveSiteUrl}
             target="_blank"
             rel="noreferrer"
-            title="Xem trang xuất bản"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-emerald-400 hover:bg-slate-800 no-underline"
+            title={t('dashboard.sidebar.viewLiveSite')}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-emerald-400 hover:bg-slate-800 no-underline"
           >
             <Globe className="h-3.5 w-3.5" />
           </Link>
           <Link
             to={builderTargetUrl}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow no-underline"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow sm:px-3 no-underline"
           >
-            <Wand2 className="h-3.5 w-3.5" />
-            <span>Builder</span>
+            <Wand2 className="h-3.5 w-3.5 shrink-0" />
+            <span>{t('dashboard.sidebar.openBuilderShort')}</span>
           </Link>
         </div>
       </header>
@@ -197,23 +203,27 @@ export default function DashboardLayout() {
       >
         <div className="mb-3 flex items-center justify-between lg:hidden">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            Bảng điều khiển
+            {t('dashboard.sidebar.controlPanel')}
           </span>
           <button
             type="button"
             onClick={() => setMobileSidebarOpen(false)}
-            aria-label="Đóng menu quản trị"
+            aria-label={t('dashboard.sidebar.closeAdminMenu')}
             className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
+
+        {/* Bộ chọn Ngôn ngữ Hệ thống (VI | EN | DE) */}
+        <LanguageSwitcher variant="sidebar" className="mb-3 shrink-0" />
+
         {/* Bộ chọn Website đang quản trị (Site Switcher) */}
         <div ref={switcherRef} className="relative mb-4">
           <button
             type="button"
             onClick={() => setSwitcherOpen((prev) => !prev)}
-            title="Nhấn để chọn Website đang quản trị"
+            title={t('dashboard.sidebar.switchSiteTooltip')}
             className={`group w-full rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
               switcherOpen
                 ? 'border-sky-500 bg-slate-900 ring-2 ring-sky-500/25'
@@ -225,9 +235,9 @@ export default function DashboardLayout() {
                 {business?.name || 'La Maison Bistro'}
               </span>
               <span
-                className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${strategy.badgeClass}`}
+                className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold ${strategy.badgeClass}`}
               >
-                {strategy.shortLabel}
+                {strategyShortLabel}
               </span>
             </div>
 
@@ -248,8 +258,8 @@ export default function DashboardLayout() {
                 </div>
               </div>
 
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-950/90 px-2 py-1 text-[10px] font-semibold text-sky-300 transition-colors group-hover:border-sky-500/50 group-hover:text-white">
-                <span>Đổi site</span>
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-950/90 px-2 py-1 text-[10px] font-semibold text-sky-300 transition-colors group-hover:border-sky-500/50 group-hover:text-white">
+                <span>{t('dashboard.sidebar.switchSiteBtn')}</span>
                 <ChevronsUpDown className="h-3 w-3 text-sky-400" />
               </span>
             </div>
@@ -257,11 +267,13 @@ export default function DashboardLayout() {
 
           {switcherOpen && (
             <div className="absolute right-0 left-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl shadow-black/80">
-              <div className="flex items-center justify-between border-b border-slate-800 px-3.5 py-2.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Chọn Website ({websitesList.length || 1} site)
+              <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-3.5 py-2.5">
+                <span className="truncate text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  {t('dashboard.sidebar.selectWebsiteCount', { count: websitesList.length || 1 })}
                 </span>
-                <span className="text-[10px] text-sky-400">Click để chuyển</span>
+                <span className="shrink-0 whitespace-nowrap text-[10px] text-sky-400">
+                  {t('dashboard.sidebar.clickToSwitch')}
+                </span>
               </div>
 
               <div className="max-h-80 overflow-y-auto py-1.5">
@@ -320,8 +332,8 @@ export default function DashboardLayout() {
                   }}
                   className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-[11px] font-semibold text-sky-400 transition-colors hover:border-sky-500/40 hover:bg-slate-800 cursor-pointer"
                 >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Quản lý & Tạo Website mới</span>
+                  <Plus className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{t('dashboard.sidebar.manageAndCreate')}</span>
                 </button>
               </div>
             </div>
@@ -331,9 +343,9 @@ export default function DashboardLayout() {
         {/* Nhóm 1: QUẢN TRỊ CHUNG */}
         <div className="space-y-1">
           <div className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-            Quản trị Chung
+            {t('dashboard.sidebar.generalSection')}
           </div>
-          {CORE_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+          {CORE_NAV_ITEMS.map(({ to, labelKey, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
@@ -346,7 +358,7 @@ export default function DashboardLayout() {
               }
             >
               <Icon className="h-4 w-4 shrink-0" />
-              <span>{label}</span>
+              <span className="truncate">{t(labelKey)}</span>
             </NavLink>
           ))}
         </div>
@@ -354,49 +366,59 @@ export default function DashboardLayout() {
         {/* Nhóm 2: Danh sách Menu Gợi ý Động (Industry Strategy Pattern) */}
         <div className="mt-4 space-y-1.5">
           <div className="flex items-center justify-between px-2.5 pb-1">
-            <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-400">
-              <Sparkles className="h-3 w-3" />
-              <span>Menu Gợi ý: {strategy.shortLabel}</span>
+            <span className="flex min-w-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-400">
+              <Sparkles className="h-3 w-3 shrink-0" />
+              <span className="truncate">
+                {t('dashboard.sidebar.suggestedMenus', { industry: strategyShortLabel })}
+              </span>
             </span>
           </div>
 
-          {strategy.suggestedSidebarMenus.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleOpenSuggestedPage(item)}
-              title={`Thiết kế trang ${item.label} (${item.slug}) trong Builder`}
-              className="group flex w-full items-center justify-between rounded-xl border border-slate-800/70 bg-slate-900/40 px-3 py-2 text-left text-xs text-slate-300 transition-all hover:border-blue-500/50 hover:bg-slate-900 hover:text-white cursor-pointer"
-            >
-              <div className="min-w-0 pr-2">
-                <div className="truncate font-medium">{item.label}</div>
-                <div className="font-mono text-[10px] text-slate-500 group-hover:text-sky-400">
-                  {item.slug}
+          {strategy.suggestedSidebarMenus.map((item) => {
+            const itemLabel = t(
+              `dashboard.industry.strategies.${strategy.id}.menus.${item.id}`
+            );
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleOpenSuggestedPage(item, itemLabel)}
+                title={t('dashboard.sidebar.designPageTooltip', {
+                  label: itemLabel,
+                  slug: item.slug,
+                })}
+                className="group flex w-full items-center justify-between rounded-xl border border-slate-800/70 bg-slate-900/40 px-3 py-2 text-left text-xs text-slate-300 transition-all hover:border-blue-500/50 hover:bg-slate-900 hover:text-white cursor-pointer"
+              >
+                <div className="min-w-0 pr-2">
+                  <div className="truncate font-medium">{itemLabel}</div>
+                  <div className="font-mono text-[10px] text-slate-500 group-hover:text-sky-400">
+                    {item.slug}
+                  </div>
                 </div>
-              </div>
-              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-600 transition-transform group-hover:translate-x-0.5 group-hover:text-sky-400" />
-            </button>
-          ))}
+                <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-600 transition-transform group-hover:translate-x-0.5 group-hover:text-sky-400" />
+              </button>
+            );
+          })}
         </div>
 
         {/* Nút chuyển nhanh sang Studio & Trang Public của Website đang chọn */}
         <div className="mt-auto space-y-2 pt-4">
           <Link
             to={builderTargetUrl}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-950/50 transition-all hover:from-blue-500 hover:to-indigo-500 no-underline"
+            className="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-950/50 transition-all hover:from-blue-500 hover:to-indigo-500 no-underline"
           >
-            <Wand2 className="h-4 w-4" />
-            <span>Mở Builder Studio</span>
+            <Wand2 className="h-4 w-4 shrink-0" />
+            <span>{t('dashboard.sidebar.openStudio')}</span>
           </Link>
 
           <Link
             to={liveSiteUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:bg-slate-800 hover:text-white no-underline"
+            className="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:bg-slate-800 hover:text-white no-underline"
           >
-            <Globe className="h-3.5 w-3.5 text-emerald-400" />
-            <span>Xem trang xuất bản</span>
+            <Globe className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+            <span>{t('dashboard.sidebar.viewLiveSite')}</span>
           </Link>
         </div>
       </aside>

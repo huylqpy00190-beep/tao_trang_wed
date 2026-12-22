@@ -1,6 +1,7 @@
 import React from 'react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_SPLIT_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -31,6 +32,7 @@ export const BannerJapaneseConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'left',
     estText: 'KYOTO • OMAKASE',
     verticalKanji: '旬の極み・一期一会',
     sealChar: '旬',
@@ -54,7 +56,8 @@ export const BannerJapaneseConfig = {
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
-    { key: 'verticalKanji', label: 'Thư pháp Kanji dọc cột trái (Tategaki)', type: 'text' },
+    BANNER_SPLIT_POSITION_FIELD,
+    { key: 'verticalKanji', label: 'Thư pháp Kanji dọc cột bên (Tategaki)', type: 'text' },
     { key: 'estText', label: 'Chữ dọc nhỏ cột trái', type: 'text' },
     { key: 'sealChar', label: 'Chữ con dấu mùa vụ trang trí (Hanko)', type: 'text' },
     { key: 'eyebrow', label: 'Nhãn chương (Chapter Eyebrow)', type: 'text' },
@@ -228,10 +231,12 @@ export default function BannerJapanese(props) {
         )}
 
         {/* 5. Asymmetric Zen Tatami Layout (z-20 above all background ink/petals, No Header, No Brand Logo) */}
-        <div key={motionKey} className="layout-kaze-tatami relative z-20">
+        <div key={motionKey} className="layout-kaze-tatami relative z-20" data-content-pos={props.contentPosition || 'left'}>
           {/* Vertical Tategaki Kanji Rail */}
           <aside
-            className="layout-kaze-rail flex-col items-center justify-between border-r py-8"
+            className={`layout-kaze-rail flex-col items-center justify-between py-8 ${
+              props.contentPosition === 'right' ? 'border-l' : 'border-r'
+            }`}
             style={{ borderColor: `${txtCol}1C` }}
           >
             <span className="font-jakarta text-[9.5px] uppercase tracking-[0.26em] opacity-55 [writing-mode:vertical-rl]">
@@ -257,8 +262,8 @@ export default function BannerJapanese(props) {
           <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center banner-stage-pad">
             <div className="flex flex-col justify-center gap-7">
               {/* Upper Tokonoma Panoramic Horizontal Scroll Stage + Seasonal Hanko Stamp Impact */}
-              <div className="layout-kaze-top">
-                <div className="space-y-3 max-w-[265px]">
+              <div className="layout-kaze-top" data-content-pos={props.contentPosition || 'left'}>
+                <div className="max-w-[325px] shrink-0 space-y-3">
                   {/* Decorative Seasonal Poetry Hanko Stamp Impact (旬 = Peak Season) */}
                   {sealChar && (
                     <div className="relative inline-flex">
@@ -275,7 +280,7 @@ export default function BannerJapanese(props) {
                   {eyebrow && (
                     <div className="banner-block-mask">
                       <p
-                        className="kaze-line-reveal font-jakarta text-[10px] font-semibold uppercase tracking-[0.26em]"
+                        className="kaze-line-reveal font-jakarta text-[10px] font-semibold uppercase tracking-[0.22em] [text-wrap:balance]"
                         style={{ animationDelay: '0.45s', color: redCol }}
                       >
                         {eyebrow}
@@ -285,7 +290,7 @@ export default function BannerJapanese(props) {
                   {seasonNote && (
                     <div className="banner-block-mask">
                       <p
-                        className="kaze-line-reveal font-noto-jp text-xs leading-relaxed opacity-70"
+                        className="kaze-line-reveal font-noto-jp text-xs leading-relaxed opacity-70 [text-wrap:pretty]"
                         style={{ animationDelay: '0.58s', color: txtCol }}
                       >
                         {seasonNote}
@@ -328,7 +333,11 @@ export default function BannerJapanese(props) {
               </div>
 
               {/* Lower Split Haiku Deck: Anti-Clipping Japanese Brush-Mask Typography Reveal */}
-              <div className="layout-kaze-haiku border-t pt-5" style={{ borderColor: `${txtCol}1C` }}>
+              <div
+                className="layout-kaze-haiku border-t pt-5"
+                data-content-pos={props.contentPosition || 'left'}
+                style={{ borderColor: `${txtCol}1C` }}
+              >
                 <h1
                   className="font-noto-jp heading-kaze font-light"
                   style={{ color: titleCol }}

@@ -97,19 +97,19 @@
   margin-inline: -0.1em;
 }
 
-/* Container-responsive Display Typography with anti-clipping line-heights (>= 1.16) */
-.heading-leclat { font-size: clamp(2.15rem, 4.6cqi, 3.7rem); line-height: 1.16; }
-.heading-sole { font-size: clamp(2.1rem, 4.45cqi, 3.55rem); line-height: 1.17; }
-.heading-kaze { font-size: clamp(1.85rem, 3.85cqi, 2.95rem); line-height: 1.22; }
-.heading-smash { font-size: clamp(2.2rem, 5.3cqi, 4.35rem); line-height: 1.16; }
-.heading-verdure { font-size: clamp(2.1rem, 4.5cqi, 3.55rem); line-height: 1.17; }
-.heading-maree { font-size: clamp(1.75rem, 3.95cqi, 3.05rem); line-height: 1.18; }
-.heading-ember { font-size: clamp(2.1rem, 4.65cqi, 3.75rem); line-height: 1.16; }
-.heading-prism { font-size: clamp(2rem, 4.4cqi, 3.5rem); line-height: 1.17; }
-.heading-ribbon { font-size: clamp(1.95rem, 4.1cqi, 3.25rem); line-height: 1.18; }
-.heading-silk { font-size: clamp(2rem, 4.45cqi, 3.55rem); line-height: 1.18; }
-.heading-izakaya { font-size: clamp(2.15rem, 4.9cqi, 3.95rem); line-height: 1.16; }
-.heading-iris { font-size: clamp(2rem, 4.35cqi, 3.45rem); line-height: 1.19; }
+/* Container-responsive Display Typography calibrated for Vietnamese multi-syllable lines (line-height >= 1.17 + text-wrap: balance) */
+.heading-leclat { font-size: clamp(1.75rem, 3.75cqi, 3.05rem); line-height: 1.18; text-wrap: balance; }
+.heading-sole { font-size: clamp(1.68rem, 3.35cqi, 2.75rem); line-height: 1.18; text-wrap: balance; }
+.heading-kaze { font-size: clamp(1.52rem, 3.05cqi, 2.48rem); line-height: 1.22; text-wrap: balance; }
+.heading-smash { font-size: clamp(1.75rem, 3.85cqi, 3.15rem); line-height: 1.17; text-wrap: balance; }
+.heading-verdure { font-size: clamp(1.75rem, 3.65cqi, 2.98rem); line-height: 1.18; text-wrap: balance; }
+.heading-maree { font-size: clamp(1.48rem, 3.15cqi, 2.55rem); line-height: 1.2; text-wrap: balance; }
+.heading-ember { font-size: clamp(1.55rem, 3.35cqi, 2.75rem); line-height: 1.18; text-wrap: balance; }
+.heading-prism { font-size: clamp(1.65rem, 3.35cqi, 2.72rem); line-height: 1.18; text-wrap: balance; }
+.heading-ribbon { font-size: clamp(1.62rem, 3.05cqi, 2.48rem); line-height: 1.19; text-wrap: balance; }
+.heading-silk { font-size: clamp(1.68rem, 3.4cqi, 2.75rem); line-height: 1.19; text-wrap: balance; }
+.heading-izakaya { font-size: clamp(1.58rem, 3.45cqi, 2.8rem); line-height: 1.18; text-wrap: balance; }
+.heading-iris { font-size: clamp(1.7rem, 3.45cqi, 2.82rem); line-height: 1.2; text-wrap: balance; }
 
 /* Safe word-level reveal mask preserving Vietnamese stacked accents & descenders (y, g, p, q, j) */
 .banner-word-mask {
@@ -156,9 +156,14 @@
 }
 @container heroBanner (min-width: 960px) {
   .layout-leclat-grid {
-    grid-template-columns: minmax(0, 5.3fr) minmax(0, 6.7fr);
-    gap: clamp(1.75rem, 3.1cqi, 3rem);
+    grid-template-columns: minmax(0, 5.75fr) minmax(0, 6.25fr);
+    gap: clamp(1.5rem, 2.6cqi, 2.65rem);
   }
+  .layout-leclat-grid[data-content-pos="right"] {
+    grid-template-columns: minmax(0, 6.25fr) minmax(0, 5.75fr);
+  }
+  .layout-leclat-grid[data-content-pos="right"] > :first-child { order: 2; }
+  .layout-leclat-grid[data-content-pos="right"] > :last-child { order: 1; }
 }
 
 /* Style 02 — Modern Italian: 3-Col Milanese Magazine Triptych */
@@ -170,15 +175,26 @@
 }
 @container heroBanner (min-width: 740px) {
   .layout-sole-triptych {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 1.75rem;
   }
+  .layout-sole-triptych[data-content-pos="right"] {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  }
+  .layout-sole-triptych[data-content-pos="right"] > :nth-child(1) { order: 2; }
+  .layout-sole-triptych[data-content-pos="right"] > :nth-child(3) { order: 1; }
 }
 @container heroBanner (min-width: 1024px) {
   .layout-sole-triptych {
-    grid-template-columns: minmax(0, 5.2fr) 108px minmax(0, 5.5fr);
-    gap: clamp(1.5rem, 2.6cqi, 2.5rem);
+    grid-template-columns: minmax(0, 5.8fr) 106px minmax(0, 5.1fr);
+    gap: clamp(1.25rem, 2cqi, 2rem);
   }
+  .layout-sole-triptych[data-content-pos="right"] {
+    grid-template-columns: minmax(0, 5.1fr) 106px minmax(0, 5.8fr);
+  }
+  .layout-sole-triptych[data-content-pos="right"] > :nth-child(1) { order: 3; }
+  .layout-sole-triptych[data-content-pos="right"] > :nth-child(2) { order: 2; }
+  .layout-sole-triptych[data-content-pos="right"] > :nth-child(3) { order: 1; }
 }
 
 /* Style 03 — Japanese Minimal: Left Tategaki Rail + Right Tokonoma & Haiku Deck */
@@ -202,6 +218,7 @@
 }
 @container heroBanner (min-width: 760px) {
   .layout-kaze-tatami { flex-direction: row; }
+  .layout-kaze-tatami[data-content-pos="right"] { flex-direction: row-reverse; }
   .layout-kaze-rail {
     display: flex;
     width: 60px;
@@ -213,10 +230,18 @@
     justify-content: space-between;
     gap: clamp(1.5rem, 2.8cqi, 2.5rem);
   }
-  .layout-kaze-haiku {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 2.8cqi, 2.5rem);
+  .layout-kaze-top[data-content-pos="right"] {
+    flex-direction: row-reverse;
   }
+  .layout-kaze-haiku {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.88fr);
+    gap: clamp(1.35rem, 2.5cqi, 2.25rem);
+  }
+  .layout-kaze-haiku[data-content-pos="right"] {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.28fr);
+  }
+  .layout-kaze-haiku[data-content-pos="right"] > :first-child { order: 2; }
+  .layout-kaze-haiku[data-content-pos="right"] > :last-child { order: 1; }
 }
 
 /* Style 04 — Modern Burger: Neo-Brutalist Poster Grid + Bottom Marquee */
@@ -228,9 +253,14 @@
 }
 @container heroBanner (min-width: 900px) {
   .layout-smash-poster {
-    grid-template-columns: minmax(0, 6.1fr) minmax(0, 5.9fr);
-    gap: clamp(1.75rem, 3cqi, 2.85rem);
+    grid-template-columns: minmax(0, 6.35fr) minmax(0, 5.65fr);
+    gap: clamp(1.5rem, 2.6cqi, 2.6rem);
   }
+  .layout-smash-poster[data-content-pos="right"] {
+    grid-template-columns: minmax(0, 5.65fr) minmax(0, 6.35fr);
+  }
+  .layout-smash-poster[data-content-pos="right"] > :first-child { order: 2; }
+  .layout-smash-poster[data-content-pos="right"] > :last-child { order: 1; }
 }
 
 /* Style 05 — Organic Farm: Balanced Left Botanical Medallion + Right Sanctuary Story */
@@ -249,6 +279,11 @@
   }
   .layout-verdure-visual { order: 1; }
   .layout-verdure-story { order: 2; }
+  .layout-verdure-sanctuary[data-content-pos="left"] {
+    grid-template-columns: minmax(0, 6.3fr) minmax(0, 5.7fr);
+  }
+  .layout-verdure-sanctuary[data-content-pos="left"] .layout-verdure-story { order: 1; }
+  .layout-verdure-sanctuary[data-content-pos="left"] .layout-verdure-visual { order: 2; }
 }
 
 /* Style 06 — Premium Seafood: Centered Horizon Command Deck + Lower Panorama */
@@ -303,6 +338,9 @@
   .layout-prism-shell {
     flex-direction: row;
   }
+  .layout-prism-shell[data-content-pos="right"] {
+    flex-direction: row-reverse;
+  }
   .layout-prism-rail {
     display: flex;
     width: 54px;
@@ -314,6 +352,11 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: clamp(1.75rem, 3cqi, 2.75rem);
   }
+  .layout-prism-grid[data-content-pos="right"] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .layout-prism-grid[data-content-pos="right"] > :first-child { order: 2; }
+  .layout-prism-grid[data-content-pos="right"] > :last-child { order: 1; }
 }
 
 /* Style 09 — Artisan Bakery & Coffee: 3-Col Asymmetric Arch Magazine + Marquee */
@@ -339,8 +382,8 @@
 }
 @container heroBanner (min-width: 980px) {
   .layout-ribbon-triptych {
-    grid-template-columns: minmax(0, 3.35fr) minmax(0, 5.3fr) minmax(0, 3.35fr);
-    gap: clamp(1.5rem, 2.6cqi, 2.4rem);
+    grid-template-columns: minmax(0, 3.05fr) minmax(0, 5.9fr) minmax(0, 3.05fr);
+    gap: clamp(1.35rem, 2.3cqi, 2.2rem);
   }
   .layout-ribbon-left {
     grid-column: auto;
@@ -354,6 +397,27 @@
     grid-column: auto;
     order: 3;
     transform: translateY(14px);
+  }
+  .layout-ribbon-triptych[data-content-pos="left"] {
+    grid-template-columns: minmax(0, 5.8fr) minmax(0, 3.1fr) minmax(0, 3.1fr);
+  }
+  .layout-ribbon-triptych[data-content-pos="left"] .layout-ribbon-center {
+    order: 1;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .layout-ribbon-triptych[data-content-pos="left"] .layout-ribbon-left { order: 2; }
+  .layout-ribbon-triptych[data-content-pos="left"] .layout-ribbon-right { order: 3; }
+
+  .layout-ribbon-triptych[data-content-pos="right"] {
+    grid-template-columns: minmax(0, 3.1fr) minmax(0, 3.1fr) minmax(0, 5.8fr);
+  }
+  .layout-ribbon-triptych[data-content-pos="right"] .layout-ribbon-left { order: 1; }
+  .layout-ribbon-triptych[data-content-pos="right"] .layout-ribbon-right { order: 2; }
+  .layout-ribbon-triptych[data-content-pos="right"] .layout-ribbon-center {
+    order: 3;
+    align-items: flex-start;
+    text-align: left;
   }
 }
 
@@ -377,6 +441,9 @@
   .layout-silk-frame {
     flex-direction: row;
   }
+  .layout-silk-frame[data-content-pos="right"] {
+    flex-direction: row-reverse;
+  }
   .layout-silk-rail {
     display: flex;
     width: 58px;
@@ -388,6 +455,11 @@
     grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
     gap: clamp(1.75rem, 3cqi, 2.85rem);
   }
+  .layout-silk-grid[data-content-pos="right"] {
+    grid-template-columns: minmax(0, 5.8fr) minmax(0, 6.2fr);
+  }
+  .layout-silk-grid[data-content-pos="right"] > :first-child { order: 2; }
+  .layout-silk-grid[data-content-pos="right"] > :last-child { order: 1; }
 }
 
 /* Style 11 — Izakaya & Street Craft Kitchen: High-Energy Poster Grid + Layered Collage */
@@ -399,12 +471,17 @@
 }
 @container heroBanner (min-width: 920px) {
   .layout-izakaya-poster {
-    grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
-    gap: clamp(1.75rem, 3cqi, 2.85rem);
+    grid-template-columns: minmax(0, 6.45fr) minmax(0, 5.55fr);
+    gap: clamp(1.5rem, 2.7cqi, 2.65rem);
   }
+  .layout-izakaya-poster[data-content-pos="right"] {
+    grid-template-columns: minmax(0, 5.55fr) minmax(0, 6.45fr);
+  }
+  .layout-izakaya-poster[data-content-pos="right"] > :first-child { order: 2; }
+  .layout-izakaya-poster[data-content-pos="right"] > :last-child { order: 1; }
 }
 
-/* Style 12 — Zen Wellness & Tea House: Serene 45 / 55 Vertically Centered Balance */
+/* Style 12 — Zen Wellness & Tea House: Serene Vertically Centered Balance */
 .layout-iris-balance {
   display: grid;
   grid-template-columns: 1fr;
@@ -413,9 +490,14 @@
 }
 @container heroBanner (min-width: 920px) {
   .layout-iris-balance {
-    grid-template-columns: minmax(0, 4.5fr) minmax(0, 5.5fr);
-    gap: clamp(1.75rem, 3.1cqi, 3rem);
+    grid-template-columns: minmax(0, 5.25fr) minmax(0, 4.75fr);
+    gap: clamp(1.5rem, 2.8cqi, 2.75rem);
   }
+  .layout-iris-balance[data-content-pos="right"] {
+    grid-template-columns: minmax(0, 4.75fr) minmax(0, 5.25fr);
+  }
+  .layout-iris-balance[data-content-pos="right"] > :first-child { order: 2; }
+  .layout-iris-balance[data-content-pos="right"] > :last-child { order: 1; }
 }
 
 /* Desktop-only 60fps Pointer + Scroll 3D Depth Parallax (disabled on Mobile/Tablet) */
@@ -2300,6 +2382,22 @@ span.iris-serene-rise {
   box-shadow: 0 14px 28px -10px rgba(30, 47, 38, 0.28);
 }
 
+
+.leclat-cta-border,
+.leclat-cta-secondary,
+.sole-btn-magnetic,
+.kaze-zen-btn,
+.smash-cta-impact,
+.verdure-cta-morph,
+.maree-copper-btn,
+.ember-cta-ring,
+.prism-cta-luminous,
+.ribbon-cta-pill,
+.silk-cta-lacquer,
+.izakaya-magnetic-cta,
+.iris-cta-zen {
+  white-space: nowrap;
+}
 
 /* ========================================================================== */
 /* ACCESSIBILITY: PREFERS-REDUCED-MOTION FALLBACK                             */

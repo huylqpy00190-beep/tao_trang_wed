@@ -49,11 +49,16 @@ export const PricingPrivateEventConfig = {
   ],
 };
 
-export default function PricingPrivateEvent({
+export default function PricingPrivateEvent(props) {
+  let {
+    eyebrow = 'PRIVATE DINING & EVENTS',
     heading = '',
     description = '',
+    subtitle = '',
     startingPrice = 'Từ 4.500.000đ / Bàn 10 Khách',
+    packages,
     ctaLabel = 'Liên hệ tư vấn tiệc',
+    ctaHref = '#booking',
     eventImage = '',
     accentColor,
     backgroundColor,
@@ -78,7 +83,7 @@ export default function PricingPrivateEvent({
     buttonTextColor,
     secondaryButtonBgColor,
     secondaryButtonTextColor,
-  }) {
+  } = props;
   const __theme = resolveBlockColors(
     {
       sectionId, primaryColor, accentColor, backgroundColor, bgColor, textColor,
@@ -89,7 +94,7 @@ export default function PricingPrivateEvent({
       ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
       goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
     },
-    { accentColor: '#f59e0b', backgroundColor: '#0f172a', textColor: '#ffffff' }
+    { accentColor: '#f59e0b', backgroundColor: '#0f172a', textColor: '#ffffff', darkCardBgColor: '#1e293b' }
   );
   accentColor = __theme.accentColor;
   primaryColor = __theme.primaryColor;
@@ -104,7 +109,7 @@ export default function PricingPrivateEvent({
   cardBorderColor = __theme.cardBorderColor;
   cardTitleColor = __theme.cardTitleColor;
   cardTextColor = __theme.cardTextColor;
-  priceColor = __theme.priceColor;
+  priceColor = __theme.isDarkBg ? (__theme.featuredPriceColor || __theme.accentColor) : __theme.priceColor;
   featuredCardBgColor = __theme.featuredCardBgColor;
   featuredCardTitleColor = __theme.featuredCardTitleColor;
   featuredCardTextColor = __theme.featuredCardTextColor;
@@ -113,9 +118,145 @@ export default function PricingPrivateEvent({
   buttonTextColor = __theme.buttonTextColor;
   secondaryButtonBgColor = __theme.secondaryButtonBgColor;
   secondaryButtonTextColor = __theme.secondaryButtonTextColor;
-  if (typeof ctaColor !== 'undefined') ctaColor = __theme.accentColor;
-  if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
   const __sectionId = resolveSectionId(sectionId, 'pricing');
+
+  const effectiveDesc = description || subtitle;
+  const hasPackagesList = Array.isArray(packages) && packages.length > 0;
+  const surfaceBg = __theme.isDarkBg ? 'rgba(255, 255, 255, 0.05)' : cardBgColor;
+  const surfaceBorder = __theme.isDarkBg ? 'rgba(255, 255, 255, 0.12)' : cardBorderColor;
+
+  if (hasPackagesList) {
+    return (
+      <section
+        id={__sectionId}
+        className="w-full px-4 py-12 sm:px-6 sm:py-16"
+        style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP, backgroundColor, color: textColor }}
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
+            {eyebrow && (
+              <ScrollReveal
+                as="div"
+                direction="up"
+                className="mb-2 text-xs font-bold uppercase tracking-widest"
+                style={{ color: accentColor }}
+              >
+                {eyebrow}
+              </ScrollReveal>
+            )}
+            <ScrollReveal
+              as="h2"
+              direction="up"
+              delay={0.05}
+              className="text-balance text-2xl font-extrabold sm:text-4xl"
+              style={{ color: titleColor }}
+            >
+              {heading}
+            </ScrollReveal>
+            {effectiveDesc && (
+              <ScrollReveal
+                as="p"
+                direction="up"
+                delay={0.12}
+                className="mt-2.5 text-pretty text-sm opacity-80 sm:text-base"
+                style={{ color: subtitleColor }}
+              >
+                {effectiveDesc}
+              </ScrollReveal>
+            )}
+          </div>
+
+          <StaggerContainer
+            stagger={0.1}
+            className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {packages.map((pkg, idx) => {
+              const isFeat = Boolean(pkg.featured);
+              const pkgFeatures = Array.isArray(pkg.features)
+                ? pkg.features
+                : String(pkg.features || pkg.items || '')
+                    .split('|')
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+
+              return (
+                <StaggerItem key={idx} className="flex">
+                  <HoverLiftCard
+                    lift={6}
+                    className={`relative flex w-full flex-col justify-between rounded-3xl border p-6 sm:p-8 ${
+                      isFeat ? 'agy-featured-shimmer shadow-2xl lg:-translate-y-1.5' : 'shadow-md'
+                    }`}
+                    style={{
+                      backgroundColor: isFeat ? featuredCardBgColor : surfaceBg,
+                      borderColor: isFeat ? accentColor : surfaceBorder,
+                      '--featured-glow': accentColor,
+                    }}
+                  >
+                    {pkg.badge && (
+                      <span
+                        className="mb-3 inline-flex w-fit rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider"
+                        style={{
+                          backgroundColor: isFeat ? badgeBgColor : `${accentColor}22`,
+                          color: isFeat ? badgeTextColor : accentColor,
+                        }}
+                      >
+                        {pkg.badge}
+                      </span>
+                    )}
+                    <div>
+                      <h3
+                        className="text-lg font-extrabold"
+                        style={{ color: isFeat ? featuredCardTitleColor : titleColor }}
+                      >
+                        {pkg.name}
+                      </h3>
+                      {pkg.capacity && (
+                        <div className="mt-1 text-xs font-semibold opacity-75" style={{ color: subtitleColor }}>
+                          {pkg.capacity}
+                        </div>
+                      )}
+                      <div className="mt-4 whitespace-nowrap text-2xl font-black sm:text-3xl" style={{ color: priceColor }}>
+                        {pkg.price}
+                      </div>
+                      {pkgFeatures.length > 0 && (
+                        <ul className="mt-5 list-none space-y-2.5 p-0 text-xs sm:text-sm">
+                          {pkgFeatures.map((feat, fIdx) => (
+                            <li
+                              key={fIdx}
+                              className="flex items-start gap-2.5 leading-relaxed opacity-90"
+                              style={{ color: isFeat ? featuredCardTextColor : subtitleColor }}
+                            >
+                              <Wine className="mt-0.5 h-4 w-4 shrink-0" style={{ color: accentColor }} />
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+
+                    <ShineButton
+                      href={ctaHref || '#booking'}
+                      onClick={handleAnchorClick}
+                      periodic={isFeat}
+                      style={{
+                        backgroundColor: isFeat ? buttonBgColor : 'transparent',
+                        borderColor: isFeat ? buttonBgColor : accentColor,
+                        color: isFeat ? buttonTextColor : titleColor,
+                      }}
+                      className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl border px-3 py-3 text-center text-xs font-bold no-underline sm:text-sm"
+                    >
+                      <span>{ctaLabel}</span>
+                      <DualArrow icon={ArrowRight} className="h-4 w-4" />
+                    </ShineButton>
+                  </HoverLiftCard>
+                </StaggerItem>
+              );
+            })}
+          </StaggerContainer>
+        </div>
+      </section>
+    );
+  }
 
   const perks = [
     { icon: PartyPopper, text: 'Miễn phí gói trang trí Backdrop & Hoa tươi bàn tiệc' },
@@ -129,21 +270,32 @@ export default function PricingPrivateEvent({
       <ScrollReveal direction="up" delay={0.06} className="mx-auto max-w-6xl">
         <HoverLiftCard
           lift={5}
-          className="agy-featured-shimmer grid grid-cols-1 items-center gap-7 rounded-3xl border border-white/10 bg-white/5 p-5 sm:gap-10 sm:p-8 lg:grid-cols-2 lg:p-12"
-          style={{ '--featured-glow': accentColor }}
+          className="agy-featured-shimmer grid grid-cols-1 items-center gap-7 rounded-3xl border p-5 sm:gap-10 sm:p-8 lg:grid-cols-2 lg:p-12"
+          style={{
+            backgroundColor: surfaceBg,
+            borderColor: surfaceBorder,
+            '--featured-glow': accentColor,
+          }}
         >
           <StaggerContainer stagger={0.08} className="space-y-4 sm:space-y-5">
             <StaggerItem className="text-xs font-bold uppercase tracking-widest" style={{ color: accentColor }}>
-              PRIVATE DINING & EVENTS
+              {eyebrow}
             </StaggerItem>
             <StaggerItem as="h2" className="text-balance text-2xl font-extrabold leading-tight sm:text-4xl" style={{ color: titleColor }}>
               {heading}
             </StaggerItem>
-            <StaggerItem as="p" className="text-pretty text-sm leading-relaxed opacity-80" style={{ color: subtitleColor }}>
-              {description}
+            <StaggerItem as="p" className="text-pretty text-sm leading-relaxed opacity-85" style={{ color: subtitleColor }}>
+              {effectiveDesc}
             </StaggerItem>
 
-            <StaggerItem className="rounded-xl bg-white/10 px-4 py-3 text-base font-black sm:text-lg" style={{ color: priceColor }}>
+            <StaggerItem
+              className="rounded-xl border px-4 py-3 text-base font-black sm:text-lg"
+              style={{
+                backgroundColor: __theme.isDarkBg ? 'rgba(255, 255, 255, 0.09)' : `${accentColor}14`,
+                borderColor: `${accentColor}40`,
+                color: priceColor,
+              }}
+            >
               {startingPrice}
             </StaggerItem>
 
@@ -158,7 +310,7 @@ export default function PricingPrivateEvent({
 
             <StaggerItem className="pt-2 sm:pt-3">
               <ShineButton
-                href="#booking"
+                href={ctaHref || '#booking'}
                 onClick={handleAnchorClick}
                 periodic
                 style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}

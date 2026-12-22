@@ -180,13 +180,13 @@ export default function NavFloatingPill({
         <div
           className={`flex flex-nowrap items-center justify-between gap-2.5 sm:gap-3 ${
             isDenseMenu
-              ? 'xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center xl:gap-4'
-              : 'lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4'
+              ? 'xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:items-center xl:gap-3 2xl:gap-4'
+              : 'lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-4'
           }`}
         >
           {/* Nhóm menu trái (Desktop) */}
           <nav
-            className={`hidden min-w-0 items-center gap-3.5 text-[11px] font-semibold uppercase tracking-wider 2xl:gap-5 2xl:text-xs ${
+            className={`hidden min-w-0 items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-wide 2xl:gap-4 2xl:text-xs 2xl:tracking-wider ${
               isDenseMenu ? 'xl:flex' : 'lg:flex'
             }`}
           >
@@ -221,7 +221,7 @@ export default function NavFloatingPill({
             </div>
             {tagline && (
               <span
-                className="mt-0.5 max-w-full truncate whitespace-nowrap text-[8px] font-bold leading-snug tracking-[0.16em] sm:text-[9px] sm:tracking-[0.22em]"
+                className="mt-0.5 max-w-full truncate whitespace-nowrap text-[8px] font-bold leading-snug tracking-[0.16em] sm:text-[9px] sm:tracking-[0.2em]"
                 style={{ color: accentColor }}
               >
                 {tagline}
@@ -230,9 +230,9 @@ export default function NavFloatingPill({
           </a>
 
           {/* Nhóm menu phải + CTA (Desktop) & Hamburger (Mobile/Tablet) */}
-          <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3 xl:gap-3.5 2xl:gap-5">
+          <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-2.5 xl:gap-2.5 2xl:gap-4">
             <nav
-              className={`hidden min-w-0 items-center gap-3.5 text-[11px] font-semibold uppercase tracking-wider 2xl:gap-5 2xl:text-xs ${
+              className={`hidden min-w-0 items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-wide 2xl:gap-4 2xl:text-xs 2xl:tracking-wider ${
                 isDenseMenu ? 'xl:flex' : 'lg:flex'
               }`}
             >
@@ -251,7 +251,7 @@ export default function NavFloatingPill({
 
             <Pressable
               href={ctaHref}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold shadow transition-shadow duration-300 hover:shadow-lg no-underline sm:px-4 sm:py-2 sm:text-xs"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold shadow transition-shadow duration-300 hover:shadow-lg no-underline 2xl:px-4 2xl:py-2 2xl:text-xs"
               style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
               onClick={handleAnchorClick}
             >

@@ -436,6 +436,27 @@ export function createMenuPreviewSchemaField(defaultItems) {
   };
 }
 
+export const BANNER_SPLIT_POSITION_FIELD = {
+  key: 'contentPosition',
+  label: 'Bố cục Chữ & Hình (Đổi Trái / Phải)',
+  type: 'select',
+  options: [
+    { value: 'left', label: 'Chữ Trái · Hình Phải' },
+    { value: 'right', label: 'Hình Trái · Chữ Phải' },
+  ],
+};
+
+export const BANNER_TRIPTYCH_POSITION_FIELD = {
+  key: 'contentPosition',
+  label: 'Bố cục Chữ & Hình (Trái / Giữa / Phải)',
+  type: 'select',
+  options: [
+    { value: 'center', label: 'Chữ Giữa · 2 Hình' },
+    { value: 'left', label: 'Chữ Trái · Hình Phải' },
+    { value: 'right', label: 'Hình Trái · Chữ Phải' },
+  ],
+};
+
 export const COMMON_BANNER_ACTION_SCHEMA = [
   {
     key: 'ctaBehavior',

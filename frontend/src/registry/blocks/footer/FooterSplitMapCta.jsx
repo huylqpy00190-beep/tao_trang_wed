@@ -169,8 +169,11 @@ export default function FooterSplitMapCta(props) {
   const borderTone = theme.isDarkBg ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.1)';
   const showEmail = Boolean(email && !String(email).includes('{{'));
 
-  const scrollToTop = () => {
-    if (typeof window !== 'undefined') {
+  const scrollToTop = (e) => {
+    const scroller = e?.currentTarget?.closest?.('[data-canvas-scroll]');
+    if (scroller) {
+      scroller.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };

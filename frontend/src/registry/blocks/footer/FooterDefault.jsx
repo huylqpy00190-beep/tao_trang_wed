@@ -68,8 +68,11 @@ export default function FooterDefault({
   if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
   const __sectionId = resolveSectionId(sectionId, 'footer');
 
-  const scrollToTop = () => {
-    if (typeof window !== 'undefined') {
+  const scrollToTop = (e) => {
+    const scroller = e?.currentTarget?.closest?.('[data-canvas-scroll]');
+    if (scroller) {
+      scroller.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -113,8 +116,12 @@ export default function FooterDefault({
             type="button"
             onClick={scrollToTop}
             aria-label="Lên đầu trang"
-            className="agy-social-lift inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 cursor-pointer"
-            style={{ color: accentColor || textColor }}
+            className="agy-social-lift inline-flex h-7 w-7 items-center justify-center rounded-full border cursor-pointer"
+            style={{
+              color: accentColor || textColor,
+              borderColor: __theme.isDarkBg ? 'rgba(255,255,255,0.15)' : 'rgba(15,23,42,0.15)',
+              backgroundColor: __theme.isDarkBg ? 'rgba(255,255,255,0.05)' : 'rgba(15,23,42,0.04)',
+            }}
           >
             <ArrowUp className="h-3.5 w-3.5" />
           </button>

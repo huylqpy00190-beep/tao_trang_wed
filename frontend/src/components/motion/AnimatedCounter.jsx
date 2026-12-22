@@ -245,7 +245,7 @@ export const AnimatedCounter = forwardRef(function AnimatedCounter(
     {
       ref,
       style,
-      className: `agy-tabular-nums ${className}`.trim(),
+      className: `agy-tabular-nums whitespace-nowrap ${className}`.trim(),
       ...rest,
     },
     shouldAnimate && parsed.hasNumber ? displayText : finalFormatted

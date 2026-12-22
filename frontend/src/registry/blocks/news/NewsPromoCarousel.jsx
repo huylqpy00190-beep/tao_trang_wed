@@ -323,7 +323,7 @@ export default function NewsPromoCarousel(props) {
                     </span>
 
                     <div className="relative z-10 my-3 space-y-1.5">
-                      <div className="font-serif text-xl font-black leading-tight tracking-tight sm:text-2xl">
+                      <div className="font-serif text-balance text-xl font-black leading-[1.24] tracking-tight sm:text-2xl">
                         {ticket.discountBig}
                       </div>
                       {ticket.stubSub && (

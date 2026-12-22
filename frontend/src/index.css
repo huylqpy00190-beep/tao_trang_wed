@@ -21,6 +21,18 @@
   header[id] {
     scroll-margin-top: calc(88px + var(--site-sticky-top, 0px));
   }
+
+  /* Chống rớt lẻ 1 từ (orphan word) trên tiêu đề tiếng Việt & cân bằng đoạn mô tả */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
 /* ===========================================================================

@@ -85,6 +85,8 @@ export const ShineButton = forwardRef(function ShineButton(
   const { isEditMode, canHover } = useBuilderMotionMode();
   const Tag = as || (href !== undefined ? 'a' : 'button');
   const resolvedType = Tag === 'button' ? type || 'button' : type;
+  const nowrapClass =
+    /whitespace-(?:normal|pre|nowrap|break-spaces)/.test(className) ? '' : 'whitespace-nowrap';
 
   if (!canHover) {
     return createElement(
@@ -93,7 +95,7 @@ export const ShineButton = forwardRef(function ShineButton(
         ref: forwardedRef,
         href,
         type: resolvedType,
-        className: className || undefined,
+        className: `${nowrapClass} ${className}`.trim() || undefined,
         style,
         ...rest,
       },
@@ -113,7 +115,7 @@ export const ShineButton = forwardRef(function ShineButton(
       ref: forwardedRef,
       href,
       type: resolvedType,
-      className: `group agy-shine-btn ${periodicClass} ${className}`.trim(),
+      className: `group agy-shine-btn ${periodicClass} ${nowrapClass} ${className}`.trim(),
       style: mergedStyle,
       ...rest,
     },

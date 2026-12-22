@@ -234,7 +234,7 @@ export default function BannerSeafood(props) {
         {/* 6. Horizon Split Layout (Centered max-w-1240px, No Header, No Logo) */}
         <div key={motionKey} className="banner-stage-inner banner-stage-pad layout-maree-horizon">
           {/* Upper Celestial Command Deck */}
-          <div className="mx-auto flex max-w-3xl flex-col items-center space-y-3 text-center">
+          <div className="mx-auto flex max-w-4xl flex-col items-center space-y-3 text-center">
             {eyebrow && (
               <div className="banner-block-mask">
                 <div className="maree-line-lift inline-flex items-center gap-2.5" style={{ animationDelay: '0.24s' }}>
@@ -252,7 +252,7 @@ export default function BannerSeafood(props) {
             )}
 
             <h1
-              className="font-cinzel heading-maree font-normal uppercase tracking-[0.11em]"
+              className="font-cinzel heading-maree font-normal uppercase tracking-[0.04em] sm:tracking-[0.08em]"
               style={{ color: titleCol }}
             >
               {titleLine1 && (
@@ -310,7 +310,7 @@ export default function BannerSeafood(props) {
                   <button
                     type="button"
                     onClick={(e) => triggerAction(secondaryCtaLabel, 'menu', e)}
-                    className="font-jakarta cursor-pointer rounded-full border bg-white/[0.05] px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#4ED9CC] hover:text-[#4ED9CC] hover:shadow-[0_10px_24px_rgba(78,217,204,0.22)]"
+                    className="font-jakarta cursor-pointer whitespace-nowrap rounded-full border bg-white/[0.05] px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#4ED9CC] hover:text-[#4ED9CC] hover:shadow-[0_10px_24px_rgba(78,217,204,0.22)]"
                     style={{
                       borderColor: 'rgba(255,255,255,0.24)',
                       backgroundColor: secondaryBtnBg || 'rgba(255,255,255,0.05)',

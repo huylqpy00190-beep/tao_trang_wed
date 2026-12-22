@@ -7,11 +7,13 @@ import { bindPropsWithData, buildDataBindingContext } from './DataBinder.js';
 import { BlockEditContext } from './BlockEditContext.jsx';
 import { useBuilderStore } from '../features/builder/store/useBuilderStore.js';
 import SelectionOverlay from '../features/builder/components/Canvas/SelectionOverlay.jsx';
+import { useTranslation } from '../i18n/index.js';
 
 /**
  * Ô thả chuyên biệt cho Container / Columns đang rỗng khi ở chế độ chỉnh sửa
  */
 function EmptyContainerDropSlot({ containerId, label }) {
+  const { t } = useTranslation();
   const { isOver, setNodeRef } = useDroppable({
     id: `container:${containerId}`,
     data: {
@@ -29,8 +31,12 @@ function EmptyContainerDropSlot({ containerId, label }) {
           : 'border-slate-300 bg-slate-50/80 text-slate-500'
       }`}
     >
-      <p className="font-semibold">{isOver ? 'Thả khối vào khung chứa này' : `${label} đang trống`}</p>
-      <p className="mt-1 text-[11px] opacity-80">Kéo khối từ thanh bên trái thả vào đây</p>
+      <p className="font-semibold">
+        {isOver
+          ? t('studio.canvas.dropContainerActive')
+          : t('studio.canvas.emptyContainerTitle', { label })}
+      </p>
+      <p className="mt-1 text-[11px] opacity-80">{t('studio.canvas.emptyContainerSub')}</p>
     </div>
   );
 }
@@ -47,6 +53,7 @@ const NodeRenderer = memo(function NodeRenderer({
   externalRootId = null,
   externalBusiness = null,
 }) {
+  const { t, tBlock } = useTranslation();
   const storeNode = useBuilderStore(useCallback((s) => s.nodes[nodeId], [nodeId]));
   const storeRootId = useBuilderStore((s) => s.rootNodeId);
   const storeBusiness = useBuilderStore((s) => s.business);
@@ -133,7 +140,7 @@ const NodeRenderer = memo(function NodeRenderer({
     if (!isEditMode) return null;
     return (
       <div className="m-2 rounded-lg border border-red-300 bg-red-50 p-3 text-xs text-red-700">
-        Khối không xác định trong Registry: <strong>{node.type}</strong> (id: <code>{node.id}</code>)
+        {t('studio.canvas.unknownBlock')} <strong>{node.type}</strong> (id: <code>{node.id}</code>)
       </div>
     );
   }
@@ -146,6 +153,9 @@ const NodeRenderer = memo(function NodeRenderer({
   );
 
   const { Component, isContainer, label } = definition;
+  const localizedBlockLabel = isEditMode
+    ? tBlock(node.type, definition).label
+    : label || node.type;
   const childrenIds = Array.isArray(node.childrenIds)
     ? node.childrenIds
     : Array.isArray(node.children)
@@ -173,7 +183,9 @@ const NodeRenderer = memo(function NodeRenderer({
       childElements
     );
   } else if (isContainer && isEditMode) {
-    renderedChildren = <EmptyContainerDropSlot containerId={node.id} label={label || node.type} />;
+    renderedChildren = (
+      <EmptyContainerDropSlot containerId={node.id} label={localizedBlockLabel} />
+    );
   }
 
   const renderedElement = (
@@ -186,12 +198,24 @@ const NodeRenderer = memo(function NodeRenderer({
     return renderedElement;
   }
 
+  const posField = (definition?.inspectorSchema || []).find((f) => f.key === 'contentPosition');
+  const handleSwapPosition =
+    posField && Array.isArray(posField.options) && posField.options.length >= 2
+      ? () => {
+          const opts = posField.options;
+          const cur = mergedRawProps.contentPosition ?? opts[0]?.value;
+          const idx = opts.findIndex((o) => String(o.value) === String(cur));
+          const next = opts[(idx + 1) % opts.length]?.value;
+          if (next) updateNodeProps(nodeId, { contentPosition: next });
+        }
+      : undefined;
+
   return (
     <SelectionOverlay
       nodeId={node.id}
       parentId={node.parentId || rootNodeId}
       isContainer={isContainer}
-      label={label || node.type}
+      label={localizedBlockLabel}
       isSelected={isSelected}
       isHovered={isHovered}
       onSelect={() => selectNode(nodeId)}
@@ -201,6 +225,7 @@ const NodeRenderer = memo(function NodeRenderer({
       onMoveDown={() => moveNodeStep(nodeId, 'down')}
       onDuplicate={() => duplicateNode(nodeId)}
       onDelete={() => deleteNode(nodeId)}
+      onSwapPosition={handleSwapPosition}
     >
       {renderedElement}
     </SelectionOverlay>

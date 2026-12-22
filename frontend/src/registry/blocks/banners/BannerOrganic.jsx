@@ -2,6 +2,7 @@ import React from 'react';
 import { Sprout, Sun } from 'lucide-react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_SPLIT_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -24,6 +25,7 @@ export const BannerOrganicConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'right',
     eyebrow: 'REGENERATIVE FARM-TO-TABLE KITCHEN',
     titleLine1: 'Rooted in Soil,',
     titleAccent: 'Plated with Grace.',
@@ -50,6 +52,7 @@ export const BannerOrganicConfig = {
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
+    BANNER_SPLIT_POSITION_FIELD,
     { key: 'eyebrow', label: 'Nhãn triết lý nông trại (Eyebrow)', type: 'text' },
     { key: 'titleLine1', label: 'Tiêu đề dòng 1', type: 'text' },
     { key: 'titleAccent', label: 'Tiêu đề dòng 2 (In nghiêng màu đất Terracotta)', type: 'text' },
@@ -211,7 +214,7 @@ export default function BannerOrganic(props) {
 
         {/* 4. Main Sanctuary Container (Centered max-w-1300px Stage, No Header, No Logo) */}
         <div key={motionKey} className="banner-stage-inner banner-stage-pad flex max-w-[1300px] flex-1 flex-col justify-center">
-          <div className="layout-verdure-sanctuary">
+          <div className="layout-verdure-sanctuary" data-content-pos={props.contentPosition || 'right'}>
             {/* Left Visual Zone: Enlarged Focal Harvest Dish + Organic Shape Morphing + Foliage Canopy Opening */}
             <div className="layout-verdure-visual flex flex-col items-center justify-center">
               <div className="banner-parallax-verdure verdure-blob-stage flex w-full max-w-[495px] flex-col items-center">
@@ -358,19 +361,19 @@ export default function BannerOrganic(props) {
               {/* 3D Floating Harvest Telemetry Strip */}
               {farmStats.length > 0 && (
                 <div
-                  className="grid grid-cols-3 gap-3 border-t pt-4"
-                  style={{ borderColor: `${forestCol}1F` }}
+                  className="grid grid-cols-3 gap-3 border-t pt-4 sm:gap-5"
+                  style={{ borderColor: `${forestCol}24` }}
                 >
                   {farmStats.map((st, idx) => (
                     <div
                       key={idx}
-                      className="verdure-harvest-3d"
-                      style={{ animationDelay: `${0.84 + idx * 0.12}s` }}
+                      className="verdure-harvest-3d min-w-0"
+                      style={{ animationDelay: `${0.68 + idx * 0.1}s` }}
                     >
-                      <span className="font-dm-serif block text-base sm:text-lg" style={{ color: forestCol }}>
+                      <span className="font-dm-serif block whitespace-nowrap text-base sm:text-lg" style={{ color: forestCol }}>
                         {st.val}
                       </span>
-                      <span className="font-jakarta text-[10px] leading-snug opacity-75" style={{ color: forestCol }}>
+                      <span className="font-jakarta block text-[11px] font-medium leading-snug opacity-85" style={{ color: forestCol }}>
                         {st.label}
                       </span>
                     </div>

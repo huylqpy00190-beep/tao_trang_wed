@@ -105,11 +105,18 @@ export default function BookingVipBanner({
   if (typeof goldAccent !== 'undefined') goldAccent = __theme.accentColor;
   const __sectionId = resolveSectionId(sectionId, 'booking');
 
+  const cleanPhone = String(phoneText || '').replace(/[^\d+]/g, '');
+  const callHref = cleanPhone && !String(phoneText).includes('{{') ? `tel:${cleanPhone}` : '#booking';
+
   return (
     <section id={__sectionId} className="w-full px-4 py-10 sm:px-6 sm:py-14" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div
-        className="agy-featured-shimmer mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-3xl border border-white/15 bg-slate-950/60 p-6 text-center sm:gap-6 sm:p-8 lg:flex-row lg:text-left"
-        style={{ '--featured-glow': accentColor }}
+        className="agy-featured-shimmer mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-3xl border p-6 text-center sm:gap-6 sm:p-8 lg:flex-row lg:text-left"
+        style={{
+          '--featured-glow': accentColor,
+          backgroundColor: __theme.isDarkBg ? 'rgba(2, 6, 23, 0.58)' : 'rgba(255, 255, 255, 0.85)',
+          borderColor: __theme.isDarkBg ? 'rgba(255, 255, 255, 0.15)' : cardBorderColor,
+        }}
       >
         <ScrollReveal direction="left" className="space-y-2">
           {promoTag && (
@@ -133,8 +140,8 @@ export default function BookingVipBanner({
 
         <ScrollReveal direction="right" className="w-full shrink-0 sm:w-auto">
           <ShineButton
-            href="#booking"
-            onClick={handleAnchorClick}
+            href={callHref}
+            onClick={callHref.startsWith('#') ? handleAnchorClick : undefined}
             periodic
             style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
             className="group inline-flex w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl px-6 py-3.5 text-sm font-black shadow-xl no-underline sm:w-auto sm:px-7 sm:py-4 sm:text-base"

@@ -179,7 +179,12 @@ export default function BookingTableForm({
                 type="text"
                 required
                 placeholder="Họ và tên quý khách *"
-                className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900"
+                style={{
+                  borderColor: cardBorderColor,
+                  color: cardTitleColor,
+                  backgroundColor: __theme.isDarkCardBg ? 'rgba(255,255,255,0.06)' : '#ffffff',
+                }}
+                className="agy-input-glow w-full rounded-xl border px-4 py-3 text-sm"
               />
             </ScrollReveal>
             <ScrollReveal direction="right" distance={20}>
@@ -187,17 +192,34 @@ export default function BookingTableForm({
                 type="tel"
                 required
                 placeholder="Số điện thoại liên hệ *"
-                className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900"
+                style={{
+                  borderColor: cardBorderColor,
+                  color: cardTitleColor,
+                  backgroundColor: __theme.isDarkCardBg ? 'rgba(255,255,255,0.06)' : '#ffffff',
+                }}
+                className="agy-input-glow w-full rounded-xl border px-4 py-3 text-sm"
               />
             </ScrollReveal>
             <ScrollReveal direction="left" delay={0.05} distance={20}>
               <input
                 type="date"
-                className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900"
+                style={{
+                  borderColor: cardBorderColor,
+                  color: cardTitleColor,
+                  backgroundColor: __theme.isDarkCardBg ? 'rgba(255,255,255,0.06)' : '#ffffff',
+                }}
+                className="agy-input-glow w-full rounded-xl border px-4 py-3 text-sm"
               />
             </ScrollReveal>
             <ScrollReveal direction="right" delay={0.05} distance={20}>
-              <select className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900">
+              <select
+                style={{
+                  borderColor: cardBorderColor,
+                  color: cardTitleColor,
+                  backgroundColor: __theme.isDarkCardBg ? '#1e293b' : '#ffffff',
+                }}
+                className="agy-input-glow w-full rounded-xl border px-4 py-3 text-sm"
+              >
                 <option>18:30 — Bữa tối sớm</option>
                 <option>19:30 — Khung giờ chính</option>
                 <option>20:30 — Bữa tối muộn</option>
@@ -205,7 +227,14 @@ export default function BookingTableForm({
               </select>
             </ScrollReveal>
             <ScrollReveal direction="left" delay={0.1} distance={20}>
-              <select className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900">
+              <select
+                style={{
+                  borderColor: cardBorderColor,
+                  color: cardTitleColor,
+                  backgroundColor: __theme.isDarkCardBg ? '#1e293b' : '#ffffff',
+                }}
+                className="agy-input-glow w-full rounded-xl border px-4 py-3 text-sm"
+              >
                 <option>02 Khách (Bàn đôi)</option>
                 <option>04 Khách (Gia đình)</option>
                 <option>06 – 10 Khách (Nhóm bạn)</option>
@@ -216,7 +245,12 @@ export default function BookingTableForm({
               <input
                 type="text"
                 placeholder="Ghi chú (Sinh nhật, ghế trẻ em, ăn chay...)"
-                className="agy-input-glow w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900"
+                style={{
+                  borderColor: cardBorderColor,
+                  color: cardTitleColor,
+                  backgroundColor: __theme.isDarkCardBg ? 'rgba(255,255,255,0.06)' : '#ffffff',
+                }}
+                className="agy-input-glow w-full rounded-xl border px-4 py-3 text-sm"
               />
             </ScrollReveal>
 

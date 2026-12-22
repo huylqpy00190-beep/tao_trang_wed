@@ -236,6 +236,7 @@ export default function MenuCategoryTabs(props) {
   const startersCtrl = useCanvasCardList({
     propKey: 'startersItems',
     resolvedProps: props,
+    legacyBuilder: (p) => (Array.isArray(p.starters) && p.starters.length > 0 ? p.starters : null),
     defaultItems: DEFAULT_STARTERS,
     newItemTemplate: NEW_TAB_DISH,
   });
@@ -243,6 +244,7 @@ export default function MenuCategoryTabs(props) {
   const mainsCtrl = useCanvasCardList({
     propKey: 'mainsItems',
     resolvedProps: props,
+    legacyBuilder: (p) => (Array.isArray(p.mains) && p.mains.length > 0 ? p.mains : null),
     defaultItems: DEFAULT_MAINS,
     newItemTemplate: NEW_TAB_DISH,
   });
@@ -250,6 +252,7 @@ export default function MenuCategoryTabs(props) {
   const drinksCtrl = useCanvasCardList({
     propKey: 'drinksItems',
     resolvedProps: props,
+    legacyBuilder: (p) => (Array.isArray(p.drinks) && p.drinks.length > 0 ? p.drinks : null),
     defaultItems: DEFAULT_DRINKS,
     newItemTemplate: NEW_TAB_DISH,
   });
@@ -271,6 +274,15 @@ export default function MenuCategoryTabs(props) {
   return (
     <section id={__sectionId} className="w-full px-4 py-12 sm:px-6 sm:py-16" style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor }}>
       <div className="mx-auto max-w-5xl">
+        {props.eyebrow && (
+          <Reveal
+            as="div"
+            className="mb-2 text-center text-xs font-bold uppercase tracking-widest"
+            style={{ color: accentColor }}
+          >
+            {props.eyebrow}
+          </Reveal>
+        )}
         <Reveal as="h2" className="text-balance text-center text-2xl font-extrabold sm:text-4xl" style={{ color: titleColor }}>
           {heading}
         </Reveal>
@@ -371,7 +383,7 @@ export default function MenuCategoryTabs(props) {
                       {item.name}
                     </h4>
                     <span
-                      className="shrink-0 rounded-md px-2 py-0.5 text-sm font-extrabold transition-transform duration-300 group-hover:scale-105 sm:text-base"
+                      className="shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-sm font-extrabold transition-transform duration-300 group-hover:scale-105 sm:text-base"
                       style={{
                         color: priceColor,
                         backgroundColor: withAlpha(accentColor, 0.12),

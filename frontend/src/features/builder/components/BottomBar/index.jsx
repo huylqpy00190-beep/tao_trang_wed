@@ -3,8 +3,10 @@ import { Plus, Trash2, Loader2 } from 'lucide-react';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
 import { builderApi } from '../../../../api/builderApi.js';
 import { buildPageAstFromBlockTypes } from '../../store/restaurantPresets.js';
+import { useTranslation } from '../../../../i18n/index.js';
 
 export default function BottomBar() {
+  const { t } = useTranslation();
   const websiteId = useBuilderStore((s) => s.websiteId);
   const pages = useBuilderStore((s) => s.pages);
   const activePageSlug = useBuilderStore((s) => s.activePageSlug);
@@ -72,7 +74,7 @@ export default function BottomBar() {
       // Interceptor của axiosClient rút gọn lỗi thành { success, message } (mất HTTP status):
       // nếu backend báo "Không tìm thấy trang" thì đây là trang mới tạo chưa lưu DB -> vẫn xoá cục bộ.
       if (!/không tìm thấy/i.test(message)) {
-        showNotice('error', message || 'Không thể xoá trang (kiểm tra Backend API).');
+        showNotice('error', message || t('studio.bottomBar.deleteError'));
         setIsDeleting(false);
         return;
       }
@@ -80,12 +82,14 @@ export default function BottomBar() {
     removePageBySlug(target.slug);
     setDeletingPage(null);
     setIsDeleting(false);
-    showNotice('success', `Đã xoá trang "${target.name}".`);
+    showNotice('success', t('studio.bottomBar.deleteSuccess', { name: target.name }));
   };
 
   return (
     <footer className="flex h-10 shrink-0 items-center gap-2 overflow-x-auto border-t border-slate-800 bg-slate-950 px-4 text-xs">
-      <span className="mr-1 shrink-0 font-medium text-slate-500">Trang ({pages.length}):</span>
+      <span className="mr-1 shrink-0 whitespace-nowrap font-medium text-slate-500">
+        {t('studio.bottomBar.pagesLabel', { count: pages.length })}
+      </span>
 
       {pages.map((page) => {
         const isActive = activePageSlug === page.slug;
@@ -108,7 +112,7 @@ export default function BottomBar() {
             {page.slug !== '/' && (
               <button
                 type="button"
-                title={`Xoá trang "${page.name}"`}
+                title={t('studio.bottomBar.deletePageTooltip', { name: page.name })}
                 onClick={(e) => {
                   e.stopPropagation();
                   setDeletingPage(page);
@@ -129,31 +133,31 @@ export default function BottomBar() {
             autoFocus
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
-            placeholder="Tên trang (vd: Thực đơn)..."
-            className="w-40 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-white focus:border-teal-400 focus:outline-none"
+            placeholder={t('studio.bottomBar.pageNamePlaceholder')}
+            className="w-44 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-white focus:border-teal-400 focus:outline-none"
           />
           <button
             type="submit"
-            className="rounded-md bg-teal-500 px-2.5 py-1 text-[11px] font-bold text-slate-950 cursor-pointer"
+            className="whitespace-nowrap rounded-md bg-teal-500 px-2.5 py-1 text-[11px] font-bold text-slate-950 cursor-pointer"
           >
-            Tạo
+            {t('common.create')}
           </button>
           <button
             type="button"
             onClick={() => setAdding(false)}
-            className="rounded-md px-2 py-1 text-[11px] text-slate-400 hover:text-white cursor-pointer"
+            className="whitespace-nowrap rounded-md px-2 py-1 text-[11px] text-slate-400 hover:text-white cursor-pointer"
           >
-            Hủy
+            {t('common.cancel')}
           </button>
         </form>
       ) : (
         <button
           type="button"
           onClick={() => setAdding(true)}
-          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-dashed border-slate-700 px-2.5 py-1 text-[11px] font-medium text-slate-400 transition-colors hover:border-teal-400 hover:text-teal-300 cursor-pointer"
+          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-dashed border-slate-700 px-2.5 py-1 text-[11px] font-medium text-slate-400 transition-colors hover:border-teal-400 hover:text-teal-300 cursor-pointer"
         >
           <Plus className="h-3 w-3" />
-          <span>Thêm trang</span>
+          <span>{t('studio.bottomBar.addPageBtn')}</span>
         </button>
       )}
 
@@ -178,19 +182,20 @@ export default function BottomBar() {
             className="w-full max-w-md rounded-2xl border border-red-500/30 bg-slate-950 p-6 shadow-2xl"
           >
             <div className="flex items-center gap-3 text-red-400">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/15">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500/15">
                 <Trash2 className="h-5 w-5" />
               </div>
-              <h3 className="m-0 text-base font-bold text-white">Xoá trang?</h3>
+              <h3 className="m-0 text-base font-bold text-white">
+                {t('studio.bottomBar.deleteModalTitle')}
+              </h3>
             </div>
 
             <p className="mt-3 text-xs leading-relaxed text-slate-300">
-              Bạn có chắc chắn muốn xóa trang{' '}
+              {t('studio.bottomBar.deleteModalLead')}{' '}
               <strong className="text-white">&ldquo;{deletingPage.name}&rdquo;</strong> (
-              <code className="text-sky-400">{deletingPage.slug}</code>)? Toàn bộ nội dung thiết kế
-              của trang này sẽ bị xóa vĩnh viễn khỏi MySQL và không thể khôi phục.
-              {deletingPage.slug === activePageSlug &&
-                ' Trang đang mở sẽ được đóng và Builder tự chuyển về trang chủ.'}
+              <code className="text-sky-400">{deletingPage.slug}</code>)?{' '}
+              {t('studio.bottomBar.deleteModalBody')}
+              {deletingPage.slug === activePageSlug && t('studio.bottomBar.deleteModalActiveHint')}
             </p>
 
             <div className="mt-6 flex items-center justify-end gap-2.5">
@@ -200,16 +205,16 @@ export default function BottomBar() {
                 onClick={() => setDeletingPage(null)}
                 className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
               >
-                Giữ lại
+                {t('common.keep')}
               </button>
               <button
                 type="button"
                 disabled={isDeleting}
                 onClick={handleConfirmDeletePage}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-5 py-2 text-xs font-bold text-white hover:bg-red-500 disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-red-600 px-5 py-2 text-xs font-bold text-white hover:bg-red-500 disabled:opacity-50 cursor-pointer"
               >
                 {isDeleting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>{isDeleting ? 'Đang xoá...' : 'Xác nhận Xoá'}</span>
+                <span>{isDeleting ? t('common.deleting') : t('common.confirmDelete')}</span>
               </button>
             </div>
           </div>

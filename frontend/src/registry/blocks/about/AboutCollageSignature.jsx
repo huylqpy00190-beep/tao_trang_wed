@@ -235,8 +235,8 @@ export default function AboutCollageSignature(props) {
                     title={`Xoá phân khu ${zone.name || idx + 1}`}
                     onClick={() => removeCard(idx)}
                   />
-                  <div className="font-mono text-[10px] font-black uppercase opacity-75">
-                    Khu <AnimatedCounter value={String(idx + 1).padStart(2, '0')} duration={0.8} />
+                  <div className="font-mono text-[10px] font-black uppercase opacity-80">
+                    Khu {String(idx + 1).padStart(2, '0')}
                   </div>
                   <div className="mt-1 break-words text-sm font-extrabold leading-snug">{zone.name}</div>
                   {zone.capacity && (

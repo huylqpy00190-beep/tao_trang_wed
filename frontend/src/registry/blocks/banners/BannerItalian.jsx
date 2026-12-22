@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Flame, UtensilsCrossed } from 'lucide-react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_SPLIT_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -24,6 +25,7 @@ export const BannerItalianConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'left',
     eyebrow: 'FATTO A MANO • DAL 1988',
     titleLine1: 'Sun-Kissed',
     titleAccent: 'Artisanal Pasta',
@@ -44,12 +46,16 @@ export const BannerItalianConfig = {
     spineMetricTop: '40-YOLK',
     spineMetricLabel: 'Fresh Semolina Batch',
     stampText: 'FATTO A MANO • CUCINA ARTIGIANALE •',
+    footerLeft: '{{business.address}}',
+    footerCenter: 'Ẩm Thực Tươi Ngon • Quầy Nướng & Hải Sản',
+    footerRight: 'Phục Vụ Trưa & Tối • 10:30 – 22:30',
     backgroundColor: '#FAF4E8',
     textColor: '#243E32',
     accentColor: '#C84B31',
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
+    BANNER_SPLIT_POSITION_FIELD,
     { key: 'eyebrow', label: 'Nhãn truyền thống (Eyebrow)', type: 'text' },
     { key: 'titleLine1', label: 'Tiêu đề dòng 1', type: 'text' },
     { key: 'titleAccent', label: 'Tiêu đề dòng 2 (In nghiêng Terracotta)', type: 'text' },
@@ -64,6 +70,9 @@ export const BannerItalianConfig = {
     { key: 'stampText', label: 'Chữ vòng con dấu xoay giữa trang', type: 'text' },
     { key: 'spineMetricTop', label: 'Chỉ số cột giữa (vd: 40-YOLK)', type: 'text' },
     { key: 'spineMetricLabel', label: 'Nhãn chỉ số cột giữa', type: 'text' },
+    { key: 'footerLeft', label: 'Thông tin chân Banner (Trái)', type: 'text' },
+    { key: 'footerCenter', label: 'Điểm nhấn chân Banner (Giữa)', type: 'text' },
+    { key: 'footerRight', label: 'Khung giờ chân Banner (Phải)', type: 'text' },
     createMenuPreviewSchemaField(DEFAULT_MENU_PREVIEW),
     ...COMMON_BANNER_ACTION_SCHEMA,
     { key: 'backgroundColor', label: 'Màu nền Kem Travertine', type: 'color' },
@@ -181,7 +190,7 @@ export default function BannerItalian(props) {
         {/* 4. Main Content Frame (Full-Screen Vertical Balance, No Header, No Logo) */}
         <div key={motionKey} className="banner-stage-inner banner-stage-pad flex flex-1 flex-col justify-between gap-6">
           {/* Multi-Directional Split-Screen 3-Column Editorial Body */}
-          <div className="layout-sole-triptych my-auto py-3">
+          <div className="layout-sole-triptych my-auto py-3" data-content-pos={props.contentPosition || 'left'}>
             {/* Column 1 — Split from Left + Anti-Clipping Typography Stagger */}
             <div className="sole-split-left space-y-4">
               {eyebrow && (
@@ -326,10 +335,10 @@ export default function BannerItalian(props) {
                 )}
 
                 <div className="text-center">
-                  <span className="font-playfair block text-sm font-bold" style={{ color: txtCol }}>
+                  <span className="font-playfair block whitespace-nowrap text-sm font-bold" style={{ color: txtCol }}>
                     {spineMetricTop}
                   </span>
-                  <span className="font-jakarta mt-0.5 block text-[9px] uppercase tracking-widest opacity-70">
+                  <span className="font-jakarta mt-0.5 block whitespace-nowrap text-[9px] uppercase tracking-wider opacity-70">
                     {spineMetricLabel}
                   </span>
                 </div>
@@ -397,14 +406,14 @@ export default function BannerItalian(props) {
 
           {/* Editorial Footer Strip */}
           <div
-            className="sole-split-bottom font-jakarta flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.2em] opacity-65"
+            className="sole-split-bottom font-jakarta flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70"
             style={{ animationDelay: '0.85s', borderColor: `${txtCol}1A` }}
           >
-            <span>Via Brera 28, Milano</span>
+            <span>{props.footerLeft ?? '{{business.address}}'}</span>
             <span className="hidden sm:inline" style={{ color: accCol }}>
-              Pasta Fresca • Forno a Legna • Vini Naturali
+              {props.footerCenter ?? 'Ẩm Thực Tươi Ngon • Quầy Nướng & Hải Sản'}
             </span>
-            <span>Aperitivo & Cena • 12:00 – 23:30</span>
+            <span>{props.footerRight ?? 'Phục Vụ Trưa & Tối • 10:30 – 22:30'}</span>
           </div>
         </div>
 

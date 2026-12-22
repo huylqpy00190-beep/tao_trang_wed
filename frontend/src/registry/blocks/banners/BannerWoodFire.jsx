@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight, Award, Flame, Thermometer } from 'lucide-react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_SPLIT_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -45,6 +46,7 @@ export const BannerWoodFireConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'left',
     eyebrow: 'WHITE-OAK HEARTH & DRY-AGED BUTCHERY',
     titleLine1: 'Forged Over',
     titleAccent: 'Blazing White-Oak',
@@ -70,6 +72,7 @@ export const BannerWoodFireConfig = {
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
+    BANNER_SPLIT_POSITION_FIELD,
     { key: 'eyebrow', label: 'Nhãn bếp lửa than hồng (Eyebrow)', type: 'text' },
     { key: 'titleLine1', label: 'Tiêu đề dòng 1', type: 'text' },
     { key: 'titleAccent', label: 'Tiêu đề dòng 2 (Nhấn lửa hổ phách)', type: 'text' },
@@ -170,13 +173,18 @@ export default function BannerWoodFire(props) {
           <img
             src={grillImg}
             alt={cutOriginTitle || 'Wood-Fire Dry-Aged Steak'}
-            className="banner-parallax-ember h-full w-full object-cover object-center"
+            className={`banner-parallax-ember h-full w-full object-cover object-center ${
+              props.contentPosition === 'right' ? '-scale-x-100' : ''
+            }`}
           />
-          {/* Directional Chiaroscuro Hearth Vignette: Protects left headline while showcasing live flame dish on right */}
+          {/* Directional Chiaroscuro Hearth Vignette */}
           <div
             className="absolute inset-0"
             style={{
-              background: `linear-gradient(96deg, ${bgCol}F4 0%, ${bgCol}DC 42%, ${bgCol}78 74%, ${bgCol}B8 100%)`,
+              background:
+                props.contentPosition === 'right'
+                  ? `linear-gradient(264deg, ${bgCol}F4 0%, ${bgCol}DC 42%, ${bgCol}78 74%, ${bgCol}B8 100%)`
+                  : `linear-gradient(96deg, ${bgCol}F4 0%, ${bgCol}DC 42%, ${bgCol}78 74%, ${bgCol}B8 100%)`,
             }}
           />
           <div
@@ -249,8 +257,12 @@ export default function BannerWoodFire(props) {
             </div>
           )}
 
-          {/* Center-Left Monumental Hearth Headline Over Full-Bleed Fire Stage */}
-          <div className="my-auto max-w-2xl space-y-4 py-3">
+          {/* Monumental Hearth Headline Over Full-Bleed Fire Stage */}
+          <div
+            className={`my-auto max-w-[760px] space-y-4 py-3 ${
+              props.contentPosition === 'right' ? 'ml-auto' : ''
+            }`}
+          >
             {eyebrow && (
               <div className="banner-block-mask">
                 <div
@@ -401,7 +413,7 @@ export default function BannerWoodFire(props) {
                   <button
                     type="button"
                     onClick={(e) => triggerAction(secondaryCtaLabel, 'menu', e)}
-                    className="font-space cursor-pointer rounded-xl border px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition-all hover:-translate-y-0.5 hover:bg-white/10"
+                    className="font-space cursor-pointer whitespace-nowrap rounded-xl border px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition-all hover:-translate-y-0.5 hover:bg-white/10"
                     style={{
                       borderColor: `${txtCol}38`,
                       backgroundColor: secondaryBtnBg || 'rgba(255, 255, 255, 0.05)',

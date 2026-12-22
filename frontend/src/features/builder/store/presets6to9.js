@@ -57,7 +57,7 @@ export const RESTAURANT_PRESETS_6_TO_9 = [
           estText: 'HINOKI • 14 GHẾ',
           verticalKanji: '鮨・旬の極み',
           sealChar: '鮨',
-          eyebrow: '01 / 旬 SHUN — ĐẤU GIÁ TOYOSU & EDOMAE OMAKASE',
+          eyebrow: '01 / 旬 SHUN • TUYỂN CHỌN TOYOSU',
           titleLine1: 'Tinh Hoa Sushi Edomae',
           titleLine2: 'Bên Quầy Gỗ Hinoki.',
           subtitle:
@@ -70,7 +70,7 @@ export const RESTAURANT_PRESETS_6_TO_9 = [
           featureImage:
             'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=85',
           badgeCaption: 'Quầy Gỗ Bách Hinoki 14 Ghế • Giấm Đỏ Akazu Ủ 3 Năm',
-          seasonNote: 'Mùa Đông • Otoro Honmaguro & Hokkaido Bafun Uni',
+          seasonNote: 'Mùa Đông • Cá Ngừ Otoro & Nhum Hokkaido',
           backgroundColor: '#F4EFE6',
           textColor: '#191816',
           accentColor: '#B92E25',
@@ -410,7 +410,7 @@ export const RESTAURANT_PRESETS_6_TO_9 = [
         props: {
           sectionId: 'hero',
           bgWatermark: 'BBQ • HOTPOT • SOJU • BINCHOTAN',
-          eyebrow: 'NƯỚNG HÚT KHÓI ÂM BÀN • LẨU 2 NGĂN MALA & COLLAGEN',
+          eyebrow: 'NƯỚNG KHÔNG KHÓI • LẨU 2 NGĂN MALA',
           titleLine1: 'XÈO XÈO LỬA ĐỎ,',
           titleAccent: 'THỊT NƯỚNG SỐT LÊ',
           titleLine3: '& LẨU NÓNG HỔI.',
@@ -438,7 +438,7 @@ export const RESTAURANT_PRESETS_6_TO_9 = [
         props: {
           sectionId: 'about',
           eyebrow: 'HÚT KHÓI ÂM BÀN HIỆN ĐẠI · ĐI ĂN NƯỚNG KHÔNG LO ÁM MÙI',
-          heading: 'Không gian tụ tập cực chất cho hội bạn thân & liên hoan công ty tại {{business.name}}',
+          heading: 'Không gian tụ tập & liên hoan cực chất tại {{business.name}}',
           intro:
             'Từ bàn tròn 4–6 người ấm cúng đến dãy bàn dài liên hoan phòng ban 40 người máy lạnh mát rượi, nhân viên thay vỉ nướng liên tục tận bàn.',
           zones: [
@@ -542,7 +542,7 @@ export const RESTAURANT_PRESETS_6_TO_9 = [
         props: {
           sectionId: 'highlights',
           eyebrow: '4 VŨ KHÍ KHIẾN GIỚI TRẺ MÊ MẨN',
-          heading: 'Ăn Nướng Thả Ga — Thịt Mềm Sốt Đậm — Lên Món Thần Tốc tại {{business.name}}',
+          heading: 'Nướng Thả Ga — Thịt Mềm Sốt Đậm — Lên Món Thần Tốc',
           subtitle:
             'Cam kết lên khay thịt đầu tiên chỉ trong 3 phút sau khi gọi món trên iPad tại bàn.',
           tiles: [
@@ -829,7 +829,7 @@ export const RESTAURANT_PRESETS_6_TO_9 = [
         type: 'BannerZenTea',
         props: {
           sectionId: 'hero',
-          eyebrow: 'VƯỜN THIỀN THANH TỊNH • ẨM THỰC CHAY THỰC DƯỠNG & TRÀ ĐẠO',
+          eyebrow: 'VƯỜN THIỀN • CHAY THỰC DƯỠNG & TRÀ ĐẠO',
           titleLine1: 'An Yên Từng Vị,',
           titleAccent: 'Thuần Khiết Thảo Mộc',
           titleLine3: '& Hương Trà Thiền.',
@@ -1269,7 +1269,7 @@ export const RESTAURANT_PRESETS_6_TO_9 = [
         type: 'BannerArtisanBakery',
         props: {
           sectionId: 'hero',
-          eyebrow: 'GARDEN BISTRO • BÁNH SOURDOUGH LÒ CỦI 450°C & ALL-DAY BRUNCH',
+          eyebrow: 'GARDEN BISTRO • BÁNH LÒ CỦI & BRUNCH',
           titleLine1: 'Nắng Sớm Vườn Xanh,',
           titleAccent: 'Brunch Lò Củi Sồi',
           titleLine3: '& Cà Phê Thủ Công.',

@@ -555,7 +555,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "eyebrow": "THỰC ĐƠN DEGUSTATION 7 MÓN • GRAND CRU WINE LOUNGE",
+              "eyebrow": "DEGUSTATION 7 MÓN • GRAND CRU LOUNGE",
               "titleLine1": "Đêm Tiệc Ánh Nến &",
               "titleAccent": "Giao Hưởng Vị Giác",
               "titleLine3": "Thượng Lưu.",
@@ -1183,7 +1183,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "parentId": "root",
             "props": {
               "sectionId": "gallery",
-              "heading": "Toàn Cảnh Quầy Line Hải Sản Nóng Sốt & Không Gian Tiệc Gia Đình {{business.name}}",
+              "heading": "Toàn Cảnh Quầy Hải Sản Nóng Sốt & Không Gian {{business.name}}",
               "videoUrl": "https://www.youtube.com/embed/xPPLbEFbCAo",
               "borderRadius": 20,
               "aspectRatio": "16/9",
@@ -1232,7 +1232,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "email": "{{business.email}}",
               "weekdayHours": "Thứ 2 – Thứ 6: Ca Trưa 11:00 – 14:30 · Ca Tối 17:30 – 22:00",
               "weekendHours": "Thứ 7 – Chủ Nhật & Ngày Lễ: 10:30 – 22:30 (Đón khách xuyên suốt)",
-              "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=106.698%2C10.771%2C106.708%2C10.778&layer=mapnik",
+              "mapEmbedUrl": "https://maps.google.com/maps?q=128%20Nguy%E1%BB%85n%20Hu%E1%BB%87%2C%20Qu%E1%BA%ADn%201%2C%20TP.HCM&t=&z=16&ie=UTF8&iwloc=&output=embed",
               "accentColor": "#EA580C",
               "backgroundColor": "#FFFFFF",
               "textColor": "#1C1917"
@@ -1366,7 +1366,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "parentId": "root",
             "props": {
               "brandName": "{{business.name}}",
-              "brandTagline": "INDOCHINE HERITAGE & MODERN VIETNAMESE CUISINE",
+              "brandTagline": "INDOCHINE HERITAGE & VIETNAMESE CUISINE",
               "serviceShiftText": "Trưa Di Sản 11:00–14:30 · Tối Mỹ Vị 17:30–22:30",
               "phone": "{{business.phone}}",
               "menuItems": [
@@ -1410,7 +1410,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "hero",
               "verticalNote": "INDOCHINE HERITAGE • HÀ NỘI • HUẾ • SÀI GÒN",
-              "eyebrow": "DI SẢN MỸ VỊ ĐÔNG DƯƠNG & ẨM THỰC VIỆT ĐƯƠNG ĐẠI",
+              "eyebrow": "DI SẢN ĐÔNG DƯƠNG • MỸ VỊ VIỆT ĐƯƠNG ĐẠI",
               "titleLine1": "Hồn Cốt Di Sản,",
               "titleAccent": "Dệt Trên Lụa Mềm",
               "titleLine3": "& Khói Bếp Việt.",
@@ -1456,7 +1456,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "about",
               "eyebrow": "BIÊN NIÊN SỬ ĐÔNG DƯƠNG",
-              "heading": "Hành trình gìn giữ hồn cốt ẩm thực Việt qua từng cột mốc của {{business.name}}",
+              "heading": "Hành trình gìn giữ hồn cốt ẩm thực Việt tại {{business.name}}",
               "intro": "Chạm vào từng mốc năm để theo dõi chặng đường sưu tầm công thức cổ truyền ba miền và kiến tạo không gian văn hóa ẩm thực Đông Dương.",
               "milestones": [
                 {
@@ -1707,7 +1707,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "reviews",
               "eyebrow": "HIẾN CHƯƠNG NGUYÊN LIỆU BẢN ĐỊA & TIẾP ĐÓN",
-              "heading": "Cam kết chuẩn mực dành cho thực khách & đoàn khách ngoại giao tại {{business.name}}",
+              "heading": "Cam kết chuẩn mực phục vụ & đón tiếp tại {{business.name}}",
               "certCode": "CHỨNG NHẬN BẾP DI SẢN SẠCH & TRUY XUẤT VÙNG MIỀN",
               "certTitle": "100% Gia vị & đặc sản vùng miền tuyển chọn chính gốc từ nghệ nhân địa phương",
               "certDesc": "Mỗi đoàn khách quốc tế hay buổi sum họp gia đình đều được chuẩn bị thực đơn song ngữ Việt – Anh – Pháp và điều chỉnh tinh tế theo kiêng kỵ ẩm thực riêng.",
@@ -2304,7 +2304,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "booking",
               "eyebrow": "HỆ THỐNG CƠ SỞ & BÃI ĐỖ Ô TÔ RỘNG RÃI",
-              "heading": "Chọn chi nhánh {{business.name}} gần bạn nhất để giữ bàn & đặt trước hải sản",
+              "heading": "Chọn chi nhánh {{business.name}} gần nhất để giữ bàn & hải sản",
               "subtitle": "Xem mặt tiền nhận diện, số phòng VIP trống và bản đồ chỉ đường tới từng cơ sở.",
               "branches": [
                 {
@@ -2545,7 +2545,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "estText": "HINOKI • 14 GHẾ",
               "verticalKanji": "鮨・旬の極み",
               "sealChar": "鮨",
-              "eyebrow": "01 / 旬 SHUN — ĐẤU GIÁ TOYOSU & EDOMAE OMAKASE",
+              "eyebrow": "01 / 旬 SHUN • TUYỂN CHỌN TOYOSU",
               "titleLine1": "Tinh Hoa Sushi Edomae",
               "titleLine2": "Bên Quầy Gỗ Hinoki.",
               "subtitle": "Hải sản Hokkaido tuyển chọn theo mùa, Itamae nắm trực tiếp trên quầy gỗ Hinoki cổ.",
@@ -2556,7 +2556,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "ctaBehavior": "anchor",
               "featureImage": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=85",
               "badgeCaption": "Quầy Gỗ Bách Hinoki 14 Ghế • Giấm Đỏ Akazu Ủ 3 Năm",
-              "seasonNote": "Mùa Đông • Otoro Honmaguro & Hokkaido Bafun Uni",
+              "seasonNote": "Mùa Đông • Cá Ngừ Otoro & Nhum Hokkaido",
               "backgroundColor": "#F4EFE6",
               "textColor": "#191816",
               "accentColor": "#B92E25",
@@ -2983,7 +2983,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "hero",
               "bgWatermark": "BBQ • HOTPOT • SOJU • BINCHOTAN",
-              "eyebrow": "NƯỚNG HÚT KHÓI ÂM BÀN • LẨU 2 NGĂN MALA & COLLAGEN",
+              "eyebrow": "NƯỚNG KHÔNG KHÓI • LẨU 2 NGĂN MALA",
               "titleLine1": "XÈO XÈO LỬA ĐỎ,",
               "titleAccent": "THỊT NƯỚNG SỐT LÊ",
               "titleLine3": "& LẨU NÓNG HỔI.",
@@ -3028,7 +3028,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "about",
               "eyebrow": "HÚT KHÓI ÂM BÀN HIỆN ĐẠI · ĐI ĂN NƯỚNG KHÔNG LO ÁM MÙI",
-              "heading": "Không gian tụ tập cực chất cho hội bạn thân & liên hoan công ty tại {{business.name}}",
+              "heading": "Không gian tụ tập & liên hoan cực chất tại {{business.name}}",
               "intro": "Từ bàn tròn 4–6 người ấm cúng đến dãy bàn dài liên hoan phòng ban 40 người máy lạnh mát rượi, nhân viên thay vỉ nướng liên tục tận bàn.",
               "zones": [
                 {
@@ -3134,7 +3134,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "highlights",
               "eyebrow": "4 VŨ KHÍ KHIẾN GIỚI TRẺ MÊ MẨN",
-              "heading": "Ăn Nướng Thả Ga — Thịt Mềm Sốt Đậm — Lên Món Thần Tốc tại {{business.name}}",
+              "heading": "Nướng Thả Ga — Thịt Mềm Sốt Đậm — Lên Món Thần Tốc",
               "subtitle": "Cam kết lên khay thịt đầu tiên chỉ trong 3 phút sau khi gọi món trên iPad tại bàn.",
               "tiles": [
                 {
@@ -3511,7 +3511,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "eyebrow": "VƯỜN THIỀN THANH TỊNH • ẨM THỰC CHAY THỰC DƯỠNG & TRÀ ĐẠO",
+              "eyebrow": "VƯỜN THIỀN • CHAY THỰC DƯỠNG & TRÀ ĐẠO",
               "titleLine1": "An Yên Từng Vị,",
               "titleAccent": "Thuần Khiết Thảo Mộc",
               "titleLine3": "& Hương Trà Thiền.",
@@ -4016,7 +4016,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "parentId": "root",
             "props": {
               "sectionId": "hero",
-              "eyebrow": "GARDEN BISTRO • BÁNH SOURDOUGH LÒ CỦI 450°C & ALL-DAY BRUNCH",
+              "eyebrow": "GARDEN BISTRO • BÁNH LÒ CỦI & BRUNCH",
               "titleLine1": "Nắng Sớm Vườn Xanh,",
               "titleAccent": "Brunch Lò Củi Sồi",
               "titleLine3": "& Cà Phê Thủ Công.",
@@ -4324,7 +4324,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "email": "{{business.email}}",
               "weekdayHours": "Thứ 2 – Thứ 6: 08:00 – 22:30 (Brunch · Lunch · Sunset Dinner)",
               "weekendHours": "Thứ 7 – Chủ Nhật: 07:30 – 23:30 (Live Acoustic 19:30 – 21:45)",
-              "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=106.698%2C10.771%2C106.708%2C10.778&layer=mapnik",
+              "mapEmbedUrl": "https://maps.google.com/maps?q=128%20Nguy%E1%BB%85n%20Hu%E1%BB%87%2C%20Qu%E1%BA%ADn%201%2C%20TP.HCM&t=&z=16&ie=UTF8&iwloc=&output=embed",
               "accentColor": "#C2410C",
               "backgroundColor": "#FDFBF7",
               "textColor": "#29201B"
@@ -4545,7 +4545,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "about",
               "eyebrow": "NGHỆ THUẬT REACTION MAILLARD & PHÒNG LẠNH BIA TƯƠI",
-              "heading": "Không làm sẵn — Mỗi chiếc Burger được ép xèo xèo trên chảo gang 260°C trong 90 giây",
+              "heading": "Ép tươi trực tiếp trên bàn gang 260°C rực lửa trong đúng 90 giây",
               "paragraph1": "Khác với những miếng thịt dày nướng sẵn dễ bị khô, {{business.name}} phối trộn tỷ lệ vàng giữa ức bò Brisket, nạc vai Chuck và diềm thăn ủ khô, vo viên thoáng tay rồi ép mạnh xuống mặt gang rực nóng để tạo lớp vỏ caramel giòn rụm mà bên trong vẫn mọng nước.",
               "paragraph2": "Kết hợp cùng phòng lạnh Cold-Room bảo quản 16 thùng keg bia thủ công ở đúng 2°C dẫn thẳng ra tháp vòi đồng tại quầy bar — mỗi ngụm Hazy IPA hay Stout đen mượt đều giữ trọn lớp bọt kem mịn màng.",
               "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80",
@@ -4630,7 +4630,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#F59E0B",
               "backgroundColor": "#0D0D10",
               "eyebrow": "THỰC ĐƠN SMASH BURGER & 16 VÒI BIA THỦ CÔNG",
-              "starters": [
+              "startersItems": [
                 {
                   "name": "Classic Double Cheddar Smash",
                   "price": "165.000đ",
@@ -4656,7 +4656,7 @@ export const SYSTEM_TEMPLATES_SEED = [
                   "img": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=400&q=80"
                 }
               ],
-              "mains": [
+              "mainsItems": [
                 {
                   "name": "Loaded Truffle Parmigiano Hand-Cut Fries",
                   "price": "115.000đ",
@@ -4676,7 +4676,7 @@ export const SYSTEM_TEMPLATES_SEED = [
                   "img": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=400&q=80"
                 }
               ],
-              "drinks": [
+              "drinksItems": [
                 {
                   "name": "Khay Thử 4 Vị Bia Thủ Công (Tasting Flight 4 × 180ml)",
                   "price": "195.000đ",
@@ -4851,7 +4851,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "email": "{{business.email}}",
               "weekdayHours": "Thứ 2 – Thứ 5: 11:00 – 00:00 (Happy Hour Bia Tươi 16:00 – 19:00)",
               "weekendHours": "Thứ 6 – Chủ Nhật: 11:00 – 01:30 Đêm (Live DJ & Thể Thao Cuối Tuần)",
-              "mapEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=106.698%2C10.771%2C106.708%2C10.778&layer=mapnik",
+              "mapEmbedUrl": "https://maps.google.com/maps?q=128%20Nguy%E1%BB%85n%20Hu%E1%BB%87%2C%20Qu%E1%BA%ADn%201%2C%20TP.HCM&t=&z=16&ie=UTF8&iwloc=&output=embed",
               "accentColor": "#F59E0B",
               "backgroundColor": "#141419",
               "textColor": "#FAFAFA",
@@ -4982,7 +4982,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "parentId": "root",
             "props": {
               "brandName": "{{business.name}}",
-              "brandTagline": "REGENERATIVE FARM-TO-TABLE KITCHEN & ARTISAN ROASTERY",
+              "brandTagline": "FARM-TO-TABLE KITCHEN & ARTISAN ROASTERY",
               "serviceShiftText": "Thu hoạch sớm 05:30 AM · Bữa Trưa & Bữa Tối Theo Mùa 10:30–22:00",
               "phone": "{{business.phone}}",
               "menuItems": [
@@ -5299,7 +5299,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "reviews",
               "eyebrow": "BẢO CHỨNG NÔNG SẢN SẠCH & BỀN VỮNG",
-              "heading": "Cam kết minh bạch từ nông trại tới bàn ăn gia đình bạn tại {{business.name}}",
+              "heading": "Cam kết minh bạch từ nông trại tới bàn ăn tại {{business.name}}",
               "certCode": "CHỨNG NHẬN CANH TÁC HỮU CƠ & BẾP XANH KHÔNG HÓA CHẤT",
               "certTitle": "Kiểm định mẫu đất, nước tưới và độ tươi nguyên liệu định kỳ hàng tuần",
               "certDesc": "Chúng tôi công khai nhật ký gieo trồng và danh sách nông trại đối tác ngay trên bảng gỗ đầu sảnh để thực khách hoàn toàn yên tâm khi dùng bữa cùng trẻ nhỏ và ông bà.",
@@ -5523,7 +5523,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "hero",
               "verticalRailText": "PENTHOUSE 38 • MIXOLOGY & RARE VINTAGES",
-              "eyebrow": "PENTHOUSE TẦNG 38 • COCKTAIL ĐỘC BẢN & SKYLINE TAPAS",
+              "eyebrow": "PENTHOUSE TẦNG 38 • MIXOLOGY & TAPAS",
               "titleLine1": "Đêm Giả Kim",
               "titleAccent": "Trên Đỉnh Chân Trời",
               "titleLine3": "Thành Phố.",
@@ -5571,7 +5571,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "props": {
               "sectionId": "about",
               "eyebrow": "NGHỆ THUẬT PHA CHẾ ĐƯƠNG ĐẠI GIỮA TẦNG MÂY",
-              "heading": "Khi hoàng hôn vừa tắt, một thế giới của hương khói, pha lê và âm thanh Hi-Fi thức giấc",
+              "heading": "Khi hoàng hôn tắt, thế giới hương khói, pha lê & Hi-Fi thức giấc",
               "quote": "Tại tầng 38 của {{business.name}}, mỗi ly Cocktail là một tác phẩm giả kim kết hợp thảo mộc bản địa chưng cất chân không Rotary Evaporator cùng kỹ thuật chạm khắc đá nguyên khối tinh khiết không bọt khí.",
               "founderName": "Head Mixologist Julian Trần",
               "founderRole": "Quán quân Cocktail Đông Nam Á & Giám đốc Sáng tạo Đồ uống",
@@ -5706,7 +5706,7 @@ export const SYSTEM_TEMPLATES_SEED = [
             "parentId": "root",
             "props": {
               "sectionId": "pricing",
-              "heading": "Đặt bàn kỷ niệm, tiệc sinh nhật thượng lưu hoặc sự kiện thương hiệu trên tầng 38",
+              "heading": "Tiệc kỷ niệm, sinh nhật thượng lưu & sự kiện riêng trên tầng 38",
               "description": "Sở hữu phòng tiệc riêng sức chứa 10 – 80 khách tại {{business.name}} với kịch bản trang trí cá nhân hóa.",
               "startingPrice": "Từ 4.500.000đ / Bàn 10 Khách",
               "ctaLabel": "Liên hệ Concierge giữ vị trí VIP",

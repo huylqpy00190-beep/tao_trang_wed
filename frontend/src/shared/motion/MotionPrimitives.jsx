@@ -241,7 +241,20 @@ export function useElementScrollProgress(
     const el = targetRef.current;
     if (!el) return undefined;
 
-    const scrollRoot = el.closest('[data-canvas-scroll]');
+    const doc = el.ownerDocument || document;
+    const win = doc.defaultView || window;
+    const findScrollRoot = (node) => {
+      const tagged = node.closest('[data-canvas-scroll]');
+      if (tagged) return tagged;
+      let p = node.parentElement;
+      while (p && p !== doc.body && p !== doc.documentElement) {
+        const oy = win.getComputedStyle(p).overflowY;
+        if (oy === 'auto' || oy === 'scroll') return p;
+        p = p.parentElement;
+      }
+      return null;
+    };
+    const scrollRoot = findScrollRoot(el);
     let frame = 0;
 
     const measure = () => {
@@ -249,7 +262,7 @@ export function useElementScrollProgress(
       if (!targetRef.current) return;
       const rect = targetRef.current.getBoundingClientRect();
       let viewTop = 0;
-      let viewHeight = window.innerHeight || 1;
+      let viewHeight = win.innerHeight || 1;
       if (scrollRoot) {
         const rootRect = scrollRoot.getBoundingClientRect();
         viewTop = rootRect.top;
@@ -372,7 +385,7 @@ export function ScrollDrift({ offset = -32, className = '', children }) {
 }
 
 function ScrollWord({ word, progress, range }) {
-  const opacity = useTransform(progress, range, [0.22, 1]);
+  const opacity = useTransform(progress, range, [0.52, 1]);
   const y = useTransform(progress, range, [7, 0]);
   return (
     <motion.span

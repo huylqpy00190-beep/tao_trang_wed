@@ -284,7 +284,7 @@ export default function MenuChefSpotlight(props) {
 
                       {dish.price && (
                         <div
-                          className="shrink-0 text-sm font-black transition-transform duration-200 group-hover:scale-105"
+                          className="shrink-0 whitespace-nowrap text-sm font-black transition-transform duration-200 group-hover:scale-105"
                           style={{ color: theme.priceColor }}
                         >
                           {dish.price}

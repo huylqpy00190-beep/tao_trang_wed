@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import { ArrowRight, Flame, Star } from 'lucide-react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_SPLIT_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -36,6 +37,7 @@ export const BannerIzakayaConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'left',
     bgWatermark: 'YAKITORI • CRAFT SAKE • HIGHBALL',
     eyebrow: 'TOKYO ALLEY GASTROPUB • BINCHOTAN & JUNMAI',
     titleLine1: 'CHARCOAL SMOKE,',
@@ -61,6 +63,7 @@ export const BannerIzakayaConfig = {
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
+    BANNER_SPLIT_POSITION_FIELD,
     { key: 'bgWatermark', label: 'Chữ nền siêu lớn chuyển động phía sau', type: 'text' },
     { key: 'eyebrow', label: 'Nhãn phong cách Izakaya (Eyebrow)', type: 'text' },
     { key: 'titleLine1', label: 'Tiêu đề dòng 1 (Crisp Staggered Slam)', type: 'text' },
@@ -206,7 +209,7 @@ export default function BannerIzakaya(props) {
 
         {/* 2. High-Energy Kinetic Split Poster Grid (Centered max-w-1300px) */}
         <div key={motionKey} className="banner-stage-inner banner-stage-pad flex max-w-[1300px] flex-1 flex-col justify-center">
-          <div className="layout-izakaya-poster">
+          <div className="layout-izakaya-poster" data-content-pos={props.contentPosition || 'left'}>
             {/* Left Kinetic Slam Headline & Magnetic CTAs */}
             <div className="space-y-4">
               {eyebrow && (

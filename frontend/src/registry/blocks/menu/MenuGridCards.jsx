@@ -274,7 +274,7 @@ export default function MenuGridCards(props) {
                           {dish.name}
                         </h3>
                         <span
-                          className="shrink-0 rounded-lg px-2 py-0.5 text-base font-extrabold transition-colors duration-300"
+                          className="shrink-0 whitespace-nowrap rounded-lg px-2 py-0.5 text-base font-extrabold transition-colors duration-300"
                           style={{
                             color: priceColor,
                             backgroundColor: withAlpha(accentColor, 0.1),

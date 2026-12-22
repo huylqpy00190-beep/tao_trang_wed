@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { ArrowUpRight, Award, Sparkles } from 'lucide-react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_SPLIT_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -43,6 +44,7 @@ export const BannerAsianFusionConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'left',
     verticalNote: 'CONTEMPORARY INDOCHINE • SAIGON • HANOI',
     eyebrow: 'CONTEMPORARY VIETNAMESE & ASIAN GASTRONOMY',
     titleLine1: 'Poetic Heritage,',
@@ -68,7 +70,8 @@ export const BannerAsianFusionConfig = {
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
-    { key: 'verticalNote', label: 'Chữ dọc lề ấn phẩm bên trái', type: 'text' },
+    BANNER_SPLIT_POSITION_FIELD,
+    { key: 'verticalNote', label: 'Chữ dọc lề ấn phẩm bên', type: 'text' },
     { key: 'eyebrow', label: 'Huy hiệu thương hiệu ánh kim (Eyebrow)', type: 'text' },
     { key: 'titleLine1', label: 'Tiêu đề dòng 1 (Staggered Word Rise)', type: 'text' },
     { key: 'titleAccent', label: 'Tiêu đề dòng 2 (In nghiêng Đồng ánh kim)', type: 'text' },
@@ -200,11 +203,13 @@ export default function BannerAsianFusion(props) {
           />
         </svg>
 
-        {/* 2. Contemporary Editorial Frame: Left Vertical Pattern/Note Rail + Main Stage */}
-        <div key={motionKey} className="layout-silk-frame relative z-20">
-          {/* Left Vertical Bamboo Lattice & Publication Marginalia */}
+        {/* 2. Contemporary Editorial Frame: Vertical Pattern/Note Rail + Main Stage */}
+        <div key={motionKey} className="layout-silk-frame relative z-20" data-content-pos={props.contentPosition || 'left'}>
+          {/* Vertical Bamboo Lattice & Publication Marginalia */}
           <aside
-            className="layout-silk-rail flex-col items-center justify-between border-r py-8"
+            className={`layout-silk-rail flex-col items-center justify-between py-8 ${
+              props.contentPosition === 'right' ? 'border-l' : 'border-r'
+            }`}
             style={{ borderColor: `${bronzeCol}24` }}
           >
             <svg width="18" height="44" viewBox="0 0 18 44" fill="none" className="opacity-55">
@@ -227,7 +232,7 @@ export default function BannerAsianFusion(props) {
 
           {/* Centered Max-Width Inner Stage (max-w-1300px) */}
           <div className="banner-stage-inner banner-stage-pad flex max-w-[1300px] flex-1 flex-col justify-between gap-6">
-            <div className="layout-silk-grid my-auto py-2">
+            <div className="layout-silk-grid my-auto py-2" data-content-pos={props.contentPosition || 'left'}>
               {/* Left Story Column: Metallic-Sheen Badge + Anti-Clipping Staggered Word Rise */}
               <div className="space-y-4">
                 {eyebrow && (
@@ -335,7 +340,7 @@ export default function BannerAsianFusion(props) {
                       <button
                         type="button"
                         onClick={(e) => triggerAction(secondaryCtaLabel, 'menu', e)}
-                        className="font-jakarta cursor-pointer border px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] transition-all hover:-translate-y-0.5 hover:bg-white/5"
+                        className="font-jakarta cursor-pointer whitespace-nowrap border px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] transition-all hover:-translate-y-0.5 hover:bg-white/5"
                         style={{
                           borderColor: `${bronzeCol}66`,
                           backgroundColor: secondaryBtnBg || 'transparent',

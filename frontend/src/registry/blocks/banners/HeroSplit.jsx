@@ -12,6 +12,7 @@ export const HeroSplitConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'left',
     badgeText: 'ẨM THỰC ĐƯƠNG ĐẠI · MICHELIN SELECTED',
     title: 'Hương vị nguyên bản đánh thức mọi giác quan tại {{business.name}}',
     subtitle: 'Từ nguyên liệu tươi tuyển chọn mỗi sáng đến ngọn lửa than hoa rực hồng — trải nghiệm bữa tối đáng nhớ tại {{business.address}}.',
@@ -26,6 +27,15 @@ export const HeroSplitConfig = {
     paddingY: 72,
   },
   inspectorSchema: [
+    {
+      key: 'contentPosition',
+      label: 'Bố cục Chữ & Hình (Đổi Trái / Phải)',
+      type: 'select',
+      options: [
+        { value: 'left', label: 'Chữ Trái · Hình Phải' },
+        { value: 'right', label: 'Hình Trái · Chữ Phải' },
+      ],
+    },
     { key: 'badgeText', label: 'Nhãn huy hiệu phía trên', type: 'text' },
     { key: 'title', label: 'Tiêu đề chính', type: 'textarea' },
     { key: 'subtitle', label: 'Mô tả chi tiết', type: 'textarea' },
@@ -52,6 +62,7 @@ export const HeroSplitConfig = {
 };
 
 export default function HeroSplit({
+    contentPosition = 'left',
     badgeText = 'ẨM THỰC ĐƯƠNG ĐẠI',
     title = '',
     subtitle = '',
@@ -131,8 +142,12 @@ export default function HeroSplit({
       style={{ scrollMarginTop: SECTION_SCROLL_MARGIN_TOP,  backgroundColor, color: textColor, paddingTop: responsivePy, paddingBottom: responsivePy }}
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Cột nội dung bên trái */}
-        <div className="min-w-0 max-w-2xl space-y-4 sm:space-y-6 lg:col-span-7">
+        {/* Cột nội dung */}
+        <div
+          className={`min-w-0 max-w-2xl space-y-4 sm:space-y-6 lg:col-span-7 ${
+            contentPosition === 'right' ? 'lg:order-2' : 'lg:order-1'
+          }`}
+        >
           {badgeText && (
             <div
               className="inline-flex max-w-full items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-wider sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs"
@@ -178,8 +193,12 @@ export default function HeroSplit({
           </div>
         </div>
 
-        {/* Cột hình ảnh bên phải + Thẻ đánh giá nổi */}
-        <div className="relative pb-4 sm:pb-0 lg:col-span-5">
+        {/* Cột hình ảnh + Thẻ đánh giá nổi */}
+        <div
+          className={`relative pb-4 sm:pb-0 lg:col-span-5 ${
+            contentPosition === 'right' ? 'lg:order-1' : 'lg:order-2'
+          }`}
+        >
           <div className="overflow-hidden rounded-2xl shadow-xl sm:rounded-3xl sm:shadow-2xl">
             <img
               src={featureImage}

@@ -20,8 +20,10 @@ import { builderApi } from '../../api/builderApi.js';
 import { useBuilderStore } from '../builder/store/useBuilderStore.js';
 import { INDUSTRY_OPTIONS, getIndustryStrategy } from './IndustryConfig/industryStrategies.js';
 import MediaPickerModal from './MediaLibrary/MediaPickerModal.jsx';
+import { useTranslation } from '../../i18n/index.js';
 
 export default function BusinessProfile() {
+  const { t } = useTranslation();
   const businessId = useBuilderStore((s) => s.businessId);
   const websiteId = useBuilderStore((s) => s.websiteId);
   const subdomain = useBuilderStore((s) => s.subdomain);
@@ -95,7 +97,7 @@ export default function BusinessProfile() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim()) {
-      setFeedback({ type: 'error', message: 'Vui lòng nhập Tên doanh nghiệp.' });
+      setFeedback({ type: 'error', message: t('dashboard.profile.messages.missingName') });
       return;
     }
 
@@ -128,12 +130,12 @@ export default function BusinessProfile() {
 
       setFeedback({
         type: 'success',
-        message: 'Đã lưu Hồ sơ Doanh nghiệp và đồng bộ biến {{business.*}} xuống MySQL thành công!',
+        message: t('dashboard.profile.messages.saveSuccess'),
       });
     } catch (error) {
       setFeedback({
         type: 'error',
-        message: error?.message || 'Không thể kết nối tới MySQL Backend API (dữ liệu vẫn được cập nhật tạm trong Studio).',
+        message: error?.message || t('dashboard.profile.messages.saveError'),
       });
     } finally {
       setIsSaving(false);
@@ -145,31 +147,33 @@ export default function BusinessProfile() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Hồ sơ Doanh nghiệp</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-white">
+            {t('dashboard.profile.title')}
+          </h1>
           <p className="mt-1 text-sm text-slate-400">
-            Mọi thông tin tại đây tự động liên kết với website qua Data Binding{' '}
+            {t('dashboard.profile.subtitlePrefix')}{' '}
             <code className="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-sky-400">{'{{business.name}}'}</code>,{' '}
             <code className="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-sky-400">{'{{business.phone}}'}</code>.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link
             to={`/site/${subdomain}?preview=1`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-800 no-underline"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-800 no-underline"
           >
-            <ExternalLink className="h-3.5 w-3.5 text-sky-400" />
-            <span>Xem trang /site/{subdomain}</span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+            <span>{t('dashboard.profile.viewSiteBtn', { subdomain })}</span>
           </Link>
 
           <Link
             to={websiteId ? `/builder/${websiteId}` : '/builder'}
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md transition-colors hover:bg-blue-500 no-underline"
           >
-            <Wand2 className="h-3.5 w-3.5" />
-            <span>Mở Builder Studio</span>
+            <Wand2 className="h-3.5 w-3.5 shrink-0" />
+            <span>{t('dashboard.profile.openStudioBtn')}</span>
           </Link>
         </div>
       </div>
@@ -200,7 +204,7 @@ export default function BusinessProfile() {
           {isLoading && (
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              <span>Đang đồng bộ dữ liệu từ MySQL...</span>
+              <span>{t('dashboard.profile.syncing')}</span>
             </div>
           )}
 
@@ -208,7 +212,7 @@ export default function BusinessProfile() {
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                1. Ngành nghề kinh doanh (Industry Strategy)
+                {t('dashboard.profile.step1Title')}
               </label>
               <label className="flex items-center gap-1.5 text-xs text-slate-400 cursor-pointer">
                 <input
@@ -217,7 +221,7 @@ export default function BusinessProfile() {
                   onChange={(e) => setSyncHeroOnIndustryChange(e.target.checked)}
                   className="accent-blue-600 cursor-pointer"
                 />
-                <span>Đồng bộ luôn gợi ý Banner khi đổi ngành</span>
+                <span>{t('dashboard.profile.syncHeroToggle')}</span>
               </label>
             </div>
 
@@ -236,13 +240,15 @@ export default function BusinessProfile() {
                     }`}
                   >
                     <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${option.badgeClass}`}
+                      className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold ${option.badgeClass}`}
                     >
-                      {option.shortLabel}
+                      {t(`dashboard.industry.strategies.${option.id}.shortLabel`)}
                     </span>
-                    <span className="mt-2 text-xs font-bold text-white">{option.label}</span>
+                    <span className="mt-2 text-xs font-bold text-white">
+                      {t(`dashboard.industry.strategies.${option.id}.label`)}
+                    </span>
                     <span className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-400">
-                      {option.description}
+                      {t(`dashboard.industry.strategies.${option.id}.description`)}
                     </span>
                   </button>
                 );
@@ -253,21 +259,21 @@ export default function BusinessProfile() {
           {/* Thông tin định danh & Liên hệ */}
           <div className="space-y-4 pt-2">
             <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
-              2. Thông tin thương hiệu & Liên hệ
+              {t('dashboard.profile.step2Title')}
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="flex flex-col gap-1.5 text-xs sm:col-span-2">
                 <span className="flex items-center gap-1.5 font-medium text-slate-300">
                   <Building2 className="h-3.5 w-3.5 text-sky-400" />
-                  Tên doanh nghiệp <span className="text-rose-400">*</span>
+                  {t('dashboard.profile.businessNameLabel')} <span className="text-rose-400">*</span>
                 </span>
                 <input
                   type="text"
                   required
                   value={form.name}
                   onChange={(e) => handleFieldChange('name', e.target.value)}
-                  placeholder="Ví dụ: La Maison Bistro"
+                  placeholder={t('dashboard.profile.businessNamePlaceholder')}
                   className="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
                 />
               </label>
@@ -275,7 +281,7 @@ export default function BusinessProfile() {
               <label className="flex flex-col gap-1.5 text-xs">
                 <span className="flex items-center gap-1.5 font-medium text-slate-300">
                   <Mail className="h-3.5 w-3.5 text-sky-400" />
-                  Email liên hệ
+                  {t('dashboard.profile.emailLabel')}
                 </span>
                 <input
                   type="email"
@@ -289,7 +295,7 @@ export default function BusinessProfile() {
               <label className="flex flex-col gap-1.5 text-xs">
                 <span className="flex items-center gap-1.5 font-medium text-slate-300">
                   <Phone className="h-3.5 w-3.5 text-sky-400" />
-                  Số điện thoại / Hotline
+                  {t('dashboard.profile.phoneLabel')}
                 </span>
                 <input
                   type="text"
@@ -303,13 +309,13 @@ export default function BusinessProfile() {
               <label className="flex flex-col gap-1.5 text-xs sm:col-span-2">
                 <span className="flex items-center gap-1.5 font-medium text-slate-300">
                   <MapPin className="h-3.5 w-3.5 text-sky-400" />
-                  Địa chỉ kinh doanh
+                  {t('dashboard.profile.addressLabel')}
                 </span>
                 <input
                   type="text"
                   value={form.address}
                   onChange={(e) => handleFieldChange('address', e.target.value)}
-                  placeholder="128 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh"
+                  placeholder={t('dashboard.profile.addressPlaceholder')}
                   className="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
                 />
               </label>
@@ -317,23 +323,23 @@ export default function BusinessProfile() {
               <div className="flex flex-col gap-2 text-xs sm:col-span-2">
                 <span className="flex items-center gap-1.5 font-medium text-slate-300">
                   <ImageIcon className="h-3.5 w-3.5 text-sky-400" />
-                  Đường dẫn Logo (URL)
+                  {t('dashboard.profile.logoUrlLabel')}
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
                   <input
                     type="text"
                     value={form.logo_url}
                     onChange={(e) => handleFieldChange('logo_url', e.target.value)}
-                    placeholder="https://... hoặc chọn trực tiếp từ Thư viện Media"
+                    placeholder={t('dashboard.profile.logoUrlPlaceholder')}
                     className="min-w-[220px] flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowLogoPicker(true)}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-teal-500/50 bg-teal-500/15 px-4 py-2.5 text-xs font-semibold text-teal-300 transition-colors hover:bg-teal-500/25 cursor-pointer"
+                    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-teal-500/50 bg-teal-500/15 px-4 py-2.5 text-xs font-semibold text-teal-300 transition-colors hover:bg-teal-500/25 cursor-pointer"
                   >
-                    <FolderOpen className="h-4 w-4" />
-                    <span>Chọn từ Thư viện</span>
+                    <FolderOpen className="h-4 w-4 shrink-0" />
+                    <span>{t('common.chooseFromLibrary')}</span>
                   </button>
                 </div>
 
@@ -341,10 +347,12 @@ export default function BusinessProfile() {
                   <div className="mt-1 flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
                     <img
                       src={form.logo_url}
-                      alt="Xem trước Logo"
+                      alt={t('dashboard.profile.logoPreviewAlt')}
                       className="h-10 w-auto max-w-[160px] rounded bg-slate-900 object-contain"
                     />
-                    <span className="text-[11px] text-slate-400">Xem trước Logo thương hiệu</span>
+                    <span className="text-[11px] text-slate-400">
+                      {t('dashboard.profile.logoPreviewAlt')}
+                    </span>
                   </div>
                 )}
               </div>
@@ -355,10 +363,12 @@ export default function BusinessProfile() {
             <button
               type="submit"
               disabled={isSaving}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/50 transition-colors hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/50 transition-colors hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
             >
               {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-              <span>{isSaving ? 'Đang lưu xuống MySQL...' : 'Lưu Hồ sơ Doanh nghiệp'}</span>
+              <span>
+                {isSaving ? t('dashboard.profile.savingBtn') : t('dashboard.profile.saveBtn')}
+              </span>
             </button>
           </div>
         </form>
@@ -369,20 +379,26 @@ export default function BusinessProfile() {
           <div className="rounded-2xl border border-slate-800/90 bg-slate-900/50 p-5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400">
               <Sparkles className="h-4 w-4" />
-              <span>Menu gợi ý theo ngành</span>
+              <span>{t('dashboard.profile.suggestedMenuCardTitle')}</span>
             </div>
             <p className="mt-1.5 text-xs text-slate-400">
-              Đang áp dụng Strategy: <strong className="text-white">{activeStrategy.label}</strong> (đã đồng bộ lên thanh Sidebar bên trái).
+              {t('dashboard.profile.applyingStrategyPrefix')}{' '}
+              <strong className="text-white">
+                {t(`dashboard.industry.strategies.${activeStrategy.id}.label`)}
+              </strong>{' '}
+              {t('dashboard.profile.applyingStrategySuffix')}
             </p>
 
             <ul className="mt-3 space-y-2 p-0 list-none">
               {activeStrategy.suggestedSidebarMenus.map((item) => (
                 <li
                   key={item.id}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2 text-xs"
                 >
-                  <span className="font-medium text-slate-200">{item.label}</span>
-                  <span className="font-mono text-[10px] text-sky-400">{item.slug}</span>
+                  <span className="truncate font-medium text-slate-200">
+                    {t(`dashboard.industry.strategies.${activeStrategy.id}.menus.${item.id}`)}
+                  </span>
+                  <span className="shrink-0 font-mono text-[10px] text-sky-400">{item.slug}</span>
                 </li>
               ))}
             </ul>
@@ -391,7 +407,7 @@ export default function BusinessProfile() {
           {/* Card Biến Data Binding trực tiếp */}
           <div className="rounded-2xl border border-slate-800/90 bg-slate-900/50 p-5">
             <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
-              Giá trị Data Binding thực tế
+              {t('dashboard.profile.dataBindingCardTitle')}
             </div>
             <div className="mt-3 space-y-2.5 text-xs">
               {[
@@ -413,7 +429,7 @@ export default function BusinessProfile() {
       {/* Modal chọn hoặc upload Logo trực tiếp cho Hồ sơ Doanh nghiệp */}
       <MediaPickerModal
         isOpen={showLogoPicker}
-        modalTitle="Chọn hoặc Tải lên Logo Doanh nghiệp"
+        modalTitle={t('dashboard.profile.logoModalTitle')}
         defaultCategory={form.industry || 'all'}
         onClose={() => setShowLogoPicker(false)}
         onSelect={(pickedUrl) => handleFieldChange('logo_url', pickedUrl)}

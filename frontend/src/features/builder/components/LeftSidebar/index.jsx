@@ -3,9 +3,11 @@ import { X } from 'lucide-react';
 import ToolRail from './ToolRail.jsx';
 import BlockDrawer from './BlockDrawer.jsx';
 import LayerTree from './LayerTree.jsx';
+import { useTranslation } from '../../../../i18n/index.js';
 
 export default function LeftSidebar({ mobileOpen = false, desktopOpen = true, onCloseMobile }) {
   const [activeTab, setActiveTab] = useState('sections');
+  const { t } = useTranslation();
 
   return (
     <>
@@ -33,7 +35,7 @@ export default function LeftSidebar({ mobileOpen = false, desktopOpen = true, on
             <button
               type="button"
               onClick={onCloseMobile}
-              aria-label="Đóng bảng khối"
+              aria-label={t('studio.blockDrawer.closeAria')}
               className="absolute top-3 right-2.5 z-10 inline-flex h-6 w-6 items-center justify-center rounded-md bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white xl:hidden cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />

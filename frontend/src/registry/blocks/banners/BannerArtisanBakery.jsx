@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Coffee, Sparkles, Wheat } from 'lucide-react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_TRIPTYCH_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -36,6 +37,7 @@ export const BannerArtisanBakeryConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'center',
     eyebrow: 'BOULANGERIE ARTISANALE & SPECIALTY ROASTERY',
     titleLine1: 'Golden Layers,',
     titleAccent: 'Slow-Fermented',
@@ -61,6 +63,7 @@ export const BannerArtisanBakeryConfig = {
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
+    BANNER_TRIPTYCH_POSITION_FIELD,
     { key: 'eyebrow', label: 'Nhãn tiệm bánh & cà phê (Eyebrow)', type: 'text' },
     { key: 'titleLine1', label: 'Tiêu đề dòng 1', type: 'text' },
     { key: 'titleAccent', label: 'Tiêu đề dòng 2 (In nghiêng Caramel)', type: 'text' },
@@ -184,7 +187,7 @@ export default function BannerArtisanBakery(props) {
         {/* 2. Main Editorial 3-Column Magazine Stage */}
         <div key={motionKey} className="relative z-20 flex flex-1 flex-col justify-between">
           <div className="banner-stage-inner banner-stage-pad my-auto">
-            <div className="layout-ribbon-triptych">
+            <div className="layout-ribbon-triptych" data-content-pos={props.contentPosition || 'center'}>
               {/* Column 1 (Left): Top-to-Bottom Arch Mask Reveal (Pastry & Viennoiserie) */}
               <div className="layout-ribbon-left flex flex-col items-center">
                 <div className="banner-parallax-ribbon-l ribbon-arch-card w-full max-w-[305px]">

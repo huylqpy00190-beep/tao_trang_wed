@@ -24,23 +24,21 @@ import {
   resolveBlockColors,
   slugifyAnchor,
 } from '../../../../shared/blockTheme.js';
-
-const DATA_TOKENS = [
-  { label: 'Tên DN', token: '{{business.name}}' },
-  { label: 'SĐT', token: '{{business.phone}}' },
-  { label: 'Địa chỉ', token: '{{business.address}}' },
-];
+import { useTranslation } from '../../../../i18n/index.js';
 
 function QuickColorSwatches({ current, onPick }) {
+  const { t, tSchemaText } = useTranslation();
   const active = current ? normalizeHex(current) : '';
   return (
     <div className="mt-1.5 flex flex-wrap items-center gap-1">
-      <span className="mr-0.5 text-[9px] font-semibold uppercase tracking-wider text-slate-500">Màu sẵn:</span>
+      <span className="mr-0.5 text-[9px] font-semibold uppercase tracking-wider text-slate-500">
+        {t('studio.inspector.swatchesLabel')}
+      </span>
       {QUICK_COLORS.map((c) => (
         <button
           key={c.hex}
           type="button"
-          title={`${c.name} ${c.hex}`}
+          title={`${tSchemaText(c.name)} ${c.hex}`}
           onClick={() => onPick?.(c.hex)}
           style={{ backgroundColor: c.hex }}
           className={`h-[18px] w-[18px] rounded-full border transition-transform hover:scale-125 cursor-pointer ${
@@ -92,8 +90,18 @@ function ColorAccordion({ title, subtitle, defaultOpen = false, children }) {
  * - Select, Boolean Switch, Menu List, Image List, Card List (Thêm / Xoá / Nhân bản / Sắp xếp thẻ)
  */
 export default function DynamicFormEngine({ schema = [], values = {}, defaultProps = {}, onChange }) {
+  const { t, tSchemaText } = useTranslation();
   const business = useBuilderStore((s) => s.business);
   const bindingContext = buildDataBindingContext(business);
+
+  const dataTokens = useMemo(
+    () => [
+      { label: t('studio.inspector.tokens.businessName'), token: '{{business.name}}' },
+      { label: t('studio.inspector.tokens.phone'), token: '{{business.phone}}' },
+      { label: t('studio.inspector.tokens.address'), token: '{{business.address}}' },
+    ],
+    [t]
+  );
 
   // Quản lý thẻ đang mở rộng trong các danh sách cardList theo khoá `${propKey}:${idx}`
   const [expandedCards, setExpandedCards] = useState({});
@@ -101,7 +109,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
   // Quản lý callback khi mở MediaPickerModal cho bất kỳ trường image, imageList hoặc cardList nào
   const [pickerState, setPickerState] = useState({
     open: false,
-    title: 'Chọn ảnh từ Thư viện Media',
+    title: '',
     onPick: null,
   });
 
@@ -152,10 +160,12 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
       <div key={field.key}>
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <div className="truncate text-[11px] font-medium text-slate-300">{field.label}</div>
+          <div className="truncate text-[11px] font-medium text-slate-300">
+            {tSchemaText(field.label)}
+          </div>
           {isAuto && (
             <div className="truncate text-[10px] text-slate-500">
-              Tự động{autoValue ? `: ${autoValue}` : ''}
+              {t('studio.inspector.autoColor')}{autoValue ? `: ${autoValue}` : ''}
             </div>
           )}
         </div>
@@ -176,7 +186,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
           {granular && rawValue && (
             <button
               type="button"
-              title="Xóa ghi đè, quay về tự động"
+              title={t('studio.inspector.clearOverrideTooltip')}
               onClick={() => onChange?.({ [field.key]: '' })}
               className="flex h-6 w-6 items-center justify-center rounded-md border border-slate-700 bg-slate-900 text-xs text-slate-400 hover:border-slate-500 hover:text-white cursor-pointer"
             >
@@ -193,7 +203,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
   if (!schema.length) {
     return (
       <div className="rounded-xl border border-dashed border-slate-800 p-5 text-center text-xs text-slate-500">
-        Không có thuộc tính nào khớp với bộ lọc hiện tại.
+        {t('studio.inspector.noMatchingProps')}
       </div>
     );
   }
@@ -203,6 +213,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
       {restSchema.map((field) => {
         const propKey = field.key || field.name;
         const currentVal = values[propKey] !== undefined ? values[propKey] : defaultProps[propKey];
+        const fieldLabel = tSchemaText(field.label);
 
         // 1. Boolean Pill Switch
         if (field.type === 'boolean') {
@@ -210,9 +221,9 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
           return (
             <div
               key={propKey}
-              className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/50 px-3 py-2.5 text-xs"
+              className="flex items-center justify-between gap-2 rounded-xl border border-slate-800/80 bg-slate-900/50 px-3 py-2.5 text-xs"
             >
-              <span className="font-medium text-slate-200">{field.label}</span>
+              <span className="font-medium text-slate-200">{fieldLabel}</span>
               <button
                 type="button"
                 role="switch"
@@ -245,8 +256,8 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
               className="flex flex-col gap-2 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-xs"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-medium text-slate-200">{field.label}</span>
-                <div className="flex items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5">
+                <span className="font-medium text-slate-200">{fieldLabel}</span>
+                <div className="flex shrink-0 items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-1.5 py-0.5">
                   <input
                     type="number"
                     min={min}
@@ -285,7 +296,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
           return (
             <div key={propKey}>
               <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                {field.label}
+                {fieldLabel}
               </label>
               <div className="flex items-center overflow-hidden rounded-lg border border-slate-700 bg-slate-900 focus-within:border-sky-500">
                 <span className="shrink-0 border-r border-slate-700 bg-slate-800/70 px-2.5 py-2 font-mono text-xs text-slate-400">#</span>
@@ -300,10 +311,10 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
               </div>
               <p className="mt-1 font-mono text-[10px] text-slate-500">
                 {slug
-                  ? `Khối này đang gắn với #${slug}`
+                  ? t('studio.inspector.anchorBoundTo', { slug })
                   : defaultSlug
-                    ? `Mặc định: #${defaultSlug}`
-                    : 'Để trống để dùng mặc định theo nhóm khối'}
+                    ? t('studio.inspector.anchorDefault', { slug: defaultSlug })
+                    : t('studio.inspector.anchorLeaveBlank')}
               </p>
             </div>
           );
@@ -319,7 +330,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
               key={propKey}
               className="flex flex-col gap-2 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-xs"
             >
-              <span className="font-medium text-slate-200">{field.label}</span>
+              <span className="font-medium text-slate-200">{fieldLabel}</span>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
@@ -340,22 +351,53 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
           );
         }
 
-        // 4. Select Dropdown
+        // 4. Select Dropdown / Segmented Pill Toggle (khi <= 3 lựa chọn như Đổi Trái / Phải)
         if (field.type === 'select') {
+          const opts = field.options || [];
+          if (opts.length >= 2 && opts.length <= 3) {
+            return (
+              <div
+                key={propKey}
+                className="flex flex-col gap-2 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-xs"
+              >
+                <span className="font-medium text-slate-200">{fieldLabel}</span>
+                <div className="grid gap-1.5 rounded-xl border border-slate-800 bg-slate-950 p-1" style={{ gridTemplateColumns: `repeat(${opts.length}, minmax(0, 1fr))` }}>
+                  {opts.map((opt) => {
+                    const active = String(currentVal ?? opts[0]?.value) === String(opt.value);
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => onChange({ [propKey]: opt.value })}
+                        className={`rounded-lg px-2 py-1.5 text-center text-[11px] font-semibold leading-tight transition-all cursor-pointer ${
+                          active
+                            ? 'bg-blue-600 text-white shadow'
+                            : 'text-slate-400 hover:bg-slate-900 hover:text-slate-100'
+                        }`}
+                      >
+                        {tSchemaText(opt.label)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          }
+
           return (
             <label
               key={propKey}
               className="flex flex-col gap-1.5 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-xs"
             >
-              <span className="font-medium text-slate-200">{field.label}</span>
+              <span className="font-medium text-slate-200">{fieldLabel}</span>
               <select
                 value={currentVal ?? ''}
                 onChange={(e) => onChange({ [propKey]: e.target.value })}
                 className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-100 focus:border-blue-500 focus:outline-none"
               >
-                {(field.options || []).map((opt) => (
+                {opts.map((opt) => (
                   <option key={opt.value} value={opt.value}>
-                    {opt.label}
+                    {tSchemaText(opt.label)}
                   </option>
                 ))}
               </select>
@@ -375,12 +417,12 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
               className="flex flex-col gap-2 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-xs"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-medium text-slate-200">{field.label}</span>
+                <span className="font-medium text-slate-200">{fieldLabel}</span>
                 <button
                   type="button"
-                  title="Dùng Logo từ Hồ sơ Doanh nghiệp"
+                  title={t('studio.inspector.useBusinessLogoTooltip')}
                   onClick={() => onChange({ [propKey]: '{{business.logo_url}}' })}
-                  className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-sky-400 hover:bg-slate-700 cursor-pointer"
+                  className="shrink-0 rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-sky-400 hover:bg-slate-700 cursor-pointer"
                 >
                   {'{{logo}}'}
                 </button>
@@ -397,25 +439,28 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                 <button
                   type="button"
                   onClick={() =>
-                    openMediaPicker(`Chọn ảnh: ${field.label}`, (pickedUrl) => {
-                      onChange({ [propKey]: pickedUrl });
-                    })
+                    openMediaPicker(
+                      t('studio.inspector.pickImageTitle', { label: fieldLabel }),
+                      (pickedUrl) => {
+                        onChange({ [propKey]: pickedUrl });
+                      }
+                    )
                   }
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-teal-500/50 bg-teal-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-teal-300 transition-colors hover:bg-teal-500/25 cursor-pointer"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-teal-500/50 bg-teal-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-teal-300 transition-colors hover:bg-teal-500/25 cursor-pointer"
                 >
-                  <FolderOpen className="h-3.5 w-3.5" />
-                  <span>Chọn từ Thư viện</span>
+                  <FolderOpen className="h-3.5 w-3.5 shrink-0" />
+                  <span>{t('common.chooseFromLibrary')}</span>
                 </button>
               </div>
 
               {hasPreview ? (
                 <div className="relative overflow-hidden rounded-lg border border-slate-800 bg-slate-950">
-                  <img src={previewUrl} alt="Preview" className="h-24 w-full object-cover" />
+                  <img src={previewUrl} alt={t('common.preview')} className="h-24 w-full object-cover" />
                 </div>
               ) : (
                 <div className="flex h-16 items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-800 text-[11px] text-slate-500">
                   <ImageIcon className="h-3.5 w-3.5" />
-                  <span>Xem trước hình ảnh</span>
+                  <span>{t('studio.inspector.imagePreviewPlaceholder')}</span>
                 </div>
               )}
             </div>
@@ -431,7 +476,9 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
             });
           };
           const addItem = () => {
-            onChange({ [propKey]: [...list, { label: 'Mục mới', href: '#' }] });
+            onChange({
+              [propKey]: [...list, { label: t('studio.inspector.newMenuItem'), href: '#' }],
+            });
           };
           const removeItem = (idx) => {
             onChange({ [propKey]: list.filter((_, i) => i !== idx) });
@@ -442,16 +489,16 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
               key={propKey}
               className="flex flex-col gap-2 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-xs"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-medium text-slate-200">
-                  {field.label} <span className="text-slate-500">({list.length})</span>
+                  {fieldLabel} <span className="text-slate-500">({list.length})</span>
                 </span>
                 <button
                   type="button"
                   onClick={addItem}
-                  className="inline-flex items-center gap-1 rounded-md bg-blue-600/20 px-2 py-1 text-[11px] font-medium text-sky-400 hover:bg-blue-600/30 cursor-pointer"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-blue-600/20 px-2 py-1 text-[11px] font-medium text-sky-400 hover:bg-blue-600/30 cursor-pointer"
                 >
-                  <Plus className="h-3 w-3" /> Thêm link
+                  <Plus className="h-3 w-3" /> {t('studio.inspector.addLinkBtn')}
                 </button>
               </div>
 
@@ -464,7 +511,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                     <input
                       type="text"
                       value={item.label || ''}
-                      placeholder="Tên mục"
+                      placeholder={t('studio.inspector.menuItemPlaceholder')}
                       onChange={(e) => updateItem(idx, { label: e.target.value })}
                       className="w-1/2 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] text-slate-100 focus:border-blue-500 focus:outline-none"
                     />
@@ -477,7 +524,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                     />
                     <button
                       type="button"
-                      title="Xoá mục"
+                      title={t('studio.inspector.deleteItemTooltip')}
                       onClick={() => removeItem(idx)}
                       className="rounded p-1 text-slate-500 hover:bg-red-500/15 hover:text-red-400 cursor-pointer"
                     >
@@ -504,7 +551,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                 ...list,
                 {
                   url: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
-                  caption: `Ảnh #${list.length + 1}`,
+                  caption: t('studio.inspector.imageNumber', { index: list.length + 1 }),
                 },
               ],
             });
@@ -520,21 +567,21 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-medium text-slate-200">
-                  {field.label} <span className="text-slate-500">({list.length})</span>
+                  {fieldLabel} <span className="text-slate-500">({list.length})</span>
                 </span>
                 <button
                   type="button"
                   onClick={addImage}
-                  className="inline-flex items-center gap-1 rounded-md border border-teal-500/40 bg-teal-500/15 px-2 py-1 text-[11px] font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-teal-500/40 bg-teal-500/15 px-2 py-1 text-[11px] font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
                 >
                   <Plus className="h-3 w-3" />
-                  <span>Thêm thẻ ảnh</span>
+                  <span>{t('studio.inspector.addImageCardBtn')}</span>
                 </button>
               </div>
 
               {list.length === 0 && (
                 <div className="rounded-lg border border-dashed border-slate-800 p-3 text-center text-[11px] text-slate-500">
-                  Chưa có ảnh nào. Nhấn &ldquo;Thêm thẻ ảnh&rdquo; để tạo mới.
+                  {t('studio.inspector.emptyImageList')}
                 </div>
               )}
 
@@ -547,11 +594,15 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                     <div className="flex min-w-0 items-center gap-2">
                       <img
                         src={img.url}
-                        alt={img.caption || `Ảnh ${idx + 1}`}
+                        alt={
+                          img.caption ||
+                          t('studio.inspector.imageNumber', { index: idx + 1 })
+                        }
                         className="h-9 w-12 shrink-0 rounded bg-slate-800 object-cover"
                       />
                       <span className="truncate text-[11px] font-semibold text-slate-300">
-                        Ảnh #{idx + 1} {idx === 0 && list.length >= 5 && <span className="text-sky-400">(2×2)</span>}
+                        {t('studio.inspector.imageNumber', { index: idx + 1 })}{' '}
+                        {idx === 0 && list.length >= 5 && <span className="text-sky-400">(2×2)</span>}
                       </span>
                     </div>
 
@@ -559,22 +610,25 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                       <button
                         type="button"
                         onClick={() =>
-                          openMediaPicker(`Chọn Ảnh #${idx + 1}`, (pickedUrl, item) => {
-                            updateImage(idx, {
-                              url: pickedUrl,
-                              ...(item?.title && !img.caption ? { caption: item.title } : {}),
-                            });
-                          })
+                          openMediaPicker(
+                            t('studio.inspector.pickImageNumberTitle', { index: idx + 1 }),
+                            (pickedUrl, item) => {
+                              updateImage(idx, {
+                                url: pickedUrl,
+                                ...(item?.title && !img.caption ? { caption: item.title } : {}),
+                              });
+                            }
+                          )
                         }
-                        className="inline-flex items-center gap-1 rounded-md border border-teal-500/40 bg-teal-500/15 px-2 py-1 text-[10px] font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
+                        className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-teal-500/40 bg-teal-500/15 px-2 py-1 text-[10px] font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
                       >
                         <FolderOpen className="h-3 w-3" />
-                        <span>Thư viện</span>
+                        <span>{t('common.library')}</span>
                       </button>
 
                       <button
                         type="button"
-                        title="Xoá thẻ ảnh này"
+                        title={t('studio.inspector.deleteImageCardTooltip')}
                         onClick={() => removeImage(idx)}
                         className="rounded-md border border-red-900/50 bg-red-950/40 p-1 text-red-400 transition-colors hover:bg-red-600 hover:text-white cursor-pointer"
                       >
@@ -585,14 +639,14 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                   <input
                     type="text"
                     value={img.url || ''}
-                    placeholder="URL hình ảnh..."
+                    placeholder={t('studio.inspector.imageUrlPlaceholder')}
                     onChange={(e) => updateImage(idx, { url: e.target.value })}
                     className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] text-slate-100 focus:border-blue-500 focus:outline-none"
                   />
                   <input
                     type="text"
                     value={img.caption || ''}
-                    placeholder="Chú thích ảnh..."
+                    placeholder={t('studio.inspector.imageCaptionPlaceholder')}
                     onChange={(e) => updateImage(idx, { caption: e.target.value })}
                     className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] text-slate-300 focus:border-blue-500 focus:outline-none"
                   />
@@ -612,8 +666,12 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
             fallbackItems,
             field.normalizeItem
           );
-          const itemLabel = field.itemLabel || 'Thẻ';
-          const addLabel = field.addLabel || 'Thêm thẻ';
+          const itemLabel = field.itemLabel
+            ? tSchemaText(field.itemLabel)
+            : t('studio.inspector.defaultCardItem');
+          const addLabel = field.addLabel
+            ? tSchemaText(field.addLabel)
+            : t('studio.inspector.defaultAddCard');
           const subFields = Array.isArray(field.fields) ? field.fields : [];
 
           const commitList = (nextList) => {
@@ -664,7 +722,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
               {/* Header Danh sách thẻ + Nút Thêm thẻ */}
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-slate-100">
-                  {field.label}{' '}
+                  {fieldLabel}{' '}
                   <span className="rounded-full bg-teal-500/20 px-1.5 py-0.5 text-[10px] text-teal-300">
                     {list.length}
                   </span>
@@ -672,7 +730,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                 <button
                   type="button"
                   onClick={handleAddCard}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-teal-500/50 bg-teal-500/20 px-2.5 py-1 text-[11px] font-bold text-teal-300 transition-colors hover:bg-teal-500/30 cursor-pointer"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-teal-500/50 bg-teal-500/20 px-2.5 py-1 text-[11px] font-bold text-teal-300 transition-colors hover:bg-teal-500/30 cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>{addLabel}</span>
@@ -681,7 +739,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
 
               {list.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/60 p-4 text-center text-[11px] text-slate-500">
-                  Chưa có {itemLabel.toLowerCase()} nào. Nhấn &ldquo;{addLabel}&rdquo; để tạo mới.
+                  {t('studio.inspector.emptyCardGroup', { item: itemLabel, add: addLabel })}
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -742,7 +800,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                           <div className="flex shrink-0 items-center gap-0.5">
                             <button
                               type="button"
-                              title="Đưa lên"
+                              title={t('studio.inspector.moveCardUpTooltip')}
                               disabled={idx === 0}
                               onClick={() => handleMoveCard(idx, 'up')}
                               className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-25 cursor-pointer"
@@ -751,7 +809,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                             </button>
                             <button
                               type="button"
-                              title="Đưa xuống"
+                              title={t('studio.inspector.moveCardDownTooltip')}
                               disabled={idx === list.length - 1}
                               onClick={() => handleMoveCard(idx, 'down')}
                               className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-25 cursor-pointer"
@@ -760,7 +818,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                             </button>
                             <button
                               type="button"
-                              title="Nhân bản thẻ"
+                              title={t('studio.inspector.duplicateCardTooltip')}
                               onClick={() => handleDuplicateCard(idx)}
                               className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-sky-300 cursor-pointer"
                             >
@@ -768,7 +826,9 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                             </button>
                             <button
                               type="button"
-                              title={`Xoá ${itemLabel.toLowerCase()} này`}
+                              title={t('studio.inspector.deleteCardItemTooltip', {
+                                item: itemLabel,
+                              })}
                               onClick={() => handleRemoveCard(idx)}
                               className="rounded p-1 text-red-400 hover:bg-red-600 hover:text-white cursor-pointer"
                             >
@@ -782,16 +842,17 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                           <div className="space-y-2.5 border-t border-slate-800/90 bg-slate-900/50 p-2.5">
                             {subFields.map((sf) => {
                               const sfVal = card?.[sf.key];
+                              const sfLabel = tSchemaText(sf.label);
 
                               if (sf.type === 'boolean') {
                                 const checked = Boolean(sfVal);
                                 return (
                                   <div
                                     key={sf.key}
-                                    className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-2.5 py-2"
+                                    className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-2.5 py-2"
                                   >
                                     <span className="text-[11px] font-medium text-slate-300">
-                                      {sf.label}
+                                      {sfLabel}
                                     </span>
                                     <button
                                       type="button"
@@ -821,24 +882,26 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
 
                                 return (
                                   <div key={sf.key} className="space-y-1.5">
-                                    <div className="flex items-center justify-between">
+                                    <div className="flex items-center justify-between gap-2">
                                       <span className="text-[11px] font-medium text-slate-300">
-                                        {sf.label}
+                                        {sfLabel}
                                       </span>
                                       <button
                                         type="button"
                                         onClick={() =>
                                           openMediaPicker(
-                                            `Chọn ảnh: ${displayTitle}`,
+                                            t('studio.inspector.pickImageTitle', {
+                                              label: displayTitle,
+                                            }),
                                             (pickedUrl) => {
                                               handleUpdateCardField(idx, sf.key, pickedUrl);
                                             }
                                           )
                                         }
-                                        className="inline-flex items-center gap-1 rounded border border-teal-500/40 bg-teal-500/15 px-2 py-0.5 text-[10px] font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
+                                        className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-teal-500/40 bg-teal-500/15 px-2 py-0.5 text-[10px] font-semibold text-teal-300 hover:bg-teal-500/25 cursor-pointer"
                                       >
                                         <FolderOpen className="h-3 w-3" />
-                                        <span>Thư viện</span>
+                                        <span>{t('common.library')}</span>
                                       </button>
                                     </div>
                                     <input
@@ -870,7 +933,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                               return (
                                 <div key={sf.key} className="space-y-1">
                                   <span className="text-[11px] font-medium text-slate-300">
-                                    {sf.label}
+                                    {sfLabel}
                                   </span>
                                   {sf.type === 'textarea' ? (
                                     <textarea
@@ -894,14 +957,17 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
                                     />
                                   )}
                                   <div className="flex flex-wrap items-center gap-1">
-                                    {DATA_TOKENS.map((t) => (
+                                    {dataTokens.map((tok) => (
                                       <button
-                                        key={t.token}
+                                        key={tok.token}
                                         type="button"
-                                        onClick={() => appendSubToken(t.token)}
+                                        title={t('studio.inspector.insertTokenTooltip', {
+                                          token: tok.token,
+                                        })}
+                                        onClick={() => appendSubToken(tok.token)}
                                         className="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] text-slate-400 hover:bg-slate-700 hover:text-sky-300 cursor-pointer"
                                       >
-                                        +{t.label}
+                                        +{tok.label}
                                       </button>
                                     ))}
                                   </div>
@@ -931,7 +997,7 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
             key={propKey}
             className="flex flex-col gap-1.5 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3 text-xs"
           >
-            <span className="font-medium text-slate-200">{field.label}</span>
+            <span className="font-medium text-slate-200">{fieldLabel}</span>
 
             {field.type === 'textarea' ? (
               <textarea
@@ -953,16 +1019,16 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
 
             {/* Gợi ý chèn nhanh biến Hồ sơ Doanh nghiệp */}
             <div className="flex flex-wrap items-center gap-1 pt-0.5">
-              <Braces className="h-3 w-3 text-slate-500 mr-0.5" />
-              {DATA_TOKENS.map((t) => (
+              <Braces className="mr-0.5 h-3 w-3 text-slate-500" />
+              {dataTokens.map((tok) => (
                 <button
-                  key={t.token}
+                  key={tok.token}
                   type="button"
-                  title={`Chèn biến ${t.token}`}
-                  onClick={() => appendToken(t.token)}
+                  title={t('studio.inspector.insertTokenTooltip', { token: tok.token })}
+                  onClick={() => appendToken(tok.token)}
                   className="rounded bg-slate-800/90 px-1.5 py-0.5 text-[10px] text-slate-400 transition-colors hover:bg-slate-700 hover:text-sky-300 cursor-pointer"
                 >
-                  +{t.label}
+                  +{tok.label}
                 </button>
               ))}
             </div>
@@ -971,7 +1037,11 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
       })}
 
       {groupedColors.global.length > 0 && (
-        <ColorAccordion title="Màu tổng thể" subtitle="Chủ đạo · Nền khối · Chữ tổng" defaultOpen>
+        <ColorAccordion
+          title={t('studio.inspector.colorGroups.globalTitle')}
+          subtitle={t('studio.inspector.colorGroups.globalSub')}
+          defaultOpen
+        >
           {groupedColors.global.map((field) => renderColorControl(field, false))}
           <div className="mt-1 border-t border-slate-800/80 pt-2.5">
             <button
@@ -979,26 +1049,35 @@ export default function DynamicFormEngine({ schema = [], values = {}, defaultPro
               onClick={resetAllColors}
               className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 transition-colors hover:border-slate-500 hover:text-white cursor-pointer"
             >
-              Đặt lại màu mặc định
+              {t('studio.inspector.colorGroups.resetColorsBtn')}
             </button>
           </div>
         </ColorAccordion>
       )}
 
       {groupedColors.header.length > 0 && (
-        <ColorAccordion title="Màu Tiêu đề & Mô tả khối" subtitle="Ghi đè từng phần, để trống để tự động">
+        <ColorAccordion
+          title={t('studio.inspector.colorGroups.headerTitle')}
+          subtitle={t('studio.inspector.colorGroups.headerSub')}
+        >
           {groupedColors.header.map((field) => renderColorControl(field, true))}
         </ColorAccordion>
       )}
 
       {groupedColors.card.length > 0 && (
-        <ColorAccordion title="Màu Thẻ & Nội dung con" subtitle="Tự động theo nền thẻ, không phụ thuộc nền tối khối">
+        <ColorAccordion
+          title={t('studio.inspector.colorGroups.cardTitle')}
+          subtitle={t('studio.inspector.colorGroups.cardSub')}
+        >
           {groupedColors.card.map((field) => renderColorControl(field, true))}
         </ColorAccordion>
       )}
 
       {groupedColors.featuredButton.length > 0 && (
-        <ColorAccordion title="Màu Thẻ nổi bật & Nút bấm" subtitle="Thẻ được nhấn mạnh và các nút CTA">
+        <ColorAccordion
+          title={t('studio.inspector.colorGroups.featuredButtonTitle')}
+          subtitle={t('studio.inspector.colorGroups.featuredButtonSub')}
+        >
           {groupedColors.featuredButton.map((field) => renderColorControl(field, true))}
         </ColorAccordion>
       )}

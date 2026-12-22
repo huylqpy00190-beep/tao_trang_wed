@@ -164,8 +164,8 @@ export default function NavClassic({
           </span>
         </a>
 
-        {/* Desktop Navigation Links (lg+ để tránh tràn trên Tablet 768px) */}
-        <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
+        {/* Desktop Navigation Links (lg+ tinh chỉnh gọn gàng 1 dòng trên cả 1024px & 1280px) */}
+        <nav className="hidden items-center gap-2.5 text-[13px] font-medium lg:flex xl:gap-5 xl:text-sm">
           {safeMenu.map((item, index) => (
             <a
               key={`${item.label}-${index}`}
@@ -183,7 +183,7 @@ export default function NavClassic({
         {displayCta && (
           <ShineButton
             href={ctaHref}
-            className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold shadow-sm no-underline lg:inline-flex"
+            className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold shadow-sm no-underline lg:inline-flex xl:px-4 xl:py-2.5 xl:text-sm"
             style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
             onClick={handleAnchorClick}
           >

@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import { ArrowUpRight, Clock, Disc3, Sparkles, Wine } from 'lucide-react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_SPLIT_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -36,6 +37,7 @@ export const BannerRooftopLoungeConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'left',
     verticalRailText: 'PENTHOUSE 38 • MIXOLOGY & RARE VINTAGES',
     eyebrow: 'HIGH-ALTITUDE COCKTAIL & WINE SALON',
     titleLine1: 'Midnight',
@@ -64,7 +66,8 @@ export const BannerRooftopLoungeConfig = {
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
-    { key: 'verticalRailText', label: 'Chữ dọc lề trái (Vertical Rail)', type: 'text' },
+    BANNER_SPLIT_POSITION_FIELD,
+    { key: 'verticalRailText', label: 'Chữ dọc lề bên (Vertical Rail)', type: 'text' },
     { key: 'eyebrow', label: 'Nhãn không gian Lounge (Eyebrow)', type: 'text' },
     { key: 'titleLine1', label: 'Tiêu đề dòng 1', type: 'text' },
     { key: 'titleAccent', label: 'Tiêu đề dòng 2 (In nghiêng Champagne)', type: 'text' },
@@ -221,12 +224,14 @@ export default function BannerRooftopLounge(props) {
           }}
         />
 
-        {/* 3. Shell: Left Vertical Typography Rail + Off-Axis Prism Glass Stage + Bottom Music Bar */}
-        <div key={motionKey} className="layout-prism-shell relative z-20">
+        {/* 3. Shell: Vertical Typography Rail + Off-Axis Prism Glass Stage + Bottom Music Bar */}
+        <div key={motionKey} className="layout-prism-shell relative z-20" data-content-pos={props.contentPosition || 'left'}>
           {/* Vertical Marginalia Typography Rail */}
           {verticalRailText && (
             <aside
-              className="layout-prism-rail flex-col items-center justify-between border-r py-8"
+              className={`layout-prism-rail flex-col items-center justify-between py-8 ${
+                props.contentPosition === 'right' ? 'border-l' : 'border-r'
+              }`}
               style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}
             >
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: amberCol }} />
@@ -242,7 +247,7 @@ export default function BannerRooftopLounge(props) {
 
           {/* Main Centered Lounge Stage (max-w-1320px) */}
           <div className="banner-stage-inner banner-stage-pad flex flex-1 flex-col justify-between gap-6">
-            <div className="layout-prism-grid my-auto py-2">
+            <div className="layout-prism-grid my-auto py-2" data-content-pos={props.contentPosition || 'left'}>
               {/* Left Off-Axis Frosted Prism Glass Panel */}
               <div
                 className="prism-panel-enter relative overflow-hidden rounded-3xl border p-6 shadow-[0_30px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-9"
@@ -353,7 +358,7 @@ export default function BannerRooftopLounge(props) {
                         <button
                           type="button"
                           onClick={(e) => triggerAction(secondaryCtaLabel, 'menu', e)}
-                          className="font-jakarta cursor-pointer rounded-full border px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white/10"
+                          className="font-jakarta cursor-pointer whitespace-nowrap rounded-full border px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white/10"
                           style={{
                             borderColor: 'rgba(255, 255, 255, 0.24)',
                             backgroundColor: secondaryBtnBg || 'rgba(255, 255, 255, 0.05)',

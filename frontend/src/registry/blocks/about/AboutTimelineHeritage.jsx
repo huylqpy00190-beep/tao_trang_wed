@@ -210,7 +210,7 @@ export default function AboutTimelineHeritage(props) {
           />
           <StaggerContainer
             stagger={0.08}
-            className="grid grid-cols-2 gap-3 sm:-mt-5 sm:grid-cols-4 sm:gap-4"
+            className="grid grid-cols-1 gap-3 min-[460px]:grid-cols-2 sm:-mt-5 sm:grid-cols-4 sm:gap-4"
           >
             {milestones.map((item, idx) => {
               const isSelected = idx === safeIdx;
@@ -245,7 +245,7 @@ export default function AboutTimelineHeritage(props) {
                       }}
                     />
                     <span className="font-serif text-xl font-black tracking-wide sm:text-2xl">
-                      <AnimatedCounter value={item.year} duration={1.1} />
+                      {item.year}
                     </span>
                     <span className="mt-1 text-[11px] font-semibold leading-snug opacity-90">
                       {item.title}

@@ -163,7 +163,11 @@ export default function HighlightStatsCounter(props) {
               <StaggerItem key={idx}>
                 <HoverLiftCard
                   lift={5}
-                  className="group relative min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-3 space-y-1.5 sm:p-4"
+                  className="group relative min-w-0 rounded-2xl border p-3 space-y-1.5 sm:p-4"
+                  style={{
+                    borderColor: __theme.isDarkBg ? 'rgba(255,255,255,0.1)' : cardBorderColor,
+                    backgroundColor: __theme.isDarkBg ? 'rgba(255,255,255,0.03)' : cardBgColor,
+                  }}
                 >
                   <CanvasCardDeleteButton
                     title={`Xoá "${item.label || idx + 1}"`}
@@ -183,7 +187,7 @@ export default function HighlightStatsCounter(props) {
         )}
 
         <CanvasAddCardBar
-          dark
+          dark={__theme.isDarkBg}
           label="Thêm thẻ chỉ số"
           isEmpty={stats.length === 0}
           onClick={() => addCard()}

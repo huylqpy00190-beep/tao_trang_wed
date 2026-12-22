@@ -85,7 +85,7 @@ export const RESTAURANT_PRESETS_10_TO_12 = [
         props: {
           sectionId: 'about',
           eyebrow: 'NGHỆ THUẬT REACTION MAILLARD & PHÒNG LẠNH BIA TƯƠI',
-          heading: 'Không làm sẵn — Mỗi chiếc Burger được ép xèo xèo trên chảo gang 260°C trong 90 giây',
+          heading: 'Ép tươi trực tiếp trên bàn gang 260°C rực lửa trong đúng 90 giây',
           paragraph1:
             'Khác với những miếng thịt dày nướng sẵn dễ bị khô, {{business.name}} phối trộn tỷ lệ vàng giữa ức bò Brisket, nạc vai Chuck và diềm thăn ủ khô, vo viên thoáng tay rồi ép mạnh xuống mặt gang rực nóng để tạo lớp vỏ caramel giòn rụm mà bên trong vẫn mọng nước.',
           paragraph2:
@@ -118,7 +118,7 @@ export const RESTAURANT_PRESETS_10_TO_12 = [
           tab1Label: 'Smash Burgers',
           tab2Label: 'Món Nhắm & Fries',
           tab3Label: '16 Vòi Craft Beer',
-          starters: [
+          startersItems: [
             {
               name: 'Classic Double Cheddar Smash',
               price: '165.000đ',
@@ -144,7 +144,7 @@ export const RESTAURANT_PRESETS_10_TO_12 = [
               img: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=400&q=80',
             },
           ],
-          mains: [
+          mainsItems: [
             {
               name: 'Loaded Truffle Parmigiano Hand-Cut Fries',
               price: '115.000đ',
@@ -164,7 +164,7 @@ export const RESTAURANT_PRESETS_10_TO_12 = [
               img: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=400&q=80',
             },
           ],
-          drinks: [
+          drinksItems: [
             {
               name: 'Khay Thử 4 Vị Bia Thủ Công (Tasting Flight 4 × 180ml)',
               price: '195.000đ',
@@ -321,7 +321,7 @@ export const RESTAURANT_PRESETS_10_TO_12 = [
           weekdayHours: 'Thứ 2 – Thứ 5: 11:00 – 00:00 (Happy Hour Bia Tươi 16:00 – 19:00)',
           weekendHours: 'Thứ 6 – Chủ Nhật: 11:00 – 01:30 Đêm (Live DJ & Thể Thao Cuối Tuần)',
           mapEmbedUrl:
-            'https://www.openstreetmap.org/export/embed.html?bbox=106.698%2C10.771%2C106.708%2C10.778&layer=mapnik',
+            'https://maps.google.com/maps?q=128%20Nguy%E1%BB%85n%20Hu%E1%BB%87%2C%20Qu%E1%BA%ADn%201%2C%20TP.HCM&t=&z=16&ie=UTF8&iwloc=&output=embed',
           backgroundColor: '#141419',
           textColor: '#FAFAFA',
           accentColor: '#F59E0B',
@@ -423,7 +423,7 @@ export const RESTAURANT_PRESETS_10_TO_12 = [
         type: 'NavEditorialSplit',
         props: {
           brandName: '{{business.name}}',
-          brandTagline: 'REGENERATIVE FARM-TO-TABLE KITCHEN & ARTISAN ROASTERY',
+          brandTagline: 'FARM-TO-TABLE KITCHEN & ARTISAN ROASTERY',
           serviceShiftText: 'Thu hoạch sớm 05:30 AM · Bữa Trưa & Bữa Tối Theo Mùa 10:30–22:00',
           phone: '{{business.phone}}',
           menuItems: [
@@ -707,7 +707,7 @@ export const RESTAURANT_PRESETS_10_TO_12 = [
         props: {
           sectionId: 'reviews',
           eyebrow: 'BẢO CHỨNG NÔNG SẢN SẠCH & BỀN VỮNG',
-          heading: 'Cam kết minh bạch từ nông trại tới bàn ăn gia đình bạn tại {{business.name}}',
+          heading: 'Cam kết minh bạch từ nông trại tới bàn ăn tại {{business.name}}',
           certCode: 'CHỨNG NHẬN CANH TÁC HỮU CƠ & BẾP XANH KHÔNG HÓA CHẤT',
           certTitle: 'Kiểm định mẫu đất, nước tưới và độ tươi nguyên liệu định kỳ hàng tuần',
           certDesc:
@@ -860,7 +860,7 @@ export const RESTAURANT_PRESETS_10_TO_12 = [
         props: {
           sectionId: 'hero',
           verticalRailText: 'PENTHOUSE 38 • MIXOLOGY & RARE VINTAGES',
-          eyebrow: 'PENTHOUSE TẦNG 38 • COCKTAIL ĐỘC BẢN & SKYLINE TAPAS',
+          eyebrow: 'PENTHOUSE TẦNG 38 • MIXOLOGY & TAPAS',
           titleLine1: 'Đêm Giả Kim',
           titleAccent: 'Trên Đỉnh Chân Trời',
           titleLine3: 'Thành Phố.',
@@ -891,7 +891,7 @@ export const RESTAURANT_PRESETS_10_TO_12 = [
         props: {
           sectionId: 'about',
           eyebrow: 'NGHỆ THUẬT PHA CHẾ ĐƯƠNG ĐẠI GIỮA TẦNG MÂY',
-          heading: 'Khi hoàng hôn vừa tắt, một thế giới của hương khói, pha lê và âm thanh Hi-Fi thức giấc',
+          heading: 'Khi hoàng hôn tắt, thế giới hương khói, pha lê & Hi-Fi thức giấc',
           quote:
             'Tại tầng 38 của {{business.name}}, mỗi ly Cocktail là một tác phẩm giả kim kết hợp thảo mộc bản địa chưng cất chân không Rotary Evaporator cùng kỹ thuật chạm khắc đá nguyên khối tinh khiết không bọt khí.',
           founderName: 'Head Mixologist Julian Trần',
@@ -987,7 +987,7 @@ export const RESTAURANT_PRESETS_10_TO_12 = [
         props: {
           sectionId: 'pricing',
           eyebrow: 'GÓI BÀN SOFA VIP & BAO TRỌN SÂN THƯỢNG',
-          heading: 'Đặt bàn kỷ niệm, tiệc sinh nhật thượng lưu hoặc sự kiện thương hiệu trên tầng 38',
+          heading: 'Tiệc kỷ niệm, sinh nhật thượng lưu & sự kiện riêng trên tầng 38',
           subtitle:
             'Tất cả gói đặt trước đều có lối đi thang máy VIP riêng không cần chờ đợi tại sảnh tầng trệt.',
           packages: [

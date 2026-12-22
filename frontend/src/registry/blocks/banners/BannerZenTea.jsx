@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Leaf, Sparkles } from 'lucide-react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_SPLIT_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -36,6 +37,7 @@ export const BannerZenTeaConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'left',
     eyebrow: 'MINDFUL TEA SANCTUARY & BOTANICAL CUISINE',
     titleLine1: 'Quiet Harmony,',
     titleAccent: 'Steeped in Pure',
@@ -60,6 +62,7 @@ export const BannerZenTeaConfig = {
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
+    BANNER_SPLIT_POSITION_FIELD,
     { key: 'eyebrow', label: 'Nhãn không gian Trà đạo & Thực dưỡng (Eyebrow)', type: 'text' },
     { key: 'titleLine1', label: 'Tiêu đề dòng 1', type: 'text' },
     { key: 'titleAccent', label: 'Tiêu đề dòng 2 (In nghiêng Xanh trà ngọc)', type: 'text' },
@@ -171,7 +174,7 @@ export default function BannerZenTea(props) {
 
         {/* 2. Vertically Centered 45 / 55 Minimalist Balance (Zero excess top gap) */}
         <div key={motionKey} className="banner-stage-inner banner-stage-pad flex max-w-[1280px] flex-1 flex-col justify-center">
-          <div className="layout-iris-balance">
+          <div className="layout-iris-balance" data-content-pos={props.contentPosition || 'left'}>
             {/* Left 45% Story Column */}
             <div className="space-y-4">
               {eyebrow && (
@@ -238,7 +241,7 @@ export default function BannerZenTea(props) {
               )}
 
               <div className="pt-2">
-                <div className="iris-serene-rise flex flex-wrap items-center gap-3.5" style={{ animationDelay: '0.82s' }}>
+                <div className="iris-serene-rise flex flex-wrap items-center gap-3.5" style={{ animationDelay: '0.38s' }}>
                   {primaryCtaLabel && (
                     <button
                       type="button"
@@ -274,7 +277,7 @@ export default function BannerZenTea(props) {
               {pillars.length > 0 && (
                 <div
                   className="iris-serene-rise flex flex-wrap items-center gap-x-5 gap-y-2 border-t pt-4"
-                  style={{ animationDelay: '0.95s', borderColor: `${pineCol}1A` }}
+                  style={{ animationDelay: '0.5s', borderColor: `${pineCol}1A` }}
                 >
                   {pillars.map((item, idx) => (
                     <span

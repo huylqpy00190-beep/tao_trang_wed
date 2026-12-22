@@ -177,7 +177,7 @@ export default function PricingSetMenu3(props) {
       ctaColor: typeof ctaColor !== 'undefined' ? ctaColor : undefined,
       goldAccent: typeof goldAccent !== 'undefined' ? goldAccent : undefined,
     },
-    { accentColor: '#d97706', backgroundColor: '#f8fafc', textColor: '#0f172a' }
+    { accentColor: '#d97706', backgroundColor: '#f8fafc', textColor: '#0f172a', darkCardBgColor: '#1e293b' }
   );
   accentColor = __theme.accentColor;
   primaryColor = __theme.primaryColor;
@@ -298,7 +298,7 @@ export default function PricingSetMenu3(props) {
                       </h3>
                       <div className="mt-4 flex items-baseline gap-1.5">
                         <span
-                          className="text-3xl font-black transition-transform duration-300 group-hover:scale-[1.03]"
+                          className="whitespace-nowrap text-3xl font-black transition-transform duration-300 group-hover:scale-[1.03]"
                           style={{ color: tier.featured ? featuredPriceColor : priceColor }}
                         >
                           {tier.price}
@@ -335,7 +335,11 @@ export default function PricingSetMenu3(props) {
                       style={{
                         backgroundColor: tier.featured ? buttonBgColor : secondaryButtonBgColor,
                         borderColor: tier.featured ? buttonBgColor : cardBorderColor,
-                        color: tier.featured ? buttonTextColor : secondaryButtonTextColor,
+                        color: tier.featured
+                          ? buttonTextColor
+                          : secondaryButtonBgColor === 'transparent'
+                            ? cardTitleColor
+                            : secondaryButtonTextColor,
                       }}
                       className={`mt-8 block w-full rounded-xl border py-3 text-center text-sm font-bold no-underline ${
                         tier.featured ? 'shadow-md' : 'hover:bg-black/[0.03]'

@@ -251,11 +251,10 @@ export default function NavGlassMinimal(props) {
             <ShineButton
               href={ctaHref}
               onClick={handleAnchorClick}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-2 text-[11px] font-bold shadow-sm no-underline sm:gap-1.5 sm:whitespace-nowrap sm:px-4 sm:text-xs"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-bold shadow-sm no-underline sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
               style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
             >
-              {/* Mobile: nhãn dài tự xuống 2 dòng gọn gàng thay vì bị cắt "..." */}
-              <span className="max-w-[112px] text-center leading-tight [text-wrap:balance] sm:max-w-none">{ctaLabel}</span>
+              <span>{ctaLabel}</span>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </ShineButton>
           )}

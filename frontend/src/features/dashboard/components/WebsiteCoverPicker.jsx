@@ -9,6 +9,7 @@ import {
   Link2,
 } from 'lucide-react';
 import MediaPickerModal from '../MediaLibrary/MediaPickerModal.jsx';
+import { useTranslation } from '../../../i18n/index.js';
 
 /**
  * 8 Ảnh bìa nhận diện nhanh theo chủ đề Nhà hàng / F&B
@@ -74,6 +75,7 @@ export default function WebsiteCoverPicker({
   previewSubdomain = '',
   compact = false,
 }) {
+  const { t } = useTranslation();
   const [pickerState, setPickerState] = useState({ open: false, tab: 'library' });
   const [showUrlInput, setShowUrlInput] = useState(false);
 
@@ -84,13 +86,13 @@ export default function WebsiteCoverPicker({
       {/* Tiêu đề & Cụm nút Tải ảnh máy tính / Thư viện / Link URL */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <ImageIcon className="h-4 w-4 text-teal-400" />
+          <ImageIcon className="h-4 w-4 shrink-0 text-teal-400" />
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-slate-200">
-              Hình đại diện nhận biết Website
+              {t('dashboard.coverPicker.title')}
             </span>
             <p className="m-0 text-[11px] text-slate-400">
-              Hiển thị trên thẻ dự án giúp phân biệt nhanh giữa các website
+              {t('dashboard.coverPicker.subtitle')}
             </p>
           </div>
         </div>
@@ -99,33 +101,33 @@ export default function WebsiteCoverPicker({
           <button
             type="button"
             onClick={() => setPickerState({ open: true, tab: 'upload' })}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-teal-500/40 bg-teal-500/15 px-3 py-1.5 text-[11px] font-bold text-teal-300 transition-colors hover:bg-teal-500/25 cursor-pointer"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-teal-500/40 bg-teal-500/15 px-3 py-1.5 text-[11px] font-bold text-teal-300 transition-colors hover:bg-teal-500/25 cursor-pointer"
           >
-            <UploadCloud className="h-3.5 w-3.5" />
-            <span>Tải ảnh lên</span>
+            <UploadCloud className="h-3.5 w-3.5 shrink-0" />
+            <span>{t('dashboard.coverPicker.uploadBtn')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setPickerState({ open: true, tab: 'library' })}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-800 cursor-pointer"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-800 cursor-pointer"
           >
-            <FolderOpen className="h-3.5 w-3.5 text-sky-400" />
-            <span>Thư viện</span>
+            <FolderOpen className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+            <span>{t('dashboard.coverPicker.libraryBtn')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowUrlInput((v) => !v)}
-            title="Dán đường dẫn URL ảnh"
-            className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+            title={t('dashboard.coverPicker.urlTooltip')}
+            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
               showUrlInput
                 ? 'border-blue-500 bg-blue-600/20 text-sky-300'
                 : 'border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800'
             }`}
           >
-            <Link2 className="h-3.5 w-3.5" />
-            <span>URL</span>
+            <Link2 className="h-3.5 w-3.5 shrink-0" />
+            <span>{t('dashboard.coverPicker.urlBtn')}</span>
           </button>
         </div>
       </div>
@@ -137,16 +139,16 @@ export default function WebsiteCoverPicker({
             type="url"
             value={currentUrl}
             onChange={(e) => onChange?.(e.target.value)}
-            placeholder="Dán link ảnh https://..."
+            placeholder={t('dashboard.coverPicker.urlPlaceholder')}
             className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-teal-400 focus:outline-none"
           />
           {currentUrl && (
             <button
               type="button"
               onClick={() => onChange?.('')}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-slate-400 hover:text-white cursor-pointer"
+              className="whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-slate-400 hover:text-white cursor-pointer"
             >
-              Xóa
+              {t('common.clear')}
             </button>
           )}
         </div>
@@ -161,13 +163,13 @@ export default function WebsiteCoverPicker({
               <>
                 <img
                   src={currentUrl}
-                  alt={previewName || 'Ảnh đại diện website'}
+                  alt={previewName || t('dashboard.coverPicker.title')}
                   className="h-full w-full object-cover"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
                 <button
                   type="button"
-                  title="Gỡ ảnh đại diện"
+                  title={t('dashboard.coverPicker.removeTooltip')}
                   onClick={() => onChange?.('')}
                   className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-slate-950/80 text-slate-300 backdrop-blur-md transition-colors hover:bg-red-600 hover:text-white cursor-pointer"
                 >
@@ -175,10 +177,10 @@ export default function WebsiteCoverPicker({
                 </button>
               </>
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-blue-950 text-slate-500">
+              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-blue-950 px-2 text-center text-slate-500">
                 <Globe className="h-7 w-7 text-slate-600" />
                 <span className="mt-1 text-[10px] font-medium text-slate-400">
-                  Chưa chọn ảnh (Khung mặc định)
+                  {t('dashboard.coverPicker.noCover')}
                 </span>
               </div>
             )}
@@ -186,7 +188,7 @@ export default function WebsiteCoverPicker({
             {/* Nhãn mô phỏng tên Website trên thẻ */}
             <div className="pointer-events-none absolute inset-x-2.5 bottom-2">
               <div className="truncate text-xs font-bold text-white drop-shadow">
-                {previewName || 'Tên Website của bạn'}
+                {previewName || t('dashboard.coverPicker.previewFallbackName')}
               </div>
               <div className="truncate font-mono text-[10px] text-sky-300">
                 /site/{previewSubdomain || 'subdomain'}
@@ -197,15 +199,15 @@ export default function WebsiteCoverPicker({
 
         {/* Lưới 8 Ảnh chủ đề chọn nhanh 1 chạm */}
         <div className={compact ? '' : 'sm:col-span-7'}>
-          <div className="mb-1.5 flex items-center justify-between text-[11px] text-slate-400">
-            <span>Chọn nhanh hình chủ đề gợi ý:</span>
+          <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+            <span>{t('dashboard.coverPicker.quickPresetHint')}</span>
             {currentUrl && (
               <button
                 type="button"
                 onClick={() => onChange?.('')}
-                className="text-[11px] text-slate-400 underline hover:text-slate-200 cursor-pointer"
+                className="shrink-0 text-[11px] text-slate-400 underline hover:text-slate-200 cursor-pointer"
               >
-                Dùng khung mặc định
+                {t('dashboard.coverPicker.useDefaultFrame')}
               </button>
             )}
           </div>
@@ -213,11 +215,12 @@ export default function WebsiteCoverPicker({
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {WEBSITE_COVER_PRESETS.map((preset) => {
               const isSelected = currentUrl === preset.url;
+              const presetLabel = t(`dashboard.coverPicker.presets.${preset.id}`);
               return (
                 <button
                   key={preset.id}
                   type="button"
-                  title={preset.label}
+                  title={presetLabel}
                   onClick={() => onChange?.(preset.url)}
                   className={`group relative h-14 overflow-hidden rounded-lg border text-left transition-all cursor-pointer ${
                     isSelected
@@ -227,13 +230,13 @@ export default function WebsiteCoverPicker({
                 >
                   <img
                     src={preset.url}
-                    alt={preset.label}
+                    alt={presetLabel}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
                   <span className="absolute inset-x-1.5 bottom-1 truncate text-[10px] font-bold text-white">
-                    {preset.label}
+                    {presetLabel}
                   </span>
                   {isSelected && (
                     <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-teal-500 text-slate-950 shadow">
@@ -250,7 +253,7 @@ export default function WebsiteCoverPicker({
       <MediaPickerModal
         isOpen={pickerState.open}
         initialTab={pickerState.tab}
-        modalTitle="Chọn Hình Đại Diện Nhận Biết Website"
+        modalTitle={t('dashboard.coverPicker.modalTitle')}
         onClose={() => setPickerState((prev) => ({ ...prev, open: false }))}
         onSelect={(pickedUrl) => onChange?.(pickedUrl)}
       />

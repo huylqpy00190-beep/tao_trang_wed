@@ -137,8 +137,9 @@ export default function NavEditorialSplit(props) {
             </div>
             {effectiveTagline && (
               <div
-                className="mt-0.5 hidden text-[10px] font-semibold uppercase leading-snug tracking-[0.22em] sm:block"
+                className="mt-0.5 hidden max-w-[240px] truncate whitespace-nowrap text-[10px] font-semibold uppercase leading-snug tracking-[0.2em] sm:block md:max-w-[360px] lg:max-w-[440px]"
                 style={{ color: theme.accentColor }}
+                title={effectiveTagline}
               >
                 {effectiveTagline}
               </div>

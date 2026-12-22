@@ -2,6 +2,7 @@ import React from 'react';
 import { Star, Zap } from 'lucide-react';
 import { resolveSectionId, SECTION_SCROLL_MARGIN_TOP } from '../../../shared/blockTheme.js';
 import {
+  BANNER_SPLIT_POSITION_FIELD,
   COMMON_BANNER_ACTION_SCHEMA,
   createMenuPreviewSchemaField,
   resolveBannerPalette,
@@ -30,6 +31,7 @@ export const BannerBurgerConfig = {
   isContainer: false,
   defaultProps: {
     sectionId: 'hero',
+    contentPosition: 'left',
     eyebrow: '500°F GRIDDLE • SMASHED TO ORDER',
     titleLine1Left: 'CRISPY',
     titleLine1Accent: 'SMASH.',
@@ -54,6 +56,7 @@ export const BannerBurgerConfig = {
     menuPreview: DEFAULT_MENU_PREVIEW,
   },
   inspectorSchema: [
+    BANNER_SPLIT_POSITION_FIELD,
     { key: 'eyebrow', label: 'Nhãn nhiệt độ nướng (Eyebrow)', type: 'text' },
     { key: 'titleLine1Left', label: 'Tiêu đề dòng 1 (Chữ trắng)', type: 'text' },
     { key: 'titleLine1Accent', label: 'Tiêu đề dòng 1 (Chữ vàng)', type: 'text' },
@@ -170,7 +173,7 @@ export default function BannerBurger(props) {
         <div key={motionKey} className="smash-explosive-stage relative z-20 flex flex-1 flex-col justify-between">
           {/* Neo-Brutalist Bento Poster Grid (Centered max-w-1240px) */}
           <div className="banner-stage-inner banner-stage-pad my-auto">
-            <div className="layout-smash-poster">
+            <div className="layout-smash-poster" data-content-pos={props.contentPosition || 'left'}>
               {/* Left Kinetic Display Block */}
               <div className="space-y-4">
                 {eyebrow && (
