@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronRight, Trash2, Box, FileCode2 } from 'lucide-react';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
 import { getBlockDefinition } from '../../../../registry/index.js';
-import { useTranslation } from '../../../../i18n/index.js';
 
 export default function LayerTree() {
-  const { t, tBlock } = useTranslation();
   const nodes = useBuilderStore((s) => s.nodes);
   const rootNodeId = useBuilderStore((s) => s.rootNodeId);
   const selectedNodeId = useBuilderStore((s) => s.selectedNodeId);
@@ -69,15 +67,13 @@ export default function LayerTree() {
               <FileCode2 className="h-3.5 w-3.5 shrink-0 opacity-75" />
             )}
 
-            <span className="truncate">
-              {isRoot ? t('studio.layerTree.rootPage') : tBlock(node.type, def).label}
-            </span>
+            <span className="truncate">{isRoot ? 'Trang gốc (Root)' : def?.label || node.type}</span>
           </div>
 
           {!isRoot && (
             <button
               type="button"
-              title={t('studio.layerTree.deleteBlockTooltip')}
+              title="Xóa khối"
               onClick={(e) => {
                 e.stopPropagation();
                 deleteNode(node.id);
@@ -105,7 +101,7 @@ export default function LayerTree() {
   return (
     <div className="flex-1 overflow-y-auto p-2.5">
       <div className="mb-2 px-2 pr-8 text-[11px] font-medium text-slate-400 xl:pr-2">
-        {t('studio.layerTree.header', { count: Object.keys(nodes).length })}
+        Cấu trúc cây Normalized AST ({Object.keys(nodes).length} nodes)
       </div>
       {renderBranch(rootNodeId)}
     </div>

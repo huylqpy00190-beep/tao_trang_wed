@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { useDraggable } from '@dnd-kit/core';
 import {
   Search,
@@ -55,7 +55,6 @@ import {
 } from 'lucide-react';
 import { getCategorizedBlocks, isBannerBlockType } from '../../../../registry/index.js';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
-import { useTranslation } from '../../../../i18n/index.js';
 
 const ICON_MAP = {
   Menu,
@@ -111,14 +110,14 @@ const ICON_MAP = {
  * Thẻ khối dạng lưới 2 cột trực quan (Icon tròn xanh ngọc + Mã mẫu `01 · Cổ điển`)
  * Hỗ trợ cả Kéo-thả (@dnd-kit/core) lẫn Click để chèn nhanh vào trang
  */
-function VisualBlockTile({ block, displayLabel, displayVariantCode, displayCategoryLabel, tileTooltip, onInsert }) {
+function VisualBlockTile({ block, onInsert }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: `palette:${block.type}`,
     data: {
       source: 'palette',
       blockType: block.type,
-      label: displayLabel,
-      categoryLabel: displayCategoryLabel,
+      label: block.label,
+      categoryLabel: block.categoryLabel,
     },
   });
 
@@ -128,7 +127,7 @@ function VisualBlockTile({ block, displayLabel, displayVariantCode, displayCateg
     <button
       ref={setNodeRef}
       type="button"
-      title={tileTooltip}
+      title={`${block.label} — Nhấn để thêm hoặc giữ chuột kéo vào Canvas`}
       onClick={() => onInsert(block.type)}
       {...listeners}
       {...attributes}
@@ -143,7 +142,7 @@ function VisualBlockTile({ block, displayLabel, displayVariantCode, displayCateg
       </div>
 
       <span className="line-clamp-1 text-[11px] font-bold text-slate-800 group-hover:text-teal-700">
-        {displayVariantCode || displayLabel}
+        {block.variantCode || block.label}
       </span>
     </button>
   );
@@ -152,7 +151,6 @@ function VisualBlockTile({ block, displayLabel, displayVariantCode, displayCateg
 export default function BlockDrawer({ mode = 'sections' }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedId, setExpandedId] = useState('01_navigation');
-  const { t, tCategory, tBlock } = useTranslation();
 
   const addNode = useBuilderStore((s) => s.addNode);
   const replaceOrInsertBanner = useBuilderStore((s) => s.replaceOrInsertBanner);
@@ -160,43 +158,7 @@ export default function BlockDrawer({ mode = 'sections' }) {
   const nodes = useBuilderStore((s) => s.nodes);
   const rootNodeId = useBuilderStore((s) => s.rootNodeId);
 
-  const categorizedGroups = useMemo(() => {
-    const allGroups = getCategorizedBlocks('', mode);
-    const q = searchQuery.trim().toLowerCase();
-
-    return allGroups
-      .map((group) => {
-        const localizedCatLabel = tCategory(group.id, group.label);
-        const filteredBlocks = group.blocks
-          .map((block) => {
-            const localizedBlock = tBlock(block.type, block);
-            return {
-              ...block,
-              displayLabel: localizedBlock.label || block.label,
-              displayVariantCode: localizedBlock.variantCode || block.variantCode || block.label,
-            };
-          })
-          .filter((b) => {
-            if (!q) return true;
-            return (
-              b.displayLabel.toLowerCase().includes(q) ||
-              b.displayVariantCode.toLowerCase().includes(q) ||
-              localizedCatLabel.toLowerCase().includes(q) ||
-              b.label.toLowerCase().includes(q) ||
-              b.variantCode.toLowerCase().includes(q) ||
-              b.type.toLowerCase().includes(q) ||
-              group.label.toLowerCase().includes(q)
-            );
-          });
-
-        return {
-          ...group,
-          displayLabel: localizedCatLabel,
-          blocks: filteredBlocks,
-        };
-      })
-      .filter((g) => g.blocks.length > 0);
-  }, [mode, searchQuery, tCategory, tBlock]);
+  const categorizedGroups = getCategorizedBlocks(searchQuery, mode);
 
   const handleToggleAccordion = (groupId) => {
     setExpandedId((prev) => (prev === groupId ? null : groupId));
@@ -228,10 +190,10 @@ export default function BlockDrawer({ mode = 'sections' }) {
 
   const drawerTitle =
     mode === 'columns'
-      ? t('studio.blockDrawer.titleColumns')
+      ? 'Chia cột & Khung'
       : mode === 'primitives'
-        ? t('studio.blockDrawer.titlePrimitives')
-        : t('studio.blockDrawer.titleSections', { count: totalSectionSamples });
+        ? 'Thành phần cơ bản'
+        : `Khối sẵn (${totalSectionSamples} Mẫu)`;
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden bg-[#0e1726]">
@@ -240,7 +202,7 @@ export default function BlockDrawer({ mode = 'sections' }) {
         <div className="mb-2.5 flex items-center justify-between gap-2 pr-7 xl:pr-0">
           <span className="truncate text-xs font-bold tracking-wide text-slate-100">{drawerTitle}</span>
           <span className="shrink-0 whitespace-nowrap rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-300">
-            {t('studio.blockDrawer.flowBadge')}
+            Header → Footer
           </span>
         </div>
 
@@ -250,7 +212,7 @@ export default function BlockDrawer({ mode = 'sections' }) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t('studio.blockDrawer.searchPlaceholder')}
+            placeholder="Tìm khối sẵn..."
             className="w-full rounded-xl border border-slate-700/80 bg-white py-2 pl-8 pr-8 text-xs font-medium text-slate-900 placeholder-slate-400 focus:border-teal-400 focus:outline-none"
           />
           {searchQuery && (
@@ -265,11 +227,11 @@ export default function BlockDrawer({ mode = 'sections' }) {
         </div>
       </div>
 
-      {/* Danh sách 11 Nhóm Section Accordion */}
+      {/* Danh sách 9 Nhóm Section Accordion (Mỗi nhóm 3 mẫu lưới 2 cột) */}
       <div className="flex-1 overflow-y-auto p-2.5 space-y-2">
         {categorizedGroups.length === 0 ? (
           <div className="rounded-xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-500">
-            {t('studio.blockDrawer.emptySearch', { query: searchQuery })}
+            Không tìm thấy khối nào khớp với &ldquo;{searchQuery}&rdquo;.
           </div>
         ) : (
           categorizedGroups.map((group) => {
@@ -290,21 +252,19 @@ export default function BlockDrawer({ mode = 'sections' }) {
                 <button
                   type="button"
                   onClick={() => handleToggleAccordion(group.id)}
-                  className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer"
+                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer"
                 >
-                  <span className="flex min-w-0 items-center gap-2 text-slate-100">
+                  <span className="flex items-center gap-2 text-slate-100">
                     {isOpen ? (
-                      <ChevronDown className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                      <ChevronDown className="h-3.5 w-3.5 text-teal-400" />
                     ) : (
-                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-500" />
                     )}
-                    <span className={`truncate ${isOpen ? 'text-teal-300' : 'text-slate-200'}`}>
-                      {group.displayLabel}
-                    </span>
+                    <span className={isOpen ? 'text-teal-300' : 'text-slate-200'}>{group.label}</span>
                   </span>
 
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                       isOpen
                         ? 'bg-teal-500 text-slate-950'
                         : 'bg-slate-800 text-slate-400'
@@ -320,12 +280,6 @@ export default function BlockDrawer({ mode = 'sections' }) {
                       <VisualBlockTile
                         key={block.type}
                         block={block}
-                        displayLabel={block.displayLabel}
-                        displayVariantCode={block.displayVariantCode}
-                        displayCategoryLabel={group.displayLabel}
-                        tileTooltip={t('studio.blockDrawer.tileTooltip', {
-                          label: block.displayLabel,
-                        })}
                         onInsert={handleInsertBlock}
                       />
                     ))}

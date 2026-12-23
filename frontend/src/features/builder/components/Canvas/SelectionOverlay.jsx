@@ -2,7 +2,6 @@ import React, { memo } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical, ArrowUp, ArrowDown, Copy, Trash2, ArrowLeftRight } from 'lucide-react';
-import { useTranslation } from '../../../../i18n/index.js';
 
 /**
  * SelectionOverlay:
@@ -26,7 +25,6 @@ const SelectionOverlay = memo(function SelectionOverlay({
   onSwapPosition,
   children,
 }) {
-  const { t } = useTranslation();
   const {
     attributes,
     listeners,
@@ -100,7 +98,7 @@ const SelectionOverlay = memo(function SelectionOverlay({
           <div className="pointer-events-auto inline-flex min-w-0 items-center gap-1 rounded-md bg-blue-600 px-2 py-1 text-[11px] font-semibold text-white shadow-md">
             <button
               type="button"
-              title={t('studio.canvas.dragHandleTooltip')}
+              title="Giữ để kéo đổi vị trí khối"
               {...attributes}
               {...listeners}
               className="flex shrink-0 items-center rounded p-0.5 text-blue-100 hover:bg-blue-700 hover:text-white cursor-grab active:cursor-grabbing"
@@ -114,17 +112,17 @@ const SelectionOverlay = memo(function SelectionOverlay({
             {onSwapPosition && (
               <button
                 type="button"
-                title={t('studio.canvas.swapTooltip')}
+                title="Đổi vị trí Chữ / Hình (Trái ⇄ Phải)"
                 onClick={onSwapPosition}
-                className="mr-0.5 inline-flex items-center gap-1 whitespace-nowrap rounded bg-teal-500/20 px-2 py-1 text-[10px] font-bold text-teal-300 transition-colors hover:bg-teal-500/35 hover:text-white cursor-pointer"
+                className="mr-0.5 inline-flex items-center gap-1 rounded bg-teal-500/20 px-2 py-1 text-[10px] font-bold text-teal-300 transition-colors hover:bg-teal-500/35 hover:text-white cursor-pointer"
               >
-                <ArrowLeftRight className="h-3 w-3 shrink-0" />
-                <span className="hidden sm:inline">{t('studio.canvas.swapLeftRight')}</span>
+                <ArrowLeftRight className="h-3 w-3" />
+                <span className="hidden sm:inline">Trái ⇄ Phải</span>
               </button>
             )}
             <button
               type="button"
-              title={t('studio.canvas.moveUpTooltip')}
+              title="Di chuyển lên"
               onClick={onMoveUp}
               className="rounded p-1 text-slate-200 transition-colors hover:bg-slate-700 cursor-pointer"
             >
@@ -132,7 +130,7 @@ const SelectionOverlay = memo(function SelectionOverlay({
             </button>
             <button
               type="button"
-              title={t('studio.canvas.moveDownTooltip')}
+              title="Di chuyển xuống"
               onClick={onMoveDown}
               className="rounded p-1 text-slate-200 transition-colors hover:bg-slate-700 cursor-pointer"
             >
@@ -140,7 +138,7 @@ const SelectionOverlay = memo(function SelectionOverlay({
             </button>
             <button
               type="button"
-              title={t('studio.canvas.duplicateTooltip')}
+              title="Nhân bản khối"
               onClick={onDuplicate}
               className="rounded p-1 text-slate-200 transition-colors hover:bg-slate-700 cursor-pointer"
             >
@@ -148,7 +146,7 @@ const SelectionOverlay = memo(function SelectionOverlay({
             </button>
             <button
               type="button"
-              title={t('studio.canvas.deleteTooltip')}
+              title="Xóa khối (Delete)"
               onClick={onDelete}
               className="rounded p-1 text-red-300 transition-colors hover:bg-red-600 hover:text-white cursor-pointer"
             >

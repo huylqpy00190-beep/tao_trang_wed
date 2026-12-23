@@ -4,12 +4,11 @@ import { Globe, PlusCircle } from 'lucide-react';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
 import NodeRenderer from '../../../../renderer/NodeRenderer.jsx';
 import { getEffectiveSectionId } from '../../../../shared/blockTheme.js';
-import { useTranslation } from '../../../../i18n/index.js';
 
 const VIEWPORT_META = {
-  desktop: { targetWidth: 1280, labelKey: 'studio.topBar.viewportDesktop', bpLock: undefined },
-  tablet: { targetWidth: 768, labelKey: 'studio.topBar.viewportTablet', bpLock: 'tablet' },
-  mobile: { targetWidth: 390, labelKey: 'studio.topBar.viewportMobile', bpLock: 'mobile' },
+  desktop: { targetWidth: 1280, badge: 'Desktop · 1280px', bpLock: undefined },
+  tablet: { targetWidth: 768, badge: 'Tablet · 768px', bpLock: 'tablet' },
+  mobile: { targetWidth: 390, badge: 'Mobile · 390px', bpLock: 'mobile' },
 };
 
 /**
@@ -19,7 +18,6 @@ const VIEWPORT_META = {
  *   vùng chứa khi mở đồng thời cả 2 Sidebar (không bao giờ làm vỡ Navbar hay sinh cuộn ngang thừa).
  */
 export default function CanvasWorkspace({ isDraggingFromPalette = false }) {
-  const { t } = useTranslation();
   const viewport = useBuilderStore((s) => s.viewport);
   const zoom = useBuilderStore((s) => s.zoom);
   const rootNodeId = useBuilderStore((s) => s.rootNodeId);
@@ -114,14 +112,12 @@ export default function CanvasWorkspace({ isDraggingFromPalette = false }) {
     >
       {/* Thanh thông tin khung nhìn (Canvas Ruler / Status) */}
       <div className="flex h-8 shrink-0 items-center justify-between gap-2 border-b border-slate-800/80 bg-slate-950/70 px-4 text-[11px] text-slate-400 backdrop-blur-sm">
-        <span className="shrink-0 whitespace-nowrap font-medium text-slate-300">
-          {t(currentViewport.labelKey)} · {currentViewport.targetWidth}px
+        <span className="shrink-0 font-medium text-slate-300">
+          {currentViewport.badge}
           {autoFitRatio < 0.99 ? ` (${Math.round(effectiveScale * 100)}% fit)` : ''}
         </span>
         <span className="truncate px-2 font-mono text-slate-400">{domainPreview}</span>
-        <span className="shrink-0 whitespace-nowrap">
-          {isEditMode ? t('studio.canvas.designMode') : t('studio.canvas.previewMode')}
-        </span>
+        <span className="shrink-0">{isEditMode ? 'Chế độ Thiết kế' : 'Chế độ Xem trước'}</span>
       </div>
 
       {/* Vùng cuộn chứa khung trang web (dùng mx-auto trên hộp bù kích thước để cuộn zoom > 100% không bị cắt mép trái) */}
@@ -202,8 +198,8 @@ export default function CanvasWorkspace({ isDraggingFromPalette = false }) {
                       : 'border-slate-300 bg-slate-50 text-slate-500'
                   }`}
                 >
-                  <PlusCircle className="h-4 w-4 shrink-0" />
-                  <span>{t('studio.canvas.dropBottomHint')}</span>
+                  <PlusCircle className="h-4 w-4" />
+                  <span>Thả khối vào đây để thêm vào cuối trang</span>
                 </div>
               )}
             </div>

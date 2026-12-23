@@ -12,10 +12,8 @@ import {
 } from 'lucide-react';
 import { useBuilderStore } from '../../builder/store/useBuilderStore.js';
 import { builderApi } from '../../../api/builderApi.js';
-import { useTranslation } from '../../../i18n/index.js';
 
 export default function WebsiteSettings() {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const businessId = useBuilderStore((s) => s.businessId);
   const websiteId = useBuilderStore((s) => s.websiteId);
@@ -98,7 +96,7 @@ export default function WebsiteSettings() {
     try {
       const cleanSub =
         form.subdomain.trim().toLowerCase().replace(/[^a-z0-9-]/g, '') || 'lamaison';
-      const cleanName = form.name.trim() || t('dashboard.settings.messages.defaultSiteName');
+      const cleanName = form.name.trim() || 'Website Nhà hàng';
       const res = await builderApi.updateWebsite(websiteId, {
         name: cleanName,
         subdomain: cleanSub,
@@ -118,16 +116,10 @@ export default function WebsiteSettings() {
       setForm((prev) => ({ ...prev, name: cleanName, subdomain: cleanSub }));
       setStatusMsg({
         type: 'success',
-        text: t('dashboard.settings.messages.saveSuccess', {
-          name: cleanName,
-          subdomain: cleanSub,
-        }),
+        text: `Đã lưu cấu hình cho "${cleanName}" (/site/${cleanSub}) xuống MySQL.`,
       });
     } catch (err) {
-      setStatusMsg({
-        type: 'error',
-        text: err?.message || t('dashboard.settings.messages.saveError'),
-      });
+      setStatusMsg({ type: 'error', text: err?.message || 'Không thể lưu cấu hình Website.' });
     } finally {
       setSaving(false);
     }
@@ -140,12 +132,11 @@ export default function WebsiteSettings() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-white">
-            {t('dashboard.settings.title')}
+            Cài đặt Website & Tên miền
           </h1>
           <p className="mt-1 text-sm text-slate-400">
-            {t('dashboard.settings.subtitlePrefix')}{' '}
-            <code className="text-sky-400">/site/:subdomain</code>{' '}
-            {t('dashboard.settings.subtitleSuffix')}
+            Chọn Website cần cấu hình, quản lý định danh Subdomain{' '}
+            <code className="text-sky-400">/site/:subdomain</code> và cấu hình giao diện chung.
           </p>
         </div>
 
@@ -153,20 +144,20 @@ export default function WebsiteSettings() {
           <button
             type="button"
             onClick={() => navigate(`/builder/${websiteId}`)}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-blue-500/40 bg-blue-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 hover:bg-blue-500/20 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 hover:bg-blue-500/20 cursor-pointer"
           >
-            <Wand2 className="h-3.5 w-3.5 shrink-0" />
-            <span>{t('dashboard.settings.openBuilder')}</span>
+            <Wand2 className="h-3.5 w-3.5" />
+            <span>Mở Builder</span>
           </button>
 
           <Link
             to={liveHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 no-underline"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 no-underline"
           >
-            <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-            <span>{t('dashboard.settings.openLiveSite', { subdomain: form.subdomain })}</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span>Mở /site/{form.subdomain}</span>
           </Link>
         </div>
       </div>
@@ -175,13 +166,11 @@ export default function WebsiteSettings() {
       <div className="rounded-2xl border border-sky-500/35 bg-slate-900/75 p-4 shadow-lg shadow-sky-950/20">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400">
-            <LayoutGrid className="h-4 w-4 shrink-0" />
-            <span>
-              {t('dashboard.settings.selectSiteHeader', { count: websitesList.length || 1 })}
-            </span>
+            <LayoutGrid className="h-4 w-4" />
+            <span>Chọn Website (Site) cần cài đặt ({websitesList.length || 1} dự án)</span>
           </div>
           <span
-            className={`inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+            className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
               form.status === 'published'
                 ? 'border-teal-400/40 bg-teal-500/15 text-teal-300'
                 : 'border-amber-400/40 bg-amber-500/15 text-amber-300'
@@ -192,7 +181,7 @@ export default function WebsiteSettings() {
                 form.status === 'published' ? 'bg-teal-400' : 'bg-amber-400'
               }`}
             />
-            {form.status === 'published' ? t('common.published') : t('common.draft')}
+            {form.status === 'published' ? 'Đã xuất bản' : 'Bản nháp'}
           </span>
         </div>
 
@@ -213,13 +202,12 @@ export default function WebsiteSettings() {
             {websitesList.length > 0 ? (
               websitesList.map((site) => (
                 <option key={site.id} value={site.id}>
-                  {site.name} — /site/{site.subdomain} (
-                  {site.status === 'published' ? t('common.published') : t('common.draft')})
+                  {site.name} — /site/{site.subdomain} ({site.status === 'published' ? 'Đã xuất bản' : 'Bản nháp'})
                 </option>
               ))
             ) : (
               <option value={websiteId}>
-                {form.name || t('dashboard.settings.currentSiteFallback')} — /site/{form.subdomain}
+                {form.name || 'Website hiện tại'} — /site/{form.subdomain}
               </option>
             )}
           </select>
@@ -250,27 +238,23 @@ export default function WebsiteSettings() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
             <Globe className="h-4 w-4 text-sky-400" />
-            <span>{t('dashboard.settings.publicInfoHeader')}</span>
+            <span>Thông tin Website & Đường dẫn Public</span>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-1.5 text-xs sm:col-span-2">
-              <span className="font-medium text-slate-300">
-                {t('dashboard.settings.displayNameLabel')}
-              </span>
+              <span className="font-medium text-slate-300">Tên hiển thị Website</span>
               <input
                 type="text"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder={t('dashboard.settings.displayNamePlaceholder')}
+                placeholder="Ví dụ: Mẫu 02 · La Maison Fine Dining & Wine Lounge"
                 className="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
               />
             </label>
 
             <label className="flex flex-col gap-1.5 text-xs">
-              <span className="font-medium text-slate-300">
-                {t('dashboard.settings.subdomainLabel')}
-              </span>
+              <span className="font-medium text-slate-300">Subdomain định danh</span>
               <input
                 type="text"
                 value={form.subdomain}
@@ -283,13 +267,11 @@ export default function WebsiteSettings() {
             </label>
 
             <label className="flex flex-col gap-1.5 text-xs">
-              <span className="font-medium text-slate-300">
-                {t('dashboard.settings.customDomainLabel')}
-              </span>
+              <span className="font-medium text-slate-300">Custom Domain (Tùy chọn)</span>
               <input
                 type="text"
                 value={form.custom_domain}
-                placeholder={t('dashboard.settings.customDomainPlaceholder')}
+                placeholder="www.tenmiencuaban.vn"
                 onChange={(e) => setForm({ ...form, custom_domain: e.target.value })}
                 className="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-sm text-white placeholder-slate-600 focus:border-blue-500 focus:outline-none"
               />
@@ -300,43 +282,37 @@ export default function WebsiteSettings() {
         <div className="space-y-4 border-t border-slate-800 pt-5">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
             <Palette className="h-4 w-4 text-sky-400" />
-            <span>{t('dashboard.settings.globalConfigHeader')}</span>
+            <span>Global Config (Font, Tông nền & Màu chủ đạo)</span>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <label className="flex flex-col gap-1.5 text-xs">
-              <span className="font-medium text-slate-300">
-                {t('dashboard.settings.fontLabel')}
-              </span>
+              <span className="font-medium text-slate-300">Phông chữ toàn trang</span>
               <select
                 value={form.fontFamily}
                 onChange={(e) => setForm({ ...form, fontFamily: e.target.value })}
                 className="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
               >
-                <option value="Inter">{t('dashboard.settings.fontModern')}</option>
-                <option value="Georgia">{t('dashboard.settings.fontClassic')}</option>
-                <option value="system-ui">{t('dashboard.settings.fontSystem')}</option>
+                <option value="Inter">Inter (Hiện đại)</option>
+                <option value="Georgia">Georgia (Cổ điển / Sang trọng)</option>
+                <option value="system-ui">System UI</option>
               </select>
             </label>
 
             <label className="flex flex-col gap-1.5 text-xs">
-              <span className="font-medium text-slate-300">
-                {t('dashboard.settings.themeModeLabel')}
-              </span>
+              <span className="font-medium text-slate-300">Tông giao diện</span>
               <select
                 value={form.themeMode}
                 onChange={(e) => setForm({ ...form, themeMode: e.target.value })}
                 className="rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none"
               >
-                <option value="light">{t('common.lightOption')}</option>
-                <option value="dark">{t('common.darkOption')}</option>
+                <option value="light">Tông sáng (Light)</option>
+                <option value="dark">Tông tối (Dark)</option>
               </select>
             </label>
 
             <label className="flex flex-col gap-1.5 text-xs">
-              <span className="font-medium text-slate-300">
-                {t('dashboard.settings.primaryColorLabel')}
-              </span>
+              <span className="font-medium text-slate-300">Màu thương hiệu chủ đạo</span>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
@@ -359,10 +335,10 @@ export default function WebsiteSettings() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
           >
             <Save className="h-4 w-4" />
-            <span>{saving ? t('common.saving') : t('dashboard.settings.saveBtn')}</span>
+            <span>{saving ? 'Đang lưu...' : 'Lưu Cài đặt'}</span>
           </button>
         </div>
       </form>

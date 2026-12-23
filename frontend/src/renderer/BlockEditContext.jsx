@@ -1,6 +1,5 @@
 import React, { createContext, useContext } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
-import { useTranslation } from '../i18n/index.js';
 
 export const BlockEditContext = createContext({
   isEditMode: false,
@@ -89,20 +88,14 @@ export function useCanvasCardList({
 /**
  * Nút xoá nhanh từng thẻ hiển thị ở góc trên bên phải thẻ khi khối đang được chọn ở Chế độ Thiết kế
  */
-export function CanvasCardDeleteButton({ onClick, title, className = 'top-2.5 right-2.5' }) {
+export function CanvasCardDeleteButton({ onClick, title = 'Xoá thẻ này', className = 'top-2.5 right-2.5' }) {
   const { isEditMode, isSelected } = useBlockEdit();
-  const { t, tSchemaText } = useTranslation();
   if (!isEditMode || !isSelected) return null;
-
-  const resolvedTitle =
-    title && title !== 'Xoá thẻ này'
-      ? tSchemaText(title)
-      : t('studio.canvas.deleteCardTooltip');
 
   return (
     <button
       type="button"
-      title={resolvedTitle}
+      title={title}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -118,27 +111,16 @@ export function CanvasCardDeleteButton({ onClick, title, className = 'top-2.5 ri
 /**
  * Thanh nút "+ Thêm thẻ" hiển thị bên dưới lưới thẻ khi khối đang được chọn ở Chế độ Thiết kế
  */
-export function CanvasAddCardBar({ onClick, label, isEmpty = false, dark = false }) {
+export function CanvasAddCardBar({ onClick, label = 'Thêm thẻ mới', isEmpty = false, dark = false }) {
   const { isEditMode, isSelected } = useBlockEdit();
-  const { t, tSchemaText } = useTranslation();
   if (!isEditMode) return null;
   if (!isSelected && !isEmpty) return null;
-
-  let resolvedLabel = t('studio.canvas.addNewCardBtn');
-  if (label && label !== 'Thêm thẻ mới') {
-    const trimmed = String(label).trim();
-    if (trimmed.startsWith('+')) {
-      resolvedLabel = `+ ${tSchemaText(trimmed.replace(/^\+\s*/, ''))}`;
-    } else {
-      resolvedLabel = tSchemaText(trimmed);
-    }
-  }
 
   return (
     <div className={`${isEmpty ? 'py-6' : 'mt-6'} flex flex-col items-center justify-center`}>
       {isEmpty && (
         <p className={`mb-3 text-xs ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
-          {t('studio.canvas.emptyCardListHint')}
+          Danh sách đang trống. Nhấn nút bên dưới để thêm thẻ mới.
         </p>
       )}
       <button
@@ -148,14 +130,14 @@ export function CanvasAddCardBar({ onClick, label, isEmpty = false, dark = false
           e.stopPropagation();
           onClick?.();
         }}
-        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-dashed px-5 py-2.5 text-xs font-bold transition-all cursor-pointer ${
+        className={`inline-flex items-center gap-1.5 rounded-xl border-2 border-dashed px-5 py-2.5 text-xs font-bold transition-all cursor-pointer ${
           dark
             ? 'border-teal-400/60 bg-teal-500/15 text-teal-300 hover:border-teal-300 hover:bg-teal-500/25'
             : 'border-blue-500/50 bg-blue-50/90 text-blue-700 hover:border-blue-600 hover:bg-blue-100'
         }`}
       >
-        <Plus className="h-4 w-4 shrink-0" />
-        <span>{resolvedLabel}</span>
+        <Plus className="h-4 w-4" />
+        <span>{label}</span>
       </button>
     </div>
   );

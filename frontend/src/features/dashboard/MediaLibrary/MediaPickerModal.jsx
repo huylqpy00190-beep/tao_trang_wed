@@ -15,10 +15,10 @@ import {
   mediaApi,
   MEDIA_CATEGORIES,
   FALLBACK_MEDIA_ITEMS,
+  getCategoryLabel,
 } from '../../../api/mediaApi.js';
 import { useBuilderStore } from '../../builder/store/useBuilderStore.js';
 import { useModalEscape } from '../../../shared/hooks/useModalEscape.js';
-import { useTranslation } from '../../../i18n/index.js';
 
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
@@ -36,18 +36,8 @@ export default function MediaPickerModal({
   onSelect,
   defaultCategory = 'all',
   initialTab = 'library',
-  modalTitle,
+  modalTitle = 'Chọn hoặc Tải ảnh từ Thư viện Media',
 }) {
-  const { t } = useTranslation();
-  const resolvedModalTitle = modalTitle || t('dashboard.media.picker.defaultTitle');
-  const translateMediaCategory = useCallback(
-    (catId) => {
-      const normalized = catId || 'general';
-      if (normalized === 'salon') return t('common.industries.salonShort');
-      return t(`common.industries.${normalized}`);
-    },
-    [t]
-  );
   const businessId = useBuilderStore((s) => s.businessId);
   const businessIndustry = useBuilderStore((s) => s.business?.industry || 'restaurant');
 
@@ -122,11 +112,11 @@ export default function MediaPickerModal({
 
     for (const file of incoming) {
       if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-        errors.push(t('dashboard.media.messages.invalidMime', { name: file.name }));
+        errors.push(`"${file.name}" không đúng định dạng (.jpg, .png, .webp, .gif).`);
         continue;
       }
       if (file.size > MAX_SIZE_BYTES) {
-        errors.push(t('dashboard.media.messages.exceedSize', { name: file.name }));
+        errors.push(`"${file.name}" vượt quá giới hạn 5MB.`);
         continue;
       }
       const cleanTitle = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
@@ -134,7 +124,7 @@ export default function MediaPickerModal({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         file,
         previewUrl: URL.createObjectURL(file),
-        title: cleanTitle || t('dashboard.media.messages.uploadedDefaultTitle'),
+        title: cleanTitle || 'Ảnh tải lên',
       });
     }
 
@@ -182,7 +172,7 @@ export default function MediaPickerModal({
         onClose?.();
       }
     } catch (err) {
-      setErrorMsg(err?.message || t('dashboard.media.messages.uploadError'));
+      setErrorMsg(err?.message || 'Không thể tải ảnh lên máy chủ (hãy kiểm tra kết nối Backend).');
     } finally {
       setIsUploading(false);
     }
@@ -192,27 +182,26 @@ export default function MediaPickerModal({
     e.preventDefault();
     const cleanUrl = externalUrl.trim();
     if (!cleanUrl || !/^https?:\/\/.+/i.test(cleanUrl)) {
-      setErrorMsg(t('dashboard.media.messages.invalidUrl'));
+      setErrorMsg('Vui lòng nhập đường dẫn URL hợp lệ bắt đầu bằng http:// hoặc https://');
       return;
     }
 
     setIsSavingUrl(true);
     setErrorMsg('');
     try {
-      const defaultUrlTitle = t('dashboard.media.messages.urlDefaultTitle');
       const res = await mediaApi.addByUrl({
         url: cleanUrl,
-        title: externalTitle.trim() || defaultUrlTitle,
+        title: externalTitle.trim() || 'Ảnh từ URL',
         category: externalCategory,
         businessId,
       });
-      const created = res?.data || { url: cleanUrl, title: externalTitle || defaultUrlTitle };
+      const created = res?.data || { url: cleanUrl, title: externalTitle || 'Ảnh từ URL' };
       setExternalUrl('');
       setExternalTitle('');
       onSelect?.(created.url, created);
       onClose?.();
     } catch (err) {
-      setErrorMsg(err?.message || t('dashboard.media.messages.urlError'));
+      setErrorMsg(err?.message || 'Không thể lưu URL ảnh vào MySQL.');
     } finally {
       setIsSavingUrl(false);
     }
@@ -238,9 +227,9 @@ export default function MediaPickerModal({
               <ImageIcon className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="m-0 text-sm font-bold text-white">{resolvedModalTitle}</h3>
+              <h3 className="m-0 text-sm font-bold text-white">{modalTitle}</h3>
               <p className="m-0 text-[11px] text-slate-400">
-                {t('dashboard.media.picker.subtitle')}
+                Chọn ảnh có sẵn hoặc tải ảnh mới trực tiếp từ máy tính của bạn
               </p>
             </div>
           </div>
@@ -259,40 +248,40 @@ export default function MediaPickerModal({
           <button
             type="button"
             onClick={() => setActiveTab('library')}
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'library'
                 ? 'bg-blue-600 text-white shadow'
                 : 'text-slate-300 hover:bg-slate-800 hover:text-white'
             }`}
           >
             <ImageIcon className="h-3.5 w-3.5" />
-            <span>{t('dashboard.media.picker.tabLibrary', { count: items.length })}</span>
+            <span>Thư viện ({items.length})</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('upload')}
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'upload'
                 ? 'bg-teal-500 text-slate-950 shadow'
                 : 'border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
             }`}
           >
             <UploadCloud className="h-3.5 w-3.5" />
-            <span>{t('dashboard.media.picker.tabUpload')}</span>
+            <span>Tải ảnh từ máy</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('url')}
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'url'
                 ? 'bg-indigo-600 text-white shadow'
                 : 'border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
             }`}
           >
             <Link2 className="h-3.5 w-3.5" />
-            <span>{t('dashboard.media.picker.tabUrl')}</span>
+            <span>Thêm từ URL</span>
           </button>
         </div>
 
@@ -315,13 +304,13 @@ export default function MediaPickerModal({
                       key={cat.id}
                       type="button"
                       onClick={() => setCategoryFilter(cat.id)}
-                      className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                      className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                         categoryFilter === cat.id
                           ? 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-500/40 font-semibold'
                           : 'bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
                       }`}
                     >
-                      {translateMediaCategory(cat.id)}
+                      {cat.label}
                     </button>
                   ))}
                 </div>
@@ -332,7 +321,7 @@ export default function MediaPickerModal({
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={t('dashboard.media.picker.searchPlaceholder')}
+                    placeholder="Tìm tên ảnh..."
                     className="w-full rounded-xl border border-slate-800 bg-slate-900 py-1.5 pl-8 pr-3 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
@@ -341,11 +330,11 @@ export default function MediaPickerModal({
               {loading ? (
                 <div className="flex h-52 items-center justify-center gap-2 text-xs text-slate-400">
                   <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
-                  <span>{t('dashboard.media.picker.loading')}</span>
+                  <span>Đang tải thư viện ảnh...</span>
                 </div>
               ) : filteredItems.length === 0 ? (
                 <div className="flex h-52 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 text-xs text-slate-500">
-                  <p>{t('dashboard.media.picker.empty')}</p>
+                  <p>Không tìm thấy ảnh nào phù hợp.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4">
@@ -388,7 +377,7 @@ export default function MediaPickerModal({
                         <div className="p-2.5">
                           <div className="truncate text-xs font-semibold text-slate-100">{item.title}</div>
                           <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
-                            <span className="text-sky-400">{translateMediaCategory(item.category)}</span>
+                            <span className="text-sky-400">{getCategoryLabel(item.category)}</span>
                             <span className="uppercase">{item.source_type === 'upload' ? 'Upload' : 'URL'}</span>
                           </div>
                         </div>
@@ -423,10 +412,10 @@ export default function MediaPickerModal({
               >
                 <UploadCloud className="h-9 w-9 text-teal-400" />
                 <p className="mt-2.5 text-sm font-semibold text-white">
-                  {t('dashboard.media.picker.dropTitle')}
+                  Kéo-thả ảnh vào đây hoặc nhấp để chọn từ máy tính
                 </p>
                 <p className="mt-1 text-xs text-slate-400">
-                  {t('dashboard.media.picker.dropSub')}
+                  Hỗ trợ chọn nhiều ảnh cùng lúc (.JPG, .PNG, .WEBP, .GIF — tối đa 5MB/ảnh)
                 </p>
                 <input
                   ref={fileInputRef}
@@ -443,9 +432,7 @@ export default function MediaPickerModal({
 
               {/* Chọn danh mục cho đợt tải lên */}
               <div className="flex items-center gap-3 text-xs">
-                <span className="font-medium text-slate-300">
-                  {t('dashboard.media.picker.categoryLabel')}
-                </span>
+                <span className="font-medium text-slate-300">Phân loại ngành nghề:</span>
                 <select
                   value={uploadCategory}
                   onChange={(e) => setUploadCategory(e.target.value)}
@@ -453,7 +440,7 @@ export default function MediaPickerModal({
                 >
                   {MEDIA_CATEGORIES.filter((c) => c.id !== 'all').map((c) => (
                     <option key={c.id} value={c.id}>
-                      {translateMediaCategory(c.id)}
+                      {c.label}
                     </option>
                   ))}
                 </select>
@@ -483,7 +470,7 @@ export default function MediaPickerModal({
                               )
                             )
                           }
-                          placeholder={t('dashboard.media.picker.titleInputPlaceholder')}
+                          placeholder="Tên gợi nhớ..."
                           className="w-full rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white focus:border-blue-500 focus:outline-none"
                         />
                         <div className="mt-1 text-[10px] text-slate-500">
@@ -507,9 +494,7 @@ export default function MediaPickerModal({
           {activeTab === 'url' && (
             <form id="modal-add-url-form" onSubmit={handleAddUrlAndSelect} className="mx-auto max-w-xl space-y-4">
               <label className="flex flex-col gap-1.5 text-xs">
-                <span className="font-medium text-slate-300">
-                  {t('dashboard.media.urlModal.urlLabel')}
-                </span>
+                <span className="font-medium text-slate-300">Đường dẫn Image URL *</span>
                 <input
                   type="url"
                   required
@@ -522,22 +507,18 @@ export default function MediaPickerModal({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-1.5 text-xs">
-                  <span className="font-medium text-slate-300">
-                    {t('dashboard.media.picker.imageTitleLabel')}
-                  </span>
+                  <span className="font-medium text-slate-300">Tiêu đề ảnh</span>
                   <input
                     type="text"
                     value={externalTitle}
                     onChange={(e) => setExternalTitle(e.target.value)}
-                    placeholder={t('dashboard.media.picker.imageTitlePlaceholder')}
+                    placeholder="Ví dụ: Món chính nhà hàng"
                     className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
                   />
                 </label>
 
                 <label className="flex flex-col gap-1.5 text-xs">
-                  <span className="font-medium text-slate-300">
-                    {t('dashboard.media.urlModal.industryLabel')}
-                  </span>
+                  <span className="font-medium text-slate-300">Ngành nghề</span>
                   <select
                     value={externalCategory}
                     onChange={(e) => setExternalCategory(e.target.value)}
@@ -545,7 +526,7 @@ export default function MediaPickerModal({
                   >
                     {MEDIA_CATEGORIES.filter((c) => c.id !== 'all').map((c) => (
                       <option key={c.id} value={c.id}>
-                        {translateMediaCategory(c.id)}
+                        {c.label}
                       </option>
                     ))}
                   </select>
@@ -554,7 +535,7 @@ export default function MediaPickerModal({
 
               {externalUrl && /^https?:\/\/.+/i.test(externalUrl) && (
                 <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
-                  <img src={externalUrl} alt={t('common.preview')} className="h-44 w-full object-cover" />
+                  <img src={externalUrl} alt="Preview" className="h-44 w-full object-cover" />
                 </div>
               )}
             </form>
@@ -566,11 +547,11 @@ export default function MediaPickerModal({
           <span className="min-w-0 text-[11px] text-slate-400">
             {activeTab === 'library'
               ? selectedItem
-                ? t('dashboard.media.picker.selectedHint', { title: selectedItem.title })
-                : t('dashboard.media.picker.doubleClickHint')
+                ? `Đang chọn: ${selectedItem.title}`
+                : 'Nhấp đúp vào ảnh hoặc chọn ảnh rồi nhấn "Sử dụng ảnh này"'
               : activeTab === 'upload'
-                ? t('dashboard.media.picker.readyToUploadCount', { count: queuedFiles.length })
-                : t('dashboard.media.picker.urlFooterHint')}
+                ? `${queuedFiles.length} ảnh sẵn sàng tải lên`
+                : 'Lưu liên kết ảnh vào MySQL và áp dụng ngay'}
           </span>
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -579,7 +560,7 @@ export default function MediaPickerModal({
               onClick={onClose}
               className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 cursor-pointer"
             >
-              {t('common.close')}
+              Đóng
             </button>
 
             {activeTab === 'library' && (
@@ -591,9 +572,9 @@ export default function MediaPickerModal({
                   onSelect?.(selectedItem.url, selectedItem);
                   onClose?.();
                 }}
-                className="whitespace-nowrap rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white shadow hover:bg-blue-500 disabled:opacity-40 cursor-pointer"
+                className="rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white shadow hover:bg-blue-500 disabled:opacity-40 cursor-pointer"
               >
-                {t('dashboard.media.picker.useImageBtn')}
+                Sử dụng ảnh này
               </button>
             )}
 
@@ -602,14 +583,10 @@ export default function MediaPickerModal({
                 type="button"
                 disabled={queuedFiles.length === 0 || isUploading}
                 onClick={handleUploadAndSelect}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal-500 px-5 py-2 text-xs font-bold text-slate-950 shadow hover:bg-teal-400 disabled:opacity-40 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500 px-5 py-2 text-xs font-bold text-slate-950 shadow hover:bg-teal-400 disabled:opacity-40 cursor-pointer"
               >
                 {isUploading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>
-                  {isUploading
-                    ? t('dashboard.media.uploadModal.uploading')
-                    : t('dashboard.media.picker.uploadAndSelectBtn')}
-                </span>
+                <span>{isUploading ? 'Đang tải lên...' : 'Tải lên & Chọn ngay'}</span>
               </button>
             )}
 
@@ -618,10 +595,10 @@ export default function MediaPickerModal({
                 type="submit"
                 form="modal-add-url-form"
                 disabled={isSavingUrl}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white shadow hover:bg-indigo-500 disabled:opacity-40 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white shadow hover:bg-indigo-500 disabled:opacity-40 cursor-pointer"
               >
                 {isSavingUrl && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>{t('dashboard.media.picker.saveAndSelectBtn')}</span>
+                <span>Lưu & Chọn ảnh</span>
               </button>
             )}
           </div>
