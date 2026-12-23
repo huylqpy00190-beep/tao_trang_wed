@@ -320,7 +320,7 @@ export default function MenuFineDining(props) {
                           </div>
                           {course.courseCode && (
                             <div
-                              className="mt-1.5 truncate px-1 text-center text-[9.5px] font-bold uppercase tracking-[0.18em]"
+                              className="mt-1.5 px-1 text-center text-[9.5px] font-bold uppercase leading-snug tracking-[0.16em]"
                               style={{ color: theme.accentColor }}
                             >
                               {course.courseCode}
@@ -408,11 +408,11 @@ export default function MenuFineDining(props) {
                       )}
 
                       {course.pairing && (
-                        <div className="mt-2.5 inline-flex max-w-full items-center gap-2 font-serif text-xs italic sm:text-sm"
+                        <div className="mt-2.5 inline-flex max-w-full items-start gap-2 font-serif text-xs italic leading-snug sm:text-sm"
                           style={{ color: theme.accentColor }}
                         >
-                          <Wine className="h-3.5 w-3.5 shrink-0" />
-                          <span className="truncate">Sommelier Pairing: {course.pairing}</span>
+                          <Wine className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                          <span>Sommelier Pairing: {course.pairing}</span>
                         </div>
                       )}
 
@@ -423,44 +423,45 @@ export default function MenuFineDining(props) {
                           data-open={isExpanded ? 'true' : 'false'}
                         >
                           <div className="mfd-drawer-inner">
-                            <div
-                              className="mt-4 flex flex-col gap-4 rounded-xl border p-3 sm:flex-row sm:items-center"
-                              style={{
-                                borderColor: withAlpha(theme.accentColor, 0.28),
-                                backgroundColor: withAlpha(theme.backgroundColor, 0.55),
-                              }}
-                            >
-                              <div className="aspect-[16/10] w-full overflow-hidden rounded-lg sm:w-56 shrink-0">
-                                <img
-                                  src={course.image}
-                                  alt={course.name}
-                                  className="h-full w-full object-cover"
-                                  loading="lazy"
-                                />
-                              </div>
-                              <div className="min-w-0 flex-1 space-y-1.5 text-xs">
-                                <div
-                                  className="font-bold uppercase tracking-[0.18em]"
-                                  style={{ color: theme.accentColor }}
-                                >
-                                  Nghệ thuật bài trí & Nhiệt độ phục vụ
+                            {isExpanded && (
+                              <div
+                                className="mt-4 flex flex-col gap-4 rounded-xl border p-3 sm:flex-row sm:items-center"
+                                style={{
+                                  borderColor: withAlpha(theme.accentColor, 0.28),
+                                  backgroundColor: withAlpha(theme.backgroundColor, 0.55),
+                                }}
+                              >
+                                <div className="aspect-[16/10] w-full overflow-hidden rounded-lg sm:w-56 shrink-0">
+                                  <img
+                                    src={course.image}
+                                    alt={course.name}
+                                    className="h-full w-full object-cover"
+                                  />
                                 </div>
-                                <p
-                                  className="leading-relaxed opacity-85 text-pretty"
-                                  style={{ color: theme.cardTextColor }}
-                                >
-                                  {course.desc}
-                                </p>
-                                {course.pairing && (
+                                <div className="min-w-0 flex-1 space-y-1.5 text-xs">
                                   <div
-                                    className="pt-1 font-semibold"
-                                    style={{ color: theme.cardTitleColor }}
+                                    className="font-bold uppercase tracking-[0.18em]"
+                                    style={{ color: theme.accentColor }}
                                   >
-                                    Ly vang khuyến nghị: {course.pairing}
+                                    Nghệ thuật bài trí & Nhiệt độ phục vụ
                                   </div>
-                                )}
+                                  <p
+                                    className="leading-relaxed opacity-85 text-pretty"
+                                    style={{ color: theme.cardTextColor }}
+                                  >
+                                    {course.desc}
+                                  </p>
+                                  {course.pairing && (
+                                    <div
+                                      className="pt-1 font-semibold"
+                                      style={{ color: theme.cardTitleColor }}
+                                    >
+                                      Ly vang khuyến nghị: {course.pairing}
+                                    </div>
+                                  )}
+                                </div>
                               </div>
-                            </div>
+                            )}
                           </div>
                         </div>
                       )}

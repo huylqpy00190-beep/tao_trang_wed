@@ -176,19 +176,19 @@ export default function NavDoubleBar({
       {/* Tầng 1: Thanh thông tin nhà hàng — tự thu gọn mượt khi cuộn xuống sâu */}
       <div
         className={`w-full overflow-hidden px-4 text-[11px] transition-all duration-300 sm:px-6 sm:text-xs ${
-          scrolled ? 'max-h-0 py-0 opacity-0' : 'max-h-12 py-1.5 opacity-100 sm:py-2'
+          scrolled ? 'max-h-0 py-0 opacity-0' : 'max-h-20 py-1.5 opacity-100 sm:py-2'
         }`}
         style={{ backgroundColor: topBarBg, color: topBarTextColor }}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 overflow-hidden sm:gap-4">
-          <div className="flex min-w-0 items-center gap-4">
-            <span className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:flex-nowrap sm:gap-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-0.5">
+            <span className="inline-flex items-center gap-1.5">
               <Clock className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" style={{ color: accentColor }} />
-              <span className="truncate">{openHours}</span>
+              <span className="leading-snug">{openHours}</span>
             </span>
-            <span className="hidden min-w-0 items-center gap-1.5 opacity-90 md:inline-flex">
+            <span className="hidden items-center gap-1.5 opacity-90 xl:inline-flex">
               <MapPin className="h-3.5 w-3.5 shrink-0" style={{ color: accentColor }} />
-              <span className="truncate whitespace-nowrap" title={addressText}>
+              <span className="leading-snug" title={addressText}>
                 {addressText}
               </span>
             </span>
@@ -224,7 +224,7 @@ export default function NavDoubleBar({
                 className="h-8 w-auto max-w-[100px] shrink-0 rounded object-contain transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:max-w-[140px]"
               />
             )}
-            <span className="truncate whitespace-nowrap leading-tight">
+            <span className="leading-tight">
               {brandName}
             </span>
           </a>
@@ -268,7 +268,10 @@ export default function NavDoubleBar({
 
         {/* Mobile / Tablet Collapsible Menu with Slide & Stagger */}
         {mobileOpen && (
-          <div className="agy-drawer-slide mt-3 border-t border-slate-200/60 pt-3 pb-1 lg:hidden">
+          <div
+            className="agy-drawer-slide mt-3 border-t border-slate-200/60 pt-3 pb-1 lg:hidden"
+            style={{ backgroundColor }}
+          >
             <nav className="flex flex-col space-y-1">
               {menuItems.map((item, idx) => (
                 <a
@@ -281,7 +284,7 @@ export default function NavDoubleBar({
                   className="agy-drawer-item rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-black/5 no-underline"
                   style={{
                     color: textColor,
-                    '--item-delay': `${idx * 0.04}s`,
+                    '--item-delay': `${idx * 0.02}s`,
                   }}
                 >
                   {item.label}
@@ -291,10 +294,10 @@ export default function NavDoubleBar({
 
             {addressText && (
               <div
-                className="agy-drawer-item mt-2 flex items-start gap-2 rounded-lg bg-black/[0.04] px-3 py-2 text-xs opacity-80 md:hidden"
+                className="agy-drawer-item mt-2 flex items-start gap-2 rounded-lg bg-black/[0.04] px-3 py-2 text-xs opacity-85 md:hidden"
                 style={{
                   color: textColor,
-                  '--item-delay': `${menuItems.length * 0.04}s`,
+                  '--item-delay': `${menuItems.length * 0.02}s`,
                 }}
               >
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: accentColor }} />
@@ -312,7 +315,7 @@ export default function NavDoubleBar({
               style={{
                 backgroundColor: buttonBgColor,
                 color: buttonTextColor,
-                '--item-delay': `${(menuItems.length + 1) * 0.04}s`,
+                '--item-delay': `${(menuItems.length + 1) * 0.02}s`,
               }}
             >
               <span>{ctaLabel}</span>

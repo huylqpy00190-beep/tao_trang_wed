@@ -322,7 +322,7 @@ export default function MenuIzakaya(props) {
                     key={`slat-${originalIndex}`}
                     type="button"
                     onClick={() => setFocusedIdx(originalIndex)}
-                    className={`miz-nafuda-slat relative flex w-[142px] shrink-0 cursor-pointer flex-col items-center justify-between rounded-t-md rounded-b-xl border-2 px-3 pt-3 pb-3.5 text-center shadow-lg sm:w-[158px] ${
+                    className={`miz-nafuda-slat relative flex w-[176px] shrink-0 cursor-pointer flex-col items-center justify-between rounded-t-md rounded-b-xl border-2 px-3.5 pt-3 pb-3.5 text-center shadow-lg sm:w-[196px] ${
                       isEditMode ? '!animate-none' : ''
                     }`}
                     style={{
@@ -338,7 +338,7 @@ export default function MenuIzakaya(props) {
                       className="mb-2 h-2.5 w-2.5 rounded-full border border-[#4d2f14] bg-[#784b22] shadow-inner"
                     />
 
-                    <span className="line-clamp-2 text-xs font-black leading-snug text-balance sm:text-[13px]">
+                    <span className="text-xs font-black leading-snug text-balance sm:text-[13px]">
                       {plate.name}
                     </span>
 

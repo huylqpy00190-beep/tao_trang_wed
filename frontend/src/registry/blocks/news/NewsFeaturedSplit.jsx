@@ -434,7 +434,7 @@ export default function NewsFeaturedSplit(props) {
 
                     {post.desc && (
                       <p
-                        className="line-clamp-2 text-pretty text-xs leading-relaxed"
+                        className="text-pretty text-xs leading-relaxed"
                         style={{ color: theme.cardTextColor }}
                       >
                         {post.desc}

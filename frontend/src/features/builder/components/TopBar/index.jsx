@@ -99,6 +99,10 @@ export default function TopBar({
 
   const currentPage = pages.find((p) => p.slug === activePageSlug) || { name: 'Home', slug: activePageSlug };
   const activeWebsiteOption = websitesList.find((site) => site.id === websiteId);
+  const activeWebsiteFullTitle = activeWebsiteOption?.name || websiteName || subdomain;
+  const activeWebsiteCompactTitle = String(activeWebsiteFullTitle || '').includes(' · ')
+    ? String(activeWebsiteFullTitle).split(' · ')[0]
+    : activeWebsiteFullTitle;
   const activeWebsiteLabel = activeWebsiteOption
     ? `${activeWebsiteOption.name} (/site/${activeWebsiteOption.subdomain})`
     : `${websiteName || subdomain} (/site/${subdomain})`;
@@ -179,14 +183,17 @@ export default function TopBar({
             }`}
           >
             <PanelLeft className="h-3.5 w-3.5 shrink-0 text-teal-400" />
-            <span className="hidden lg:inline">Khối sẵn</span>
+            <span className="hidden min-[1420px]:inline">Khối sẵn</span>
           </button>
         )}
 
-        <div className="relative flex h-8 w-[124px] shrink-0 items-center gap-1.5 overflow-hidden rounded-lg border border-sky-500/40 bg-slate-900 px-2 text-xs font-semibold text-white transition-colors hover:border-sky-400/70 focus-within:border-sky-400 sm:w-[155px] xl:w-[185px]">
+        <div className="relative flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-sky-500/40 bg-slate-900 px-2.5 text-xs font-semibold text-white transition-colors hover:border-sky-400/70 focus-within:border-sky-400">
           <Globe className="pointer-events-none h-3.5 w-3.5 shrink-0 text-sky-400" />
-          <span className="pointer-events-none block min-w-0 flex-1 truncate whitespace-nowrap">
-            {activeWebsiteLabel}
+          <span className="pointer-events-none whitespace-nowrap lg:hidden">
+            {activeWebsiteCompactTitle}
+          </span>
+          <span className="pointer-events-none hidden whitespace-nowrap lg:inline">
+            {activeWebsiteFullTitle}
           </span>
           <ChevronDown className="pointer-events-none h-3 w-3 shrink-0 text-slate-400" />
           <select
@@ -199,17 +206,17 @@ export default function TopBar({
               if (chosen) setActiveWebsiteMeta?.(chosen);
               navigate(`/builder/${nextId}`);
             }}
-            className="absolute inset-0 h-full w-full cursor-pointer truncate whitespace-nowrap opacity-0"
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           >
             {websitesList.length > 0 ? (
               websitesList.map((site) => (
                 <option key={site.id} value={site.id}>
-                  {site.name} (/site/{site.subdomain})
+                  {site.name}
                 </option>
               ))
             ) : (
               <option value={websiteId}>
-                {websiteName || subdomain} (/site/{subdomain})
+                {websiteName || subdomain}
               </option>
             )}
           </select>
@@ -223,10 +230,10 @@ export default function TopBar({
             showToast('success', 'Đã mở trang trống mới (có thể Undo để quay lại).');
           }}
           title="Tạo trang trống"
-          className="hidden h-8 shrink-0 items-center gap-1 rounded-lg bg-teal-500 px-2 py-1.5 text-xs font-bold whitespace-nowrap text-slate-950 shadow transition-colors hover:bg-teal-400 md:inline-flex sm:px-2.5 cursor-pointer"
+          className="hidden h-8 shrink-0 items-center gap-1 rounded-lg bg-teal-500 px-2 py-1.5 text-xs font-bold whitespace-nowrap text-slate-950 shadow transition-colors hover:bg-teal-400 md:inline-flex min-[1480px]:px-2.5 cursor-pointer"
         >
           <Plus className="h-3.5 w-3.5 shrink-0" />
-          <span className="hidden xl:inline">Trang trống</span>
+          <span className="hidden min-[1480px]:inline">Trang trống</span>
         </button>
       </div>
 
@@ -273,14 +280,14 @@ export default function TopBar({
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
-                <span className="hidden xl:inline">{label}</span>
+                <span className="hidden min-[1420px]:inline">{label}</span>
               </button>
             );
           })}
         </div>
 
         {/* Zoom Controls */}
-        <div className="hidden h-8 shrink-0 lg:flex items-center rounded-lg border border-slate-800 bg-slate-900 px-1 py-0.5 text-xs">
+        <div className="hidden h-8 shrink-0 min-[1360px]:flex items-center rounded-lg border border-slate-800 bg-slate-900 px-1 py-0.5 text-xs">
           <button
             type="button"
             onClick={() => setZoom(zoom - 10)}
@@ -322,7 +329,7 @@ export default function TopBar({
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-            <span className="hidden lg:inline">Thuộc tính</span>
+            <span className="hidden min-[1420px]:inline">Thuộc tính</span>
           </button>
         )}
 
@@ -350,7 +357,7 @@ export default function TopBar({
           }`}
         >
           {isEditMode ? <Eye className="h-3.5 w-3.5 shrink-0 text-sky-400" /> : <Pencil className="h-3.5 w-3.5 shrink-0" />}
-          <span className="hidden xl:inline">{isEditMode ? 'Preview' : 'Thoát Preview'}</span>
+          <span className="hidden min-[1420px]:inline">{isEditMode ? 'Preview' : 'Thoát Preview'}</span>
         </button>
 
         <button

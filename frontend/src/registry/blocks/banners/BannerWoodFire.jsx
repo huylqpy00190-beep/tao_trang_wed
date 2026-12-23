@@ -350,12 +350,12 @@ export default function BannerWoodFire(props) {
                 </span>
                 <div className="min-w-0">
                   {tempValue && (
-                    <p className="font-space truncate text-sm font-bold tracking-tight" style={{ color: '#FFD48A' }}>
+                    <p className="font-space text-sm font-bold leading-snug tracking-tight" style={{ color: '#FFD48A' }}>
                       {tempValue}
                     </p>
                   )}
                   {tempLabel && (
-                    <p className="font-jakarta truncate text-[11px] opacity-75" style={{ color: txtCol }}>
+                    <p className="font-jakarta text-[11px] leading-snug opacity-75" style={{ color: txtCol }}>
                       {tempLabel}
                     </p>
                   )}
@@ -376,12 +376,12 @@ export default function BannerWoodFire(props) {
                 </span>
                 <div className="min-w-0">
                   {cutOriginTitle && (
-                    <p className="font-jakarta truncate text-xs font-bold" style={{ color: txtCol }}>
+                    <p className="font-jakarta text-xs font-bold leading-snug" style={{ color: txtCol }}>
                       {cutOriginTitle}
                     </p>
                   )}
                   {cutOriginMeta && (
-                    <p className="font-jakarta truncate text-[11px]" style={{ color: emberCol }}>
+                    <p className="font-jakarta text-[11px] leading-snug" style={{ color: emberCol }}>
                       {cutOriginMeta}
                     </p>
                   )}

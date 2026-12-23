@@ -17,7 +17,7 @@ export default function ToolRail({ activeTab, onChangeTab }) {
   ];
 
   return (
-    <nav className="flex w-16 shrink-0 flex-col items-center gap-2 border-r border-slate-800/90 bg-[#0b111e] py-3 select-none">
+    <nav className="flex w-[68px] shrink-0 flex-col items-center gap-2 border-r border-slate-800/90 bg-[#0b111e] py-3 select-none">
       {items.map(({ id, label, icon: Icon }) => {
         const active = activeTab === id;
         return (
@@ -25,14 +25,14 @@ export default function ToolRail({ activeTab, onChangeTab }) {
             key={id}
             type="button"
             onClick={() => onChangeTab(id)}
-            className={`flex w-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-semibold transition-all cursor-pointer ${
+            className={`flex w-[60px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[9.5px] font-semibold transition-all cursor-pointer ${
               active
                 ? 'bg-white text-slate-950 shadow-md'
                 : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-100'
             }`}
           >
             <Icon className="h-4 w-4" />
-            <span className="leading-tight text-center">{label}</span>
+            <span className="whitespace-nowrap leading-tight text-center">{label}</span>
           </button>
         );
       })}
@@ -42,10 +42,10 @@ export default function ToolRail({ activeTab, onChangeTab }) {
           type="button"
           onClick={() => navigate('/dashboard/profile')}
           title="Cài đặt Hồ sơ Nhà hàng"
-          className="flex w-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-semibold text-slate-400 transition-colors hover:bg-slate-800/70 hover:text-slate-100 cursor-pointer"
+          className="flex w-[60px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[9.5px] font-semibold text-slate-400 transition-colors hover:bg-slate-800/70 hover:text-slate-100 cursor-pointer"
         >
           <SlidersHorizontal className="h-4 w-4" />
-          <span>Cài đặt</span>
+          <span className="whitespace-nowrap">Cài đặt</span>
         </button>
       </div>
     </nav>

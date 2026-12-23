@@ -180,7 +180,7 @@ export default function BannerZenTea(props) {
               {eyebrow && (
                 <div className="banner-block-mask">
                   <div
-                    className="iris-serene-rise inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5"
+                    className="iris-serene-rise inline-flex items-center gap-2 rounded-full border px-3 py-1.5 sm:px-3.5"
                     style={{
                       animationDelay: '0.1s',
                       backgroundColor: 'rgba(255, 255, 255, 0.72)',
@@ -189,7 +189,7 @@ export default function BannerZenTea(props) {
                   >
                     <Leaf className="h-3.5 w-3.5 shrink-0" style={{ color: sageCol }} />
                     <span
-                      className="font-jakarta text-[10px] font-semibold uppercase tracking-[0.24em]"
+                      className="font-jakarta text-[9.5px] font-semibold uppercase leading-snug tracking-[0.13em] text-balance sm:text-[10px] sm:tracking-[0.22em]"
                       style={{ color: sageCol }}
                     >
                       {eyebrow}

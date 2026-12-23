@@ -306,7 +306,7 @@ export default function PricingComboComparison(props) {
             <div className="text-xs font-extrabold uppercase tracking-wider" style={{ color: theme.cardTextColor }}>
               Chọn hạng thực đơn tiệc
             </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-1">
+            <div className="grid grid-cols-1 gap-2">
               {tiers.map((t, tIdx) => {
                 const active = selectedTier === tIdx;
                 return (
@@ -314,15 +314,15 @@ export default function PricingComboComparison(props) {
                     key={tIdx}
                     type="button"
                     onClick={() => setSelectedTier(tIdx)}
-                    className="flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-xs font-bold transition-all sm:flex-col sm:items-start sm:gap-1 lg:flex-row lg:items-center cursor-pointer"
+                    className="flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left text-xs font-bold transition-all cursor-pointer"
                     style={{
                       borderColor: active ? theme.accentColor : theme.cardBorderColor,
                       backgroundColor: active ? theme.badgeBgColor : 'transparent',
                       color: active ? theme.badgeTextColor : theme.cardTitleColor,
                     }}
                   >
-                    <span>{t.name}</span>
-                    <span className="whitespace-nowrap opacity-90">{formatVnd(t.price)}/khách</span>
+                    <span className="leading-snug">{t.name}</span>
+                    <span className="shrink-0 whitespace-nowrap opacity-90">{formatVnd(t.price)}/khách</span>
                   </button>
                 );
               })}
@@ -377,7 +377,7 @@ export default function PricingComboComparison(props) {
           <div
             role="tablist"
             aria-label="Chọn gói để xem quyền lợi"
-            className="grid grid-cols-3 gap-1.5 border-b p-2"
+            className="no-scrollbar flex items-center gap-2 overflow-x-auto border-b p-2.5"
             style={{
               borderColor: theme.cardBorderColor,
               backgroundColor: theme.isDarkCardBg ? 'rgba(255,255,255,0.03)' : '#f8fafc',
@@ -392,15 +392,15 @@ export default function PricingComboComparison(props) {
                   role="tab"
                   aria-selected={isPicked}
                   onClick={() => setSelectedTier(tIdx)}
-                  className="flex min-w-0 flex-col items-center justify-center rounded-xl border px-1.5 py-2 text-center transition-all cursor-pointer"
+                  className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-bold transition-all cursor-pointer"
                   style={{
-                    borderColor: isPicked ? theme.accentColor : 'transparent',
+                    borderColor: isPicked ? theme.accentColor : theme.cardBorderColor,
                     backgroundColor: isPicked ? theme.badgeBgColor : 'transparent',
                     color: isPicked ? theme.badgeTextColor : theme.cardTitleColor,
                   }}
                 >
-                  <span className="text-[11px] font-extrabold leading-tight [text-wrap:balance]">{t.name}</span>
-                  <span className="mt-0.5 text-[10px] font-semibold opacity-80">{formatVnd(t.price)}</span>
+                  <span>{t.name}</span>
+                  <span className="text-[11px] font-semibold opacity-80">· {formatVnd(t.price)}</span>
                 </button>
               );
             })}

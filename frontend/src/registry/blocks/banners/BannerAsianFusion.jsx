@@ -246,7 +246,7 @@ export default function BannerAsianFusion(props) {
                     >
                       <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: bronzeCol }} />
                       <span
-                        className="font-jakarta text-[10px] font-semibold uppercase tracking-[0.24em]"
+                        className="font-jakarta text-[9.5px] font-semibold uppercase leading-snug tracking-[0.14em] text-balance sm:text-[10px] sm:tracking-[0.22em]"
                         style={{ color: bronzeCol }}
                       >
                         {eyebrow}

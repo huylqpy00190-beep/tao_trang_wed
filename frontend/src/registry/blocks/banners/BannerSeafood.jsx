@@ -239,9 +239,9 @@ export default function BannerSeafood(props) {
               <div className="banner-block-mask">
                 <div className="maree-line-lift inline-flex items-center gap-2.5" style={{ animationDelay: '0.24s' }}>
                   <span className="h-[1px] w-7 opacity-50" style={{ backgroundColor: copperCol }} />
-                  <Anchor className="h-3.5 w-3.5" style={{ color: copperCol }} />
+                  <Anchor className="h-3.5 w-3.5 shrink-0" style={{ color: copperCol }} />
                   <span
-                    className="font-jakarta text-[10.5px] font-semibold uppercase tracking-[0.32em]"
+                    className="font-jakarta text-[10px] font-semibold uppercase leading-snug tracking-[0.16em] text-balance sm:text-[10.5px] sm:tracking-[0.28em]"
                     style={{ color: copperCol }}
                   >
                     {eyebrow}

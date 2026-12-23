@@ -364,7 +364,7 @@ export default function MediaStoryReel(props) {
                         )}
                       </div>
                       <div
-                        className="mt-1 line-clamp-2 text-xs font-extrabold leading-snug"
+                        className="mt-1 text-xs font-extrabold leading-snug"
                         style={{ color: theme.cardTitleColor }}
                       >
                         {ch.title}

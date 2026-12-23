@@ -120,7 +120,7 @@ export default function NavEditorialSplit(props) {
       >
         <a href="/" className="group flex min-w-0 flex-1 items-center gap-2.5 no-underline sm:gap-3 lg:flex-initial">
           <span
-            className="agy-icon-micro flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-black sm:h-9 sm:w-9"
+            className="agy-icon-micro hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-black sm:flex sm:h-9 sm:w-9"
             style={{
               borderColor: theme.accentColor,
               color: theme.accentColor,
@@ -130,14 +130,14 @@ export default function NavEditorialSplit(props) {
           </span>
           <div className="min-w-0">
             <div
-              className="truncate font-serif text-[15px] font-bold leading-tight tracking-wide sm:text-lg"
+              className="font-serif text-[15px] font-bold leading-tight tracking-wide sm:text-lg"
               style={{ color: theme.titleColor }}
             >
               {brandName}
             </div>
             {effectiveTagline && (
               <div
-                className="mt-0.5 hidden max-w-[240px] truncate whitespace-nowrap text-[10px] font-semibold uppercase leading-snug tracking-[0.2em] sm:block md:max-w-[360px] lg:max-w-[440px]"
+                className="mt-0.5 hidden text-[10px] font-semibold uppercase leading-snug tracking-[0.18em] sm:block"
                 style={{ color: theme.accentColor }}
                 title={effectiveTagline}
               >
@@ -189,7 +189,7 @@ export default function NavEditorialSplit(props) {
             <ShineButton
               href={ctaHref}
               onClick={handleAnchorClick}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider no-underline sm:px-3.5 sm:py-2 sm:text-xs"
+              className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider no-underline sm:inline-flex sm:px-3.5 sm:py-2 sm:text-xs"
               style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
             >
               <CalendarCheck2 className="h-3.5 w-3.5 shrink-0" />
@@ -250,6 +250,21 @@ export default function NavEditorialSplit(props) {
               );
             })}
           </nav>
+
+          {ctaLabel && (
+            <ShineButton
+              href={ctaHref}
+              onClick={(e) => {
+                setMobileOpen(false);
+                handleAnchorClick(e);
+              }}
+              className="mt-2.5 flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wider no-underline sm:hidden"
+              style={{ backgroundColor: theme.buttonBgColor, color: theme.buttonTextColor }}
+            >
+              <CalendarCheck2 className="h-3.5 w-3.5 shrink-0" />
+              <span>{ctaLabel}</span>
+            </ShineButton>
+          )}
         </div>
       )}
 

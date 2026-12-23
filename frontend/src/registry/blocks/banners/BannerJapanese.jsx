@@ -344,14 +344,14 @@ export default function BannerJapanese(props) {
                 >
                   {titleLine1 && (
                     <span className="banner-line-mask">
-                      <span className="kaze-line-reveal" style={{ animationDelay: '0.54s' }}>
+                      <span className="kaze-line-reveal" style={{ animationDelay: '0.26s' }}>
                         {titleLine1}
                       </span>
                     </span>
                   )}
                   {titleLine2 && (
                     <span className="banner-line-mask">
-                      <span className="kaze-line-reveal" style={{ animationDelay: '0.74s' }}>
+                      <span className="kaze-line-reveal" style={{ animationDelay: '0.38s' }}>
                         {titleLine2}
                       </span>
                     </span>
@@ -364,7 +364,7 @@ export default function BannerJapanese(props) {
                       <p
                         className="kaze-line-reveal font-jakarta max-w-md text-xs font-light leading-relaxed sm:text-[13.5px]"
                         style={{
-                          animationDelay: '0.86s',
+                          animationDelay: '0.48s',
                           color: subtitleCol || txtCol,
                           opacity: subtitleCol ? 1 : 0.78,
                         }}
@@ -374,7 +374,7 @@ export default function BannerJapanese(props) {
                     </div>
                   )}
 
-                  <div className="kaze-line-reveal flex flex-wrap items-center gap-3" style={{ animationDelay: '1s' }}>
+                  <div className="kaze-line-reveal flex flex-wrap items-center gap-3" style={{ animationDelay: '0.58s' }}>
                     {primaryCtaLabel && (
                       <button
                         type="button"

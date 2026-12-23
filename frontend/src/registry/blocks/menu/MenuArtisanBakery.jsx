@@ -372,7 +372,7 @@ export default function MenuArtisanBakery(props) {
                       </span>
                     )}
                     <div
-                      className="mt-0.5 line-clamp-1 font-serif text-sm font-bold"
+                      className="mt-0.5 font-serif text-sm font-bold leading-snug"
                       style={{ color: theme.cardTitleColor }}
                     >
                       {item.name}

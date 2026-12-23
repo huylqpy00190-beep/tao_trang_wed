@@ -31,14 +31,14 @@ function normalizeItemDir(dir, fallback = 'up') {
 export const StaggerContainer = forwardRef(function StaggerContainer(
   {
     as = 'div',
-    stagger = 0.085,
+    stagger = 0.055,
     staggerDelay,
     delayChildren = 0,
     initialDelay,
     direction = 'up',
-    duration = 0.68,
-    distance = 24,
-    maxDelay = 0.85,
+    duration = 0.52,
+    distance = 20,
+    maxDelay = 0.36,
     threshold = 0.1,
     rootMargin = '0px 0px -32px 0px',
     once = true,
@@ -63,10 +63,10 @@ export const StaggerContainer = forwardRef(function StaggerContainer(
   const counterRef = useRef(0);
   counterRef.current = 0;
 
-  const staggerSec = normalizeTimeSeconds(staggerDelay ?? stagger, 0.085);
+  const staggerSec = normalizeTimeSeconds(staggerDelay ?? stagger, 0.055);
   const baseDelaySec = normalizeTimeSeconds(initialDelay ?? delayChildren, 0);
-  const durationSec = normalizeTimeSeconds(duration, 0.68);
-  const maxDelaySec = normalizeTimeSeconds(maxDelay, 0.85);
+  const durationSec = normalizeTimeSeconds(duration, 0.52);
+  const maxDelaySec = normalizeTimeSeconds(maxDelay, 0.36);
   const defaultDir = normalizeItemDir(direction, 'up');
 
   // Tự động đánh chỉ số `_staggerIdx` cho các phần tử con trực tiếp nếu chưa truyền `index`

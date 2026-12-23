@@ -231,7 +231,7 @@ export default function MenuBurger(props) {
         <ScrollReveal direction="up" className="max-w-3xl">
           {eyebrow && (
             <div
-              className="inline-flex items-center gap-1.5 rounded-lg border-2 px-3.5 py-1 text-[11px] font-black uppercase tracking-[0.16em]"
+              className="inline-flex items-center gap-1.5 rounded-lg border-2 px-3 py-1 text-[10px] font-black uppercase leading-snug tracking-[0.1em] text-balance sm:px-3.5 sm:text-[11px] sm:tracking-[0.16em]"
               style={{
                 borderColor: inkBorder,
                 backgroundColor: theme.accentColor,

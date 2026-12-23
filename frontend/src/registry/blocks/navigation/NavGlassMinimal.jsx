@@ -180,7 +180,7 @@ export default function NavGlassMinimal(props) {
                 className="h-2 w-2 shrink-0 rounded-full animate-pulse"
                 style={{ backgroundColor: theme.accentColor }}
               />
-              <span className="truncate">{statusBadge}</span>
+              <span className="whitespace-nowrap">{statusBadge}</span>
             </span>
           )}
         </div>
@@ -210,7 +210,7 @@ export default function NavGlassMinimal(props) {
                 <Compass className="h-4 w-4" />
               </span>
             )}
-            <span className="truncate whitespace-nowrap font-serif text-[15px] font-bold leading-tight tracking-wide sm:text-lg">
+            <span className="font-serif text-[15px] font-bold leading-tight tracking-wide sm:text-lg">
               {brandName}
             </span>
           </a>
@@ -355,7 +355,7 @@ export default function NavGlassMinimal(props) {
                     </span>
                   )}
                   <div
-                    className="mt-1 line-clamp-2 text-xs font-extrabold leading-snug"
+                    className="mt-1 text-xs font-extrabold leading-snug"
                     style={{ color: theme.cardTitleColor }}
                   >
                     {featuredDishName}

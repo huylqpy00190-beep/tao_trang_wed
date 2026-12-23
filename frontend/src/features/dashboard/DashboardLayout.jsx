@@ -143,8 +143,8 @@ export default function DashboardLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100 lg:flex-row">
       {/* Thanh Header Gọn trên Mobile & Tablet (< lg) */}
-      <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-800/90 bg-slate-950/95 px-4 backdrop-blur-md lg:hidden">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <header className="sticky top-0 z-30 flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-800/90 bg-slate-950/95 px-4 py-2 backdrop-blur-md lg:hidden">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <button
             type="button"
             onClick={() => setMobileSidebarOpen((v) => !v)}
@@ -153,9 +153,9 @@ export default function DashboardLayout() {
           >
             {mobileSidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
-          <div className="min-w-0">
-            <div className="truncate text-xs font-bold text-white">{activeSite.name}</div>
-            <div className="truncate font-mono text-[10px] text-sky-400">
+          <div className="min-w-0 flex-1">
+            <div className="break-words text-xs font-bold leading-snug text-white">{activeSite.name}</div>
+            <div className="break-all font-mono text-[10px] leading-tight text-sky-400">
               /site/{activeSite.subdomain}
             </div>
           </div>
@@ -221,34 +221,34 @@ export default function DashboardLayout() {
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="truncate text-[11px] font-semibold text-slate-400">
+              <span className="break-words text-[11px] font-semibold leading-snug text-slate-400">
                 {business?.name || 'La Maison Bistro'}
               </span>
               <span
-                className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${strategy.badgeClass}`}
+                className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold ${strategy.badgeClass}`}
               >
                 {strategy.shortLabel}
               </span>
             </div>
 
-            <div className="mt-1.5 flex items-center justify-between gap-2">
+            <div className="mt-1.5 flex items-start justify-between gap-2">
               <div className="min-w-0 flex-1">
-                <div className="truncate text-sm font-bold text-white" title={activeSite.name}>
+                <div className="break-words text-xs font-bold leading-snug text-white" title={activeSite.name}>
                   {activeSite.name}
                 </div>
-                <div className="mt-0.5 flex items-center gap-1.5">
+                <div className="mt-1 flex items-center gap-1.5">
                   <span
                     className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                       activeSite.status === 'published' ? 'bg-teal-400' : 'bg-amber-400'
                     }`}
                   />
-                  <span className="truncate font-mono text-[11px] text-sky-400">
+                  <span className="break-all font-mono text-[10.5px] leading-tight text-sky-400">
                     /site/{activeSite.subdomain}
                   </span>
                 </div>
               </div>
 
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-950/90 px-2 py-1 text-[10px] font-semibold text-sky-300 transition-colors group-hover:border-sky-500/50 group-hover:text-white">
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-950/90 px-2 py-1 text-[10px] font-semibold text-sky-300 transition-colors group-hover:border-sky-500/50 group-hover:text-white">
                 <span>Đổi site</span>
                 <ChevronsUpDown className="h-3 w-3 text-sky-400" />
               </span>
@@ -292,14 +292,14 @@ export default function DashboardLayout() {
                       )}
 
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-xs font-semibold text-white">{site.name}</div>
+                        <div className="break-words text-xs font-semibold leading-snug text-white">{site.name}</div>
                         <div className="mt-0.5 flex items-center gap-1.5">
                           <span
                             className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                               isPub ? 'bg-teal-400' : 'bg-amber-400'
                             }`}
                           />
-                          <span className="truncate font-mono text-[10px] text-sky-400/90">
+                          <span className="break-all font-mono text-[10px] leading-tight text-sky-400/90">
                             /site/{site.subdomain}
                           </span>
                         </div>
@@ -369,7 +369,7 @@ export default function DashboardLayout() {
               className="group flex w-full items-center justify-between rounded-xl border border-slate-800/70 bg-slate-900/40 px-3 py-2 text-left text-xs text-slate-300 transition-all hover:border-blue-500/50 hover:bg-slate-900 hover:text-white cursor-pointer"
             >
               <div className="min-w-0 pr-2">
-                <div className="truncate font-medium">{item.label}</div>
+                <div className="break-words font-medium leading-snug">{item.label}</div>
                 <div className="font-mono text-[10px] text-slate-500 group-hover:text-sky-400">
                   {item.slug}
                 </div>

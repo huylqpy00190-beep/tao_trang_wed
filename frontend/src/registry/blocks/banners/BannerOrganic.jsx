@@ -194,7 +194,7 @@ export default function BannerOrganic(props) {
           width="26"
           height="26"
           viewBox="0 0 32 32"
-          className="verdure-botanical-orbit-a banner-decor-layer absolute top-8 left-8"
+          className="verdure-botanical-orbit-a banner-decor-layer cq-tablet-up absolute top-8 left-8"
         >
           <path d="M6 26 C6 12, 18 6, 26 6 C26 16, 20 26, 6 26 Z" fill={forestCol} fillOpacity="0.26" />
           <path d="M7 25 L23 9" stroke={bgCol} strokeWidth="1.1" strokeOpacity="0.6" />
@@ -277,9 +277,9 @@ export default function BannerOrganic(props) {
               {eyebrow && (
                 <div className="banner-block-mask">
                   <div className="verdure-soil-rise inline-flex items-center gap-2" style={{ animationDelay: '0.12s' }}>
-                    <Sun className="h-3.5 w-3.5" style={{ color: wheatCol }} />
+                    <Sun className="h-3.5 w-3.5 shrink-0" style={{ color: wheatCol }} />
                     <span
-                      className="font-jakarta text-[10.5px] font-bold uppercase tracking-[0.24em]"
+                      className="font-jakarta text-[10px] font-bold uppercase tracking-[0.15em] text-balance sm:text-[10.5px] sm:tracking-[0.24em]"
                       style={{ color: terracottaCol }}
                     >
                       {eyebrow}

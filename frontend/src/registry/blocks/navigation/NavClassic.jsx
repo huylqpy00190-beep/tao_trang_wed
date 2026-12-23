@@ -159,7 +159,7 @@ export default function NavClassic({
               className="h-8 w-auto max-w-[110px] shrink-0 rounded object-contain transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:max-w-[140px]"
             />
           )}
-          <span className="truncate whitespace-nowrap leading-tight">
+          <span className="leading-tight">
             {displayBrand}
           </span>
         </a>
@@ -205,7 +205,10 @@ export default function NavClassic({
 
       {/* Mobile / Tablet Collapsible Drawer with Slide & Stagger */}
       {mobileOpen && (
-        <div className="agy-drawer-slide border-t border-slate-200/60 px-4 pt-2 pb-4 sm:px-6 lg:hidden">
+        <div
+          className="agy-drawer-slide border-t border-slate-200/60 px-4 pt-2 pb-4 sm:px-6 lg:hidden"
+          style={{ backgroundColor }}
+        >
           <nav className="flex flex-col space-y-1">
             {safeMenu.map((item, index) => (
               <a
@@ -215,10 +218,10 @@ export default function NavClassic({
                   setMobileOpen(false);
                   handleAnchorClick(e);
                 }}
-                className="agy-drawer-item rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-black/5 no-underline"
+                className="agy-drawer-item rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-black/5 no-underline"
                 style={{
                   color: textColor,
-                  '--item-delay': `${index * 0.04}s`,
+                  '--item-delay': `${index * 0.02}s`,
                 }}
               >
                 {item.label}
@@ -237,7 +240,7 @@ export default function NavClassic({
               style={{
                 backgroundColor: buttonBgColor,
                 color: buttonTextColor,
-                '--item-delay': `${safeMenu.length * 0.04}s`,
+                '--item-delay': `${safeMenu.length * 0.02}s`,
               }}
             >
               <span>{displayCta}</span>

@@ -483,7 +483,7 @@ export default function NewsMagazineEditorial(props) {
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">
                   {activePress.outlet} · {safeIdx + 1}/{mentions.length}
                 </span>
-                <p className="line-clamp-2 font-serif text-sm font-bold leading-snug">
+                <p className="font-serif text-sm font-bold leading-snug">
                   {activePress.dishHighlight || activePress.verdictBadge}
                 </p>
               </div>

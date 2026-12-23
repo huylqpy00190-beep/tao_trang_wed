@@ -145,7 +145,7 @@ function VisualBlockTile({ block, onInsert }) {
         <IconComp className="h-4 w-4" />
       </div>
 
-      <span className="line-clamp-1 text-[11px] font-bold text-slate-800 group-hover:text-teal-700">
+      <span className="break-words text-[10.5px] font-bold leading-snug text-balance text-slate-800 group-hover:text-teal-700">
         {block.variantCode || block.label}
       </span>
     </button>
@@ -204,7 +204,7 @@ export default function BlockDrawer({ mode = 'sections' }) {
       {/* Header & Ô tìm kiếm */}
       <div className="border-b border-slate-800/80 px-3.5 pt-3.5 pb-3">
         <div className="mb-2.5 flex items-center justify-between gap-2 pr-7 xl:pr-0">
-          <span className="truncate text-xs font-bold tracking-wide text-slate-100">{drawerTitle}</span>
+          <span className="text-xs font-bold leading-snug tracking-wide text-slate-100">{drawerTitle}</span>
           <span className="shrink-0 whitespace-nowrap rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-300">
             Header → Footer
           </span>

@@ -368,7 +368,7 @@ export default function MediaLibrary() {
                     <span className="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-sky-400">
                       {getCategoryLabel(item.category)}
                     </span>
-                    <div className="mt-1.5 line-clamp-1 text-sm font-semibold text-white" title={item.title}>
+                    <div className="mt-1.5 break-words text-sm font-semibold leading-snug text-white" title={item.title}>
                       {item.title}
                     </div>
                   </div>

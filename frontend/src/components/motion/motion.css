@@ -122,7 +122,7 @@
  * -------------------------------------------------------------------------- */
 .agy-reveal {
   transition-property: opacity, transform, clip-path;
-  transition-duration: var(--sr-duration, 0.72s);
+  transition-duration: var(--sr-duration, 0.52s);
   transition-timing-function: var(--sr-ease, var(--agy-ease-out));
   transition-delay: var(--sr-delay, 0s);
 }
@@ -381,8 +381,8 @@
 }
 @keyframes agyDrawerItemStagger {
   from {
-    opacity: 0;
-    transform: translate3d(-10px, 0, 0);
+    opacity: 0.75;
+    transform: translate3d(-6px, 0, 0);
   }
   to {
     opacity: 1;
@@ -390,10 +390,10 @@
   }
 }
 .agy-drawer-slide {
-  animation: agyDrawerSlideDown 0.32s var(--agy-ease-out) both;
+  animation: agyDrawerSlideDown 0.24s var(--agy-ease-out) both;
 }
 .agy-drawer-item {
-  animation: agyDrawerItemStagger 0.34s var(--agy-ease-out) var(--item-delay, 0s) both;
+  animation: agyDrawerItemStagger 0.2s var(--agy-ease-out) var(--item-delay, 0s) both;
 }
 
 @keyframes agyTabSwapIn {

@@ -305,7 +305,7 @@ export default function BookingMultiBranchMap(props) {
                   </div>
                 )}
                 {branch.specialty && (
-                  <p className="line-clamp-2 text-xs font-medium text-slate-200">
+                  <p className="text-xs font-medium leading-relaxed text-slate-200">
                     {branch.specialty}
                   </p>
                 )}

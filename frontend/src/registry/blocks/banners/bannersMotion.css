@@ -78,29 +78,29 @@
 .banner-line-mask {
   display: block;
   overflow: hidden;
-  padding-top: 0.18em;
-  padding-bottom: 0.24em;
-  padding-inline: 0.12em;
-  margin-top: -0.16em;
-  margin-bottom: -0.18em;
-  margin-inline: -0.12em;
+  padding-top: 0.28em;
+  padding-bottom: 0.36em;
+  padding-inline: 0.14em;
+  margin-top: -0.24em;
+  margin-bottom: -0.3em;
+  margin-inline: -0.14em;
 }
 
 /* Safe overflow mask for non-heading blocks (eyebrows, paragraphs) */
 .banner-block-mask {
   overflow: hidden;
-  padding-top: 0.18em;
-  padding-bottom: 0.22em;
-  padding-inline: 0.1em;
-  margin-top: -0.16em;
-  margin-bottom: -0.18em;
-  margin-inline: -0.1em;
+  padding-top: 0.28em;
+  padding-bottom: 0.32em;
+  padding-inline: 0.12em;
+  margin-top: -0.24em;
+  margin-bottom: -0.28em;
+  margin-inline: -0.12em;
 }
 
 /* Container-responsive Display Typography calibrated for Vietnamese multi-syllable lines (line-height >= 1.17 + text-wrap: balance) */
 .heading-leclat { font-size: clamp(1.75rem, 3.75cqi, 3.05rem); line-height: 1.18; text-wrap: balance; }
 .heading-sole { font-size: clamp(1.68rem, 3.35cqi, 2.75rem); line-height: 1.18; text-wrap: balance; }
-.heading-kaze { font-size: clamp(1.52rem, 3.05cqi, 2.48rem); line-height: 1.22; text-wrap: balance; }
+.heading-kaze { font-size: clamp(1.52rem, 3.05cqi, 2.48rem); line-height: 1.26; text-wrap: balance; }
 .heading-smash { font-size: clamp(1.75rem, 3.85cqi, 3.15rem); line-height: 1.17; text-wrap: balance; }
 .heading-verdure { font-size: clamp(1.75rem, 3.65cqi, 2.98rem); line-height: 1.18; text-wrap: balance; }
 .heading-maree { font-size: clamp(1.48rem, 3.15cqi, 2.55rem); line-height: 1.2; text-wrap: balance; }
@@ -972,24 +972,22 @@
   animation: kazeVerticalCharDrop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Uses expanded safe clip-path inset(-25% -15% -32% -15%) at 100% so descenders (y, g, p) and periods NEVER clip! */
+/* Uses expanded safe clip-path inset(-40% -18% -45% -18%) at 100% so descenders (Q, y, g, p) and periods NEVER clip! */
 @keyframes kazeVerticalLineBrush {
   0% {
     opacity: 0;
-    clip-path: inset(-15% -10% 115% -10%);
-    transform: translate3d(0, -22px, 0);
-    letter-spacing: 0.1em;
+    clip-path: inset(0% -18% 105% -18%);
+    transform: translate3d(0, 10px, 0);
   }
   100% {
     opacity: 1;
-    clip-path: inset(-25% -15% -32% -15%);
+    clip-path: inset(-40% -18% -45% -18%);
     transform: translate3d(0, 0, 0);
-    letter-spacing: normal;
   }
 }
 .kaze-line-reveal {
   display: block;
-  animation: kazeVerticalLineBrush 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: kazeVerticalLineBrush 0.76s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes kazeHankoStampSlam {

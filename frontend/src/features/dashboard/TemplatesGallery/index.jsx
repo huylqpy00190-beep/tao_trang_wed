@@ -255,9 +255,9 @@ export default function TemplatesGallery() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-2xl font-bold tracking-tight text-white">Kho Mẫu Website</h1>
-            <span className="rounded-full bg-teal-500/15 px-2.5 py-0.5 text-xs font-bold text-teal-300">
+            <span className="whitespace-nowrap rounded-full bg-teal-500/15 px-2.5 py-0.5 text-xs font-bold text-teal-300">
               {templates.length} mẫu ({tabCounts.restaurant} mẫu Nhà hàng)
             </span>
           </div>
@@ -357,7 +357,7 @@ export default function TemplatesGallery() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 min-[1380px]:grid-cols-3">
           {filteredTemplates.map((tpl) => {
             const industryBadge = INDUSTRY_BADGES[tpl.industry] || INDUSTRY_BADGES.restaurant;
             const isDarkTheme = tpl.theme_mode === 'dark';
@@ -463,7 +463,7 @@ export default function TemplatesGallery() {
                       )}
                     </div>
 
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-400">
+                    <p className="mt-1.5 text-xs leading-relaxed text-pretty text-slate-400">
                       {tpl.description || 'Mẫu giao diện chuẩn Normalized AST sẵn sàng tùy biến kéo-thả.'}
                     </p>
                   </div>
@@ -527,8 +527,8 @@ export default function TemplatesGallery() {
             <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <Sparkles className="h-4 w-4 shrink-0 text-teal-400" />
               <div className="min-w-0">
-                <div className="truncate text-xs font-bold text-white sm:text-sm">{previewTemplate.name}</div>
-                <div className="hidden truncate text-[11px] text-slate-400 md:block">
+                <div className="break-words text-xs font-bold leading-snug text-white sm:text-sm">{previewTemplate.name}</div>
+                <div className="hidden text-[11px] text-slate-400 md:block">
                   Xem trước trực tiếp với dữ liệu thương hiệu: <strong>{business?.name}</strong>
                 </div>
               </div>

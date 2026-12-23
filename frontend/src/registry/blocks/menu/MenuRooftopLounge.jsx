@@ -378,7 +378,7 @@ export default function MenuRooftopLounge(props) {
                 {/* Thanh đo hương vị (Flavor Meter) */}
                 <div className="mt-4 border-t pt-3.5" style={{ borderColor: withAlpha(theme.textColor, 0.1) }}>
                   <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="truncate font-medium opacity-85" style={{ color: theme.cardTextColor }}>
+                    <span className="font-medium leading-snug opacity-85" style={{ color: theme.cardTextColor }}>
                       {item.flavorLabel}
                     </span>
                     <span className="shrink-0 whitespace-nowrap font-mono font-bold" style={{ color: theme.accentColor }}>
@@ -470,7 +470,7 @@ export default function MenuRooftopLounge(props) {
                 {/* Thanh biểu thị hương vị tự chạy đầy */}
                 <div className="mt-3">
                   <div className="flex items-center justify-between gap-2 text-[10.5px]">
-                    <span className="truncate opacity-80" style={{ color: theme.cardTextColor }}>
+                    <span className="leading-snug opacity-80" style={{ color: theme.cardTextColor }}>
                       Sắc thái: {item.flavorLabel}
                     </span>
                     <span className="shrink-0 whitespace-nowrap font-mono font-semibold" style={{ color: theme.accentColor }}>
