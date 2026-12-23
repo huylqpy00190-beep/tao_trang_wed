@@ -15,7 +15,6 @@ import {
   Loader2,
   CheckCircle2,
   AlertCircle,
-  UtensilsCrossed,
   Plus,
   BookmarkPlus,
   Globe,
@@ -24,7 +23,6 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
-import { RESTAURANT_FULL_PRESETS } from '../../store/restaurantPresets.js';
 import { builderApi } from '../../../../api/builderApi.js';
 import SaveAsTemplateModal from './SaveAsTemplateModal.jsx';
 
@@ -217,7 +215,7 @@ export default function TopBar({
           </select>
         </div>
 
-        {/* Nút Tạo Trang Trống + Bộ Chọn Mẫu Nhà Hàng Hoàn Chỉnh */}
+        {/* Nút Tạo Trang Trống */}
         <button
           type="button"
           onClick={() => {
@@ -230,38 +228,6 @@ export default function TopBar({
           <Plus className="h-3.5 w-3.5 shrink-0" />
           <span className="hidden xl:inline">Trang trống</span>
         </button>
-
-        <div
-          title={`Đổi mẫu nhanh (${RESTAURANT_FULL_PRESETS.length} Mẫu Nhà hàng)`}
-          className="relative hidden h-8 shrink-0 items-center gap-1.5 overflow-hidden rounded-lg border border-teal-500/40 bg-slate-900 px-2 text-xs font-semibold text-teal-300 transition-colors hover:border-teal-400/70 focus-within:border-teal-400 sm:inline-flex sm:px-2.5 xl:max-w-[180px]"
-        >
-          <UtensilsCrossed className="pointer-events-none h-3.5 w-3.5 shrink-0 text-teal-400" />
-          <span className="pointer-events-none hidden min-w-0 flex-1 truncate whitespace-nowrap xl:inline">
-            Đổi mẫu nhanh ({RESTAURANT_FULL_PRESETS.length} Mẫu Nhà hàng)...
-          </span>
-          <ChevronDown className="pointer-events-none hidden h-3 w-3 shrink-0 text-teal-400/80 xl:inline" />
-          <select
-            value=""
-            title={`Đổi mẫu nhanh (${RESTAURANT_FULL_PRESETS.length} Mẫu Nhà hàng)`}
-            onChange={(e) => {
-              const chosenId = e.target.value;
-              if (!chosenId) return;
-              applyRestaurantPreset(chosenId);
-              const chosen = RESTAURANT_FULL_PRESETS.find((p) => p.id === chosenId);
-              if (chosen) showToast('success', `Đã nạp ${chosen.name}`);
-            }}
-            className="absolute inset-0 h-full w-full cursor-pointer truncate whitespace-nowrap opacity-0"
-          >
-            <option value="" disabled>
-              Đổi mẫu nhanh ({RESTAURANT_FULL_PRESETS.length} Mẫu Nhà hàng)...
-            </option>
-            {RESTAURANT_FULL_PRESETS.map((preset) => (
-              <option key={preset.id} value={preset.id}>
-                {preset.name}
-              </option>
-            ))}
-          </select>
-        </div>
       </div>
 
       {/* Center: Undo/Redo + Viewport Switcher + Zoom */}

@@ -1,6 +1,6 @@
 /**
  * Hệ thống Mẫu Website Mặc định (is_system = true) nạp tự động vào MySQL khi khởi động Backend.
- * Bao gồm 12 Mẫu Nhà Hàng Chuyên Nghiệp (Mẫu 01 -> Mẫu 12, mỗi mẫu 11 khối Header -> Footer, ánh xạ 1-1 đủ 12 Hero Banner)
+ * Bao gồm 12 Mẫu Nhà Hàng Chuyên Nghiệp (Mẫu 01 -> Mẫu 12, ánh xạ 1-1 đủ 12 Hero Banner & 12 Thực Đơn React)
  * và 2 Mẫu Đa Ngành (Salon & Spa, Doanh nghiệp & Agency).
  */
 export const SYSTEM_TEMPLATES_SEED = [
@@ -39,7 +39,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_navdoublebar_1",
               "node_bannerwoodfire_2",
               "node_aboutsplitstory_3",
-              "node_menugridcards_4",
+              "node_menuwoodfire_4",
               "node_highlightfeatures3_5",
               "node_pricingsetmenu3_6",
               "node_mosaic5_7",
@@ -172,66 +172,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#9F1239",
               "backgroundColor": "#FFFDF9",
               "textColor": "#1C1917"
-            },
-            "childrenIds": []
-          },
-          "node_menugridcards_4": {
-            "id": "node_menugridcards_4",
-            "type": "MenuGridCards",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "eyebrow": "THỰC ĐƠN STEAK & BISTRO TRỨ DANH",
-              "heading": "Tuyệt Phẩm Lửa Gỗ Sồi Tại {{business.name}}",
-              "subheading": "Chế biến theo đúng cấp độ chín yêu cầu (Rare · Medium Rare · Medium) cùng 4 loại sốt nấu chậm thủ công.",
-              "dishes": [
-                {
-                  "name": "Ribeye Dry-Aged 35 Ngày (300g)",
-                  "price": "790.000đ",
-                  "badge": "Signature #1",
-                  "desc": "Thăn lưng bò Black Angus ủ khô đậm vị hạt dẻ, bơ tỏi đen & khoai tây nghiền nấm Truffle.",
-                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Tomahawk Steak Lửa Hồng (1.1kg)",
-                  "price": "1.890.000đ",
-                  "badge": "Dành cho 2–3 khách",
-                  "desc": "Cắt và đốt rượu Cognac trực tiếp tại bàn, kèm măng tây nướng, tỏi nguyên củ & 3 loại sốt.",
-                  "image": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Sườn Cừu Pháp Nướng Hương Thảo",
-                  "price": "650.000đ",
-                  "badge": "Chef Choice",
-                  "desc": "Sườn cừu non ướp lá Rosemary, dầu ô-liu ép lạnh và sốt vang đỏ Bordeaux cô đặc.",
-                  "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Cá Hồi Na Uy Áp Chảo Sốt Bơ Chanh",
-                  "price": "395.000đ",
-                  "badge": "Thanh vị",
-                  "desc": "Phi lê cá hồi giòn da dùng kèm đậu Hà Lan nghiền mịn, nụ bạch hoa và sốt Beurre Blanc.",
-                  "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Súp Hành Tây Pháp Đút Lò Phô Mai",
-                  "price": "175.000đ",
-                  "badge": "Khai vị cổ điển",
-                  "desc": "Hành tây caramel hầm nước dùng bò trong 12 giờ, phủ bánh mì giòn & phô mai Gruyère tan chảy.",
-                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Bánh Lava Sô-cô-la Bỉ 70% Tan Chảy",
-                  "price": "155.000đ",
-                  "badge": "Tráng miệng",
-                  "desc": "Nướng mới 12 phút ngay khi gọi, nhân chocolate ấm nóng hòa quyện kem Vanilla Madagascar.",
-                  "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
-                }
-              ],
-              "textColor": "#1C1917",
-              "accentColor": "#9F1239",
-              "backgroundColor": "#FAF3E8",
-              "cardBgColor": "#FFFFFF"
             },
             "childrenIds": []
           },
@@ -455,6 +395,62 @@ export const SYSTEM_TEMPLATES_SEED = [
               "textColor": "#F5ECEB"
             },
             "childrenIds": []
+          },
+          "node_menuwoodfire_4": {
+            "id": "node_menuwoodfire_4",
+            "type": "MenuWoodFire",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "THỰC ĐƠN STEAK & BISTRO LỬA GỖ SỒI 420°C",
+              "heading": "Tuyệt Phẩm Thịt Ủ Khô & Nướng Lửa Hồng Tại {{business.name}}",
+              "subheading": "Chạm vào từng phần thịt bên trái để xem cận cảnh độ vân mỡ, trọng lượng cắt tay và cấp độ chín khuyến nghị.",
+              "cuts": [
+                {
+                  "name": "Ribeye Dry-Aged 35 Ngày",
+                  "weight": "300g · Cắt dày 3.5cm",
+                  "doneness": "Medium Rare · 55°C",
+                  "smokeWood": "Than Gỗ Sồi Đỏ & Bơ Tỏi Đen",
+                  "price": "790.000đ",
+                  "desc": "Thăn lưng bò Black Angus ủ khô đậm vị hạt dẻ, nướng than sồi đỏ dùng kèm khoai tây nghiền nấm Truffle.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Tomahawk Steak Lửa Hồng Đốt Rượu Cognac",
+                  "weight": "1.1 kg · Phục vụ 2–3 khách",
+                  "doneness": "Medium Rare · 56°C",
+                  "smokeWood": "Gỗ Sồi Đỏ & Lá Hương Thảo",
+                  "price": "1.890.000đ",
+                  "desc": "Cắt và đốt rượu Cognac trực tiếp tại bàn, kèm măng tây xanh nướng, tỏi nguyên củ & 3 loại sốt nấu chậm.",
+                  "image": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Sườn Cừu Pháp Nướng Khói Hương Thảo",
+                  "weight": "360g · 4 Dẻ sườn non",
+                  "doneness": "Medium · 58°C",
+                  "smokeWood": "Củi Nhãn & Lá Xạ Hương",
+                  "price": "650.000đ",
+                  "desc": "Sườn cừu non ướp lá Rosemary, dầu ô-liu ép lạnh và rưới sốt vang đỏ Bordeaux cô đặc.",
+                  "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Cá Hồi Na Uy Áp Chảo Giòn Da Sốt Bơ Chanh",
+                  "weight": "240g · Phi lê tươi",
+                  "doneness": "Medium · Giòn da mọng thịt",
+                  "smokeWood": "Ván Gỗ Tuyết Tùng",
+                  "price": "395.000đ",
+                  "desc": "Phi lê cá hồi giòn da dùng kèm đậu Hà Lan nghiền mịn, nụ bạch hoa và sốt Beurre Blanc.",
+                  "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt bàn thưởng thức Steak",
+              "ctaHref": "#booking",
+              "backgroundColor": "#16110F",
+              "textColor": "#FAF5F0",
+              "accentColor": "#EA580C",
+              "cardBgColor": "#221A17"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -495,7 +491,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_navfloatingpill_1",
               "node_bannerfinedining_2",
               "node_aboutfullbleedstory_3",
-              "node_menucategorytabs_4",
+              "node_menufinedining_4",
               "node_highlightchefstory_5",
               "node_pricingprivateevent_6",
               "node_galleryfilmstrip_7",
@@ -629,66 +625,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#F59E0B",
               "backgroundColor": "#0E1422",
               "textColor": "#F8FAFC"
-            },
-            "childrenIds": []
-          },
-          "node_menucategorytabs_4": {
-            "id": "node_menucategorytabs_4",
-            "type": "MenuCategoryTabs",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "heading": "Thực Đơn Đêm Tiệc & Danh Mục Rượu Vang Tuyển Chọn",
-              "tab1Label": "Khai Vị Tinh Tuyển",
-              "startersItems": [
-                {
-                  "name": "Trứng Cá Tầm Caviar & Sò Điệp Hokkaido Tươi",
-                  "price": "590.000đ",
-                  "desc": "Sò điệp sống thái lát mỏng, bọt kem súp lơ trắng và Caviar Oscietra ướp lạnh.",
-                  "img": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80"
-                },
-                {
-                  "name": "Gan Ngỗng Pháp Áp Chảo & Sung Tươi Rượu Port",
-                  "price": "480.000đ",
-                  "desc": "Gan ngỗng Rougie béo mịn trên bánh Brioche nướng bơ Pháp và sốt rượu vang ngọt.",
-                  "img": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=300&q=80"
-                }
-              ],
-              "tab2Label": "Món Chính Thượng Hạng",
-              "mainsItems": [
-                {
-                  "name": "Thăn Nội Bò Wagyu A5 Kagoshima & Nấm Truffle Đen",
-                  "price": "1.650.000đ",
-                  "desc": "Nướng than Binchotan hồng đào, bào nấm Truffle tươi tại bàn cùng sốt Périgueux.",
-                  "img": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=300&q=80"
-                },
-                {
-                  "name": "Cá Tuyết Bắc Cực Nấu Chậm Bơ Nghệ Tây Saffron",
-                  "price": "920.000đ",
-                  "desc": "Thịt cá trắng ngần mềm tan quyện sốt Champagne Saffron và măng tây trắng châu Âu.",
-                  "img": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=300&q=80"
-                }
-              ],
-              "tab3Label": "Hầm Vang & Tráng Miệng",
-              "drinksItems": [
-                {
-                  "name": "Quả Cầu Vàng Valrhona 72% & Rượu Grand Marnier",
-                  "price": "290.000đ",
-                  "desc": "Rưới sốt chocolate nóng chảy mở lớp nhân mousse hạt phỉ và kem cam cháy.",
-                  "img": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=300&q=80"
-                },
-                {
-                  "name": "Wine Pairing 04 Ly Tuyển Chọn Bởi Sommelier",
-                  "price": "890.000đ",
-                  "desc": "Hành trình Champagne Brut, Chablis Premier Cru, Pauillac Bordeaux và Sauternes.",
-                  "img": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=300&q=80"
-                }
-              ],
-              "ctaNote": "Liên hệ Sommelier qua {{business.phone}} để mở trước (Decant) các chai vang niên vụ cổ trước giờ nhập tiệc 90 phút.",
-              "textColor": "#F8FAFC",
-              "accentColor": "#F59E0B",
-              "backgroundColor": "#131B2E",
-              "cardBgColor": "#1A243B"
             },
             "childrenIds": []
           },
@@ -885,6 +821,67 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#F59E0B"
             },
             "childrenIds": []
+          },
+          "node_menufinedining_4": {
+            "id": "node_menufinedining_4",
+            "type": "MenuFineDining",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "MENU DÉGUSTATION · GIAO HƯỞNG 5 CHƯƠNG",
+              "heading": "Thực Đơn Đêm Tiệc & Danh Mục Rượu Vang Tuyển Chọn",
+              "subheading": "Di chuột hoặc chạm vào từng chương món để chiêm ngưỡng nghệ thuật trình bày và gợi ý ghép rượu vang từ Sommelier.",
+              "courses": [
+                {
+                  "courseCode": "Course I · Amuse-Bouche",
+                  "name": "Trứng Cá Tầm Caviar & Sò Điệp Hokkaido Tươi",
+                  "price": "590.000đ",
+                  "pairing": "Dom Pérignon Vintage Brut · 8°C",
+                  "desc": "Sò điệp sống thái lát mỏng, bọt kem súp lơ trắng và Caviar Oscietra ướp lạnh.",
+                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "courseCode": "Course II · Entrée Chaude",
+                  "name": "Gan Ngỗng Pháp Áp Chảo & Sung Tươi Rượu Port",
+                  "price": "480.000đ",
+                  "pairing": "Château d’Yquem Sauternes · 10°C",
+                  "desc": "Gan ngỗng Rougie béo mịn trên bánh Brioche nướng bơ Pháp và sốt rượu vang ngọt.",
+                  "image": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "courseCode": "Course III · Poisson de Mer",
+                  "name": "Cá Tuyết Bắc Cực Nấu Chậm Bơ Nghệ Tây Saffron",
+                  "price": "920.000đ",
+                  "pairing": "Chablis Grand Cru Les Clos · 11°C",
+                  "desc": "Thịt cá trắng ngần mềm tan quyện sốt Champagne Saffron và măng tây trắng châu Âu.",
+                  "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "courseCode": "Course IV · Pièce de Résistance",
+                  "name": "Thăn Nội Bò Wagyu A5 Kagoshima & Nấm Truffle Đen",
+                  "price": "1.650.000đ",
+                  "pairing": "Pauillac Grand Cru Classé · 16°C",
+                  "desc": "Nướng than Binchotan hồng đào, bào nấm Truffle tươi tại bàn cùng sốt Périgueux.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "courseCode": "Course V · Grand Dessert",
+                  "name": "Quả Cầu Vàng Valrhona 72% & Rượu Grand Marnier",
+                  "price": "290.000đ",
+                  "pairing": "Taylor’s 20 Year Old Tawny Port · 14°C",
+                  "desc": "Rưới sốt chocolate nóng chảy mở lớp nhân mousse hạt phỉ và kem cam cháy.",
+                  "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "sommelierNote": "Liên hệ Sommelier qua {{business.phone}} để mở thở rượu (Decant) các chai vang niên vụ cổ trước 90 phút.",
+              "ctaLabel": "Đặt bàn thưởng thức Tasting",
+              "ctaHref": "#booking",
+              "backgroundColor": "#0D121F",
+              "textColor": "#F8FAFC",
+              "accentColor": "#F59E0B",
+              "cardBgColor": "#151D30"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -925,7 +922,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_navclassic_1",
               "node_banneritalian_2",
               "node_abouteditorialcards_3",
-              "node_menuclassiclist_4",
+              "node_menuitalian_4",
               "node_highlightstatscounter_5",
               "node_pricingbuffettiers_6",
               "node_videoembed_7",
@@ -1053,66 +1050,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "backgroundColor": "#FFF7ED",
               "textColor": "#1C1917",
               "cardBgColor": "#FFFFFF"
-            },
-            "childrenIds": []
-          },
-          "node_menuclassiclist_4": {
-            "id": "node_menuclassiclist_4",
-            "type": "MenuClassicList",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "heading": "Thực Đơn Tiêu Biểu Trên Quầy Line & Gọi Món Gia Đình — {{business.name}}",
-              "subheading": "Tất cả các món dưới đây đều nằm trong thực đơn Buffet Thượng Hạng hoặc có thể gọi lẻ theo mâm gia đình.",
-              "leftGroupTitle": "Quầy Hải Sản Tươi & Sashimi",
-              "leftItems": [
-                {
-                  "name": "Ghẹ Xanh & Cua Thịt Cà Mau Hấp Sả",
-                  "price": "Không giới hạn",
-                  "detail": "Hấp nóng liên tục tại quầy, chấm muối ớt xanh & tiêu chanh"
-                },
-                {
-                  "name": "Tôm Càng Xanh Nướng Bơ Tỏi & Phô Mai",
-                  "price": "Không giới hạn",
-                  "detail": "Tôm càng size lớn chẻ đôi đút lò thơm ngậy"
-                },
-                {
-                  "name": "Sashimi Cá Hồi Na Uy & Bạch Tuộc Nhật",
-                  "price": "Không giới hạn",
-                  "detail": "Cắt tươi trực tiếp tại quầy lạnh cùng gừng hồng & Wasabi"
-                },
-                {
-                  "name": "Hàu Sữa Pháp Nướng Mỡ Hành / Phô Mai",
-                  "price": "Không giới hạn",
-                  "detail": "Ra lò nóng hổi mỗi 10 phút theo mẻ mới"
-                }
-              ],
-              "rightGroupTitle": "Món Nướng, Lẩu Nóng & Bổ Dưỡng",
-              "rightItems": [
-                {
-                  "name": "Dẻ Sườn Bò Mỹ & Thăn Bò Úc Nướng Tảng",
-                  "price": "Phục vụ tại quầy",
-                  "detail": "Thái lát nóng tại quầy Carving Station kèm sốt tiêu đen"
-                },
-                {
-                  "name": "Súp Bào Ngư Vi Cá & Cháo Hải Sản Hạt Sen",
-                  "price": "Phục vụ tại bàn",
-                  "detail": "Thanh ngọt dễ tiêu hóa, đặc biệt được ông bà & các bé yêu thích"
-                },
-                {
-                  "name": "Lẩu Hải Sản Chua Cay Thái Lan / Lẩu Nấm Thanh Ngọt",
-                  "price": "Tặng kèm tại bàn",
-                  "detail": "Nồi lẩu nóng hổi nhúng tôm sú, mực nút, cá chẽm và rau tươi"
-                },
-                {
-                  "name": "Quầy Tráng Miệng 20 Món Chè, Bánh Ngọt & Kem Ý",
-                  "price": "Không giới hạn",
-                  "detail": "Chè khúc bạch, bánh Flan caramel, trái cây nhiệt đới & tháp sô-cô-la"
-                }
-              ],
-              "textColor": "#1C1917",
-              "backgroundColor": "#FFFFFF",
-              "accentColor": "#EA580C"
             },
             "childrenIds": []
           },
@@ -1310,6 +1247,75 @@ export const SYSTEM_TEMPLATES_SEED = [
               "textColor": "#F5F5F4"
             },
             "childrenIds": []
+          },
+          "node_menuitalian_4": {
+            "id": "node_menuitalian_4",
+            "type": "MenuItalian",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "THỰC ĐƠN ĐẠI TIỆC 85+ MÓN · SUM VẦY BA THẾ HỆ",
+              "heading": "Thực Đơn Tiêu Biểu Quầy Line & Gọi Món Gia Đình — {{business.name}}",
+              "subheading": "Chuyển nhanh giữa các nhóm món yêu thích — châm nóng liên tục từ quầy hải sản, quầy nướng tảng đến tráng miệng.",
+              "allTabLabel": "Tất cả quầy",
+              "dishes": [
+                {
+                  "name": "Tôm Càng Xanh & Ghẹ Tươi Đút Lò Phô Mai Bơ Tỏi",
+                  "category": "Hải sản",
+                  "price": "Không giới hạn",
+                  "badge": "Quầy Hải Sản Nóng",
+                  "desc": "Tôm càng size lớn chẻ đôi nướng phô mai béo ngậy cùng ghẹ xanh hấp sả châm mới mỗi 10 phút.",
+                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "name": "Dẻ Sườn Bò Mỹ & Thăn Bò Úc Nướng Tảng Carving",
+                  "category": "Nướng tảng",
+                  "price": "Phục vụ tại quầy",
+                  "badge": "Best Seller",
+                  "desc": "Thái lát nóng trực tiếp tại quầy Carving Station dùng kèm sốt tiêu đen và rau củ đút lò.",
+                  "image": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "name": "Mỳ Ý Tươi Cán Tay Hải Sản Sốt Cà Chua Nướng",
+                  "category": "Pasta & Pizza",
+                  "price": "Không giới hạn",
+                  "badge": "Các bé mê thích",
+                  "desc": "Sợi Pasta tươi xào tôm sú, vẹm xanh và sốt cà chua Ý chín mọng thơm dịu dễ ăn.",
+                  "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "name": "Pizza Phô Mai Mozzarella Sữa Tươi Nướng Lò Củi",
+                  "category": "Pasta & Pizza",
+                  "price": "Ra lò liên tục",
+                  "badge": "Nóng giòn",
+                  "desc": "Đế bánh mềm xốp viền giòn phủ đẫm phô mai kéo sợi và lá húng quế tươi thơm.",
+                  "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Súp Bào Ngư Hạt Sen & Lẩu Hải Sản Thanh Ngọt",
+                  "category": "Hải sản",
+                  "price": "Phục vụ tại bàn",
+                  "badge": "Bổ dưỡng ông bà",
+                  "desc": "Nước dùng hầm xương và nấm tươi ngọt lành, ấm bụng cho cả đại gia đình sum họp.",
+                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Quầy Tráng Miệng Bánh Tiramisu, Kem Ý & Chè Mát",
+                  "category": "Tráng miệng",
+                  "price": "20+ Món ngọt",
+                  "badge": "Ngọt ngào",
+                  "desc": "Tiramisu kem phô mai mịn, bánh Lava chocolate tan chảy và trái cây nhiệt đới theo mùa.",
+                  "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt bàn gia đình ngay",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FFFAF3",
+              "textColor": "#1C1917",
+              "accentColor": "#EA580C",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -1350,7 +1356,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_naveditorialsplit_1",
               "node_bannerasianfusion_2",
               "node_abouttimelineheritage_3",
-              "node_menuchefspotlight_4",
+              "node_menuasianfusion_4",
               "node_highlightbentogrid_5",
               "node_pricingomakasetasting_6",
               "node_mediastoryreel_7",
@@ -1492,61 +1498,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "textColor": "#29201B",
               "accentColor": "#B45309",
               "cardBgColor": "#FFFFFF"
-            },
-            "childrenIds": []
-          },
-          "node_menuchefspotlight_4": {
-            "id": "node_menuchefspotlight_4",
-            "type": "MenuChefSpotlight",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "eyebrow": "BỐN TUYỆT PHẨM ĐƯƠNG ĐẠI",
-              "heading": "Chạm để khám phá 4 món đinh mang hồn Việt tại {{business.name}}",
-              "subtitle": "Mỗi món ăn là một câu chuyện về vùng nguyên liệu bản địa, nghệ thuật gia vị và gợi ý thưởng trà hoặc rượu vang.",
-              "signatures": [
-                {
-                  "name": "Chả Cá Lăng Sông Đà Nướng Nghệ & Thì Là Non",
-                  "tag": "Di sản Bắc Bộ",
-                  "origin": "Cá lăng tự nhiên 3kg · Mắm tôm Thanh Hóa chưng rượu nếp",
-                  "price": "480.000đ",
-                  "pairing": "Dùng kèm Vang trắng Riesling hoặc Trà Sen Tây Hồ ướp lạnh",
-                  "desc": "Cá lăng ướp riềng nghệ tươi và mẻ chua 12 giờ, nướng trên than hồng rồi phục vụ nóng trên chảo đồng cổ điển.",
-                  "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=80"
-                },
-                {
-                  "name": "Tôm Hùm Bông Nha Trang Hấp Nước Dừa Xiêm & Lá Chanh",
-                  "tag": "Tinh hoa Biển Việt",
-                  "origin": "Tôm hùm bông 1.1kg · Dừa xiêm Bến Tre & Sốt gạch tôm",
-                  "price": "1.290.000đ",
-                  "pairing": "Dùng kèm Chardonnay Pháp hoặc Rượu Mơ Yên Tử ủ 5 năm",
-                  "desc": "Vị ngọt thanh khiết của nước dừa xiêm thấm sâu vào từng thớ thịt tôm hùm săn chắc, chấm muối ớt xiêm xanh giã tay.",
-                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1200&q=80"
-                },
-                {
-                  "name": "Thăn Nội Bò Áp Lửa Than Sốt Tiêu Đen Phú Quốc & Hồi Quế",
-                  "tag": "Giao thoa Á – Âu",
-                  "origin": "Thăn nội ủ mềm · Nước sốt phở cô đặc 36 giờ & Tiêu chín cây",
-                  "price": "860.000đ",
-                  "pairing": "Dùng kèm vang đỏ Saint-Émilion Grand Cru",
-                  "desc": "Sự kết hợp độc đáo giữa miếng thăn nội hồng mọng kiểu Pháp cùng tầng hương quế hồi, thảo quả ấm nồng đặc trưng Việt Nam.",
-                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
-                },
-                {
-                  "name": "Cơm Chiên Cua Cà Mau Nấu Nồi Đất & Trứng Cá Chuồn",
-                  "tag": "Mỹ vị Phương Nam",
-                  "origin": "Gạo ST25 Sóc Trăng · Thịt càng cua gỡ tay 100%",
-                  "price": "420.000đ",
-                  "pairing": "Dùng kèm canh chua bông điên điển hoặc trà Ô Long Bảo Lộc",
-                  "desc": "Hạt cơm gạo ST25 săn giòn cháy cạnh dưới đáy thố đất nung, quyện đầy thịt càng cua tươi và gạch cua béo bùi.",
-                  "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80"
-                }
-              ],
-              "ctaLabel": "Đặt bàn thưởng thức mỹ vị Việt",
-              "ctaHref": "#booking",
-              "backgroundColor": "#14110F",
-              "textColor": "#FAF5EE",
-              "accentColor": "#D97706"
             },
             "childrenIds": []
           },
@@ -1852,6 +1803,85 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#D97706"
             },
             "childrenIds": []
+          },
+          "node_menuasianfusion_4": {
+            "id": "node_menuasianfusion_4",
+            "type": "MenuAsianFusion",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "MỸ VỊ ĐÔNG DƯƠNG · SILK & BAMBOO SHOWCASE",
+              "heading": "Tuyệt Phẩm Bếp Trưởng & Bảng Thực Đơn Mỹ Vị Việt Tại {{business.name}}",
+              "subheading": "Mỗi món ăn là một câu chuyện về vùng nguyên liệu bản địa, nghệ thuật gia vị truyền thống và phong thái trình bày đương đại.",
+              "signatures": [
+                {
+                  "name": "Chả Cá Lăng Sông Đà Nướng Nghệ & Thì Là Non",
+                  "badge": "Di sản Bắc Bộ",
+                  "price": "480.000đ",
+                  "desc": "Cá lăng ướp riềng nghệ tươi và mẻ chua 12 giờ, nướng than hồng phục vụ nóng trên chảo đồng.",
+                  "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Tôm Hùm Bông Nha Trang Hấp Nước Dừa Xiêm",
+                  "badge": "Tinh hoa Biển Việt",
+                  "price": "1.290.000đ",
+                  "desc": "Vị ngọt thanh của dừa xiêm Bến Tre thấm sâu vào từng thớ thịt tôm hùm săn chắc.",
+                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Cơm Chiên Cua Cà Mau Nấu Nồi Đất & Trứng Cá Chuồn",
+                  "badge": "Mỹ vị Phương Nam",
+                  "price": "420.000đ",
+                  "desc": "Hạt cơm gạo ST25 săn giòn cháy cạnh dưới đáy thố đất nung, quyện đầy thịt càng cua tươi.",
+                  "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80"
+                }
+              ],
+              "menuList": [
+                {
+                  "group": "Khai Vị & Cuốn Di Sản",
+                  "name": "Gỏi Bưởi Hồng Tôm Sú Biển & Dừa Nướng Giòn",
+                  "price": "225.000đ",
+                  "desc": "Tép bưởi Da Xanh mọng nước trộn tôm sú hấp dừa, rau răm và nước mắm kẹo tắc."
+                },
+                {
+                  "group": "Khai Vị & Cuốn Di Sản",
+                  "name": "Há Cảo Tôm Hùm & Sò Điệp Xông Khói Trà Ô Long",
+                  "price": "285.000đ",
+                  "desc": "Gói thủ công 18 nếp gấp tinh xảo, xông hương lá trà Ô Long Bảo Lộc trong xửng tre."
+                },
+                {
+                  "group": "Khai Vị & Cuốn Di Sản",
+                  "name": "Súp Bào Ngư Nấm Đông Cô Hầm Gà Ác Thảo Mộc",
+                  "price": "360.000đ",
+                  "desc": "Nước dùng trong vắt ninh 12 giờ cùng kỷ tử, táo đỏ và bào ngư tươi giòn ngọt."
+                },
+                {
+                  "group": "Món Chính & Lửa Bếp Việt",
+                  "name": "Thăn Nội Bò Nướng Than Sốt Tiêu Đen Phú Quốc & Hồi Quế",
+                  "price": "860.000đ",
+                  "desc": "Giao thoa giữa miếng bò hồng mọng kiểu Pháp và tầng hương quế hồi, thảo quả Việt Nam."
+                },
+                {
+                  "group": "Món Chính & Lửa Bếp Việt",
+                  "name": "Vịt Quay Da Giòn Ướp Ngũ Vị & Bánh Bao Lá Dứa",
+                  "price": "490.000đ",
+                  "desc": "Vịt ủ gió 24 giờ quay lò gạch da giòn tan, chấm tương mận chín nhà làm."
+                },
+                {
+                  "group": "Món Chính & Lửa Bếp Việt",
+                  "name": "Chè Sen Nhãn Lồng Hưng Yên & Thạch Hoa Nhài Lạnh",
+                  "price": "135.000đ",
+                  "desc": "Hạt sen bở tơi lồng trong cùi nhãn dày giòn ngọt, ướp hương hoa nhài tươi đầu mùa."
+                }
+              ],
+              "ctaLabel": "Đặt bàn thưởng thức mỹ vị Việt",
+              "ctaHref": "#booking",
+              "backgroundColor": "#141A17",
+              "textColor": "#FAF5EE",
+              "accentColor": "#D6A354",
+              "cardBgColor": "#1C2521"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -1892,7 +1922,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_navglassminimal_1",
               "node_bannerseafood_2",
               "node_aboutcollagesignature_3",
-              "node_menubentotasting_4",
+              "node_menuseafood_4",
               "node_highlightprocesssteps_5",
               "node_pricingcombocomparison_6",
               "node_gallerylightboxgrid_7",
@@ -2045,61 +2075,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "backgroundColor": "#FFFFFF",
               "textColor": "#0F172A",
               "accentColor": "#0F766E"
-            },
-            "childrenIds": []
-          },
-          "node_menubentotasting_4": {
-            "id": "node_menubentotasting_4",
-            "type": "MenuBentoTasting",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "eyebrow": "BẢNG THỜI GIÁ HẢI SẢN BƠI SỐNG HÔM NAY",
-              "heading": "Chọn hải sản tươi tại bể kính & kiểu chế biến theo khẩu vị bàn tiệc",
-              "noteText": "Giá niêm yết cập nhật mỗi sáng · Cân điện tử trừ sạch rổ và nước trước mắt thực khách · Bảo hành độ tươi 1 đổi 1.",
-              "items": [
-                {
-                  "name": "Tôm Hùm Bông Nha Trang",
-                  "status": "Đang bơi tại bể",
-                  "unit": "195.000đ / 100g (Size 1.0 – 1.4kg)",
-                  "styles": "Sashimi & Cháo đầu tôm | Nướng phô mai đút lò | Hấp tỏi bơ chanh",
-                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": "Cua Thịt Cà Mau Dây Nhỏ",
-                  "status": "Nhập mới sáng nay",
-                  "unit": "89.000đ / 100g (Bao chắc thịt 100%)",
-                  "styles": "Rang me miền Nam | Sốt tiêu đen Singapore | Hấp bia sả tươi",
-                  "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": "Cá Mú Đỏ Thiên Nhiên Phú Quốc",
-                  "status": "Đang bơi tại bể",
-                  "unit": "145.000đ / 100g (Size 1.2 – 1.8kg)",
-                  "styles": "Hấp xì dầu Hồng Kông | Phi lê nhúng lẩu thanh | Nướng muối ớt xanh",
-                  "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": "Bào Ngư Hàn Quốc Sống",
-                  "status": "Bể lạnh 12°C",
-                  "unit": "135.000đ / Con (Size lớn 10 con/kg)",
-                  "styles": "Nướng mỡ hành đậu phộng | Sốt dầu hào nấm đông cô | Tiềm thuốc bắc",
-                  "image": "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": "Thăn Ngoại Bò Wagyu Cắt Tại Bàn",
-                  "status": "Tủ ủ khô Dry-Aged",
-                  "unit": "360.000đ / 100g (Cắt tối thiểu 250g)",
-                  "styles": "Nướng than Binchotan | Áp chảo bơ thảo mộc | Sốt tiêu xanh Phú Quốc",
-                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80"
-                }
-              ],
-              "ctaLabel": "Đặt trước hải sản sống cho bữa tối",
-              "ctaHref": "#booking",
-              "backgroundColor": "#F0FDFA",
-              "textColor": "#0F172A",
-              "accentColor": "#0F766E",
-              "cardBgColor": "#FFFFFF"
             },
             "childrenIds": []
           },
@@ -2442,6 +2417,25 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#14B8A6"
             },
             "childrenIds": []
+          },
+          "node_menuseafood_4": {
+            "id": "node_menuseafood_4",
+            "type": "MenuSeafood",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "BẢNG THỜI GIÁ HẢI SẢN BƠI SỐNG 24 BỂ KÍNH",
+              "heading": "Chọn hải sản tươi tại bể kính & kiểu chế biến theo khẩu vị bàn tiệc",
+              "subheading": "Giá niêm yết cập nhật mỗi sáng · Cân điện tử trừ sạch nước trước mắt thực khách · Miễn phí công chế biến kiểu đầu tiên.",
+              "allFilterLabel": "Tất cả bể",
+              "ctaLabel": "Đặt trước hải sản sống cho bữa tối",
+              "ctaHref": "#booking",
+              "backgroundColor": "#061423",
+              "textColor": "#ECF6FF",
+              "accentColor": "#2DD4BF",
+              "cardBgColor": "#0C2238"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -2482,7 +2476,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_navfloatingpill_1",
               "node_bannerjapanese_2",
               "node_aboutsplitstory_3",
-              "node_menuchefspotlight_4",
+              "node_menujapanese_4",
               "node_highlightchefstory_5",
               "node_pricingomakasetasting_6",
               "node_galleryfilmstrip_7",
@@ -2612,61 +2606,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "backgroundColor": "#0C0D10",
               "textColor": "#F4F4F5",
               "cardBgColor": "#161922"
-            },
-            "childrenIds": []
-          },
-          "node_menuchefspotlight_4": {
-            "id": "node_menuchefspotlight_4",
-            "type": "MenuChefSpotlight",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "eyebrow": "BỐN TUYỆT PHẨM TRÊN QUẦY HINOKI",
-              "heading": "Chạm để chiêm ngưỡng 4 món Omakase biểu tượng tại {{business.name}}",
-              "subtitle": "Từng lát cắt chuẩn xác tới từng milimet đi kèm gợi ý Sake Sommelier (Kikisake-shi).",
-              "signatures": [
-                {
-                  "name": "Honmaguro Otoro Nigiri — Bụng Cá Ngừ Vây Xanh Ủ Lạnh",
-                  "tag": "Tuyệt phẩm #1",
-                  "origin": "Vùng biển Oma Aomori · Ủ Jukusei 7 ngày",
-                  "price": "420.000đ / 2貫",
-                  "pairing": "Dùng kèm Sake Dassai Beyond hoặc Kubota Manju",
-                  "desc": "Phần bụng béo mịn như tuyết đầu mùa của cá ngừ vây xanh tự nhiên, khứa nhẹ 18 đường dao li ti để tan ngay khi chạm đầu lưỡi.",
-                  "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=80"
-                },
-                {
-                  "name": "Bafun Uni & Ikura Don — Nhím Biển Đỏ Hokkaido & Trứng Cá Hồi",
-                  "tag": "Hương vị Bắc Hải Đạo",
-                  "origin": "Đảo Rishiri Hokkaido · Đấu giá sáng sớm",
-                  "price": "780.000đ",
-                  "pairing": "Dùng kèm Sake Hakkaisan Junmai Daiginjo",
-                  "desc": "Vị ngọt kem béo ngậy đặc trưng của nhím biển ăn tảo bẹ Kombu hòa cùng trứng cá hồi ướp rượu Mirin nổ giòn tươi mát.",
-                  "image": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1200&q=80"
-                },
-                {
-                  "name": "Wagyu A5 Miyazaki Sumibiyaki — Bò Nhật Nướng Than Trắng",
-                  "tag": "Món nóng Kaiseki",
-                  "origin": "Bò đen Nhật Bản BMS 11 · Muối tuyết Okinawa",
-                  "price": "1.150.000đ",
-                  "pairing": "Dùng kèm Whisky Yamazaki 12 Years Highball",
-                  "desc": "Áp nhanh trên than trắng Kishu Binchotan tạo lớp vỏ thơm khói thanh khiết, chấm cùng muối biển đảo Okinawa và Wasabi tươi.",
-                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
-                },
-                {
-                  "name": "Awabi Sakamushi — Bào Ngư Đen Hấp Rượu Sake 6 Giờ",
-                  "tag": "Kỹ nghệ truyền thống",
-                  "origin": "Bào ngư Chiba · Sốt gan bào ngư Kimo-dare",
-                  "price": "890.000đ",
-                  "pairing": "Dùng kèm Sake ấm Atsukan 45°C",
-                  "desc": "Hấp chậm cùng rượu Sake nguyên chất và tảo bẹ suốt 6 giờ giúp thịt bào ngư mềm dẻo, chấm sốt gan bào ngư béo đậm rồi trộn cơm Shari.",
-                  "image": "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=1200&q=80"
-                }
-              ],
-              "ctaLabel": "Giữ ghế thưởng thức trực tiếp",
-              "ctaHref": "#booking",
-              "backgroundColor": "#13151C",
-              "textColor": "#F4F4F5",
-              "accentColor": "#DC2626"
             },
             "childrenIds": []
           },
@@ -2880,6 +2819,64 @@ export const SYSTEM_TEMPLATES_SEED = [
               "textColor": "#A1A1AA"
             },
             "childrenIds": []
+          },
+          "node_menujapanese_4": {
+            "id": "node_menujapanese_4",
+            "type": "MenuJapanese",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "verticalSeasonLabel": "旬の味覚 · SHUN OMAKASE HINOKI",
+              "eyebrow": "お品書き · TUYỆT PHẨM TRÊN QUẦY GỖ HINOKI",
+              "heading": "Tinh Hoa Sushi Edomae & Mỹ Vị Kaiseki Tại {{business.name}}",
+              "subheading": "Từng lát cắt chuẩn xác tới từng milimet đi kèm dấu triện đỏ khuyến nghị từ Bếp trưởng Itamae.",
+              "stampChar": "薦",
+              "items": [
+                {
+                  "name": "Honmaguro Otoro Nigiri — Bụng Cá Ngừ Vây Xanh Ủ Lạnh",
+                  "jpName": "大間産 本鮪大トロ",
+                  "price": "420.000đ / 2貫",
+                  "origin": "Vùng biển Oma Aomori · Ủ Jukusei 7 ngày",
+                  "chefPick": true,
+                  "desc": "Phần bụng béo mịn như tuyết đầu mùa của cá ngừ vây xanh tự nhiên, khứa nhẹ 18 đường dao li ti tan ngay khi chạm đầu lưỡi.",
+                  "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Bafun Uni & Ikura — Nhím Biển Đỏ Hokkaido & Trứng Cá Hồi",
+                  "jpName": "北海道産 馬糞雲丹といくら",
+                  "price": "780.000đ",
+                  "origin": "Đảo Rishiri Hokkaido · Đấu giá sáng sớm",
+                  "chefPick": true,
+                  "desc": "Vị ngọt kem béo ngậy đặc trưng của nhím biển ăn tảo bẹ Kombu hòa cùng trứng cá hồi ướp rượu Mirin.",
+                  "image": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Wagyu A5 Miyazaki Sumibiyaki — Bò Nhật Nướng Than Trắng",
+                  "jpName": "宮崎牛A5 炭火焼き",
+                  "price": "1.150.000đ",
+                  "origin": "Bò đen Nhật Bản BMS 11 · Muối tuyết Okinawa",
+                  "chefPick": true,
+                  "desc": "Áp nhanh trên than trắng Kishu Binchotan tạo lớp vỏ thơm khói thanh khiết, chấm muối biển đảo Okinawa và Wasabi tươi.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                  "name": "Awabi Sakamushi — Bào Ngư Đen Hấp Rượu Sake 6 Giờ",
+                  "jpName": "黒鮑 酒蒸し 肝ソース",
+                  "price": "890.000đ",
+                  "origin": "Bào ngư Chiba · Sốt gan bào ngư Kimo-dare",
+                  "chefPick": false,
+                  "desc": "Hấp chậm cùng rượu Sake nguyên chất suốt 6 giờ giúp thịt bào ngư mềm dẻo, chấm sốt gan bào ngư béo đậm.",
+                  "image": "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=1200&q=80"
+                }
+              ],
+              "ctaLabel": "Giữ ghế thưởng thức trực tiếp",
+              "ctaHref": "#booking",
+              "backgroundColor": "#F6F1E7",
+              "textColor": "#1C1917",
+              "accentColor": "#B91C1C",
+              "cardBgColor": "#FBF8F2"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -2920,7 +2917,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_navdoublebar_1",
               "node_bannerizakaya_2",
               "node_aboutcollagesignature_3",
-              "node_menucategorytabs_4",
+              "node_menuizakaya_4",
               "node_highlightbentogrid_5",
               "node_pricingbuffettiers_6",
               "node_mosaic5_7",
@@ -3064,66 +3061,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "backgroundColor": "#FFF8F3",
               "textColor": "#1C1917",
               "accentColor": "#E11D48"
-            },
-            "childrenIds": []
-          },
-          "node_menucategorytabs_4": {
-            "id": "node_menucategorytabs_4",
-            "type": "MenuCategoryTabs",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "heading": "Thực Đơn Nướng Xèo Xèo & Lẩu 2 Ngăn Bất Tận Tại {{business.name}}",
-              "tab1Label": "Thịt Nướng Sốt Độc Quyền",
-              "startersItems": [
-                {
-                  "name": "Dẻ Sườn Bò Mỹ Rút Xương Sốt Lê Hàn Quốc 48h",
-                  "price": "Gọi thả ga",
-                  "desc": "Thịt sườn dày mọng thấm vị ngọt thanh của lê tươi xay nhuyễn, dầu mè rang và tỏi nướng.",
-                  "img": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80"
-                },
-                {
-                  "name": "Nạc Vai Heo Iberico & Ba Chỉ Cuộn Nấm Kim Châm Sốt Cay",
-                  "price": "Gọi thả ga",
-                  "desc": "Nướng cháy cạnh cuốn lá kê nhíp Perilla, tỏi ớt xanh và tương đậu Ssamjang chuẩn vị Hàn.",
-                  "img": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=300&q=80"
-                }
-              ],
-              "tab2Label": "Lẩu 2 Ngăn & Hải Sản Nhúng",
-              "mainsItems": [
-                {
-                  "name": "Nồi Lẩu Uyên Ương: Mala Tứ Xuyên Cay Tê & Collagen Xương Hầm",
-                  "price": "Tặng kèm gói VIP",
-                  "desc": "Một ngăn cay nồng dậy mùi thảo quả, một ngăn trắng sữa ngọt thanh bổ dưỡng đẹp da.",
-                  "img": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=300&q=80"
-                },
-                {
-                  "name": "Khay Bò Mỹ Bào Cuộn, Tôm Sú, Bạch Tuộc Baby & Viên Phô Mai Tan Chảy",
-                  "price": "Gọi thả ga",
-                  "desc": "Nhúng 15 giây trong nước lẩu sôi sục chấm sốt bơ đậu phộng mè rang béo ngậy.",
-                  "img": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=300&q=80"
-                }
-              ],
-              "tab3Label": "Món Nóng Hàn & Tháp Bia / Soju",
-              "drinksItems": [
-                {
-                  "name": "Miến Trộn Japchae, Gà Rán Sốt Mật Ong & Bánh Xèo Hải Sản",
-                  "price": "Quầy Line Nóng",
-                  "desc": "Ăn chơi cực bắt miệng trong lúc chờ vỉ nướng rực hồng.",
-                  "img": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80"
-                },
-                {
-                  "name": "Soju Hoa Quả Đá Tuyết & Tháp Bia Tươi Lạnh 3 Lít",
-                  "price": "Từ 69.000đ",
-                  "desc": "Combo giải nhiệt sảng khoái cho mọi cuộc vui tăng 1 tới bến.",
-                  "img": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=300&q=80"
-                }
-              ],
-              "ctaNote": "Nhân viên thay vỉ mới mỗi 15 phút & hỗ trợ cắt nướng thịt ngay tại bàn!",
-              "textColor": "#FAF5F0",
-              "accentColor": "#E11D48",
-              "backgroundColor": "#161210",
-              "cardBgColor": "#231C19"
             },
             "childrenIds": []
           },
@@ -3413,6 +3350,75 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#E11D48"
             },
             "childrenIds": []
+          },
+          "node_menuizakaya_4": {
+            "id": "node_menuizakaya_4",
+            "type": "MenuIzakaya",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "THỊT NƯỚNG HÚT KHÓI ÂM BÀN · LẨU 2 NGĂN & BIA LẠNH",
+              "heading": "Thực Đơn Nướng Xèo Xèo & Lẩu 2 Ngăn Bất Tận Tại {{business.name}}",
+              "subheading": "Nhân viên thay vỉ mới mỗi 15 phút & hỗ trợ cắt nướng thịt ngay tại bàn — lọc nhanh nhóm món khoái khẩu bên dưới.",
+              "allChipLabel": "Tất cả món",
+              "plates": [
+                {
+                  "name": "Dẻ Sườn Bò Mỹ Rút Xương Sốt Lê Hàn Quốc 48h",
+                  "category": "Thịt nướng",
+                  "price": "Gọi thả ga",
+                  "plaqueNote": "Best Seller · Hút khói âm bàn",
+                  "desc": "Thịt sườn dày mọng thấm vị ngọt thanh của lê tươi xay nhuyễn, dầu mè rang và tỏi nướng.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Nạc Vai Heo Iberico & Ba Chỉ Cuộn Nấm Kim Châm",
+                  "category": "Thịt nướng",
+                  "price": "Gọi thả ga",
+                  "plaqueNote": "Cuốn lá kê nhíp chuẩn Hàn",
+                  "desc": "Nướng cháy cạnh cuốn lá Perilla, tỏi ớt xanh và tương đậu Ssamjang đậm đà.",
+                  "image": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Nồi Lẩu Uyên Ương Mala Tứ Xuyên & Collagen",
+                  "category": "Lẩu 2 ngăn",
+                  "price": "Tặng gói VIP",
+                  "plaqueNote": "Cay tê & Ngọt thanh xương hầm",
+                  "desc": "Một ngăn cay nồng dậy mùi thảo quả, một ngăn trắng sữa ngọt thanh nhúng bò Mỹ & hải sản.",
+                  "image": "https://images.unsplash.com/photo-1526318896980-cf78c088247c?auto=format&fit=crop&w=1000&q=85"
+                },
+                {
+                  "name": "Khay Tôm Sú, Bạch Tuộc Baby & Viên Phô Mai Tan Chảy",
+                  "category": "Lẩu 2 ngăn",
+                  "price": "Gọi thả ga",
+                  "plaqueNote": "Nhúng 15 giây tươi giòn",
+                  "desc": "Hải sản tươi rói nhúng nước lẩu sôi sục chấm sốt bơ đậu phộng mè rang béo ngậy.",
+                  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Miến Trộn Japchae, Gà Rán Sốt Mật Ong & Bánh Xèo",
+                  "category": "Món nhắm & Bia",
+                  "price": "Quầy Line Nóng",
+                  "plaqueNote": "Ăn chơi bắt miệng",
+                  "desc": "Lên món nóng hổi liên tục để nhâm nhi rộn ràng trong lúc chờ vỉ nướng rực hồng.",
+                  "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Soju Hoa Quả Đá Tuyết & Tháp Bia Tươi Lạnh 3 Lít",
+                  "category": "Món nhắm & Bia",
+                  "price": "Từ 69.000đ",
+                  "plaqueNote": "Cụng ly tới bến",
+                  "desc": "Combo giải nhiệt sảng khoái cho mọi cuộc vui liên hoan hội bạn thân & công ty.",
+                  "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1000&q=80"
+                }
+              ],
+              "ctaLabel": "Giữ bàn Đi 4 Tính 3",
+              "ctaHref": "#booking",
+              "backgroundColor": "#161210",
+              "textColor": "#FAF5F0",
+              "accentColor": "#FF5A36",
+              "cardBgColor": "#231C19"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -3453,7 +3459,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_navclassic_1",
               "node_bannerzentea_2",
               "node_abouteditorialcards_3",
-              "node_menugridcards_4",
+              "node_menuzentea_4",
               "node_highlightprocesssteps_5",
               "node_pricingsetmenu3_6",
               "node_gallerylightboxgrid_7",
@@ -3579,66 +3585,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#15803D",
               "backgroundColor": "#FAFBF7",
               "textColor": "#14261C",
-              "cardBgColor": "#FFFFFF"
-            },
-            "childrenIds": []
-          },
-          "node_menugridcards_4": {
-            "id": "node_menugridcards_4",
-            "type": "MenuGridCards",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "eyebrow": "THỰC ĐƠN CHAY SÁNG TẠO & THỰC DƯỠNG",
-              "heading": "Món Chay Thanh Tao Nuôi Dưỡng Sức Khỏe Tại {{business.name}}",
-              "subheading": "Có đánh dấu rõ các món Thuần Chay (100% Vegan — không trứng sữa) và tùy chọn Không Ngũ Vị Tân theo yêu cầu.",
-              "dishes": [
-                {
-                  "name": "Lẩu Nấm Quý Tùng Nhung & Đông Trùng Hạ Thảo",
-                  "price": "385.000đ",
-                  "badge": "Signature Thanh Bổ",
-                  "desc": "Nước dùng kỷ tử táo đỏ thanh ngọt nhúng 8 loại nấm tươi quý hiếm, tàu hũ ky tươi và rau mầm Đà Lạt.",
-                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Gỏi Bưởi Hồng Cuốn Lá Sen Non & Hạt Điều Rang Củi",
-                  "price": "165.000đ",
-                  "badge": "Khai vị 100% Vegan",
-                  "desc": "Tép bưởi Da Xanh mọng nước trộn nấm tuyết giòn, hạt điều Bình Phước và sốt chanh dây mật hoa dừa.",
-                  "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Cơm Hạt Sen Tươi & Gạo Lứt Tím Hấp Lá Sen",
-                  "price": "175.000đ",
-                  "badge": "Thực dưỡng",
-                  "desc": "Hạt sen bở tơi quyện nấm đông cô Nhật, hạt bạch quả, đậu Hà Lan gói trong lá sen thơm ngát.",
-                  "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Đậu Hũ Non Thủ Công Áp Chảo Sốt Nấm Truffle Đen",
-                  "price": "210.000đ",
-                  "badge": "Chef Choice",
-                  "desc": "Đậu hũ xay mới mỗi sáng từ đậu nành không biến đổi gen, mềm mịn phủ sốt nấm rừng thơm nồng.",
-                  "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Súp Bí Đỏ Nhật Nướng & Sữa Hạt Óc Chó Hạnh Nhân",
-                  "price": "125.000đ",
-                  "badge": "Tốt cho tim mạch",
-                  "desc": "Bí đỏ Kabocha xay mịn cùng sữa hạt ép lạnh béo thanh tự nhiên, không dùng kem sữa động vật.",
-                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Chè Dưỡng Nhan Tuyết Yến, Nhựa Đào & Long Nhãn Tổ Yến Thực Vật",
-                  "price": "95.000đ",
-                  "badge": "Tráng miệng thanh mát",
-                  "desc": "Nấu bằng đường phèn mật mía thanh dịu, bồi bổ khí huyết và làm dịu mát cơ thể.",
-                  "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
-                }
-              ],
-              "textColor": "#14261C",
-              "accentColor": "#15803D",
-              "backgroundColor": "#F0F7F1",
               "cardBgColor": "#FFFFFF"
             },
             "childrenIds": []
@@ -3911,6 +3857,81 @@ export const SYSTEM_TEMPLATES_SEED = [
               "textColor": "#E2EFE7"
             },
             "childrenIds": []
+          },
+          "node_menuzentea_4": {
+            "id": "node_menuzentea_4",
+            "type": "MenuZenTea",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "THỰC ĐƠN CHAY SÁNG TẠO & THỰC DƯỠNG CÂN BẰNG",
+              "heading": "Món Chay Thanh Tao Nuôi Dưỡng Sức Khỏe Tại {{business.name}}",
+              "subheading": "Đánh dấu rõ lượng calo nhẹ nhàng, 100% Thuần Chay không phụ gia công nghiệp và tùy chọn Không Ngũ Vị Tân.",
+              "allTabLabel": "Trọn vị an yên",
+              "dishes": [
+                {
+                  "name": "Lẩu Nấm Quý Tùng Nhung & Đông Trùng Hạ Thảo",
+                  "category": "Canh & Lẩu Thảo Mộc",
+                  "nutrition": "290 kcal · Thanh bổ khí huyết",
+                  "price": "385.000đ",
+                  "featured": true,
+                  "desc": "Nước dùng kỷ tử táo đỏ thanh ngọt nhúng 8 loại nấm tươi quý hiếm, tàu hũ ky tươi và rau mầm Đà Lạt.",
+                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Gỏi Bưởi Hồng Cuốn Lá Sen Non & Hạt Điều Rang Củi",
+                  "category": "Mâm Thực Dưỡng",
+                  "nutrition": "185 kcal · 100% Vegan",
+                  "price": "165.000đ",
+                  "featured": false,
+                  "desc": "Tép bưởi Da Xanh mọng nước trộn nấm tuyết giòn, hạt điều Bình Phước và sốt chanh dây mật hoa dừa.",
+                  "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Cơm Hạt Sen Tươi & Gạo Lứt Tím Hấp Lá Sen",
+                  "category": "Mâm Thực Dưỡng",
+                  "nutrition": "320 kcal · Thực dưỡng",
+                  "price": "175.000đ",
+                  "featured": true,
+                  "desc": "Hạt sen bở tơi quyện nấm đông cô Nhật, hạt bạch quả, đậu Hà Lan gói trong lá sen thơm ngát.",
+                  "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Đậu Hũ Non Thủ Công Áp Chảo Sốt Nấm Truffle Đen",
+                  "category": "Mâm Thực Dưỡng",
+                  "nutrition": "240 kcal · Đạm thực vật",
+                  "price": "210.000đ",
+                  "featured": false,
+                  "desc": "Đậu hũ xay mới mỗi sáng từ đậu nành hữu cơ, mềm mịn phủ sốt nấm rừng thơm nồng.",
+                  "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Ấm Trà Shan Tuyết Cổ Thụ & Bánh Đậu Xanh Hạt Chia",
+                  "category": "Trà Đạo & Dưỡng Nhan",
+                  "nutrition": "95 kcal · Tịnh tâm",
+                  "price": "155.000đ",
+                  "featured": true,
+                  "desc": "Búp trà sương mù núi cao pha ấm đất tử sa hậu ngọt sâu, dùng kèm bánh ít đường thanh nhã.",
+                  "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=85"
+                },
+                {
+                  "name": "Chè Dưỡng Nhan Tuyết Yến, Nhựa Đào & Long Nhãn",
+                  "category": "Trà Đạo & Dưỡng Nhan",
+                  "nutrition": "140 kcal · Dịu mát cơ thể",
+                  "price": "95.000đ",
+                  "featured": false,
+                  "desc": "Nấu bằng đường phèn mật mía thanh dịu, bồi bổ làn da và giấc ngủ an lành.",
+                  "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt bàn an yên thưởng chay",
+              "ctaHref": "#booking",
+              "backgroundColor": "#F3F7F2",
+              "textColor": "#14261C",
+              "accentColor": "#2E6F46",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -3951,7 +3972,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_navglassminimal_1",
               "node_bannerartisanbakery_2",
               "node_aboutfullbleedstory_3",
-              "node_menuclassiclist_4",
+              "node_menuartisanbakery_4",
               "node_highlightfeatures3_5",
               "node_pricingcombocomparison_6",
               "node_mediastoryreel_7",
@@ -4087,66 +4108,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#EA580C",
               "backgroundColor": "#221A16",
               "textColor": "#FDFBF7"
-            },
-            "childrenIds": []
-          },
-          "node_menuclassiclist_4": {
-            "id": "node_menuclassiclist_4",
-            "type": "MenuClassicList",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "heading": "Thực Đơn All-Day Brunch, Pizza Lò Củi & Sunset Dinner — {{business.name}}",
-              "subheading": "Bột bánh Sourdough và mỳ tươi Pasta được nhào cán thủ công mỗi sáng từ bột lúa mì Ý Caputo.",
-              "leftGroupTitle": "All-Day Brunch & Pizza Nướng Lò Củi 90 Giây",
-              "leftItems": [
-                {
-                  "name": "Smoked Salmon & Avocado Sourdough Benedict",
-                  "price": "235.000đ",
-                  "detail": "Bánh mì men tự nhiên nướng giòn, cá hồi xông khói, trứng chần lòng đào & sốt Hollandaise"
-                },
-                {
-                  "name": "Pizza Burrata Parma Ham & Dầu Truffle Trắng",
-                  "price": "325.000đ",
-                  "detail": "Viền bánh phồng xốp xém lửa củi, nguyên quả phô mai tươi Burrata béo mịn ở tâm"
-                },
-                {
-                  "name": "Pizza Nấm Rừng, Phô Mai 4 Loại & Mật Ong Hoa Nhãn",
-                  "price": "285.000đ",
-                  "detail": "Gorgonzola, Mozzarella tươi, Parmigiano 24 tháng và quả óc chó nướng"
-                },
-                {
-                  "name": "Brioche French Toast Trái Cây Rừng & Kem Mascarpone",
-                  "price": "185.000đ",
-                  "detail": "Dâu tây tươi Đà Lạt, việt quất, si-rô lá phong Canada & hạt dẻ cười"
-                }
-              ],
-              "rightGroupTitle": "Handmade Pasta, Món Nướng & Sunset Drinks",
-              "rightItems": [
-                {
-                  "name": "Tagliatelle Tươi Hải Sản & Cà Chua Cherry Nướng Lò Củi",
-                  "price": "295.000đ",
-                  "detail": "Sợi mỳ cán tay tươi dai mềm quyện tôm sú biển, nghêu lụa & rượu vang trắng"
-                },
-                {
-                  "name": "Bạch Tuộc Địa Trung Hải Nướng Than & Khoai Tây Baby Thảo Mộc",
-                  "price": "380.000đ",
-                  "detail": "Xốt ớt chuông đỏ Romesco Tây Ban Nha, ô-liu Kalamata & chanh vàng nướng"
-                },
-                {
-                  "name": "Khay Tapas Hoàng Hôn: Cold Cuts, Olives & Bánh Mì Focaccia Nóng",
-                  "price": "450.000đ",
-                  "detail": "Hoàn hảo để nhâm nhi cho 2–4 người cùng rượu vang tự nhiên hoặc Sangria"
-                },
-                {
-                  "name": "Bình Sangria Trái Cây Tươi Nhiệt Đới / Aperol Spritz Thảo Mộc",
-                  "price": "145.000đ / Ly",
-                  "detail": "Pha chế từ rượu vang Tây Ban Nha, cam vàng, đào tươi, quế hồi & hương thảo vườn nhà"
-                }
-              ],
-              "textColor": "#29201B",
-              "backgroundColor": "#FDFBF7",
-              "accentColor": "#C2410C"
             },
             "childrenIds": []
           },
@@ -4398,6 +4359,87 @@ export const SYSTEM_TEMPLATES_SEED = [
               "textColor": "#F5ECE6"
             },
             "childrenIds": []
+          },
+          "node_menuartisanbakery_4": {
+            "id": "node_menuartisanbakery_4",
+            "type": "MenuArtisanBakery",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "BÁNH SOURDOUGH LÒ CỦI 450°C · ALL-DAY BRUNCH & SPECIALTY COFFEE",
+              "heading": "Bảng Thực Đơn Brunch Vườn Xanh, Bánh Nướng & Cà Phê — {{business.name}}",
+              "subheading": "Bột bánh Sourdough và Pasta tươi được nhào cán thủ công mỗi sáng từ bột lúa mì Ý Caputo — bấm vào món để xem thành phần.",
+              "seasonalStripTitle": "Mẻ Bánh Nóng & Đồ Uống Theo Mùa Hôm Nay",
+              "items": [
+                {
+                  "name": "Smoked Salmon & Avocado Sourdough Benedict",
+                  "boardCol": "All-Day Brunch",
+                  "bakeTime": "07:00 Ra lò",
+                  "price": "235.000đ",
+                  "seasonal": true,
+                  "desc": "Bánh mì men tự nhiên nướng giòn, cá hồi xông khói, trứng chần lòng đào & sốt Hollandaise.",
+                  "ingredientsNote": "Men tự nhiên Levain ủ 72 giờ, cá hồi Na Uy xông khói lạnh, bơ sáp Đà Lạt & trứng gà thả vườn.",
+                  "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85"
+                },
+                {
+                  "name": "Brioche French Toast Trái Cây Rừng & Kem Mascarpone",
+                  "boardCol": "All-Day Brunch",
+                  "bakeTime": "07:30 Mẻ nóng",
+                  "price": "185.000đ",
+                  "seasonal": true,
+                  "desc": "Dâu tây tươi Đà Lạt, việt quất, si-rô lá phong Canada & hạt dẻ cười rang giòn.",
+                  "ingredientsNote": "Bánh Brioche bơ Pháp nướng áp chảo, kem phô mai Mascarpone Ý đánh bông nhẹ.",
+                  "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Pizza Burrata Parma Ham & Dầu Truffle Trắng",
+                  "boardCol": "Lò Củi 90 Giây",
+                  "bakeTime": "11:00 Đỏ lửa",
+                  "price": "325.000đ",
+                  "seasonal": true,
+                  "desc": "Viền bánh phồng xốp xém lửa củi, nguyên quả phô mai tươi Burrata béo mịn ở tâm.",
+                  "ingredientsNote": "Bột lúa mì Caputo 00 Ý, phô mai tươi Burrata làm trong ngày, đùi heo muối Parma 24 tháng.",
+                  "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Tagliatelle Tươi Hải Sản & Cà Chua Cherry Nướng Củi",
+                  "boardCol": "Lò Củi 90 Giây",
+                  "bakeTime": "Cán tươi sáng nay",
+                  "price": "295.000đ",
+                  "seasonal": false,
+                  "desc": "Sợi mỳ cán tay tươi dai mềm quyện tôm sú biển, nghêu lụa & rượu vang trắng.",
+                  "ingredientsNote": "Trứng gà ta tươi cán bột Semolina, cà chua bi nướng củi sồi và lá Basil vườn nhà.",
+                  "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=85"
+                },
+                {
+                  "name": "Pour-Over Specialty Arabica & Bánh Croissant Bơ Pháp",
+                  "boardCol": "Coffee & Sunset",
+                  "bakeTime": "Rang mộc mỗi sáng",
+                  "price": "125.000đ",
+                  "seasonal": true,
+                  "desc": "Cà phê chiết xuất thủ công hương hoa trái chín dùng kèm bánh sừng bò ngàn lớp nóng giòn.",
+                  "ingredientsNote": "Hạt Arabica Cầu Đất sơ chế Honey 1.650m, bơ AOP Isigny Pháp 27 lớp.",
+                  "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "name": "Sangria Trái Cây Nhiệt Đới & Aperol Spritz Thảo Mộc",
+                  "boardCol": "Coffee & Sunset",
+                  "bakeTime": "16:30 Sunset Hour",
+                  "price": "145.000đ / Ly",
+                  "seasonal": false,
+                  "desc": "Pha chế từ rượu vang Tây Ban Nha, cam vàng, đào tươi, quế hồi & hương thảo vườn nhà.",
+                  "ingredientsNote": "Trái cây hữu cơ ủ lạnh 12 giờ cùng nhánh hương thảo tươi hái tại sân vườn.",
+                  "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "ctaLabel": "Giữ bàn sân vườn Brunch",
+              "ctaHref": "#booking",
+              "backgroundColor": "#FDFBF7",
+              "textColor": "#29201B",
+              "accentColor": "#C2410C",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -4438,7 +4480,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_navdoublebar_1",
               "node_bannerburger_2",
               "node_aboutsplitstory_3",
-              "node_menucategorytabs_4",
+              "node_menuburger_4",
               "node_highlightstatscounter_5",
               "node_pricingsetmenu3_6",
               "node_mosaic5_7",
@@ -4570,133 +4612,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "backgroundColor": "#141419",
               "textColor": "#F4F4F5",
               "cardBgColor": "#1D1D24"
-            },
-            "childrenIds": []
-          },
-          "node_menucategorytabs_4": {
-            "id": "node_menucategorytabs_4",
-            "type": "MenuCategoryTabs",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "heading": "Chạm chọn nhóm món yêu thích tại {{business.name}}",
-              "tab1Label": "Smash Burgers",
-              "startersItems": [
-                {
-                  "name": "Carpaccio Bò Wagyu Tươi",
-                  "price": "290.000đ",
-                  "desc": "Thịt bò thái lát mỏng, phô mai Parmigiano 24 tháng & dầu ô-liu ép lạnh.",
-                  "img": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80"
-                },
-                {
-                  "name": "Bruschetta Cà Chua Organic & Burrata",
-                  "price": "195.000đ",
-                  "desc": "Phô mai tươi Burrata béo ngậy trên bánh mì nướng giòn tỏi thơm.",
-                  "img": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=300&q=80"
-                }
-              ],
-              "tab2Label": "Món Nhắm & Fries",
-              "mainsItems": [
-                {
-                  "name": "Tomahawk Steak Nướng Than Hồng (1kg)",
-                  "price": "1.850.000đ",
-                  "desc": "Phục vụ tại bàn cho 2–3 thực khách kèm 3 loại sốt đặc chế.",
-                  "img": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=300&q=80"
-                },
-                {
-                  "name": "Risotto Nấm Rừng & Sò Điệp Nhật",
-                  "price": "395.000đ",
-                  "desc": "Gạo Arborio Ý nấu chậm cùng nước dùng hải sản cô đặc.",
-                  "img": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=300&q=80"
-                }
-              ],
-              "tab3Label": "16 Vòi Craft Beer",
-              "drinksItems": [
-                {
-                  "name": "Tiramisu Truyền Thống Ý",
-                  "price": "145.000đ",
-                  "desc": "Bánh Sampa thấm đẫm Espresso & rượu Marsala, kem Mascarpone tươi.",
-                  "img": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=300&q=80"
-                },
-                {
-                  "name": "Rượu Vang Đỏ Château Margaux (Ly)",
-                  "price": "320.000đ",
-                  "desc": "Hương trái cây chín đỏ tinh tế, hậu vị sâu lắng hoàn hảo cho món Steak.",
-                  "img": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=300&q=80"
-                }
-              ],
-              "ctaNote": "Đặt bàn trước qua {{business.phone}} để được tư vấn ghép rượu vang phù hợp.",
-              "textColor": "#FAFAFA",
-              "accentColor": "#F59E0B",
-              "backgroundColor": "#0D0D10",
-              "eyebrow": "THỰC ĐƠN SMASH BURGER & 16 VÒI BIA THỦ CÔNG",
-              "startersItems": [
-                {
-                  "name": "Classic Double Cheddar Smash",
-                  "price": "165.000đ",
-                  "desc": "2 lớp bò ủ khô ép giòn cạnh, phô mai Mỹ Aged Cheddar đôi, hành tây caramel 4 giờ, dưa chuột muối nhà làm & sốt Secret House.",
-                  "img": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": "Black Truffle & Swiss Mushroom Smash",
-                  "price": "195.000đ",
-                  "desc": "2 lớp bò Smash, nấm mỡ nâu áp chảo bơ tỏi, phô mai Thụy Sĩ Gruyère tan chảy & sốt Aioli nấm Truffle đen.",
-                  "img": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": "Smoky Maple Bacon & Jalapeño Jam",
-                  "price": "189.000đ",
-                  "desc": "Ba rọi xông khói gỗ táo nướng si-rô lá phong giòn tan, mứt ớt Jalapeño cay ngọt & vòng hành chiên giòn bên trong.",
-                  "img": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": "Nashville Hot Crispy Chicken Brioche",
-                  "price": "155.000đ",
-                  "desc": "Đùi gà ướp buttermilk 24h chiên giòn sốt bơ ớt Nashville, bắp cải trộn Coleslaw táo xanh mát giòn.",
-                  "img": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=400&q=80"
-                }
-              ],
-              "mainsItems": [
-                {
-                  "name": "Loaded Truffle Parmigiano Hand-Cut Fries",
-                  "price": "115.000đ",
-                  "desc": "Khoai tây cắt tay chiên giòn phủ dầu nấm Truffle trắng, phô mai Parmigiano bào tuyết & ngò tây.",
-                  "img": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": "Cánh Gà Xông Khói Sốt Hickory BBQ / Buffalo",
-                  "price": "159.000đ",
-                  "desc": "6 cánh gà hun khói gỗ Hickory mềm mọng chấm sốt phô mai xanh Blue Cheese mát lạnh.",
-                  "img": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": " Sườn Non Bò Mỹ Nấu Chậm & Nachos Phô Mai",
-                  "price": "185.000đ",
-                  "desc": "Bánh bắp giòn phủ bò hầm 12 giờ xé sợi, sốt Guacamole bơ tươi, kem chua & phô mai Nacho nóng.",
-                  "img": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=400&q=80"
-                }
-              ],
-              "drinksItems": [
-                {
-                  "name": "Khay Thử 4 Vị Bia Thủ Công (Tasting Flight 4 × 180ml)",
-                  "price": "195.000đ",
-                  "desc": "Tự chọn 4 dòng bia bất kỳ trên hệ thống 16 vòi: Passionfruit Wheat, Saigon Hazy IPA, Amber Ale & Cocoa Stout.",
-                  "img": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": "Tropical Hazy IPA (6.2% ABV · IBU 42)",
-                  "price": "95.000đ / Pint",
-                  "desc": "Hương hoa bia Citra & Mosaic bùng nổ nốt xoài chín, cam bưởi mọng nước, hậu vị đắng êm cực hợp bò Smash.",
-                  "img": "https://images.unsplash.com/photo-1566633806327-68e152aaf26d?auto=format&fit=crop&w=400&q=80"
-                },
-                {
-                  "name": "Salted Caramel Malt Milkshake Thủ Công",
-                  "price": "89.000đ",
-                  "desc": "Kem tươi đánh đặc kiểu Diner Mỹ cổ điển phủ sốt caramel muối biển & vụn bánh quy bơ.",
-                  "img": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80"
-                }
-              ],
-              "cardBgColor": "#17171D"
             },
             "childrenIds": []
           },
@@ -4926,6 +4841,75 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#F59E0B"
             },
             "childrenIds": []
+          },
+          "node_menuburger_4": {
+            "id": "node_menuburger_4",
+            "type": "MenuBurger",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "THỰC ĐƠN SMASH BURGER & 16 VÒI BIA THỦ CÔNG",
+              "heading": "CHẠM CHỌN MÓN ĐINH TẠI {{business.name}}",
+              "subheading": "Bò tươi ủ khô ép xèo xèo trên chảo gang 260°C trong 90 giây — chọn nhanh theo danh mục bên dưới.",
+              "allTabLabel": "Tất cả",
+              "quickActionLabel": "Chọn món",
+              "ctaHref": "#booking",
+              "dishes": [
+                {
+                  "name": "Classic Double Cheddar Smash",
+                  "category": "Smash Burgers",
+                  "price": "165.000đ",
+                  "sticker": "Best Seller",
+                  "desc": "2 lớp bò ủ khô ép giòn cạnh, phô mai Mỹ Aged Cheddar đôi, hành tây caramel 4 giờ & sốt Secret House.",
+                  "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "name": "Black Truffle & Swiss Mushroom Smash",
+                  "category": "Smash Burgers",
+                  "price": "195.000đ",
+                  "sticker": "Mới",
+                  "desc": "2 lớp bò Smash, nấm mỡ nâu áp chảo bơ tỏi, phô mai Thụy Sĩ Gruyère tan chảy & sốt Aioli nấm Truffle đen.",
+                  "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                  "name": "Smoky Maple Bacon & Jalapeño Jam",
+                  "category": "Smash Burgers",
+                  "price": "189.000đ",
+                  "sticker": "Cay 🔥",
+                  "desc": "Ba rọi xông khói gỗ táo nướng si-rô lá phong giòn tan, mứt ớt Jalapeño cay ngọt & vòng hành chiên giòn.",
+                  "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Nashville Hot Crispy Chicken Brioche",
+                  "category": "Món Nhắm & Fries",
+                  "price": "155.000đ",
+                  "sticker": "Cay 🔥",
+                  "desc": "Đùi gà ướp buttermilk 24h chiên giòn sốt bơ ớt Nashville, bắp cải trộn Coleslaw táo xanh mát giòn.",
+                  "image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Loaded Truffle Parmigiano Hand-Cut Fries",
+                  "category": "Món Nhắm & Fries",
+                  "price": "115.000đ",
+                  "sticker": "Must Try",
+                  "desc": "Khoai tây cắt tay chiên giòn phủ dầu nấm Truffle trắng, phô mai Parmigiano bào tuyết & ngò tây.",
+                  "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Khay Thử 4 Vị Bia Thủ Công (4 × 180ml)",
+                  "category": "16 Vòi Craft Beer",
+                  "price": "195.000đ",
+                  "sticker": "Taproom Hit",
+                  "desc": "Tự chọn 4 dòng bia bất kỳ trên hệ thống 16 vòi: Passionfruit Wheat, Saigon Hazy IPA, Amber Ale & Stout.",
+                  "image": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "backgroundColor": "#FEF9C3",
+              "textColor": "#09090B",
+              "accentColor": "#EF4444",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -4966,7 +4950,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_naveditorialsplit_1",
               "node_bannerorganic_2",
               "node_abouteditorialcards_3",
-              "node_menugridcards_4",
+              "node_menuorganic_4",
               "node_highlightprocesssteps_5",
               "node_pricingsetmenu3_6",
               "node_gallerylightboxgrid_7",
@@ -5095,66 +5079,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#2D5A3C",
               "backgroundColor": "#FAF8F3",
               "textColor": "#1D3729",
-              "cardBgColor": "#FFFFFF"
-            },
-            "childrenIds": []
-          },
-          "node_menugridcards_4": {
-            "id": "node_menugridcards_4",
-            "type": "MenuGridCards",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "eyebrow": "THỰC ĐƠN MÙA GẶT HÔM NAY",
-              "heading": "Hương Vị Thuần Khiết Của Nông Trại & Bếp Lửa Hồng — {{business.name}}",
-              "subheading": "Mỗi món ăn đều ghi rõ nông trại thành viên cung ứng nguyên liệu trong ngày.",
-              "dishes": [
-                {
-                  "name": "Gà Đồi Thảo Mộc Nướng Lò Đất & Mật Ong Hoa Cà Phê",
-                  "price": "365.000đ",
-                  "badge": "Signature Nông trại",
-                  "desc": "Gà thả đồi da giòn óng mật ong rừng, dùng kèm khoai lang mật nướng than và lá hương thảo tươi hái tại vườn.",
-                  "image": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Cá Tầm Suối Lạnh Áp Chảo Sốt Chanh Vàng & Thì Là Vườn",
-                  "price": "390.000đ",
-                  "badge": "Đánh bắt trong ngày",
-                  "desc": "Thịt cá tầm săn ngọt tự nhiên, măng tây non hữu cơ nướng bơ lạt và sốt chanh vàng ủ muối.",
-                  "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Salad 12 Loại Rau Mầm Sương Sớm & Phô Mai Ricotta Nhà Làm",
-                  "price": "175.000đ",
-                  "badge": "Hái lúc 05:30 AM",
-                  "desc": "Cà chua cổ truyền đủ sắc, quả sung tươi, hạt óc chó rang và sốt giấm táo ủ mật ong hoa dã quỳ.",
-                  "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Sườn Bò Ăn Cỏ Hầm Rượu Vang Đỏ & Củ Quả Nướng Củi",
-                  "price": "460.000đ",
-                  "badge": "Hầm chậm 14 giờ",
-                  "desc": "Mềm tan trên đầu lưỡi cùng cà rốt baby cầu vồng, củ dền đỏ nướng ngọt lịm và bánh mì lúa mạch nguyên cám.",
-                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Súp Nấm Rừng Thông & Kem Hạt Dẻ Rang Bơ",
-                  "price": "145.000đ",
-                  "badge": "Ấm áp cao nguyên",
-                  "desc": "Hương nấm thông thơm nồng quyện vị bùi béo của hạt dẻ rang và dầu ô-liu ép lạnh.",
-                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
-                },
-                {
-                  "name": "Bánh Tart Dâu Tằm Rừng & Trà Kombucha Hoa Hồng Ủ Chum",
-                  "price": "135.000đ",
-                  "badge": "Lên men tự nhiên",
-                  "desc": "Vỏ bánh bơ hạt hạnh nhân giòn thơm, kem sữa chua trang trại thanh mát và ly Kombucha giàu lợi khuẩn.",
-                  "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80"
-                }
-              ],
-              "textColor": "#1D3729",
-              "accentColor": "#B47B2B",
-              "backgroundColor": "#F3EFE6",
               "cardBgColor": "#FFFFFF"
             },
             "childrenIds": []
@@ -5422,6 +5346,72 @@ export const SYSTEM_TEMPLATES_SEED = [
               "textColor": "#EAE5D9"
             },
             "childrenIds": []
+          },
+          "node_menuorganic_4": {
+            "id": "node_menuorganic_4",
+            "type": "MenuOrganic",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "THỰC ĐƠN MÙA GẶT HÔM NAY · FARM-TO-TABLE",
+              "heading": "Hương Vị Thuần Khiết Của Nông Trại & Bếp Lửa Hồng — {{business.name}}",
+              "subheading": "Mỗi món ăn đều ghi rõ thời điểm thu hoạch và nông trại thành viên cung ứng nguyên liệu trong ngày.",
+              "allFilterLabel": "Tất cả mùa gặt",
+              "dishes": [
+                {
+                  "name": "Salad 12 Loại Rau Mầm Sương Sớm & Phô Mai Ricotta Nhà Làm",
+                  "tag": "Thu hoạch sáng nay",
+                  "farmNote": "Hái lúc 05:30 AM · Vườn cách bếp 4km",
+                  "price": "175.000đ",
+                  "featured": true,
+                  "desc": "Cà chua cổ truyền đủ sắc, quả sung tươi, hạt óc chó rang và sốt giấm táo ủ mật ong hoa dã quỳ.",
+                  "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Gà Đồi Thảo Mộc Nướng Lò Đất & Mật Ong Hoa Cà Phê",
+                  "tag": "Hữu cơ",
+                  "farmNote": "Chăn thả tự nhiên · Củi nhãn khô",
+                  "price": "365.000đ",
+                  "featured": false,
+                  "desc": "Gà thả đồi da giòn óng mật ong rừng, dùng kèm khoai lang mật nướng than và lá hương thảo tươi.",
+                  "image": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Cá Tầm Suối Lạnh Áp Chảo Sốt Chanh Vàng & Thì Là Vườn",
+                  "tag": "Hữu cơ",
+                  "farmNote": "Đánh bắt trong ngày · Giàu dưỡng chất",
+                  "price": "390.000đ",
+                  "featured": false,
+                  "desc": "Thịt cá tầm săn ngọt tự nhiên, măng tây non hữu cơ nướng bơ lạt và sốt chanh vàng ủ muối.",
+                  "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Súp Nấm Rừng Thông & Kem Hạt Dẻ Rang Bơ Thực Vật",
+                  "tag": "Thuần chay",
+                  "farmNote": "100% Thực vật · Ấm áp cao nguyên",
+                  "price": "145.000đ",
+                  "featured": false,
+                  "desc": "Hương nấm thông thơm nồng quyện vị bùi béo của hạt dẻ rang và dầu ô-liu ép lạnh.",
+                  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                  "name": "Bánh Tart Dâu Tằm Rừng & Trà Kombucha Hoa Hồng Ủ Chum",
+                  "tag": "Thu hoạch sáng nay",
+                  "farmNote": "Lên men tự nhiên · Ít đường thô",
+                  "price": "135.000đ",
+                  "featured": true,
+                  "desc": "Vỏ bánh bơ hạt hạnh nhân giòn thơm, kem sữa chua trang trại thanh mát và ly Kombucha giàu lợi khuẩn.",
+                  "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80"
+                }
+              ],
+              "ctaLabel": "Đặt bàn nhà vườn hữu cơ",
+              "ctaHref": "#booking",
+              "backgroundColor": "#F3EFE6",
+              "textColor": "#1D3729",
+              "accentColor": "#2D5A3C",
+              "cardBgColor": "#FFFFFF"
+            },
+            "childrenIds": []
           }
         }
       }
@@ -5462,7 +5452,7 @@ export const SYSTEM_TEMPLATES_SEED = [
               "node_navfloatingpill_1",
               "node_bannerrooftoplounge_2",
               "node_aboutfullbleedstory_3",
-              "node_menuchefspotlight_4",
+              "node_menurooftoplounge_4",
               "node_highlightbentogrid_5",
               "node_pricingprivateevent_6",
               "node_galleryfilmstrip_7",
@@ -5597,61 +5587,6 @@ export const SYSTEM_TEMPLATES_SEED = [
               "accentColor": "#E2A856",
               "backgroundColor": "#090B14",
               "textColor": "#F3F0FA"
-            },
-            "childrenIds": []
-          },
-          "node_menuchefspotlight_4": {
-            "id": "node_menuchefspotlight_4",
-            "type": "MenuChefSpotlight",
-            "parentId": "root",
-            "props": {
-              "sectionId": "menu",
-              "eyebrow": "SIGNATURE MIXOLOGY & IBERIAN SKY TAPAS",
-              "heading": "Chạm để thưởng lãm 4 tuyệt phẩm Cocktail & Tapas đêm tại {{business.name}}",
-              "subtitle": "Cân bằng hoàn hảo giữa những ly Cocktail thủ công đa tầng hương và đĩa Tapas nóng hổi từ bếp mở.",
-              "signatures": [
-                {
-                  "name": "Smoked Saffron & Blood Orange Negroni",
-                  "tag": "Signature Cocktail #08",
-                  "origin": "Botanical Gin • Campari Ủ Vỏ Cam Đỏ • Khói Gỗ Tuyết Tùng",
-                  "price": "290.000đ",
-                  "pairing": "Tuyệt hảo cùng Đùi heo muối Iberico Bellota 48 tháng",
-                  "desc": "Phục vụ trong lồng kính ngập khói gỗ tuyết tùng thơm trầm ấm, đánh thức khứu giác trước khi chạm tới vị đắng ngọt quyến rũ.",
-                  "image": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80"
-                },
-                {
-                  "name": "Clarified Yuzu & Shan Tuyết Tea Gimlet",
-                  "tag": "Pha lê trong suốt",
-                  "origin": "Trà Shan Tuyết Cổ Thụ • Trái Yuzu Nhật • Milk-Washed Gin",
-                  "price": "275.000đ",
-                  "pairing": "Tuyệt hảo cùng Sò điệp Hokkaido áp chảo bọt Champagne",
-                  "desc": "Lọc trong suốt tuyệt đối qua kỹ thuật Milk-Clarification tạo kết cấu mượt như nhung lụa cùng hương chanh Yuzu thanh tao kéo dài.",
-                  "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=80"
-                },
-                {
-                  "name": "Khay Đùi Heo Muối Jamón Ibérico 48 Tháng & Trứng Cá Tầm",
-                  "tag": "Skyline Tapas",
-                  "origin": "Tây Ban Nha • Cắt lát thủ công tại quầy • Bánh Brioche nướng bơ",
-                  "price": "680.000đ",
-                  "pairing": "Dùng kèm Champagne Brut Réserve hoặc Sherry Khô",
-                  "desc": "Lát thịt Jamón Ibérico vân mỡ béo bùi vị hạt dẻ sồi tan ngay trên đầu lưỡi, đi kèm ô-liu Manzanilla và phô mai Manchego ủ lâu năm.",
-                  "image": "https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=1200&q=80"
-                },
-                {
-                  "name": "Thăn Bò Wagyu Tataki Khò Lửa & Sốt Ponzu Nấm Truffle",
-                  "tag": "Late-Night Bite",
-                  "origin": "Wagyu MB9+ • Lá tía tô Nhật • Tỏi đen lên men",
-                  "price": "540.000đ",
-                  "pairing": "Dùng kèm Single Malt Whisky Highball hoặc Pinot Noir",
-                  "desc": "Món nhắm đêm hoàn hảo phục vụ tới 01:00 sáng — bên ngoài xém lửa thơm nồng, bên trong đỏ hồng mềm mọng chấm sốt Ponzu Truffle.",
-                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
-                }
-              ],
-              "ctaLabel": "Giữ bàn thưởng thức tối nay",
-              "ctaHref": "#booking",
-              "backgroundColor": "#101423",
-              "textColor": "#F3F0FA",
-              "accentColor": "#E2A856"
             },
             "childrenIds": []
           },
@@ -5902,6 +5837,86 @@ export const SYSTEM_TEMPLATES_SEED = [
               "backgroundColor": "#05070D",
               "textColor": "#E6E2F2",
               "accentColor": "#E2A856"
+            },
+            "childrenIds": []
+          },
+          "node_menurooftoplounge_4": {
+            "id": "node_menurooftoplounge_4",
+            "type": "MenuRooftopLounge",
+            "parentId": "root",
+            "props": {
+              "sectionId": "menu",
+              "eyebrow": "SIGNATURE MIXOLOGY & IBERIAN SKY TAPAS",
+              "heading": "Bản Đồ Hương Vị Cocktail Thủ Công & Tapas Đêm Tại {{business.name}}",
+              "subheading": "Mỗi ly Cocktail và đĩa Tapas đi kèm thanh biểu thị sắc thái hương vị giúp quý khách chọn đúng gu thưởng thức trên tầng 38.",
+              "items": [
+                {
+                  "name": "Smoked Saffron & Blood Orange Negroni",
+                  "category": "Signature Cocktail",
+                  "price": "290.000đ",
+                  "flavorLabel": "Khói tuyết tùng & Đắng ngọt sâu",
+                  "flavorScore": 88,
+                  "featured": true,
+                  "desc": "Phục vụ trong lồng kính ngập khói gỗ tuyết tùng thơm trầm ấm, đánh thức khứu giác đầy quyến rũ.",
+                  "image": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Clarified Yuzu & Shan Tuyết Tea Gimlet",
+                  "category": "Signature Cocktail",
+                  "price": "275.000đ",
+                  "flavorLabel": "Chua thanh Yuzu & Mượt như nhung",
+                  "flavorScore": 75,
+                  "featured": true,
+                  "desc": "Lọc trong suốt qua kỹ thuật Milk-Clarification kết hợp trà cổ thụ và trái Yuzu Nhật thanh tao.",
+                  "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Khay Đùi Heo Muối Jamón Ibérico 48 Tháng & Caviar",
+                  "category": "Skyline Tapas",
+                  "price": "680.000đ",
+                  "flavorLabel": "Đậm vị hạt sồi & Béo ngậy Umami",
+                  "flavorScore": 94,
+                  "featured": true,
+                  "desc": "Lát thịt Jamón Ibérico vân mỡ béo bùi tan trên đầu lưỡi, kèm ô-liu Manzanilla và phô mai Manchego.",
+                  "image": "https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Thăn Bò Wagyu Tataki Khò Lửa & Sốt Ponzu Truffle",
+                  "category": "Late-Night Tapas",
+                  "price": "540.000đ",
+                  "flavorLabel": "Thơm xém lửa & Đậm đà Truffle",
+                  "flavorScore": 86,
+                  "featured": false,
+                  "desc": "Bên ngoài xém lửa thơm nồng, bên trong đỏ hồng mềm mọng chấm sốt Ponzu nấm Truffle đen.",
+                  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Dom Pérignon Vintage Brut (Phục vụ theo Ly)",
+                  "category": "Champagne & Wine",
+                  "price": "790.000đ",
+                  "flavorLabel": "Thanh khoáng & Sủi tăm mịn",
+                  "flavorScore": 70,
+                  "featured": false,
+                  "desc": "Ướp chuẩn hầm 8°C bung tỏa nốt hương bánh Brioche nướng bơ và hạnh nhân trắng.",
+                  "image": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80"
+                },
+                {
+                  "name": "Yuzu Blossom Fizz Không Cồn Thanh Khiết",
+                  "category": "Zero-Proof Mocktail",
+                  "price": "195.000đ",
+                  "flavorLabel": "Ngọt dịu & Sảng khoái hương hoa",
+                  "flavorScore": 64,
+                  "featured": false,
+                  "desc": "Dành cho thực khách không dùng cồn nhưng vẫn muốn tận hưởng trọn vẹn nghệ thuật Mixology đêm.",
+                  "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80"
+                }
+              ],
+              "ctaLabel": "Giữ bàn thưởng thức tối nay",
+              "ctaHref": "#booking",
+              "backgroundColor": "#090B14",
+              "textColor": "#F3F0FA",
+              "accentColor": "#E2A856",
+              "cardBgColor": "#121626"
             },
             "childrenIds": []
           }

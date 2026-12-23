@@ -108,67 +108,61 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         },
       },
       {
-        type: 'MenuGridCards',
+        type: 'MenuWoodFire',
         props: {
           sectionId: 'menu',
-          eyebrow: 'THỰC ĐƠN STEAK & BISTRO TRỨ DANH',
-          heading: 'Tuyệt Phẩm Lửa Gỗ Sồi Tại {{business.name}}',
+          eyebrow: 'THỰC ĐƠN STEAK & BISTRO LỬA GỖ SỒI 420°C',
+          heading: 'Tuyệt Phẩm Thịt Ủ Khô & Nướng Lửa Hồng Tại {{business.name}}',
           subheading:
-            'Chế biến theo đúng cấp độ chín yêu cầu (Rare · Medium Rare · Medium) cùng 4 loại sốt nấu chậm thủ công.',
-          dishes: [
+            'Chạm vào từng phần thịt bên trái để xem cận cảnh độ vân mỡ, trọng lượng cắt tay và cấp độ chín khuyến nghị.',
+          cuts: [
             {
-              name: 'Ribeye Dry-Aged 35 Ngày (300g)',
+              name: 'Ribeye Dry-Aged 35 Ngày',
+              weight: '300g · Cắt dày 3.5cm',
+              doneness: 'Medium Rare · 55°C',
+              smokeWood: 'Than Gỗ Sồi Đỏ & Bơ Tỏi Đen',
               price: '790.000đ',
-              badge: 'Signature #1',
-              desc: 'Thăn lưng bò Black Angus ủ khô đậm vị hạt dẻ, bơ tỏi đen & khoai tây nghiền nấm Truffle.',
+              desc: 'Thăn lưng bò Black Angus ủ khô đậm vị hạt dẻ, nướng than sồi đỏ dùng kèm khoai tây nghiền nấm Truffle.',
               image:
-                'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
             },
             {
-              name: 'Tomahawk Steak Lửa Hồng (1.1kg)',
+              name: 'Tomahawk Steak Lửa Hồng Đốt Rượu Cognac',
+              weight: '1.1 kg · Phục vụ 2–3 khách',
+              doneness: 'Medium Rare · 56°C',
+              smokeWood: 'Gỗ Sồi Đỏ & Lá Hương Thảo',
               price: '1.890.000đ',
-              badge: 'Dành cho 2–3 khách',
-              desc: 'Cắt và đốt rượu Cognac trực tiếp tại bàn, kèm măng tây nướng, tỏi nguyên củ & 3 loại sốt.',
+              desc: 'Cắt và đốt rượu Cognac trực tiếp tại bàn, kèm măng tây xanh nướng, tỏi nguyên củ & 3 loại sốt nấu chậm.',
               image:
-                'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80',
             },
             {
-              name: 'Sườn Cừu Pháp Nướng Hương Thảo',
+              name: 'Sườn Cừu Pháp Nướng Khói Hương Thảo',
+              weight: '360g · 4 Dẻ sườn non',
+              doneness: 'Medium · 58°C',
+              smokeWood: 'Củi Nhãn & Lá Xạ Hương',
               price: '650.000đ',
-              badge: 'Chef Choice',
-              desc: 'Sườn cừu non ướp lá Rosemary, dầu ô-liu ép lạnh và sốt vang đỏ Bordeaux cô đặc.',
+              desc: 'Sườn cừu non ướp lá Rosemary, dầu ô-liu ép lạnh và rưới sốt vang đỏ Bordeaux cô đặc.',
               image:
-                'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80',
             },
             {
-              name: 'Cá Hồi Na Uy Áp Chảo Sốt Bơ Chanh',
+              name: 'Cá Hồi Na Uy Áp Chảo Giòn Da Sốt Bơ Chanh',
+              weight: '240g · Phi lê tươi',
+              doneness: 'Medium · Giòn da mọng thịt',
+              smokeWood: 'Ván Gỗ Tuyết Tùng',
               price: '395.000đ',
-              badge: 'Thanh vị',
               desc: 'Phi lê cá hồi giòn da dùng kèm đậu Hà Lan nghiền mịn, nụ bạch hoa và sốt Beurre Blanc.',
               image:
-                'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80',
-            },
-            {
-              name: 'Súp Hành Tây Pháp Đút Lò Phô Mai',
-              price: '175.000đ',
-              badge: 'Khai vị cổ điển',
-              desc: 'Hành tây caramel hầm nước dùng bò trong 12 giờ, phủ bánh mì giòn & phô mai Gruyère tan chảy.',
-              image:
-                'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
-            },
-            {
-              name: 'Bánh Lava Sô-cô-la Bỉ 70% Tan Chảy',
-              price: '155.000đ',
-              badge: 'Tráng miệng',
-              desc: 'Nướng mới 12 phút ngay khi gọi, nhân chocolate ấm nóng hòa quyện kem Vanilla Madagascar.',
-              image:
-                'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=80',
             },
           ],
-          backgroundColor: '#FAF3E8',
-          textColor: '#1C1917',
-          accentColor: '#9F1239',
-          cardBgColor: '#FFFFFF',
+          ctaLabel: 'Đặt bàn thưởng thức Steak',
+          ctaHref: '#booking',
+          backgroundColor: '#16110F',
+          textColor: '#FAF5F0',
+          accentColor: '#EA580C',
+          cardBgColor: '#221A17',
         },
       },
       {
@@ -452,61 +446,68 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         },
       },
       {
-        type: 'MenuCategoryTabs',
+        type: 'MenuFineDining',
         props: {
           sectionId: 'menu',
+          eyebrow: 'MENU DÉGUSTATION · GIAO HƯỞNG 5 CHƯƠNG',
           heading: 'Thực Đơn Đêm Tiệc & Danh Mục Rượu Vang Tuyển Chọn',
-          tab1Label: 'Khai Vị Tinh Tuyển',
-          startersItems: [
+          subheading:
+            'Di chuột hoặc chạm vào từng chương món để chiêm ngưỡng nghệ thuật trình bày và gợi ý ghép rượu vang từ Sommelier.',
+          courses: [
             {
+              courseCode: 'Course I · Amuse-Bouche',
               name: 'Trứng Cá Tầm Caviar & Sò Điệp Hokkaido Tươi',
               price: '590.000đ',
+              pairing: 'Dom Pérignon Vintage Brut · 8°C',
               desc: 'Sò điệp sống thái lát mỏng, bọt kem súp lơ trắng và Caviar Oscietra ướp lạnh.',
-              img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80',
+              image:
+                'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1200&q=80',
             },
             {
+              courseCode: 'Course II · Entrée Chaude',
               name: 'Gan Ngỗng Pháp Áp Chảo & Sung Tươi Rượu Port',
               price: '480.000đ',
+              pairing: 'Château d’Yquem Sauternes · 10°C',
               desc: 'Gan ngỗng Rougie béo mịn trên bánh Brioche nướng bơ Pháp và sốt rượu vang ngọt.',
-              img: 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=300&q=80',
-            },
-          ],
-          tab2Label: 'Món Chính Thượng Hạng',
-          mainsItems: [
-            {
-              name: 'Thăn Nội Bò Wagyu A5 Kagoshima & Nấm Truffle Đen',
-              price: '1.650.000đ',
-              desc: 'Nướng than Binchotan hồng đào, bào nấm Truffle tươi tại bàn cùng sốt Périgueux.',
-              img: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=300&q=80',
+              image:
+                'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=900&q=80',
             },
             {
+              courseCode: 'Course III · Poisson de Mer',
               name: 'Cá Tuyết Bắc Cực Nấu Chậm Bơ Nghệ Tây Saffron',
               price: '920.000đ',
+              pairing: 'Chablis Grand Cru Les Clos · 11°C',
               desc: 'Thịt cá trắng ngần mềm tan quyện sốt Champagne Saffron và măng tây trắng châu Âu.',
-              img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=300&q=80',
+              image:
+                'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=80',
             },
-          ],
-          tab3Label: 'Hầm Vang & Tráng Miệng',
-          drinksItems: [
             {
+              courseCode: 'Course IV · Pièce de Résistance',
+              name: 'Thăn Nội Bò Wagyu A5 Kagoshima & Nấm Truffle Đen',
+              price: '1.650.000đ',
+              pairing: 'Pauillac Grand Cru Classé · 16°C',
+              desc: 'Nướng than Binchotan hồng đào, bào nấm Truffle tươi tại bàn cùng sốt Périgueux.',
+              image:
+                'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+            },
+            {
+              courseCode: 'Course V · Grand Dessert',
               name: 'Quả Cầu Vàng Valrhona 72% & Rượu Grand Marnier',
               price: '290.000đ',
+              pairing: 'Taylor’s 20 Year Old Tawny Port · 14°C',
               desc: 'Rưới sốt chocolate nóng chảy mở lớp nhân mousse hạt phỉ và kem cam cháy.',
-              img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=300&q=80',
-            },
-            {
-              name: 'Wine Pairing 04 Ly Tuyển Chọn Bởi Sommelier',
-              price: '890.000đ',
-              desc: 'Hành trình Champagne Brut, Chablis Premier Cru, Pauillac Bordeaux và Sauternes.',
-              img: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=300&q=80',
+              image:
+                'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80',
             },
           ],
-          ctaNote:
-            'Liên hệ Sommelier qua {{business.phone}} để mở trước (Decant) các chai vang niên vụ cổ trước giờ nhập tiệc 90 phút.',
-          backgroundColor: '#131B2E',
+          sommelierNote:
+            'Liên hệ Sommelier qua {{business.phone}} để mở thở rượu (Decant) các chai vang niên vụ cổ trước 90 phút.',
+          ctaLabel: 'Đặt bàn thưởng thức Tasting',
+          ctaHref: '#booking',
+          backgroundColor: '#0D121F',
           textColor: '#F8FAFC',
           accentColor: '#F59E0B',
-          cardBgColor: '#1A243B',
+          cardBgColor: '#151D30',
         },
       },
       {
@@ -745,61 +746,76 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         },
       },
       {
-        type: 'MenuClassicList',
+        type: 'MenuItalian',
         props: {
           sectionId: 'menu',
-          heading: 'Thực Đơn Tiêu Biểu Trên Quầy Line & Gọi Món Gia Đình — {{business.name}}',
+          eyebrow: 'THỰC ĐƠN ĐẠI TIỆC 85+ MÓN · SUM VẦY BA THẾ HỆ',
+          heading: 'Thực Đơn Tiêu Biểu Quầy Line & Gọi Món Gia Đình — {{business.name}}',
           subheading:
-            'Tất cả các món dưới đây đều nằm trong thực đơn Buffet Thượng Hạng hoặc có thể gọi lẻ theo mâm gia đình.',
-          leftGroupTitle: 'Quầy Hải Sản Tươi & Sashimi',
-          leftItems: [
+            'Chuyển nhanh giữa các nhóm món yêu thích — châm nóng liên tục từ quầy hải sản, quầy nướng tảng đến tráng miệng.',
+          allTabLabel: 'Tất cả quầy',
+          dishes: [
             {
-              name: 'Ghẹ Xanh & Cua Thịt Cà Mau Hấp Sả',
+              name: 'Tôm Càng Xanh & Ghẹ Tươi Đút Lò Phô Mai Bơ Tỏi',
+              category: 'Hải sản',
               price: 'Không giới hạn',
-              detail: 'Hấp nóng liên tục tại quầy, chấm muối ớt xanh & tiêu chanh',
+              badge: 'Quầy Hải Sản Nóng',
+              desc: 'Tôm càng size lớn chẻ đôi nướng phô mai béo ngậy cùng ghẹ xanh hấp sả châm mới mỗi 10 phút.',
+              image:
+                'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=900&q=80',
             },
             {
-              name: 'Tôm Càng Xanh Nướng Bơ Tỏi & Phô Mai',
-              price: 'Không giới hạn',
-              detail: 'Tôm càng size lớn chẻ đôi đút lò thơm ngậy',
-            },
-            {
-              name: 'Sashimi Cá Hồi Na Uy & Bạch Tuộc Nhật',
-              price: 'Không giới hạn',
-              detail: 'Cắt tươi trực tiếp tại quầy lạnh cùng gừng hồng & Wasabi',
-            },
-            {
-              name: 'Hàu Sữa Pháp Nướng Mỡ Hành / Phô Mai',
-              price: 'Không giới hạn',
-              detail: 'Ra lò nóng hổi mỗi 10 phút theo mẻ mới',
-            },
-          ],
-          rightGroupTitle: 'Món Nướng, Lẩu Nóng & Bổ Dưỡng',
-          rightItems: [
-            {
-              name: 'Dẻ Sườn Bò Mỹ & Thăn Bò Úc Nướng Tảng',
+              name: 'Dẻ Sườn Bò Mỹ & Thăn Bò Úc Nướng Tảng Carving',
+              category: 'Nướng tảng',
               price: 'Phục vụ tại quầy',
-              detail: 'Thái lát nóng tại quầy Carving Station kèm sốt tiêu đen',
+              badge: 'Best Seller',
+              desc: 'Thái lát nóng trực tiếp tại quầy Carving Station dùng kèm sốt tiêu đen và rau củ đút lò.',
+              image:
+                'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=900&q=80',
             },
             {
-              name: 'Súp Bào Ngư Vi Cá & Cháo Hải Sản Hạt Sen',
-              price: 'Phục vụ tại bàn',
-              detail: 'Thanh ngọt dễ tiêu hóa, đặc biệt được ông bà & các bé yêu thích',
-            },
-            {
-              name: 'Lẩu Hải Sản Chua Cay Thái Lan / Lẩu Nấm Thanh Ngọt',
-              price: 'Tặng kèm tại bàn',
-              detail: 'Nồi lẩu nóng hổi nhúng tôm sú, mực nút, cá chẽm và rau tươi',
-            },
-            {
-              name: 'Quầy Tráng Miệng 20 Món Chè, Bánh Ngọt & Kem Ý',
+              name: 'Mỳ Ý Tươi Cán Tay Hải Sản Sốt Cà Chua Nướng',
+              category: 'Pasta & Pizza',
               price: 'Không giới hạn',
-              detail: 'Chè khúc bạch, bánh Flan caramel, trái cây nhiệt đới & tháp sô-cô-la',
+              badge: 'Các bé mê thích',
+              desc: 'Sợi Pasta tươi xào tôm sú, vẹm xanh và sốt cà chua Ý chín mọng thơm dịu dễ ăn.',
+              image:
+                'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=900&q=80',
+            },
+            {
+              name: 'Pizza Phô Mai Mozzarella Sữa Tươi Nướng Lò Củi',
+              category: 'Pasta & Pizza',
+              price: 'Ra lò liên tục',
+              badge: 'Nóng giòn',
+              desc: 'Đế bánh mềm xốp viền giòn phủ đẫm phô mai kéo sợi và lá húng quế tươi thơm.',
+              image:
+                'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
+            },
+            {
+              name: 'Súp Bào Ngư Hạt Sen & Lẩu Hải Sản Thanh Ngọt',
+              category: 'Hải sản',
+              price: 'Phục vụ tại bàn',
+              badge: 'Bổ dưỡng ông bà',
+              desc: 'Nước dùng hầm xương và nấm tươi ngọt lành, ấm bụng cho cả đại gia đình sum họp.',
+              image:
+                'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+            },
+            {
+              name: 'Quầy Tráng Miệng Bánh Tiramisu, Kem Ý & Chè Mát',
+              category: 'Tráng miệng',
+              price: '20+ Món ngọt',
+              badge: 'Ngọt ngào',
+              desc: 'Tiramisu kem phô mai mịn, bánh Lava chocolate tan chảy và trái cây nhiệt đới theo mùa.',
+              image:
+                'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80',
             },
           ],
-          backgroundColor: '#FFFFFF',
+          ctaLabel: 'Đặt bàn gia đình ngay',
+          ctaHref: '#booking',
+          backgroundColor: '#FFFAF3',
           textColor: '#1C1917',
           accentColor: '#EA580C',
+          cardBgColor: '#FFFFFF',
         },
       },
       {
@@ -1037,60 +1053,83 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         },
       },
       {
-        type: 'MenuChefSpotlight',
+        type: 'MenuAsianFusion',
         props: {
           sectionId: 'menu',
-          eyebrow: 'BỐN TUYỆT PHẨM ĐƯƠNG ĐẠI',
-          heading: 'Chạm để khám phá 4 món đinh mang hồn Việt tại {{business.name}}',
-          subtitle:
-            'Mỗi món ăn là một câu chuyện về vùng nguyên liệu bản địa, nghệ thuật gia vị và gợi ý thưởng trà hoặc rượu vang.',
+          eyebrow: 'MỸ VỊ ĐÔNG DƯƠNG · SILK & BAMBOO SHOWCASE',
+          heading: 'Tuyệt Phẩm Bếp Trưởng & Bảng Thực Đơn Mỹ Vị Việt Tại {{business.name}}',
+          subheading:
+            'Mỗi món ăn là một câu chuyện về vùng nguyên liệu bản địa, nghệ thuật gia vị truyền thống và phong thái trình bày đương đại.',
           signatures: [
             {
               name: 'Chả Cá Lăng Sông Đà Nướng Nghệ & Thì Là Non',
-              tag: 'Di sản Bắc Bộ',
-              origin: 'Cá lăng tự nhiên 3kg · Mắm tôm Thanh Hóa chưng rượu nếp',
+              badge: 'Di sản Bắc Bộ',
               price: '480.000đ',
-              pairing: 'Dùng kèm Vang trắng Riesling hoặc Trà Sen Tây Hồ ướp lạnh',
-              desc: 'Cá lăng ướp riềng nghệ tươi và mẻ chua 12 giờ, nướng trên than hồng rồi phục vụ nóng trên chảo đồng cổ điển.',
+              desc: 'Cá lăng ướp riềng nghệ tươi và mẻ chua 12 giờ, nướng than hồng phục vụ nóng trên chảo đồng.',
               image:
                 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=80',
             },
             {
-              name: 'Tôm Hùm Bông Nha Trang Hấp Nước Dừa Xiêm & Lá Chanh',
-              tag: 'Tinh hoa Biển Việt',
-              origin: 'Tôm hùm bông 1.1kg · Dừa xiêm Bến Tre & Sốt gạch tôm',
+              name: 'Tôm Hùm Bông Nha Trang Hấp Nước Dừa Xiêm',
+              badge: 'Tinh hoa Biển Việt',
               price: '1.290.000đ',
-              pairing: 'Dùng kèm Chardonnay Pháp hoặc Rượu Mơ Yên Tử ủ 5 năm',
-              desc: 'Vị ngọt thanh khiết của nước dừa xiêm thấm sâu vào từng thớ thịt tôm hùm săn chắc, chấm muối ớt xiêm xanh giã tay.',
+              desc: 'Vị ngọt thanh của dừa xiêm Bến Tre thấm sâu vào từng thớ thịt tôm hùm săn chắc.',
               image:
                 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1200&q=80',
             },
             {
-              name: 'Thăn Nội Bò Áp Lửa Than Sốt Tiêu Đen Phú Quốc & Hồi Quế',
-              tag: 'Giao thoa Á – Âu',
-              origin: 'Thăn nội ủ mềm · Nước sốt phở cô đặc 36 giờ & Tiêu chín cây',
-              price: '860.000đ',
-              pairing: 'Dùng kèm vang đỏ Saint-Émilion Grand Cru',
-              desc: 'Sự kết hợp độc đáo giữa miếng thăn nội hồng mọng kiểu Pháp cùng tầng hương quế hồi, thảo quả ấm nồng đặc trưng Việt Nam.',
-              image:
-                'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
-            },
-            {
               name: 'Cơm Chiên Cua Cà Mau Nấu Nồi Đất & Trứng Cá Chuồn',
-              tag: 'Mỹ vị Phương Nam',
-              origin: 'Gạo ST25 Sóc Trăng · Thịt càng cua gỡ tay 100%',
+              badge: 'Mỹ vị Phương Nam',
               price: '420.000đ',
-              pairing: 'Dùng kèm canh chua bông điên điển hoặc trà Ô Long Bảo Lộc',
-              desc: 'Hạt cơm gạo ST25 săn giòn cháy cạnh dưới đáy thố đất nung, quyện đầy thịt càng cua tươi và gạch cua béo bùi.',
+              desc: 'Hạt cơm gạo ST25 săn giòn cháy cạnh dưới đáy thố đất nung, quyện đầy thịt càng cua tươi.',
               image:
                 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80',
             },
           ],
+          menuList: [
+            {
+              group: 'Khai Vị & Cuốn Di Sản',
+              name: 'Gỏi Bưởi Hồng Tôm Sú Biển & Dừa Nướng Giòn',
+              price: '225.000đ',
+              desc: 'Tép bưởi Da Xanh mọng nước trộn tôm sú hấp dừa, rau răm và nước mắm kẹo tắc.',
+            },
+            {
+              group: 'Khai Vị & Cuốn Di Sản',
+              name: 'Há Cảo Tôm Hùm & Sò Điệp Xông Khói Trà Ô Long',
+              price: '285.000đ',
+              desc: 'Gói thủ công 18 nếp gấp tinh xảo, xông hương lá trà Ô Long Bảo Lộc trong xửng tre.',
+            },
+            {
+              group: 'Khai Vị & Cuốn Di Sản',
+              name: 'Súp Bào Ngư Nấm Đông Cô Hầm Gà Ác Thảo Mộc',
+              price: '360.000đ',
+              desc: 'Nước dùng trong vắt ninh 12 giờ cùng kỷ tử, táo đỏ và bào ngư tươi giòn ngọt.',
+            },
+            {
+              group: 'Món Chính & Lửa Bếp Việt',
+              name: 'Thăn Nội Bò Nướng Than Sốt Tiêu Đen Phú Quốc & Hồi Quế',
+              price: '860.000đ',
+              desc: 'Giao thoa giữa miếng bò hồng mọng kiểu Pháp và tầng hương quế hồi, thảo quả Việt Nam.',
+            },
+            {
+              group: 'Món Chính & Lửa Bếp Việt',
+              name: 'Vịt Quay Da Giòn Ướp Ngũ Vị & Bánh Bao Lá Dứa',
+              price: '490.000đ',
+              desc: 'Vịt ủ gió 24 giờ quay lò gạch da giòn tan, chấm tương mận chín nhà làm.',
+            },
+            {
+              group: 'Món Chính & Lửa Bếp Việt',
+              name: 'Chè Sen Nhãn Lồng Hưng Yên & Thạch Hoa Nhài Lạnh',
+              price: '135.000đ',
+              desc: 'Hạt sen bở tơi lồng trong cùi nhãn dày giòn ngọt, ướp hương hoa nhài tươi đầu mùa.',
+            },
+          ],
           ctaLabel: 'Đặt bàn thưởng thức mỹ vị Việt',
           ctaHref: '#booking',
-          backgroundColor: '#14110F',
+          backgroundColor: '#141A17',
           textColor: '#FAF5EE',
-          accentColor: '#D97706',
+          accentColor: '#D6A354',
+          cardBgColor: '#1C2521',
         },
       },
       {
@@ -1324,19 +1363,20 @@ export const RESTAURANT_PRESETS_1_TO_5 = [
         },
       },
       {
-        type: 'MenuBentoTasting',
+        type: 'MenuSeafood',
         props: {
           sectionId: 'menu',
-          eyebrow: 'BẢNG THỜI GIÁ HẢI SẢN BƠI SỐNG HÔM NAY',
+          eyebrow: 'BẢNG THỜI GIÁ HẢI SẢN BƠI SỐNG 24 BỂ KÍNH',
           heading: 'Chọn hải sản tươi tại bể kính & kiểu chế biến theo khẩu vị bàn tiệc',
-          noteText:
-            'Giá niêm yết cập nhật mỗi sáng · Cân điện tử trừ sạch rổ và nước trước mắt thực khách · Bảo hành độ tươi 1 đổi 1.',
+          subheading:
+            'Giá niêm yết cập nhật mỗi sáng · Cân điện tử trừ sạch nước trước mắt thực khách · Miễn phí công chế biến kiểu đầu tiên.',
+          allFilterLabel: 'Tất cả bể',
           ctaLabel: 'Đặt trước hải sản sống cho bữa tối',
           ctaHref: '#booking',
-          backgroundColor: '#F0FDFA',
-          textColor: '#0F172A',
-          accentColor: '#0F766E',
-          cardBgColor: '#FFFFFF',
+          backgroundColor: '#061423',
+          textColor: '#ECF6FF',
+          accentColor: '#2DD4BF',
+          cardBgColor: '#0C2238',
         },
       },
       {

@@ -35,12 +35,19 @@ import AboutFullBleedStory, { AboutFullBleedStoryConfig } from './blocks/about/A
 import AboutTimelineHeritage, { AboutTimelineHeritageConfig } from './blocks/about/AboutTimelineHeritage.jsx';
 import AboutCollageSignature, { AboutCollageSignatureConfig } from './blocks/about/AboutCollageSignature.jsx';
 
-// 04 · Thực đơn & Cửa hàng
-import MenuGridCards, { MenuGridCardsConfig } from './blocks/menu/MenuGridCards.jsx';
-import MenuClassicList, { MenuClassicListConfig } from './blocks/menu/MenuClassicList.jsx';
-import MenuCategoryTabs, { MenuCategoryTabsConfig } from './blocks/menu/MenuCategoryTabs.jsx';
-import MenuChefSpotlight, { MenuChefSpotlightConfig } from './blocks/menu/MenuChefSpotlight.jsx';
-import MenuBentoTasting, { MenuBentoTastingConfig } from './blocks/menu/MenuBentoTasting.jsx';
+// 04 · Thực đơn & Cửa hàng (12 hệ thống thực đơn & animation độc lập)
+import MenuFineDining, { MenuFineDiningConfig } from './blocks/menu/MenuFineDining.jsx';
+import MenuItalian, { MenuItalianConfig } from './blocks/menu/MenuItalian.jsx';
+import MenuJapanese, { MenuJapaneseConfig } from './blocks/menu/MenuJapanese.jsx';
+import MenuBurger, { MenuBurgerConfig } from './blocks/menu/MenuBurger.jsx';
+import MenuOrganic, { MenuOrganicConfig } from './blocks/menu/MenuOrganic.jsx';
+import MenuSeafood, { MenuSeafoodConfig } from './blocks/menu/MenuSeafood.jsx';
+import MenuWoodFire, { MenuWoodFireConfig } from './blocks/menu/MenuWoodFire.jsx';
+import MenuRooftopLounge, { MenuRooftopLoungeConfig } from './blocks/menu/MenuRooftopLounge.jsx';
+import MenuArtisanBakery, { MenuArtisanBakeryConfig } from './blocks/menu/MenuArtisanBakery.jsx';
+import MenuAsianFusion, { MenuAsianFusionConfig } from './blocks/menu/MenuAsianFusion.jsx';
+import MenuIzakaya, { MenuIzakayaConfig } from './blocks/menu/MenuIzakaya.jsx';
+import MenuZenTea, { MenuZenTeaConfig } from './blocks/menu/MenuZenTea.jsx';
 
 // 05 · Điểm nhấn
 import HighlightFeatures3, { HighlightFeatures3Config } from './blocks/highlights/HighlightFeatures3.jsx';
@@ -238,21 +245,42 @@ export const COMPONENT_REGISTRY = {
   }),
 
   // =========================================================================
-  // 04 · THỰC ĐƠN & CỬA HÀNG (5 MẪU)
+  // 04 · THỰC ĐƠN & CỬA HÀNG (12 MẪU)
   // =========================================================================
-  MenuGridCards: createRegistryItem(MenuGridCardsConfig, MenuGridCards, {
+  MenuFineDining: createRegistryItem(MenuFineDiningConfig, MenuFineDining, {
     category: '04_menu',
   }),
-  MenuClassicList: createRegistryItem(MenuClassicListConfig, MenuClassicList, {
+  MenuItalian: createRegistryItem(MenuItalianConfig, MenuItalian, {
     category: '04_menu',
   }),
-  MenuCategoryTabs: createRegistryItem(MenuCategoryTabsConfig, MenuCategoryTabs, {
+  MenuJapanese: createRegistryItem(MenuJapaneseConfig, MenuJapanese, {
     category: '04_menu',
   }),
-  MenuChefSpotlight: createRegistryItem(MenuChefSpotlightConfig, MenuChefSpotlight, {
+  MenuBurger: createRegistryItem(MenuBurgerConfig, MenuBurger, {
     category: '04_menu',
   }),
-  MenuBentoTasting: createRegistryItem(MenuBentoTastingConfig, MenuBentoTasting, {
+  MenuOrganic: createRegistryItem(MenuOrganicConfig, MenuOrganic, {
+    category: '04_menu',
+  }),
+  MenuSeafood: createRegistryItem(MenuSeafoodConfig, MenuSeafood, {
+    category: '04_menu',
+  }),
+  MenuWoodFire: createRegistryItem(MenuWoodFireConfig, MenuWoodFire, {
+    category: '04_menu',
+  }),
+  MenuRooftopLounge: createRegistryItem(MenuRooftopLoungeConfig, MenuRooftopLounge, {
+    category: '04_menu',
+  }),
+  MenuArtisanBakery: createRegistryItem(MenuArtisanBakeryConfig, MenuArtisanBakery, {
+    category: '04_menu',
+  }),
+  MenuAsianFusion: createRegistryItem(MenuAsianFusionConfig, MenuAsianFusion, {
+    category: '04_menu',
+  }),
+  MenuIzakaya: createRegistryItem(MenuIzakayaConfig, MenuIzakaya, {
+    category: '04_menu',
+  }),
+  MenuZenTea: createRegistryItem(MenuZenTeaConfig, MenuZenTea, {
     category: '04_menu',
   }),
 

@@ -684,25 +684,53 @@
         "label": "05 · Giới Thiệu Khám Phá Các Phân Khu Không Gian",
         "variantCode": "05 · Sơ Đồ Không Gian"
       },
-      "MenuGridCards": {
-        "label": "01 · Thực Đơn Lưới Thẻ Có Ảnh",
-        "variantCode": "01 · Lưới thẻ"
+      "MenuFineDining": {
+        "label": "01 · Fine Dining Tasting Course (Dotted List & Hover Reveal)",
+        "variantCode": "01 · Fine Dining"
       },
-      "MenuClassicList": {
-        "label": "02 · Thực Đơn Âu 2 Cột Chấm Dòng",
-        "variantCode": "02 · Cổ điển"
+      "MenuItalian": {
+        "label": "02 · Modern Italian Trattoria (Arch Cards & Sliding Tabs)",
+        "variantCode": "02 · Modern Italian"
       },
-      "MenuCategoryTabs": {
-        "label": "03 · Thực Đơn Phân Nhóm Theo Tab",
-        "variantCode": "03 · Tab nhóm"
+      "MenuJapanese": {
+        "label": "03 · Japanese Kaiseki & Omakase (Shoji Hairline Grid)",
+        "variantCode": "03 · Japanese Kaiseki"
       },
-      "MenuChefSpotlight": {
-        "label": "04 · Thực Đơn Tương Tác Master–Detail Món Bếp Trưởng",
-        "variantCode": "04 · Bàn Chọn Món Đinh"
+      "MenuBurger": {
+        "label": "04 · Modern Burger & Fast Food (Sidebar & Brutalist Tickets)",
+        "variantCode": "04 · Kinetic Burger"
       },
-      "MenuBentoTasting": {
-        "label": "05 · Bảng Quầy Hải Sản Tươi Sống & Chọn Kiểu Chế Biến",
-        "variantCode": "05 · Quầy Tươi & Thời Giá"
+      "MenuOrganic": {
+        "label": "05 · Organic Farm & Botanical (Bento Harvest Masonry)",
+        "variantCode": "05 · Organic Bento"
+      },
+      "MenuSeafood": {
+        "label": "06 · Premium Seafood & Raw Bar (Live Tank Market Ledger)",
+        "variantCode": "06 · Seafood Raw Bar"
+      },
+      "MenuWoodFire": {
+        "label": "07 · Wood-Fire Grill & Steakhouse (Spotlight Split)",
+        "variantCode": "07 · Wood-Fire Grill"
+      },
+      "MenuRooftopLounge": {
+        "label": "08 · Rooftop Cocktail, Wine & Lounge (Flavor Meters)",
+        "variantCode": "08 · Rooftop Mixology"
+      },
+      "MenuArtisanBakery": {
+        "label": "09 · Artisan Bakery, Brunch & Coffee (Editorial Café Board)",
+        "variantCode": "09 · Artisan Bakery"
+      },
+      "MenuAsianFusion": {
+        "label": "10 · Modern Vietnamese & Asian Fusion (Silk Stage & Chapter Scroll)",
+        "variantCode": "10 · Asian Fusion"
+      },
+      "MenuIzakaya": {
+        "label": "11 · Izakaya & Tapas Sharing (Hanging Nafuda Wall & Bento)",
+        "variantCode": "11 · Izakaya Tapas"
+      },
+      "MenuZenTea": {
+        "label": "12 · Zen Tea House & Healthy Wellness (Circular Harmony)",
+        "variantCode": "12 · Zen Wellness"
       },
       "HighlightFeatures3": {
         "label": "01 · 3 Điểm Nhấn Giá Trị Cốt Lõi",

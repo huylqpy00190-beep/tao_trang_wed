@@ -684,25 +684,53 @@
         "label": "05 · Dining Zones & Space Explorer",
         "variantCode": "05 · Space Zones"
       },
-      "MenuGridCards": {
-        "label": "01 · Photo Dish Card Grid",
-        "variantCode": "01 · Card Grid"
+      "MenuFineDining": {
+        "label": "01 · Fine Dining Tasting Course (Dotted List & Hover Reveal)",
+        "variantCode": "01 · Fine Dining"
       },
-      "MenuClassicList": {
-        "label": "02 · Classic Two-Column Dotted Menu",
-        "variantCode": "02 · Classic List"
+      "MenuItalian": {
+        "label": "02 · Modern Italian Trattoria (Arch Cards & Sliding Tabs)",
+        "variantCode": "02 · Modern Italian"
       },
-      "MenuCategoryTabs": {
-        "label": "03 · Tabbed Category Menu",
-        "variantCode": "03 · Category Tabs"
+      "MenuJapanese": {
+        "label": "03 · Japanese Kaiseki & Omakase (Shoji Hairline Grid)",
+        "variantCode": "03 · Japanese Kaiseki"
       },
-      "MenuChefSpotlight": {
-        "label": "04 · Chef Signature Interactive Spotlight",
-        "variantCode": "04 · Chef Spotlight"
+      "MenuBurger": {
+        "label": "04 · Modern Burger & Fast Food (Sidebar & Brutalist Tickets)",
+        "variantCode": "04 · Kinetic Burger"
       },
-      "MenuBentoTasting": {
-        "label": "05 · Fresh Market Counter & Prep Styles",
-        "variantCode": "05 · Fresh Counter"
+      "MenuOrganic": {
+        "label": "05 · Organic Farm & Botanical (Bento Harvest Masonry)",
+        "variantCode": "05 · Organic Bento"
+      },
+      "MenuSeafood": {
+        "label": "06 · Premium Seafood & Raw Bar (Live Tank Market Ledger)",
+        "variantCode": "06 · Seafood Raw Bar"
+      },
+      "MenuWoodFire": {
+        "label": "07 · Wood-Fire Grill & Steakhouse (Spotlight Split)",
+        "variantCode": "07 · Wood-Fire Grill"
+      },
+      "MenuRooftopLounge": {
+        "label": "08 · Rooftop Cocktail, Wine & Lounge (Flavor Meters)",
+        "variantCode": "08 · Rooftop Mixology"
+      },
+      "MenuArtisanBakery": {
+        "label": "09 · Artisan Bakery, Brunch & Coffee (Editorial Café Board)",
+        "variantCode": "09 · Artisan Bakery"
+      },
+      "MenuAsianFusion": {
+        "label": "10 · Modern Vietnamese & Asian Fusion (Silk Stage & Chapter Scroll)",
+        "variantCode": "10 · Asian Fusion"
+      },
+      "MenuIzakaya": {
+        "label": "11 · Izakaya & Tapas Sharing (Hanging Nafuda Wall & Bento)",
+        "variantCode": "11 · Izakaya Tapas"
+      },
+      "MenuZenTea": {
+        "label": "12 · Zen Tea House & Healthy Wellness (Circular Harmony)",
+        "variantCode": "12 · Zen Wellness"
       },
       "HighlightFeatures3": {
         "label": "01 · Three Core Value Highlights",

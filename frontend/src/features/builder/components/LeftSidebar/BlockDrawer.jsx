@@ -52,6 +52,8 @@ import {
   MousePointerClick,
   Image as ImageIcon,
   Box,
+  Wine,
+  Coffee,
 } from 'lucide-react';
 import { getCategorizedBlocks, isBannerBlockType } from '../../../../registry/index.js';
 import { useBuilderStore } from '../../store/useBuilderStore.js';
@@ -104,6 +106,8 @@ const ICON_MAP = {
   MousePointerClick,
   Image: ImageIcon,
   Box,
+  Wine,
+  Coffee,
 };
 
 /**

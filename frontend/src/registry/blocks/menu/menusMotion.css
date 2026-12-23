@@ -1,0 +1,636 @@
+/* ==========================================================================
+ * 12 ISOLATED RESTAURANT MENU MOTION ARCHITECTURES (menusMotion.css)
+ * GPU-accelerated (transform, opacity, clip-path), @dnd-kit & Studio safe,
+ * Vietnamese diacritic safe, prefers-reduced-motion compliant.
+ *
+ * Dedicated namespaces (100% distinct layout + motion silhouettes):
+ *   01. mfd-*  (MenuFineDining    — Centered Manuscript + Line Draw + Floating Hover Loupe)
+ *   02. mit-*  (MenuItalian       — Sliding Pill + 3-Col Roman Arch Mask Reveal)
+ *   03. mjp-*  (MenuJapanese      — 1px Shoji Hairline Draw + Brush Curtain + Stamp Pop)
+ *   04. mbg-*  (MenuBurger        — Left Board + Perforated Ticket Slam & Hard Press)
+ *   05. mor-*  (MenuOrganic       — Asymmetric 12-Col Bento Harvest Scale-Bloom)
+ *   06. msf-*  (MenuSeafood       — Full-Width Live Tank Ledger + Wave Clip + Caustic Sheen)
+ *   07. mwf-*  (MenuWoodFire      — 2-Col Split Sticky Spotlight + Diagonal Curtain + Ember Glow)
+ *   08. mrl-*  (MenuRooftopLounge — 3D Prism Cards + Animated Percentage Flavor Meters)
+ *   09. mab-*  (MenuArtisanBakery — 3-Col Text Café Board + Oven Pulse + 0fr->1fr Grid)
+ *   10. maf-*  (MenuAsianFusion   — Single Panoramic Silk Scroll Rod Unroll + Chapter Tabs)
+ *   11. miz-*  (MenuIzakaya       — Hanging Wooden Nafuda Pendulum Swing + Horizontal Tapas)
+ *   12. mzt-*  (MenuZenTea        — 2-Col Circular Iris Bloom Medallions + Breathing Halo)
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 01. MENU FINE DINING — Centered Michelin Manuscript & Hover Portrait Loupe
+ * -------------------------------------------------------------------------- */
+@keyframes mfdLeaderDraw {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0.55;
+  }
+}
+@keyframes mfdGoldBarDraw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes mfdLoupeReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(10px, 8px, 0) scale3d(0.92, 0.92, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+.mfd-dotted-leader {
+  transform-origin: left center;
+  animation: mfdLeaderDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+.mfd-active-gold-bar {
+  transform-origin: top center;
+  animation: mfdGoldBarDraw 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mfd-loupe-card {
+  animation: mfdLoupeReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+.mfd-drawer-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease;
+}
+.mfd-drawer-grid[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.mfd-drawer-inner {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+ * 02. MENU ITALIAN — Roman Arch Cards & Sliding Tabs
+ * -------------------------------------------------------------------------- */
+@keyframes mitArchReveal {
+  0% {
+    clip-path: inset(100% 0% 0% 0% round 999px 999px 20px 20px);
+    transform: scale3d(1.1, 1.1, 1);
+    opacity: 0;
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0% round 999px 999px 20px 20px);
+    transform: scale3d(1, 1, 1);
+    opacity: 1;
+  }
+}
+.mit-arch-reveal {
+  animation: mitArchReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--arch-delay, 0s) both;
+  will-change: clip-path, transform;
+}
+.mit-arch-card {
+  position: relative;
+  transition:
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+}
+.mit-arch-card:hover {
+  transform: translate3d(0, -6px, 0) rotate(-0.45deg);
+  box-shadow: 0 24px 48px -18px rgba(154, 52, 18, 0.24);
+}
+.mit-warm-sheen {
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 237, 213, 0.34) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-130%, 0, 0);
+  transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mit-arch-card:hover .mit-warm-sheen {
+  transform: translate3d(130%, 0, 0);
+}
+.mit-arch-img {
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mit-arch-card:hover .mit-arch-img {
+  transform: scale3d(1.065, 1.065, 1);
+}
+
+/* --------------------------------------------------------------------------
+ * 03. MENU JAPANESE — Shoji Hairline 1px Grid & Red Hanko Stamp
+ * -------------------------------------------------------------------------- */
+@keyframes mjpHairlineX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes mjpBrushCurtain {
+  0% {
+    clip-path: inset(0% 100% 0% 0%);
+    transform: scale3d(1.08, 1.08, 1);
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0%);
+    transform: scale3d(1, 1, 1);
+  }
+}
+@keyframes mjpStampPop {
+  0% {
+    opacity: 0;
+    transform: scale3d(2.4, 2.4, 1) rotate(-18deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale3d(0.88, 0.88, 1) rotate(3deg);
+  }
+  82% {
+    transform: scale3d(1.06, 1.06, 1) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+}
+.mjp-hairline-x {
+  transform-origin: left center;
+  animation: mjpHairlineX 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mjp-brush-reveal {
+  animation: mjpBrushCurtain 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: clip-path, transform;
+}
+.mjp-hanko-stamp {
+  animation: mjpStampPop 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--stamp-delay, 0.28s) both;
+}
+
+/* --------------------------------------------------------------------------
+ * 04. MENU BURGER — Perforated Drive-Thru Order Tickets & Neo-Brutalist Press
+ * -------------------------------------------------------------------------- */
+@keyframes mbgTicketSlam {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, 14px, 0) scale3d(0.9, 0.9, 1) rotate(-1.2deg);
+  }
+  64% {
+    opacity: 1;
+    transform: translate3d(3px, -2px, 0) scale3d(1.02, 1.02, 1) rotate(0.3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg);
+  }
+}
+.mbg-ticket-slam {
+  animation: mbgTicketSlam 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-delay, 0s) both;
+  will-change: transform, opacity;
+}
+.mbg-brutal-ticket {
+  box-shadow: 5px 5px 0px var(--brutal-shadow, #09090b);
+  transition:
+    transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.15s ease;
+}
+.mbg-brutal-ticket:hover {
+  transform: translate3d(-3px, -3px, 0);
+  box-shadow: 8px 8px 0px var(--brutal-shadow, #09090b);
+}
+.mbg-brutal-ticket:active {
+  transform: translate3d(3px, 3px, 0);
+  box-shadow: 2px 2px 0px var(--brutal-shadow, #09090b);
+}
+.mbg-brutal-btn {
+  box-shadow: 3px 3px 0px var(--brutal-shadow, #09090b);
+  transition:
+    transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.14s ease;
+}
+.mbg-brutal-btn:hover {
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 5px 5px 0px var(--brutal-shadow, #09090b);
+}
+.mbg-brutal-btn:active {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow: 1px 1px 0px var(--brutal-shadow, #09090b);
+}
+
+/* --------------------------------------------------------------------------
+ * 05. MENU ORGANIC — Bento Harvest Masonry & Scale-Bloom
+ * -------------------------------------------------------------------------- */
+@keyframes morScaleBloom {
+  0% {
+    opacity: 0;
+    clip-path: inset(12% 12% 12% 12% round 36px);
+    transform: scale3d(0.92, 0.92, 1);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0% round 24px);
+    transform: scale3d(1, 1, 1);
+  }
+}
+.mor-bloom-card {
+  animation: morScaleBloom 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--bloom-delay, 0s) both;
+  transition:
+    transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mor-bloom-card:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 24px 50px -18px rgba(20, 83, 45, 0.22);
+}
+.mor-bloom-img {
+  transition: transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mor-bloom-card:hover .mor-bloom-img {
+  transform: scale3d(1.06, 1.06, 1);
+}
+
+/* --------------------------------------------------------------------------
+ * 06. MENU SEAFOOD — Horizontal Live Tank Ledger, Wave Clip & Caustic Sheen
+ * -------------------------------------------------------------------------- */
+@keyframes msfWaveUnveil {
+  0% {
+    opacity: 0;
+    clip-path: polygon(0% 100%, 100% 78%, 100% 100%, 0% 100%);
+    transform: scale3d(1.09, 1.09, 1);
+  }
+  100% {
+    opacity: 1;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    transform: scale3d(1, 1, 1);
+  }
+}
+@keyframes msfSonarPing {
+  0% {
+    transform: scale3d(1, 1, 1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale3d(2.3, 2.3, 1);
+    opacity: 0;
+  }
+}
+.msf-wave-reveal {
+  animation: msfWaveUnveil 0.82s cubic-bezier(0.22, 1, 0.36, 1) var(--wave-delay, 0s) both;
+  will-change: clip-path, transform;
+}
+.msf-ledger-row {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.32s ease,
+    box-shadow 0.38s ease;
+}
+.msf-ledger-row:hover {
+  transform: translate3d(4px, -2px, 0);
+  box-shadow: 0 20px 44px -18px rgba(45, 212, 191, 0.28);
+}
+.msf-caustic-sheen {
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(125, 211, 252, 0.12) 42%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(45, 212, 191, 0.14) 58%,
+    transparent 80%
+  );
+  transform: translate3d(-130%, 0, 0) skewX(-18deg);
+  transition: transform 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.msf-ledger-row:hover .msf-caustic-sheen {
+  transform: translate3d(130%, 0, 0) skewX(-18deg);
+}
+.msf-sonar-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: msfSonarPing 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* --------------------------------------------------------------------------
+ * 07. MENU WOOD-FIRE GRILL — Diagonal Curtain Swap & Ember Border Glow
+ * -------------------------------------------------------------------------- */
+@keyframes mwfDiagonalSwap {
+  0% {
+    opacity: 0.25;
+    clip-path: polygon(0% 0%, 20% 0%, 0% 100%, 0% 100%);
+    transform: scale3d(1.08, 1.08, 1);
+  }
+  100% {
+    opacity: 1;
+    clip-path: polygon(0% 0%, 135% 0%, 100% 100%, 0% 100%);
+    transform: scale3d(1, 1, 1);
+  }
+}
+@keyframes mwfEmberPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px var(--ember-col, #ea580c), 0 10px 28px -10px rgba(234, 88, 12, 0.38);
+  }
+  50% {
+    box-shadow: 0 0 0 1.5px var(--ember-col, #ea580c), 0 14px 36px -6px rgba(249, 115, 22, 0.58);
+  }
+}
+.mwf-diagonal-swap {
+  animation: mwfDiagonalSwap 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: clip-path, transform;
+}
+.mwf-ember-active {
+  animation: mwfEmberPulse 2.6s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+ * 08. MENU ROOFTOP LOUNGE — Animated Flavor Meter & Prism Sweep
+ * -------------------------------------------------------------------------- */
+.mrl-meter-bar {
+  transform-origin: left center;
+  transform: scaleX(var(--meter-scale, 1));
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--meter-delay, 0.1s);
+  will-change: transform;
+}
+.mrl-sig-card {
+  position: relative;
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, 0, 0);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.36s ease,
+    border-color 0.36s ease;
+}
+.mrl-sig-card:hover {
+  box-shadow: 0 26px 56px -18px rgba(0, 0, 0, 0.72), 0 0 28px -10px rgba(217, 119, 6, 0.32);
+}
+.mrl-prism-sweep {
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 18%,
+    rgba(167, 139, 250, 0.16) 40%,
+    rgba(251, 191, 36, 0.28) 52%,
+    rgba(56, 189, 248, 0.15) 64%,
+    transparent 84%
+  );
+  transform: translate3d(-135%, 0, 0);
+  transition: transform 0.76s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mrl-sig-card:hover .mrl-prism-sweep {
+  transform: translate3d(135%, 0, 0);
+}
+
+/* --------------------------------------------------------------------------
+ * 09. MENU ARTISAN BAKERY — Dual-Direction Slide, Warm Pulse & 0fr->1fr Grid
+ * -------------------------------------------------------------------------- */
+@keyframes mabWarmPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale3d(1.06, 1.06, 1);
+  }
+}
+.mab-warm-pulse {
+  animation: mabWarmPulse 2.4s ease-in-out infinite;
+}
+.mab-note-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s ease;
+}
+.mab-note-grid[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.mab-note-inner {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+ * 10. MENU ASIAN FUSION — Panoramic Silk Scroll Stage & Bamboo Rod Wipe
+ * -------------------------------------------------------------------------- */
+@keyframes mafSilkUnroll {
+  0% {
+    clip-path: inset(0% 100% 0% 0%);
+    transform: scale3d(1.07, 1.07, 1);
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0%);
+    transform: scale3d(1, 1, 1);
+  }
+}
+@keyframes mafBambooRodWipe {
+  0% {
+    transform: translate3d(0%, 0, 0);
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+@keyframes mafGoldFoil {
+  0%,
+  20% {
+    transform: translate3d(-160%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.85;
+  }
+  70%,
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+.maf-silk-unroll {
+  animation: mafSilkUnroll 0.86s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: clip-path, transform;
+}
+.maf-rod-track {
+  pointer-events: none;
+  animation: mafBambooRodWipe 0.86s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.maf-foil-badge {
+  position: relative;
+  overflow: hidden;
+}
+.maf-foil-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 52%;
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 206, 0.58), transparent);
+  animation: mafGoldFoil 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+ * 11. MENU IZAKAYA — Hanging Wooden Nafuda Pendulum Swing & Horizontal Tapas
+ * -------------------------------------------------------------------------- */
+@keyframes mizNafudaPendulum {
+  0% {
+    opacity: 0;
+    transform: perspective(750px) rotateX(-38deg) rotateZ(-3deg);
+  }
+  48% {
+    opacity: 1;
+    transform: perspective(750px) rotateX(12deg) rotateZ(1.2deg);
+  }
+  76% {
+    transform: perspective(750px) rotateX(-4deg) rotateZ(-0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(750px) rotateX(0deg) rotateZ(0deg);
+  }
+}
+@keyframes mizTapasPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale3d(0.96, 0.96, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+.miz-nafuda-slat {
+  transform-origin: top center;
+  animation: mizNafudaPendulum 0.82s cubic-bezier(0.22, 1, 0.36, 1) var(--swing-delay, 0s) both;
+  transition:
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.32s ease;
+}
+.miz-nafuda-slat:hover {
+  transform: perspective(750px) rotateX(6deg) translate3d(0, -4px, 0);
+}
+.miz-tapas-row {
+  animation: mizTapasPop 0.48s cubic-bezier(0.16, 1, 0.3, 1) var(--swing-delay, 0s) both;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease;
+}
+.miz-tapas-row:hover {
+  transform: translate3d(0, -3px, 0);
+}
+.miz-plaque-tag {
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.miz-tapas-row:hover .miz-plaque-tag {
+  transform: translate3d(-2px, -2px, 0) scale3d(1.04, 1.04, 1);
+}
+
+/* --------------------------------------------------------------------------
+ * 12. MENU ZEN TEA — Circular Iris Bloom & Breathing Halo
+ * -------------------------------------------------------------------------- */
+@keyframes mztIrisBloom {
+  0% {
+    opacity: 0.15;
+    clip-path: circle(0% at 50% 50%);
+    transform: scale3d(1.14, 1.14, 1);
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(52% at 50% 50%);
+    transform: scale3d(1, 1, 1);
+  }
+}
+@keyframes mztSoftTabRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes mztBreathingHalo {
+  0%,
+  100% {
+    transform: scale3d(0.97, 0.97, 1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scale3d(1.07, 1.07, 1);
+    opacity: 0.66;
+  }
+}
+.mzt-iris-img {
+  animation: mztIrisBloom 0.92s cubic-bezier(0.22, 1, 0.36, 1) var(--iris-delay, 0s) both;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mzt-zen-card:hover .mzt-iris-img {
+  transform: scale3d(1.06, 1.06, 1);
+}
+.mzt-soft-rise {
+  animation: mztSoftTabRise 0.52s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0s) both;
+}
+.mzt-breathing-halo {
+  animation: mztBreathingHalo 6.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+ * ACCESSIBILITY & STUDIO SAFETY: PREFERS-REDUCED-MOTION
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .mfd-dotted-leader,
+  .mfd-active-gold-bar,
+  .mfd-loupe-card,
+  .mit-arch-reveal,
+  .mjp-hairline-x,
+  .mjp-brush-reveal,
+  .mjp-hanko-stamp,
+  .mbg-ticket-slam,
+  .mor-bloom-card,
+  .msf-wave-reveal,
+  .msf-sonar-dot::after,
+  .mwf-diagonal-swap,
+  .mwf-ember-active,
+  .mab-warm-pulse,
+  .maf-silk-unroll,
+  .maf-rod-track,
+  .maf-foil-badge::after,
+  .miz-nafuda-slat,
+  .miz-tapas-row,
+  .mzt-iris-img,
+  .mzt-soft-rise,
+  .mzt-breathing-halo {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .mrl-meter-bar {
+    transition: none !important;
+  }
+}
